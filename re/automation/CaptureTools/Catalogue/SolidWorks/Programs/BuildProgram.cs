@@ -15,10 +15,17 @@ public sealed partial class SolidWorksCapture
 {
     IModelDoc2 BuildProgram(Dictionary<string,object> Program,string BasisName,bool Reverse)
     {
+        if(IsReferenceProgram(Program)) return BuildReference(ReferenceProgramCase(Program));
         var Document=(IModelDoc2)app.INewDocument2(template,0,0,0);
         Check(Document!=null,"Create typed recipe part");
         try {
             Units(Document,5);
+            if(IsRelationProgram(Program)) { RelationBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSketchProgram(Program)) {
+                SketchBuild(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
             var Operation=MapValue(Program["operation"]);
             bool Revolving=TextValue(Operation,"kind")=="revolve";
             if(Program["seed"]!=null) ProgramSeed(Document,MapValue(Program["seed"]),Revolving?"XY":BasisName);
@@ -103,7 +110,7 @@ public sealed partial class SolidWorksCapture
             Check(Document.Extension.SelectByID2(PlaneName,"PLANE",0,0,0,false,0,null,0),"Select end plane support");
             var SeedSketch=(ISketch)Features(Document).Single(Found=>Found.Name=="SeedProfile").GetSpecificFeature2();
             EndPlane=Document.FeatureManager.InsertRefPlane(8|(IsFrameFlip(SeedSketch,BasisName)?256:0),Millimetres(End,"target_z_mm"),0,0,0,0) as IFeature;
-            Check(EndPlane!=null,"Create live extrusion end plane");
+            if(EndPlane==null) throw new InvalidOperationException("Create live extrusion end plane");
             EndPlane.Name="EndPlane";
             FeatureDimension(EndPlane,"target_z_mm",Millimetres(End,"target_z_mm"));
         }

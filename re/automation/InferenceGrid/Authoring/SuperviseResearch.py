@@ -216,6 +216,292 @@ def Readback(config, settings, output, children, attempts):
     return dict(state="starting", summary="projecting challenge archives")
 
 
+def Replay(config, settings, output, children, attempts):
+    child = children.get("retained_replay")
+    if child is not None and child.poll() is None:
+        return dict(state="running", pid=child.pid, summary="comparing retained archives")
+    from DecodeRegistry import Prepare, Restore
+    typed = None
+    options = []
+    if "typed_offset" in settings:
+        spec = settings["typed_offset"]
+        Require(isinstance(spec, dict) and set(spec) == {"reader", "revision"}
+                and isinstance(spec["reader"], str) and Path(spec["reader"]).is_absolute()
+                and isinstance(spec["revision"], str) and len(spec["revision"]) == 40,
+                "typed offset requires an absolute reader and a full revision")
+        typed = Path(spec["reader"]).resolve(strict=True), spec["revision"]
+        options = ["--typed-offset-reader", str(typed[0]), "--typed-offset-revision", typed[1]]
+    identity, plans, _, bound, _, _ = Prepare(config, typed)
+    Require(bound == settings and identity["revision"] == settings["revision"], "replay configuration changed")
+    token = digest(identity)
+    target = output / ("Replay-" + token)
+    progress = target / "Progress.json"
+    if Busy(target / "Owner.sqlite3"):
+        return dict(state="running", summary="retained replay already owned")
+    completed = 0
+    if progress.exists():
+        report = Load(progress)
+        _, receipts, counts, _ = Restore(target, identity, plans)
+        completed = len(receipts)
+        if report["status"] == "drained":
+            total = sum(len(rows) for _, _, _, rows in plans)
+            compared = counts["compared"]
+            Require(total == completed and report["missing"] == [k for k,_,_,rows in plans if not rows]
+                    and set(receipts) == {p.name for p in target.glob("*.json") if p != progress},
+                    "incomplete retained replay")
+            complete = compared == total and not report["unsupported"] and not report["missing"]
+            return dict(state="drained" if complete else "held", detail=str(progress),
+                        summary=f"{compared}/{total} retained comparisons, {len(report['unsupported'])} unsupported")
+    marker = dict(token=token, completed=completed)
+    if attempts.get("retained_replay") == marker or (target.exists() and not completed):
+        return dict(state="held", summary="no progress after retained replay")
+    attempts["retained_replay"] = marker
+    Publish(output / "Attempts.json", attempts)
+    with (output / "RetainedReplay.log").open("ab") as log:
+        children["retained_replay"] = subprocess.Popen(
+            [sys.executable, "-B", Path(__file__).with_name("DecodeRegistry.py"), config, target, *options, *(["--resume"] if completed else [])],
+            cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return dict(state="starting", summary="comparing retained archives")
+
+
+def Qualification(config, settings, output, children, attempts):
+    name = "independent_cohort"
+    child = children.get(name)
+    if child is not None and child.poll() is None:
+        return dict(state="running", pid=child.pid, summary="checking independent native evidence")
+    spec = settings[name]
+    source = Path(spec["config"]).resolve(strict=True)
+    raw = ReadBytes(source)
+    Require(sha256(raw).hexdigest() == spec["sha256"], "cohort settings changed")
+    policy = json.loads(raw)
+    Require(policy["snapshot"] == settings["snapshot"] and policy["revision"] == settings["revision"]
+            and Path(policy["supervisor"]).resolve(strict=True).parent == config.parent,
+            "different native guard or runner")
+    mode = spec["mode"]
+    Require(mode in ("prepare","capture","resume"), "invalid independent capture mode")
+    path = Path(spec["output"])
+    Require(path.is_absolute() and path.parent.resolve(strict=True) == path.parent,
+            "invalid independent evidence directory")
+    result = path / "Validation.json"
+    if result.exists():
+        raw = ReadBytes(result)
+        verdict = json.loads(raw)
+        Require(verdict["baseline"] == policy["baseline"]
+                and verdict["snapshot_sha256"] == sha256(ReadBytes(path / "Snapshot.json")).hexdigest()
+                and Path(verdict["snapshot"]).resolve(strict=True) == path / "Snapshot.json",
+                "different qualification evidence")
+        passed = sorted(verdict["qualified"])
+        held = sorted(verdict["held"])
+        Require(not set(passed).intersection(held) and (passed or held), "invalid qualification roster")
+        return dict(state="held" if held else "research", summary=f"validation reports {len(passed)} qualified rules, {len(held)} held",
+                    qualified=passed, held=held, detail=str(result), validation_sha256=sha256(raw).hexdigest())
+    snapshot = path / "Snapshot.json"
+    if mode == "prepare" and snapshot.exists():
+        prior = Load(snapshot)
+        Require(prior["baseline"] == policy["baseline"] and prior["status"] == "prepared", "incomplete preparation")
+        return dict(state="research", summary="independent cases prepared", detail=str(snapshot))
+    if Busy(config.parent / "ProgressCapture" / "Owner.sqlite3"):
+        return dict(state="waiting for native owner", summary="independent capture owner busy")
+    marker = digest(dict(spec=spec, snapshot=settings["snapshot"]))
+    if attempts.get(name) == marker or (path.exists() and mode != "resume"):
+        return dict(state="held", summary="inspect previous independent admission", detail=str(path))
+    Require(mode != "resume" or snapshot.is_file(), "missing recovery checkpoint")
+    attempts[name] = marker
+    Publish(output / "Attempts.json", attempts)
+    with (output / "Qualification.log").open("ab") as log:
+        children[name] = subprocess.Popen(
+            [sys.executable, "-B", Path(__file__).with_name("IndependentCohort.py"), source, path, "--"+mode,spec["sha256"]],
+            cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return dict(state="starting", summary="checking independent native evidence")
+
+
+def FieldRead(name, spec, settings, output, children, attempts, finished, cohort):
+    child = children.get(name)
+    if child is not None and child.poll() is None:
+        return dict(state="running", pid=child.pid, summary="rechecking independent field evidence")
+    source = Path(spec["source"]).resolve(strict=True)
+    root = Path(spec["root"]).resolve(strict=True)
+    Clean(root, spec["revision"])
+    raw = ReadBytes(source, 256*1024*1024)
+    Require(sha256(raw).hexdigest() == spec["source_sha256"], "changed part source")
+    slot = spec.get("slot","auto")
+    build = spec.get("build","auto")
+    if "validation" in spec:
+        validation = Path(spec["validation"]).resolve(strict=True)
+        binding = spec["validation_sha256"]
+    else:
+        policy = settings["independent_cohort"]
+        validation = Path(policy["output"]) / "Validation.json"
+        Require(cohort.get("detail") == str(validation) and cohort.get("qualified")
+                and (slot=="auto" or slot in cohort["qualified"]),
+                "current supervisor has no verified cohort for this field")
+        binding = cohort["validation_sha256"]
+    proof = ReadBytes(validation)
+    Require(sha256(proof).hexdigest()==binding,"validation changed")
+    report = json.loads(proof)
+    eligible = set(report["qualified"]) - set(report["held"])
+    Require(report["baseline"] == spec["baseline"] and eligible and (slot=="auto" or slot in eligible),
+            "no independent qualification for " + slot)
+    token = digest(dict(spec=spec, proof=binding, supervisor=digest(settings)))
+    if name in finished:
+        prior = finished[name]
+        Require(prior["token"] == token and sha256(ReadBytes(Path(prior["detail"]))).hexdigest()==prior["sha256"],
+                "completed field receipt changed")
+        return prior
+    destination = output / ("Field-" + token + ".json")
+    temporary = output / ("Checking-" + token + ".json")
+    if child is None:
+        if any(k.startswith('qualified_read_') and v.poll() is None for k,v in children.items()):
+            return dict(state='running',summary='waiting for previous independent read')
+        if attempts.get(name) == token or temporary.exists():
+            return dict(state="held", summary="unchanged failed or interrupted field read")
+        attempts[name] = token
+        Publish(output / "Attempts.json", attempts)
+        script = root/"re/automation/InferenceGrid/Authoring/Independent/QualifiedRead.py"
+        with (output / ("Field-" + token + ".log")).open("ab") as log:
+            children[name] = subprocess.Popen([sys.executable, "-B", script, "--store", spec["store"],
+                "--validation", validation, "--baseline", spec["baseline"], "--slot", slot,
+                "--build", build, "--source", source, "--output", temporary], cwd=root,
+                stdout=log, stderr=subprocess.STDOUT, creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+        return dict(state="starting", summary="verifying " + slot)
+    Require(child.returncode==0 and attempts.get(name)==token, "field verification failed or evidence changed")
+    value = Load(temporary)
+    if slot=="auto":
+        route = value["selection"]
+        profiles = route["training"]
+        matches = [key for key, proof in profiles.items() if route["shape"] in proof["shapes"]]
+        Require(route["source"]==spec["source_sha256"] and route["validation_sha256"]==binding
+                and set(profiles)==eligible and matches==[value["slot"]]
+                and all(len(row["cases"])==len(set(row["cases"]))==2 for row in profiles.values()),
+                "incomplete or ambiguous training selection")
+        slot = value["slot"]
+    if build=="auto":
+        measured = value["measured_source"]
+        build = measured["build"]
+        Require(isinstance(build,str) and build and build!="auto"
+                and measured["archive"]==spec["source_sha256"]
+                and measured["exposure"]=="training"
+                and measured["fields"]==sorted(value["fields"])
+                and len(measured["source"])==3 and measured["source"][0].startswith("solidworks:")
+                and all(isinstance(h,str) and len(h)==64 and all(c in "0123456789abcdef" for c in h)
+                        for h in (measured["checkpoint"],measured["native"],*measured["source"][1:])),
+                "invalid retained build evidence")
+    Require(value["scope"]=="registered_fields_only","unexpected projection scope")
+    Require(value["revision"]==spec["revision"] and value["slot"]==slot and value["source"]==spec["source_sha256"]
+            and value["baseline"]==spec["baseline"] and value["build"]==build
+            and value["validation_sha256"]==binding and value["rule"]==report["qualified"][slot]["rule"]
+            and value["portable_complete"] is False and value["native_acceptance"]=="not_established"
+            and value["fields"] and value["independent_cases"]>=2, "invalid field projection")
+    if destination.exists():
+        Require(ReadBytes(destination)==ReadBytes(temporary),"changed repeated projection")
+        temporary.unlink()
+    else:
+        temporary.rename(destination)
+    attempts.pop(name)
+    Publish(output/"Attempts.json",attempts)
+    finished[name] = dict(state="research",summary=f"{slot}: {len(value['fields'])} independently checked fields",
+                          token=token,detail=str(destination),sha256=sha256(ReadBytes(destination)).hexdigest())
+    return finished[name]
+
+
+def Parts(config, settings, output, children, attempts):
+    key = "part_reads"
+    child = children.get(key)
+    index = output/"Parts.json"
+    token = digest(settings)
+    if child is not None and child.poll() is None:
+        return dict(state="running",pid=child.pid,summary="comparing independent part sessions")
+    if child is None or child.returncode != 0:
+        marker = dict(config=token, count=0)
+        active = False
+        if index.exists():
+            checkpoint = Load(index)
+            rows = checkpoint["entries"]
+            Require(checkpoint["config"] == token and len(rows) <= checkpoint["total"],
+                    "foreign part checkpoint")
+            marker["count"] = len(rows)
+            active = checkpoint["status"] == "running"
+        previous = attempts.get(key)
+        if previous is not None:
+            Require(previous["config"] == token and marker["count"] > previous["count"],
+                    "unchanged stalled part roster, inspect Parts.log")
+        if child is not None:
+            Require(previous is not None and active,
+                    "part session failed outside active roster")
+        Require(not Busy(output/"Parts.sqlite3"), "part session still owned")
+        attempts[key] = marker
+        Publish(output/"Attempts.json",attempts)
+        with (output/"Parts.log").open("ab") as log:
+            if child is not None:
+                log.write(f"Recovering after exit {child.returncode} at {marker['count']} part checkpoints\n".encode())
+                log.flush()
+            children[key]=subprocess.Popen([sys.executable,"-B",Path(__file__).with_name("PartReads.py"),config,token],
+                cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+        return dict(state="starting",pid=children[key].pid,summary="checking pinned part roster")
+    report = Load(index)
+    rows=report["entries"]
+    count=sum(row["state"]=="research" for row in rows.values())
+    Require(report["status"]=="settled" and report["config"]==token and len(rows)==report["total"]
+            and count==report["verified"] and report["portable_complete"] is False
+            and report["native_acceptance"]=="not_established","invalid part receipt roster")
+    if key in attempts:
+        attempts.pop(key)
+        Publish(output/"Attempts.json",attempts)
+    return dict(state="research" if count==len(rows) else "held",detail=str(index),
+                summary=f"{count}/{len(rows)} paired part documents, unqualified")
+
+
+def ComponentCheck(settings, workers, output):
+    from AssemblyReads import Hash
+    parts = settings["part_reads"]
+    assemblies = settings["assembly_reads"]
+    Require(all(parts[k] == assemblies[k] for k in ("revision","manifest_sha256","root")),
+            "component comparison requires the same reader and corpus")
+    index = Load(output/"Parts.json")
+    Require(index["config"]==digest(settings) and index["status"]=="settled", "part roster not settled")
+    results = {}
+    seen = set()
+    for key, worker in workers.items():
+        if not key.startswith("assembly_read_") or worker["state"]!="research":
+            continue
+        folder = Path(worker["detail"]).parent
+        receipt = folder/"receipt.json"
+        marker = Load(output/("Verified-"+folder.name.removeprefix("Assembly-")+".json"))["result"]
+        Require(Hash(receipt)==marker["receipt"] and Hash(folder/"document.json")==marker["document"],
+                "assembly changed before component check")
+        report = json.loads(ReadBytes(receipt,256*1024*1024))
+        for item in report["linked_sources"]:
+            source = item["source"]
+            if source["format_id"]!="solidworks.sldprt":
+                continue
+            name = source["path"]
+            row = index["entries"].get(name,{})
+            identity = digest([worker["source"],item["path"]])
+            Require(identity not in results, "duplicate component reference")
+            match = False
+            if row.get("state")=="research":
+                root = output/("Part-"+row["token"])/"First"
+                proof = row["result"]
+                match = (item["digest_serialization"]=="compact_sorted_json_ensure_ascii"
+                         and item["document_sha256"]==proof["linked_sha256"]
+                         and source["sha256"]==proof["source_sha256"]
+                         and Hash(root/"document.json")==proof["document"]
+                         and Hash(root/"receipt.json")==proof["receipt"])
+            results[identity]=dict(assembly=worker["source"], component=name, path=item["path"],
+                                   digest=item["document_sha256"], matched=match)
+            if match:
+                seen.add(name)
+    total = len(results)
+    matched = sum(r["matched"] for r in results.values())
+    path = output/"ComponentChecks.json"
+    Publish(path,dict(config=digest(settings),results=results,unique=len(seen),matched=matched,
+                      native_acceptance="not_established",portable_complete=False))
+    return dict(state="research" if total and matched==total else "held",detail=str(path),
+                summary=f"{matched}/{total} component links match {len(seen)} standalone parts")
+
+
 def Supervise(config):
     settings = Load(config)
     Clean(ROOT, settings["revision"])
@@ -237,6 +523,7 @@ def Supervise(config):
         saved = output / "Attempts.json"
         attempts = Load(saved) if saved.exists() else {}
         children = {}
+        finished = {}
         observed = set()
         prior_run = output / "Supervisor.json"
         if prior_run.exists():
@@ -246,6 +533,8 @@ def Supervise(config):
                                 if info["state"] in ("drained", "active", "held"))
         state = dict(pid=os.getpid(), config=digest(settings), snapshot=snapshot,
                      workers={}, status="running", native_acceptance="not_established")
+        if settings.get("document_index"):
+            Publish(output/"Documents.json",dict(config=digest(settings),state="running",documents={}))
         while True:
             if ((guard / "Stop.json").exists() or ReadBytes(guard / "Status.json") != raw
                     or Load(config) != settings):
@@ -281,6 +570,51 @@ def Supervise(config):
                     state["workers"]["readback"] = Readback(config, settings, output, children, attempts)
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
                     state["workers"]["readback"] = dict(state="held", summary=str(exc)[:160])
+            if settings.get("retained_replay") is True:
+                workers = state["workers"]
+                if not any(workers[k]["state"] in ("running", "starting", "waiting for native owner")
+                           for k in settings["workers"]):
+                    try:
+                        Require(settings.get("registry"), "retained replay needs a registry")
+                        workers["retained_replay"] = Replay(config, settings, output, children, attempts)
+                    except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+                        workers["retained_replay"] = dict(state="held", summary=str(exc)[:160])
+            if settings.get("independent_cohort"):
+                workers = state["workers"]
+                if not any(workers[k]["state"] in ("running", "starting", "waiting for native owner")
+                           for k in settings["workers"]):
+                    try:
+                        workers["independent_cohort"] = Qualification(config, settings, output, children, attempts)
+                    except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error) as exc:
+                        workers["independent_cohort"] = dict(state="held", summary=str(exc)[:160])
+            if "field_expansion" in settings:
+                from ExpandFields import Expand
+                try:
+                    state["workers"]["field_expansion"] = Expand(settings, output, children, attempts,
+                        state["workers"].get("independent_cohort", {}))
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
+                    state["workers"]["field_expansion"] = dict(state="held", summary=str(exc)[:180])
+            for number, request in enumerate(settings.get("field_reads", [])):
+                label = "qualified_read_" + str(number)
+                if "validation" not in request and state["workers"].get("independent_cohort",{}).get("state") in (
+                        "running","starting","waiting for native owner"):
+                    continue
+                try:
+                    state["workers"][label] = FieldRead(label,request,settings,output,children,attempts,finished, state["workers"].get("independent_cohort", {}))
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+                    state["workers"][label] = dict(state="held",summary=str(exc)[:160])
+            if "part_reads" in settings:
+                try:
+                    state["workers"]["part_reads"] = Parts(config,settings,output,children,attempts)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+                    state["workers"]["part_reads"] = dict(state="held",summary=str(exc)[:160])
+            if "assembly_reads" in settings:
+                from AssemblyReads import AssemblyReads
+                try:
+                    AssemblyReads(settings, state["workers"], output, children, attempts, finished)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+                    pending = any(k.startswith("assembly_read_") and c.poll() is None for k,c in children.items())
+                    state["workers"]["assembly_inputs"] = dict(state="running" if pending else "held", summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():
@@ -290,11 +624,36 @@ def Supervise(config):
             state["updated"] = time.time()
             if not any(w["state"] in ("starting", "running", "waiting for native owner")
                        for w in state["workers"].values()):
+                if "part_reads" in settings and "assembly_reads" in settings:
+                    try:
+                        Require("detail" in state["workers"]["part_reads"], "no verified part roster")
+                        state["workers"]["component_checks"] = ComponentCheck(settings,state["workers"],output)
+                    except (KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
+                        state["workers"]["component_checks"] = dict(state="held",summary=str(exc)[:160])
+                if "assembly_reads" in settings:
+                    try:
+                        from AssemblyCoverage import Run
+                        state["workers"]["assembly_dependencies"]=Run(settings,state["workers"],output)
+                    except (KeyError,ValueError,TypeError,RuntimeError,OSError,subprocess.SubprocessError) as exc:
+                        state["workers"]["assembly_dependencies"]=dict(state="held",summary=str(exc)[:160])
+                if settings.get("document_index"):
+                    from DecodeJob import collect
+                    from AssemblyReads import Hash
+                    report=collect(settings,state["workers"],output)
+                    Clean(ROOT,settings["revision"])
+                    if (guard/"Stop.json").exists() or ReadBytes(guard/"Status.json")!=raw or Load(config)!=settings:
+                        state["status"]="stopped"
+                        Publish(prior_run,state)
+                        return
+                    index=output/"Documents.json"
+                    Publish(index,report)
+                    state["workers"]["document_index"]=dict(state=report["state"],detail=str(index),
+                        sha256=Hash(index),summary=f"{len(report['documents'])} paired documents, {len(report['holds'])} holds")
                 state["status"] = "settled"
             Publish(prior_run, state)
             Dashboard(output, state)
             if state["status"] == "settled":
-                return
+                return state
             time.sleep(20)
 
 

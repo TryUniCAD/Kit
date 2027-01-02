@@ -24,7 +24,7 @@ $WebExtensions=Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRunti
 Add-Type -Path $Interop.FullName
 $ProgramSources=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
 Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring/SolidWorksCapture.cs'),
-    (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),(Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources) -ReferencedAssemblies @($Interop.FullName,'System.Core.dll',$WebExtensions)
+    (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),(Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources + @((Join-Path $PSScriptRoot 'Reference/ReferenceBuild.cs'), (Join-Path $PSScriptRoot 'Reference/ReferenceRead.cs'))) -ReferencedAssemblies @($Interop.FullName,'System.Core.dll','System.Numerics.dll',$WebExtensions)
 $Application=$null
 try {
     if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $OwnedCreated) { throw "Owned application lifetime changed before attachment" }
@@ -32,7 +32,7 @@ try {
     if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $OwnedCreated) { throw "Owned application lifetime changed after attachment" }
     $Attached=@{ pid=$OwnedPid; nonce=$Nonce; created=$Native.StartTime.ToUniversalTime().ToFileTimeUtc() }
     [IO.File]::WriteAllText((Join-Path $SessionDirectory 'Attached.json'),($Attached | ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
-    $Result=[SolidWorksCapture]::RunRetainedBatch($Application,$Repository,$OutputDirectory,$CasePath,$Phase,$Campaign)
+    $Result=[SolidWorksCapture]::RunRetainedBatch($Application,$Repository,$OutputDirectory,$CasePath,$Phase,$Campaign,$SessionDirectory)
     $Result['nonce']=$Nonce
     [IO.File]::WriteAllText((Join-Path $SessionDirectory 'Native.json'),($Result | ConvertTo-Json -Depth 20 -Compress),[Text.UTF8Encoding]::new($false))
 } finally {

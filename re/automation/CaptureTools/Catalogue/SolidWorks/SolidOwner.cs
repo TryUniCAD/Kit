@@ -45,6 +45,7 @@ public static class SolidOwner
             Marshal.ThrowExceptionForHR(CreateItemMoniker(null,
                 "SolidWorks_PID_"+pid.ToString(CultureInfo.InvariantCulture),out moniker));
             object found;
+            if(table==null || moniker==null) throw new InvalidOperationException("Running object table or process moniker is unavailable");
             Marshal.ThrowExceptionForHR(table.GetObject(moniker,out found));
             return found;
         } finally {
@@ -84,11 +85,38 @@ public static class SolidOwner
 
     public static ISldWorks AttachOwned(Process process, string executable, int timeoutSeconds)
     {
+        return AttachOwned(process,executable,timeoutSeconds,null);
+    }
+
+    static void ReportObserver(Exception error)
+    {
+        Console.Error.WriteLine("Attachment observer failed: "+error.GetType().Name);
+    }
+
+    static void Observe(Action<string,int,int,double> observer,string state,int missing,int rejected,double elapsed)
+    {
+        if(observer==null) return;
+        try { observer(state,missing,rejected,elapsed); }
+        catch(IOException error) { ReportObserver(error); }
+        catch(UnauthorizedAccessException error) { ReportObserver(error); }
+        catch(ExternalException error) { ReportObserver(error); }
+        catch(InvalidOperationException error) { ReportObserver(error); }
+        catch(ArgumentException error) { ReportObserver(error); }
+    }
+
+    public static ISldWorks AttachOwned(Process process, string executable, int timeoutSeconds,
+        Action<string,int,int,double> observer)
+    {
         long created=process.StartTime.ToUniversalTime().ToFileTimeUtc();
         int session;
         using(var caller=Process.GetCurrentProcess()) session=caller.SessionId;
         int missingOwned=0,rejected=0;
         var elapsed=Stopwatch.StartNew();
+        double nextSample=0;
+        bool registrationObserved=false;
+        string outcome="failed";
+        Observe(observer,"start",0,0,0);
+        try {
         while(elapsed.Elapsed.TotalSeconds<timeoutSeconds) {
             Verify(process,executable,created,session);
             object found=null;
@@ -99,10 +127,15 @@ public static class SolidOwner
                     missingOwned++;
                 }
                 if(found!=null) {
+                    if(!registrationObserved) {
+                        registrationObserved=true;
+                        Observe(observer,"registered",missingOwned,rejected,elapsed.Elapsed.TotalSeconds);
+                    }
                     var application=found as ISldWorks;
                     if(application==null || application.GetProcessID()!=process.Id)
                         throw new InvalidOperationException("Passive COM returned another SOLIDWORKS process");
                     Verify(process,executable,created,session);
+                    outcome="attached";
                     found=null;
                     return application;
                 }
@@ -112,10 +145,15 @@ public static class SolidOwner
             } finally {
                 if(found!=null) Marshal.ReleaseComObject(found);
             }
+            if(elapsed.Elapsed.TotalSeconds>=nextSample) {
+                Observe(observer,"missing",missingOwned,rejected,elapsed.Elapsed.TotalSeconds);
+                nextSample=elapsed.Elapsed.TotalSeconds+5;
+            }
             Thread.Sleep(200);
         }
         throw new InvalidOperationException("Owned SOLIDWORKS automation unavailable owned_rot="+missingOwned+
             " rejected_calls="+rejected+" process_exited="+process.HasExited);
+        } finally { Observe(observer,outcome,missingOwned,rejected,elapsed.Elapsed.TotalSeconds); }
     }
 
     public static void RunOwned(Process process, string executable, string repository,
@@ -202,6 +240,39 @@ public static class SolidOwner
         } catch(COMException error) { record["post_quit_transport_error"]=error.ErrorCode; }
     }
 
+    internal static void StopRoutine(ISldWorks application, Process process, string repository, string output)
+    {
+        var record=new Dictionary<string,object> {
+            {"pid",process.Id},{"created",process.StartTime.ToUniversalTime().ToFileTimeUtc()},
+            {"normal_exit_requested",false},{"frame_handle",0L}
+        };
+        try {
+            if(application.GetProcessID()!=process.Id)
+                throw new InvalidOperationException("Routine shutdown lost its owned application");
+            int documents=application.GetDocumentCount();
+            record["documents_before_close"]=documents;
+            record["close_all_documents"]=documents==0 ? (object)null : application.CloseAllDocuments(true);
+            record["documents_after_close"]=application.GetDocumentCount();
+            if((documents!=0 && !(bool)record["close_all_documents"]) || (int)record["documents_after_close"]!=0)
+                throw new InvalidOperationException("Routine shutdown could not close its scratch documents");
+            CollectNativeReferences();
+            record["frame_handle"]=ReadFrameHandle(application);
+            CloseLastControl(application,process,repository,record);
+            record["normal_exit_method"]="last_background_document";
+            record["normal_exit_requested"]=true;
+        } catch(Exception error) {
+            record["failure"]=error.ToString();
+            throw;
+        } finally {
+            string path=SketchOutputPaths.Child(output,"routine-shutdown.json");
+            using(var stream=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
+                byte[] bytes=new UTF8Encoding(false).GetBytes(new JavaScriptSerializer().Serialize(record)+"\n");
+                stream.Write(bytes,0,bytes.Length);
+                stream.Flush(true);
+            }
+        }
+    }
+
     static void RunOwnedCore(Process process, string executable, string repository,
         string output, string configuration, string phase, bool batch)
     {
@@ -255,7 +326,7 @@ public static class SolidOwner
                 catch(Exception error) { cleanup.Add(error.ToString()); }
             }
             Directory.CreateDirectory(output);
-            string diagnostic=Path.Combine(output,phase+"-native.json");
+            string diagnostic=SketchOutputPaths.Child(output,phase+"-native.json");
             using(var stream=new FileStream(diagnostic,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
                 byte[] bytes=new UTF8Encoding(false).GetBytes(new JavaScriptSerializer().Serialize(record)+"\n");
                 stream.Write(bytes,0,bytes.Length);

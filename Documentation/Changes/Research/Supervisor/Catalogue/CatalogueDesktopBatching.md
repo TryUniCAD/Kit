@@ -50,3 +50,7 @@ The main-retarget repair integrates accepted base `3dda0a44c5cda9dd731fa678c80cf
 ## Retained control COM return type
 
 The retargeted C# scan on source `1f1c0d5b1b111bf9b8ae0a05585d7cd8f12856d2` reported one `cs/useless-cast-to-self` finding at the retained stock-control lookup. The [failed job](https://github.com/TryUniCAD/Kit/actions/runs/47575543617/job/145848033690) executed C# query pack 1.9.1 despite its declared 1.9.2 suite reference; the original SARIF remains in artifact `15956207390`. [SOLIDWORKS documents](https://help.solidworks.com/2024/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.isldworks~getopendocumentbyname.html) the lookup return as `System.Object`. The source now names that object boundary before the required `IModelDoc2` runtime conversion. Null results, lazy lookup when desktop retention is enabled, identity checks, file hashes, read-only guards and native measurement remain unchanged. No scanner rule, version or gate is changed. Fresh hosted scanning must verify the result; no native acceptance was rerun. See [the declared-pack evidence gotcha](../../../../Gotchas/Ci/Analysis/DeclaredQueryPackCanDifferFromExecuted.md).
+
+Catalogue preparation can validate the desktop host configuration on other
+platforms. The Windows process, memory and hang APIs load when the desktop
+scheduler uses them. Windows remains required to run the desktop scheduler.

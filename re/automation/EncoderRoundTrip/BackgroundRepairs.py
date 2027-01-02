@@ -1,7 +1,7 @@
 import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from threading import Event, Lock
+from threading import Event, Lock, get_ident
 
 from Sessions import write_private
 from Supervisor import Busy
@@ -25,7 +25,7 @@ class BackgroundRepairs:
         self.queue.mkdir(mode=0o700, exist_ok=True)
         self.stopping = Event()
         self.blocked = Event()
-        self.waiting = Event()
+        self.waiters = set()
         self.worker = ThreadPoolExecutor(max_workers=2, thread_name_prefix="capture-repair")
         self.futures = {}
         self.guard = Lock()
@@ -107,6 +107,14 @@ class BackgroundRepairs:
 
         return self.stopping.is_set() or bool(requested_action(self.directory))
 
+    def shared_wait(self, active):
+        with self.guard:
+            if active:
+                self.waiters.add(get_ident())
+            else:
+                self.waiters.discard(get_ident())
+        self.status()
+
     def repair(self, key, entry):
         path = self.queue / (key + ".Result.json")
         if path.exists():
@@ -126,13 +134,13 @@ class BackgroundRepairs:
                     result = self.run_entry(entry)
                     break
                 except Busy:
-                    self.waiting.set()
-                    write_private(path, {"status": "waiting_for_shared_repair", "offline_finished": False, "entry": entry})
-                    self.status()
-                    if self.stopping.wait(0.5) or self.interrupted():
-                        raise InterruptedError("repair paused while waiting for shared state")
-                finally:
-                    self.waiting.clear()
+                    try:
+                        self.shared_wait(True)
+                        write_private(path, {"status": "waiting_for_shared_repair", "offline_finished": False, "entry": entry})
+                        if self.stopping.wait(0.5) or self.interrupted():
+                            raise InterruptedError("repair paused while waiting for shared state")
+                    finally:
+                        self.shared_wait(False)
             result = {**result, "status": "finished" if result["offline_finished"] else "blocked"}
         except InterruptedError:
             result = {"status": "paused", "offline_finished": False}
@@ -154,7 +162,7 @@ class BackgroundRepairs:
                 Path(entry["store"]), self.plan["codex_repair"], self.output,
                 self.plan["source_revision"], self.interrupted,
                 reader=entry.get("reader"),
-                guard=self.check_revisions,
+                guard=self.check_revisions, waiting=self.shared_wait,
             )
         if tooling is not None:
             result = {"offline_finished": tooling["status"] == "recovered_offline",
@@ -164,7 +172,7 @@ class BackgroundRepairs:
                 self.root, Path(entry["source"]), entry["catalogue_sha256"],
                 self.plan["codex_repair"], self.output,
                 self.plan["source_revision"], self.interrupted, store=Path(entry["store"]),
-                guard=self.check_revisions,
+                guard=self.check_revisions, waiting=self.shared_wait,
             )
         return result
 
@@ -177,6 +185,7 @@ class BackgroundRepairs:
     def status(self):
         with self.guard:
             futures = tuple(self.futures.values())
+            waiting = bool(self.waiters)
             latest = {}
             for entry_path in self.queue.glob("*.json"):
                 entry = json.loads(entry_path.read_bytes())
@@ -194,21 +203,21 @@ class BackgroundRepairs:
             self.blocked.clear()
             if active_blocked:
                 self.blocked.set()
-        complete = sum(future.done() for future in futures)
-        status = {
-            "schema": 1, "plan_sha256": self.plan_hash,
-            "queued_snapshots": len(futures), "finished_snapshots": complete,
-            "pending_snapshots": len(futures) - complete,
-            "running_snapshots": sum(future.running() for future in futures),
-            "resolver_snapshot_ceiling": 2,
-            "repair_blocked": bool(active_blocked),
-            "active_blocked_entries": active_blocked,
-            "waiting_for_shared_repair": self.waiting.is_set(),
-            "native_dispatch_waits_for_repairs": False,
-            "blocked_entries_quarantined": True,
-        }
-        write_private(self.queue / "Status.json", status)
-        return status
+            complete = sum(future.done() for future in futures)
+            status = {
+                "schema": 1, "plan_sha256": self.plan_hash,
+                "queued_snapshots": len(futures), "finished_snapshots": complete,
+                "pending_snapshots": len(futures) - complete,
+                "running_snapshots": sum(future.running() for future in futures),
+                "resolver_snapshot_ceiling": 2,
+                "repair_blocked": bool(active_blocked),
+                "active_blocked_entries": active_blocked,
+                "waiting_for_shared_repair": waiting,
+                "native_dispatch_waits_for_repairs": False,
+                "blocked_entries_quarantined": True,
+            }
+            write_private(self.queue / "Status.json", status)
+            return status
 
     def close(self, *, interrupt=False):
         if interrupt:
