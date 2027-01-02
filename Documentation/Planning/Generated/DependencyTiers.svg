@@ -123,7 +123,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="1107.8" y="1241" width="54.2" height="22" rx="2" fill="#9b773f"><title>B10-GeneratedPartJson: Each family has a native measurement of a part that was edited in JSON, and unsupported input is refused</title></rect>
 <text x="16" y="1288">B08-ColdProcess · Reconstruct measured SOLIDWORKS parts from JSON in a fres…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="796.7" y="1277" width="54.2" height="22" rx="2" fill="#9b773f"><title>B08-ColdProcess: Use the public writer and adapter in a new interpreter for each measured Skew and Step document with only JSON and measurements as input. Require identical measured bytes, one target creation, unaltered refusal sinks and zero runtime reads inside the existing audit. Keep configuration tables fresh. Preserve the same package grammar, neutral geometry and receipt gates. No new family, donor data, native session or catalogue qualification.</title></rect>
 <text x="16" y="1324">A12d-SharedPartFeatures · Write more measured features from the reader fiel…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · Stephen316</text>

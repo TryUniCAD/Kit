@@ -252,7 +252,8 @@
     1036,
     1037,
     1038,
-    1039
+    1039,
+    1040
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -261,7 +262,7 @@
       "Boundary": "Start with a measured Kit JSON document in a clean process and require guarded reconstruction without reading the source or a layout resource. No native promotion.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

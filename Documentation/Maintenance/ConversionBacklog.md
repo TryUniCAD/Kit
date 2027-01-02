@@ -146,10 +146,11 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-ColdProcess
 
-Status is active. [Task 366100703](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366100703) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-cold-process-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#976](https://github.com/TryUniCAD/Kit/pull/976) at `f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4` and [#982](https://github.com/TryUniCAD/Kit/pull/982) at `e237ad73f452c20a951e46400826ba796c4fb4e2`.
+Status is checking. [Task 366100703](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366100703) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-cold-process-01a2d14d`. [PR #1040](https://github.com/TryUniCAD/Kit/pull/1040) opened at `5f456b609af1763542504fb92f85a4fc3a7dd860` ([delivery 366108793](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366108793)). Work on 2027-01-02 depends on [#976](https://github.com/TryUniCAD/Kit/pull/976) at `f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4` and [#982](https://github.com/TryUniCAD/Kit/pull/982) at `e237ad73f452c20a951e46400826ba796c4fb4e2`.
 Use the public writer and adapter in a new interpreter for each measured Skew and Step document with only JSON and measurements as input. Require identical measured bytes, one target creation, unaltered refusal sinks and zero runtime reads inside the existing audit. Keep configuration tables fresh. Preserve the same package grammar, neutral geometry and receipt gates. No new family, donor data, native session or catalogue qualification.
 The [#976 limitation](../Gotchas/Conversion/Solidworks/ColdPublicationLayout.md) is specific to the first read in a fresh interpreter. Keep B08-ConfigGrammar cancelled. Reuse the registered shape of the [configuration grammar](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/src/convert/adapters/solidworks/Config/RootRules.py) without taking over #121, its generation research or its native claims. No native resource.
+[Windows exports](../Changes/Solidworks/Construction/MeasuredJsonProcess.md#evidence) · Windows SDK bea4aae43f2110a209d260394c40212a46bb223f exported editable Skew and Step documents with Python 3.13.0 and 3.14.6. A second interpreter for each runtime reconstructed the native files from JSON and matching measurements. All four SHA-256 digests matched their original files and published receipts. The JSON carried no binary fields. The SDK reported no drops. No new SOLIDWORKS session, independent holdout or native qualification. The guarded subprocess cases await the shared queue.
 
 ### B08-JoinedAxisRead
 

@@ -10,7 +10,7 @@ The full strict reader document can contain source bytes used for comparison. An
 
 The [reader](../../../../src/convert/adapters/solidworks/Config/RootLayout.py) builds three successive scopes of the [checked configuration grammar](../../../../src/convert/adapters/solidworks/Config/RootLayout.json) from fresh declarations adapted from [the earlier rules](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/src/convert/adapters/solidworks/Config/RootRules.py). It keeps the root, material and atom tables separate, including the repeated guard sequence and the legacy overrides. The JSON file remains a reference for research and schema comparison. No captured field program or part payload supplies the output.
 
-## Verification
+## Evidence
 
 Windows SDK bea4aae43f2110a209d260394c40212a46bb223f exported editable Skew and Step documents with Python 3.13.0 and 3.14.6. A second interpreter for each runtime reconstructed the native files from JSON and matching measurements. All four SHA-256 digests matched their original files and published receipts. The JSON carried no binary fields. The SDK reported no drops. No new SOLIDWORKS session, independent holdout or native qualification.
 
