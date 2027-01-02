@@ -333,14 +333,14 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:scanto3d-surface-generation | ScanTo3D surface generation | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:featureworks-recognition | FeatureWorks recognition | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:recognition-diagnostics | Recognition diagnostics | Unmapped — check current claims |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-NestedMatePaths, B08-AssemblyOccurrencePaths, B08-NestedMateLinks, B08-AssemblyConfigLinks |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-AssemblyPlacement, B08-NestedMatePaths, B08-AssemblyOccurrencePaths, B08-NestedMateLinks, B08-AssemblyConfigLinks |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:subassembly | Subassembly | B08-NestedMatePaths, B08-NestedMateSources, B08-NestedMateLinks, PR236 |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:virtual-component | Virtual component | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:flexible-subassembly | Flexible subassembly | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:fixed-component | Fixed component | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:floating-component | Floating component | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:referenced-configuration | Referenced configuration | B08-AssemblyConfigLinks |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-transform | Component transform | Unmapped — check current claims |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-transform | Component transform | B08-AssemblyPlacement |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:envelope-component | Envelope component | Unmapped — check current claims |
 | SOLIDWORKS | Assembly context and references / assembly | sw:family:assemblyrefs:in-context-feature | In context feature | Unmapped — check current claims |
 | SOLIDWORKS | Assembly context and references / assembly | sw:family:assemblyrefs:external-reference | External reference | B08-NestedMateSources |
