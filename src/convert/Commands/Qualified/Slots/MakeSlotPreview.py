@@ -5,7 +5,8 @@ from convert.Commands.Qualified.Slots.BuildSlotSketch import BuildSlotSketch
 from convert.Commands.Qualified.Slots.SlotPoints import SlotPoints
 from convert.Commands.Qualified.Slots.SlotPreview import SlotPreview
 from convert.Commands.Qualified.Slots.StraightSlot import StraightSlot
-from convert.Geometry.Extrude.Trimmed.TrimOrder import JoinTolerance
+from convert.Geometry.Extrude.Trimmed.TrimOperand import ReadOperand
+from convert.Geometry.Extrude.Trimmed.TrimOrder import JoinTolerance, MatchTrimEnds
 from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.CheckCapsule import (
     CheckCapsule,
 )
@@ -60,6 +61,9 @@ def MakeSlotPreview(Design: StraightSlot) -> SlotPreview:
     if min(Radius, Spacing, Depth) <= JoinTolerance(RimValues):
         raise ValueError("The slot is too small to resolve distinct edges")
     CheckCapsule(Points, Right, LeftArc, 1.0)
+    Curves = tuple(ReadOperand(Entry.Geometry) for Entry in RimValues)
+    Ends = tuple(Point for Curve in Curves for Point in (Curve.Start, Curve.Finish))
+    MatchTrimEnds(Ends, JoinTolerance(Curves))
     Model, Topology, Centroid = CapsuleBody(
         "slot/body", Transform(), Points, Depth, Radius, Start
     )
