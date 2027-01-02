@@ -4196,7 +4196,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T14:44:52Z"
+      "updatedAt": "2027-01-02T14:47:39Z"
     },
     {
       "number": 773,
@@ -6338,13 +6338,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/987",
       "author": "fyoz",
       "headBranch": "codex/sw-generated-sdk-01a2d14d",
-      "headSha": "2f680eb7e159e7ef079fe4c7efc6c9586d091729",
+      "headSha": "ca75aef3b45897f795e4e9d8108a9b8dbb69e4bf",
       "baseBranch": "main",
       "baseSha": "2dd1414c95f3163cf5445a444d19f39d27adfb9d",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T13:07:43Z"
+      "updatedAt": "2027-01-02T14:51:21Z"
     },
     {
       "number": 988,
@@ -6354,7 +6354,7 @@
       "headBranch": "codex/sw-classic-deflate-01a2d14d",
       "headSha": "54e62ba7ec09f259ae53bb23cd0edfc99cfe61d0",
       "baseBranch": "codex/sw-generated-sdk-01a2d14d",
-      "baseSha": "2f680eb7e159e7ef079fe4c7efc6c9586d091729",
+      "baseSha": "ca75aef3b45897f795e4e9d8108a9b8dbb69e4bf",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6506,13 +6506,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/999",
       "author": "fyoz",
       "headBranch": "codex/sw-part-edit-geometry-01a2d14d",
-      "headSha": "2d020e3763717b06faad845e370929551937fb26",
+      "headSha": "b5e96b15d19943c5e1975730713bebcd61865a1f",
       "baseBranch": "codex/sw-shell-solid-01a2d14d",
       "baseSha": "343af1dbde0e05649dc02552219cf6aad055e1b4",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T13:37:22Z"
+      "updatedAt": "2027-01-02T14:51:26Z"
     },
     {
       "number": 1000,
@@ -6576,13 +6576,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1004",
       "author": "fyoz",
       "headBranch": "codex/sw-shared-revolve-01a2d14d",
-      "headSha": "e76ce1ce39376ec44a07b7e3002641d9325eef44",
+      "headSha": "c7278144bb58f2e2dffa3eeb7d7d878b86285030",
       "baseBranch": "codex/sw-part-edit-geometry-01a2d14d",
-      "baseSha": "2d020e3763717b06faad845e370929551937fb26",
+      "baseSha": "b5e96b15d19943c5e1975730713bebcd61865a1f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T13:38:35Z"
+      "updatedAt": "2027-01-02T14:53:39Z"
     },
     {
       "number": 1005,
@@ -6604,13 +6604,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1006",
       "author": "fyoz",
       "headBranch": "codex/sw-revolve-solids-01a2d14d",
-      "headSha": "0469c363b7b8b5a1067f1210614a1e8fd24b9da4",
+      "headSha": "396fe177381b1c7078125577c5ed459e01950851",
       "baseBranch": "codex/sw-shared-revolve-01a2d14d",
-      "baseSha": "e76ce1ce39376ec44a07b7e3002641d9325eef44",
+      "baseSha": "c7278144bb58f2e2dffa3eeb7d7d878b86285030",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:59:12Z"
+      "updatedAt": "2027-01-02T14:51:43Z"
     },
     {
       "number": 1007,
@@ -6620,7 +6620,7 @@
       "headBranch": "codex/sw-revolve-preview-01a2d14d",
       "headSha": "41386b686a4812319a79f3b12956225920b15cea",
       "baseBranch": "codex/sw-revolve-solids-01a2d14d",
-      "baseSha": "0469c363b7b8b5a1067f1210614a1e8fd24b9da4",
+      "baseSha": "396fe177381b1c7078125577c5ed459e01950851",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7226,10 +7226,52 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T14:46:37Z"
+      "updatedAt": "2027-01-02T14:49:11Z"
+    },
+    {
+      "number": 1051,
+      "title": "Feat - Require every original part and body at final assessment",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1051",
+      "author": "Stephen316",
+      "headBranch": "codex/batch-part-evidence",
+      "headSha": "4b7e7ce3b167d8b348eba782e8d305645e3e9f00",
+      "baseBranch": "codex/typed-reader-conditions",
+      "baseSha": "aad0ccdb1b100268959c0155c0eb9d6c2b28ac88",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T14:53:00Z"
+    },
+    {
+      "number": 1052,
+      "title": "Feat - Count verified original gaps once across the queue",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1052",
+      "author": "Stephen316",
+      "headBranch": "codex/verified-gap-counts",
+      "headSha": "323f77751b113e56c2a3f46bce3a180e3973d73b",
+      "baseBranch": "codex/batch-part-evidence",
+      "baseSha": "4b7e7ce3b167d8b348eba782e8d305645e3e9f00",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T14:51:56Z"
+    },
+    {
+      "number": 1053,
+      "title": "Feat - Select authorized repair effort within call and unit budgets",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1053",
+      "author": "Stephen316",
+      "headBranch": "codex/gap-model-effort",
+      "headSha": "b4e0f09c34045edd34b15f51930a0ea531108621",
+      "baseBranch": "codex/verified-gap-counts",
+      "baseSha": "323f77751b113e56c2a3f46bce3a180e3973d73b",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T14:54:01Z"
     }
   ],
-  "ObservedAt": "2027-01-02T14:46:59Z",
+  "ObservedAt": "2027-01-02T14:54:04Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -7244,7 +7286,7 @@
     995, 996, 997, 998, 999, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011,
     1013, 1014, 1015, 1016, 1017, 1018, 1024, 1026, 1027, 1028, 1029, 1031,
     1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1042, 1043, 1044, 1045,
-    1046, 1047, 1048, 1049, 1050
+    1046, 1047, 1048, 1049, 1050, 1051, 1052, 1053
   ],
   "CurrentMainRevision": "2dd1414c95f3163cf5445a444d19f39d27adfb9d",
   "IntegrationBase": "2dd1414c95f3163cf5445a444d19f39d27adfb9d",

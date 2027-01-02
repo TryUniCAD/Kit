@@ -431,6 +431,20 @@ def ReadAction(
     return ReadNativePart(Instance, Archive, DataValue, Label, Settings)
 
 
+# a design-only read must verify generated features even when a caller also requests raw body extraction
+def NativePartInputs(
+    Archive: SldprtArchive, Settings: ReadOptions, ModelValue: NativeModel | None
+) -> tuple[NativeModel, ReadOptions]:
+    if not Settings.include_brep and Settings.extract_raw_brep:
+        Settings = Replace(Settings, extract_raw_brep=False)
+    Model = (
+        NativePartModel(Archive, Settings.configuration)
+        if ModelValue is None
+        else ModelValue
+    )
+    return Model, Settings
+
+
 # native part reconstruction stays separate because assembly and embedded documents bypass this model path
 def ReadNativePart(
     Instance: SldprtAdapter,
@@ -441,11 +455,7 @@ def ReadNativePart(
     *,
     ModelValue: NativeModel | None = None,
 ) -> CadDoc:
-    Model = (
-        NativePartModel(Archive, Settings.configuration)
-        if ModelValue is None
-        else ModelValue
-    )
+    Model, Settings = NativePartInputs(Archive, Settings, ModelValue)
     ConfigValues = Configurations(Model, Settings.configuration)
     OriginValue = CadSource(
         format_id=KFormatId,
