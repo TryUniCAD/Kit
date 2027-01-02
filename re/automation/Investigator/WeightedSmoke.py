@@ -1,6 +1,5 @@
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -9,16 +8,31 @@ sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
 from Investigator.Storage import read, record
 
 
+def supervise():
+    import ResourceBudget
+    from Supervisor import main
+
+    sample_host = ResourceBudget.host_resources
+
+    def sample_fixture_host(windows_cpu=None):
+        return {**sample_host(windows_cpu), "logical_cpus": 6}
+
+    # Keep real memory and process measurements while giving the fixture a fixed CPU budget.
+    ResourceBudget.host_resources = sample_fixture_host
+    del sys.argv[1]
+    return main()
+
+
 def exercise(work, helpers):
     sys.path.insert(0, str(helpers))
     from tests.Research.SupervisorClient import SessionHost, FixtureJob
     work.mkdir(parents=True)
-    pools = {"native": 4, "decoder": 4, "resolver": 4}
+    pools = {"native": 2, "decoder": 2, "resolver": 2}
     kinds = {"capture.fixture": "native", "fixture.decode": "decoder", "fixture.repair": "resolver"}
     inactive = {"fixture.delayed": "delayed", "fixture.blocked": "blocked", "fixture.excluded": "excluded"}
     host = SessionHost(work, {**pools, **{pool: 2 for pool in inactive.values()}}, {**kinds, **inactive})
     host.Environment["PYTHONPATH"] = os.pathsep.join([str(ROOT / "re/automation"), str(ROOT / "src"), str(helpers)])
-    host.Command = [sys.executable, str(ROOT / "re/automation/Supervisor.py"), "--config", str(host.ConfigFile)]
+    host.Command = [sys.executable, str(Path(__file__)), "--supervise", "--config", str(host.ConfigFile)]
     registry = read(work / "Runners.json")
     for kind, entry in registry["runners"].items():
         entry.update(argv=[sys.executable, str(ROOT / "re/automation/Investigator/WeightedPeer.py"), "{session}"],
@@ -84,7 +98,7 @@ def exercise(work, helpers):
     if native["importance"] <= stage["admission"]["decoder"]["importance"] or not native["duration_samples"]:
         raise RuntimeError("native importance or measured duration weighting was not applied")
     record(work / "Proof.json", {"status": "passed", "real_supervisor": True, "real_claims_and_children": True,
-        "multiple_workers_each_stage": overlap, "peak_stage_counts": peaks, "distinct_decoder_pids": len(decoder_pids),
+        "fixture_logical_cpu_slots": 6, "multiple_workers_each_stage": overlap, "peak_stage_counts": peaks, "distinct_decoder_pids": len(decoder_pids),
         "native_importance": native["importance"], "duration_learning": True,
         "pressure_started_no_children": True, "pressure_consumed_no_attempts": True,
         "all_eligible_stages_completed": True, "cloud_calls": 0, "native_cad_launches": 0,
@@ -93,4 +107,6 @@ def exercise(work, helpers):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--supervise":
+        sys.exit(supervise())
     exercise(Path(sys.argv[1]), Path(sys.argv[2]))
