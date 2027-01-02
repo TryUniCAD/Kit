@@ -170,6 +170,16 @@ Nested assembly switching, mates, writing, broader B07 semantics and native
 acceptance remain separate.
 [Assembly configuration links](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md)
 
+### B08-PlanningInputs
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1012#pullrequestreview-6586715244) covered excerpts at `6040e354952ce9a1dab49401904e756537ce085d`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53218618147) passed at `169793e7594e2d59b48bb6d5d7cc880056945a28`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/169793e7594e2d59b48bb6d5d7cc880056945a28) is `169793e7594e2d59b48bb6d5d7cc880056945a28`.
+[Integration reports](../Changes/Planning/InterchangePlanningInputs.md#accepted-offline-delivery) record the exact limits. Planning inputs only. All 18 selected Linux cases passed, including duplicate detection, both review budgets and the previously timed-out coordination process. No new native session or catalogue qualification.
+
+[Task 365623636](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365623636) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-planning-inputs-01a2d14d`. [PR #1012](https://github.com/TryUniCAD/Kit/pull/1012) opened at `68b6ae9082d7ae0e52dbec0a6a9b139a45935e2d` ([delivery 365628419](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365628419)). [Planning input evidence](../Changes/Planning/InterchangePlanningInputs.md#evidence) at `73b069d58828a4712283dacd2a089ac62748e7e2` retained 130 tasks, 124 links and all 5,463 board items. Shared candidate results are recorded above. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) and [#1001](https://github.com/TryUniCAD/Kit/pull/1001).
+Split the ordered planning records into tracked inputs. Retain every task, link, schedule, status and evidence field, validate the combined graph, protect schedule exports and pass the existing reconstruction and queue checks.
+Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md) for all subsequent SOLIDWORKS work. No CAD resource requested or catalogue status changed.
+
 ### B08-NestedMateSources
 
 Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1001#pullrequestreview-6586164219) covered excerpts at `9d8b2649004d81bbbbba4867dfc53bc66ebf7bb0`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53203040519) passed at `34ee9fc80b237a0bf35d7e9902976deee84c1e30`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/34ee9fc80b237a0bf35d7e9902976deee84c1e30) is `34ee9fc80b237a0bf35d7e9902976deee84c1e30`.

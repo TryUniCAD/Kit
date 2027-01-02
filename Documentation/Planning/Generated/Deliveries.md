@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
