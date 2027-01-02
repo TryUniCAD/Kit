@@ -150,6 +150,7 @@ Status is active. [Task 365767818](https://github.com/orgs/TryUniCAD/projects/1?
 Branch `codex/sw-pocket-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1016](https://github.com/TryUniCAD/Kit/pull/1016) at `6fe04093ceb1618c727bff20337f5ae260a996e1`.
 Read the two profiles and both depth owners. Prove the complete generated stream set, build the lower-face circular pocket with its analytic floor and check the remaining solid and measures. Require strict refusals and shared candidate checks. No generic boolean or native acceptance.
 Use the [shared pocket archive rules](../Changes/Solidworks/Construction/SharedBlindPockets.md) and their disclosed designs. No reserved data or native resource. The campaign, original source selection and measured publication remain separate.
+[Windows SDK evidence](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedPocketSolids.md#evidence) at `d7d403652906601d466349571b20e3cfb14ff4ce` covers twelve generated parts and 24 JSON readbacks across both modes. Volumes and areas matched calculated values. Native verification remains open.
 
 ### B08-SharedPocket
 
