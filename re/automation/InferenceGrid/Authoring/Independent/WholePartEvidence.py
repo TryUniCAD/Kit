@@ -325,28 +325,33 @@ def assess_set(bundle, manifest, pin, revision):
                   complete=False, vendor_loadable=False, application_usable=False)
     try:
         roster = manifest['parts']
-        require(manifest['revision'] == revision and isinstance(roster, dict) and roster
+        require(manifest['revision'] == revision and isinstance(roster, dict)
                 and all(map(digest, roster)), 'invalid part set or revision')
+        if not roster:
+            blockers['bundle'] = 'empty part manifest roster'
         before, after = (bundle.read(manifest[k]) for k in ('before', 'after'))
-        for source in set(before['parts']) | set(after['parts']) | set(roster):
+        originals = set(before['parts'])
+        for source in sorted(originals | set(after['parts']) | set(roster)):
             absent = [name for name, entries in [('original', before['parts']), ('final', after['parts']), ('manifest', roster)]
                       if source not in entries]
             if absent:
                 blockers[source] = 'missing from ' + ', '.join(absent)
-        require(not blockers, 'part manifests differ from original or final ranking')
-        comparison = Compare(before, after)
-        result.update(comparison=comparison, ranking_sha256=manifest['after']['sha256'])
+        try:
+            comparison = Compare(before, after)
+            result.update(comparison=comparison, ranking_sha256=manifest['after']['sha256'])
+        except ERRORS as error:
+            blockers['rankings'] = str(error) or 'ranking comparison failed'
         outputs, sessions = set(), set()
         for source, ref in roster.items():
             try:
                 bundle.read(ref)
                 path = (bundle.home / ref['path']).resolve(strict=True)
-                child = assess(path, ref['sha256'], revision, set(roster))
+                child = assess(path, ref['sha256'], revision, originals)
                 parts[source] = child
                 require(child['complete'], child['blockers'].get('bundle') or 'part evidence failed')
                 identity = child['identity']
                 output = identity['output_sha256']
-                require(identity['source_sha256'] == source and output not in roster and output not in outputs,
+                require(identity['source_sha256'] == source and output not in originals and output not in roster and output not in outputs,
                         'substituted source or reused output')
                 outputs.add(output)
                 nonces = {row['nonce'] for row in child['sessions']}
@@ -359,7 +364,8 @@ def assess_set(bundle, manifest, pin, revision):
                     relative = (path.parent / name).relative_to(bundle.home).as_posix()
                     bundle.read(dict(path=relative, sha256=digest_value), binary=True)
             except ERRORS as error:
-                blockers[source] = str(error)
+                message = str(error) or 'part evidence failed'
+                blockers[source] = (blockers[source] + '; ' if source in blockers else '') + message
         bundle.verify_files()
         result.update(complete=not blockers, vendor_loadable=not blockers, application_usable=not blockers)
     except ERRORS as error:

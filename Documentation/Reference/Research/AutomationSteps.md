@@ -3262,4 +3262,5 @@ No held family is released.
 AUTO-06 (Codex, after #1050) requires every original and body to pass the
 [part set assessment](../../Changes/Research/Working/Status/PartSetEvidence.md).
 Body regressions report both counts and changed paired indices by original hash.
+A missing manifest blocks acceptance while the assessor checks the remaining parts.
 Independent native evidence is pending.
