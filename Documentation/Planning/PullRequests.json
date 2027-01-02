@@ -6576,13 +6576,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1004",
       "author": "fyoz",
       "headBranch": "codex/sw-shared-revolve-01a2d14d",
-      "headSha": "21be22fc050acaeb002cdd6f1ab25d6444d66961",
+      "headSha": "d64eb9469a58db71da4f9191cfb75db8310c08d9",
       "baseBranch": "codex/sw-part-edit-geometry-01a2d14d",
       "baseSha": "24fcdf78d6e0eceda1b2fb07832e87b285072153",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:52:24Z"
+      "updatedAt": "2027-01-02T00:55:36Z"
     },
     {
       "number": 1005,
@@ -6604,13 +6604,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1006",
       "author": "fyoz",
       "headBranch": "codex/sw-revolve-solids-01a2d14d",
-      "headSha": "0002597bd2845a07cd54065aeff09cdba387e275",
+      "headSha": "55a29a18def2881093753a3f72e9c90f6a16e268",
       "baseBranch": "codex/sw-shared-revolve-01a2d14d",
-      "baseSha": "21be22fc050acaeb002cdd6f1ab25d6444d66961",
+      "baseSha": "d64eb9469a58db71da4f9191cfb75db8310c08d9",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:44:53Z"
+      "updatedAt": "2027-01-02T00:54:28Z"
     },
     {
       "number": 1007,
@@ -6620,7 +6620,7 @@
       "headBranch": "codex/sw-revolve-preview-01a2d14d",
       "headSha": "bcd1275bac7c73d58072320dc8e17bcb2769188d",
       "baseBranch": "codex/sw-revolve-solids-01a2d14d",
-      "baseSha": "0002597bd2845a07cd54065aeff09cdba387e275",
+      "baseSha": "55a29a18def2881093753a3f72e9c90f6a16e268",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6739,7 +6739,7 @@
       "updatedAt": "2027-01-01T23:29:39Z"
     }
   ],
-  "ObservedAt": "2027-01-02T00:53:48Z",
+  "ObservedAt": "2027-01-02T00:56:02Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

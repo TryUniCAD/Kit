@@ -153,6 +153,7 @@ Reuse the exposed field knowledge and measurements from [#244](https://github.co
 On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `00215cd62881cf3c5104ead32416016bb02df038`. Require the complete logical stream comparison before exposing the generated revolution. Both read modes preserve the directed axis and principal support.
 Verify stamped revolution designs even when an extra cache name is present. The strict read checks now exercise both the biography and the ghost partition in both modes.
 On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `21be22fc050acaeb002cdd6f1ab25d6444d66961`. Keep the case-sensitive destination guard and require complete ownership in design-only reads, including archives with a surplus partition name.
+On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `d64eb9469a58db71da4f9191cfb75db8310c08d9`. Retain the destination check with its revised integration case rationale and the design-only guard against extra streams.
 
 ### B08-SharedRevolve
 
