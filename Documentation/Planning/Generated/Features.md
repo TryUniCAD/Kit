@@ -4,9 +4,9 @@ Inventory declarations are research obligations, not qualified support. No autom
 
 | Format | Family / wave | Scope ID | Feature | Linked tasks |
 | --- | --- | --- | --- | --- |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | A12-QuickDeflate, A12-ClassicDeflate, B08-GeneratedPartSdk, A12-PartObservationEvidence, B10-GeneratedPartJson, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | A12-QuickDeflate, A12-ClassicDeflate, B08-GeneratedPartSdk, B08-ColdProcess, B08-ConfigGrammar, A12-PartObservationEvidence, B10-GeneratedPartJson, A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | Unmapped — check current claims |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | B08-DrawingReferences, B08-DrawingInspection |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | B04-SW2026-SOURCE-DISPLAY |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:origin-and-primary-planes | Origin and primary planes | B04-SW2026-SKETCH-ORIGIN |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-tolerances | Document tolerances | Unmapped — check current claims |
@@ -29,7 +29,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | History and execution state / foundation | sw:family:state:parent-child-dependencies | Parent child dependencies | Unmapped — check current claims |
 | SOLIDWORKS | History and execution state / foundation | sw:family:state:feature-folders | Feature folders | Unmapped — check current claims |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-plane | Reference plane | CadCampaign20261204 |
-| SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-axis | Reference axis | CadCampaign20261204 |
+| SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-axis | Reference axis | B08-JoinedAxisRead, B08-JoinedAxis, CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-point | Reference point | CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:coordinate-system | Coordinate system | CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:center-of-mass-reference | Center of mass reference | CadCampaign20261204 |
@@ -63,12 +63,12 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:three-point-center-rectangle | Three point center rectangle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:parallelogram | Parallelogram | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:polygon | Polygon | Unmapped — check current claims |
-| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | B08-GeneratedPartSdk, A12c-SharedCircleWriter, PR373, A08c-CircleDiameterPrecision |
+| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | B08-GeneratedPartSdk, A12-PartWriterNative47, A12c-SharedCircleWriter, PR373, A08c-CircleDiameterPrecision |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:perimeter-circle | Perimeter circle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:centerpoint-arc | Centerpoint arc | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:tangent-arc | Tangent arc | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:three-point-arc | Three point arc | Unmapped — check current claims |
-| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:ellipse | Ellipse | B08-GeneratedPartSdk, A12d-SharedPartFeatures |
+| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:ellipse | Ellipse | B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:partial-ellipse | Partial ellipse | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:parabola | Parabola | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:conic | Conic | Unmapped — check current claims |
@@ -135,8 +135,8 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-block-instance | Sketch block instance | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-text | Sketch text | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-picture | Sketch picture | Unmapped — check current claims |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | A12-QuickDeflate, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127 |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | B08-GeneratedPartSdk, A12d-SharedPartFeatures, CadCampaign20261204 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | A12-QuickDeflate, B08-JoinedEdits, B08-JoinedSolids, B08-JoinedBoss, A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures, CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:thin-extrude | Thin extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:surface-extrude | Surface extrude | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:two-direction-extrude | Two direction extrude | CadCampaign20261204 |
@@ -149,7 +149,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:surface-revolve | Surface revolve | Unmapped — check current claims |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:two-direction-revolve | Two direction revolve | CadCampaign20261204 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:midplane-revolve | Midplane revolve | CadCampaign20261204 |
-| SOLIDWORKS | Sweep family / solid | sw:family:sweep:boss-base-sweep | Boss base sweep | PR238, PR245 |
+| SOLIDWORKS | Sweep family / solid | sw:family:sweep:boss-base-sweep | Boss base sweep | A12-PartWriterNative47, PR238, PR245 |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:cut-sweep | Cut sweep | Unmapped — check current claims |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:surface-sweep | Surface sweep | Unmapped — check current claims |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:solid-profile-sweep | Solid profile sweep | Unmapped — check current claims |
@@ -180,12 +180,12 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:setback-corner | Setback corner | Unmapped — check current claims |
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:filletxpert | FilletXpert | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:angle-distance-chamfer | Angle distance chamfer | A08c-FinishExtentOwnership |
-| SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:distance-distance-chamfer | Distance distance chamfer | B08-ChamferDistanceEdit, B08-GeneratedPartSdk, A12d-SharedPartFeatures, PR240 |
+| SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:distance-distance-chamfer | Distance distance chamfer | B08-ChamferDistanceEdit, B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures, PR240 |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:vertex-chamfer | Vertex chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:offset-face-chamfer | Offset face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:face-face-chamfer | Face face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:rib | Rib | Unmapped — check current claims |
-| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | B08-GeneratedPartSdk, A12d-SharedPartFeatures, PR255, A08c-FinishExtentOwnership |
+| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures, PR255, A08c-FinishExtentOwnership |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:neutral-plane-draft | Neutral plane draft | A08c-NeutralDraft |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:parting-line-draft | Parting line draft | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:step-draft | Step draft | Unmapped — check current claims |
@@ -333,8 +333,8 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:scanto3d-surface-generation | ScanTo3D surface generation | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:featureworks-recognition | FeatureWorks recognition | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:recognition-diagnostics | Recognition diagnostics | Unmapped — check current claims |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-AssemblyOccurrencePaths, B08-NestedMateLinks, B08-AssemblyConfigLinks |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:subassembly | Subassembly | B08-NestedMateSources, B08-NestedMateLinks, PR236 |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-NestedMatePaths, B08-AssemblyOccurrencePaths, B08-NestedMateLinks, B08-AssemblyConfigLinks |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:subassembly | Subassembly | B08-NestedMatePaths, B08-NestedMateSources, B08-NestedMateLinks, PR236 |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:virtual-component | Virtual component | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:flexible-subassembly | Flexible subassembly | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:fixed-component | Fixed component | Unmapped — check current claims |
@@ -413,7 +413,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:design-table | Design table | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-table | Configuration table | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:global-variable | Global variable | Unmapped — check current claims |
-| SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:equation | Equation | B08-DepthEquationEdit, B08-GeneratedPartSdk, PR258 |
+| SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:equation | Equation | B08-DepthEquationEdit, B08-GeneratedPartSdk, A12-PartWriterNative47, PR258 |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:dimension-link | Dimension link | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-specific-parameter | Configuration specific parameter | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-specific-suppression | Configuration specific suppression | Unmapped — check current claims |
@@ -437,17 +437,17 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Presentation state / strict | sw:family:appearance:color | Color | Unmapped — check current claims |
 | SOLIDWORKS | Presentation state / strict | sw:family:appearance:transparency | Transparency | Unmapped — check current claims |
 | SOLIDWORKS | Presentation state / strict | sw:family:appearance:named-view | Named view | Unmapped — check current claims |
-| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:drawing-sheet | Drawing sheet | Unmapped — check current claims |
-| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-format | Sheet format | Unmapped — check current claims |
-| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-size | Sheet size | Unmapped — check current claims |
-| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-scale | Sheet scale | Unmapped — check current claims |
+| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:drawing-sheet | Drawing sheet | B08-DrawingInspection |
+| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-format | Sheet format | B08-DrawingReferences |
+| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-size | Sheet size | B08-DrawingInspection |
+| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-scale | Sheet scale | B08-DrawingInspection |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:projection-convention | Projection convention | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-properties | Sheet properties | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:layers | Layers | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:drawing-blocks | Drawing blocks | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:detached-drawing | Detached drawing | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:detailing-mode | Detailing mode | Unmapped — check current claims |
-| SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:model-view | Model view | Unmapped — check current claims |
+| SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:model-view | Model view | B08-DrawingReferences, B08-DrawingInspection |
 | SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:standard-three-view | Standard three view | Unmapped — check current claims |
 | SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:relative-view | Relative view | Unmapped — check current claims |
 | SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:predefined-view | Predefined view | Unmapped — check current claims |

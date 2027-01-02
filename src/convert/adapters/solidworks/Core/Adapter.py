@@ -124,6 +124,11 @@ from convert.adapters.solidworks.Assembly.PartSelections import (
     PartSelections,
 )
 from convert.adapters.solidworks.Assembly.NestedOwners import NarrowOwners, OwnerKey
+from convert.adapters.solidworks.Assembly.MatePaths import (
+    IndexMateNames,
+    MapMatePaths,
+    ResolveMate,
+)
 from convert.adapters.solidworks.Assembly.ReadMateSource import ReadMateSource
 from convert.adapters.solidworks.Assembly.ReadSavedRoot import ReadSavedRoot
 from convert.adapters.solidworks.Config.OrdinaryMap import ReadOrdinaryMap
@@ -197,6 +202,9 @@ from convert.adapters.solidworks.Core.Records.PlaneInputRef import PlaneInputRef
 from convert.adapters.solidworks.Core.TimelineOrder import TimelineOrder
 from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import (
     BindAxisSources,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Joined.ReadJoinedPart import (
+    ReadJoinedPart,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
@@ -430,6 +438,18 @@ def ReadNativePart(
         else ModelValue
     )
     ConfigValues = Configurations(Model, Settings.configuration)
+    OriginValue = CadSource(
+        format_id=KFormatId,
+        path=Label,
+        sha256=Hashlib.sha256(DataValue).hexdigest(),
+        container_version=str(Archive.format_version),
+        attributes=FrozenMapping(
+            {"file_id": Archive.file_id, "stream_count": len(Archive.records)}
+        ),
+    )
+    Joined = ReadJoinedPart(Archive, Model, OriginValue, ConfigValues, Settings)
+    if Joined is not None:
+        return FinishPartRead(Joined, Archive, Label, DataValue)
     UnresolvedTargets: list[Mapping[str, object]] = []
     ParamValues = (*Parameters(Model, UnresolvedTargets), *DensityParams(Model))
     PlaneValues, SketchValues = PartSketchData(
@@ -543,15 +563,7 @@ def ReadNativePart(
         + ((LocalDiag,) if LocalDiag is not None else ())
     )
     DocValue = CadDoc(
-        source=CadSource(
-            format_id=KFormatId,
-            path=Label,
-            sha256=Hashlib.sha256(DataValue).hexdigest(),
-            container_version=str(Archive.format_version),
-            attributes=FrozenMapping(
-                {"file_id": Archive.file_id, "stream_count": len(Archive.records)}
-            ),
-        ),
+        source=OriginValue,
         configurations=ConfigValues,
         parameters=ParamValues,
         support_planes=PlaneValues,
@@ -589,6 +601,13 @@ def ReadNativePart(
         units=UnitSystem.MILLIMETER,
     )
     DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
+    return FinishPartRead(DocValue, Archive, Label, DataValue)
+
+
+# both typed joins and ordinary native parts require source validation before retaining their archive identity
+def FinishPartRead(
+    DocValue: CadDoc, Archive: SldprtArchive, Label: str, DataValue: bytes
+) -> CadDoc:
     DocValue.assert_valid()
     ValidateSource(Label, False)
     return RetainSource(WithPartProps(DocValue, Archive), DataValue)
@@ -1430,7 +1449,7 @@ def MeshGeometry(
     return (Vertices, Normals, Triangles, Faces)
 
 
-# this definition exists because focused behavior needs one stable owner
+# a display fallback must resolve each segment under its own parent using the mate naming rules
 def AsmMeshes(Native: NativeAssembly) -> tuple[tuple[MeshValue, ...], dict[int, str]]:
     DefinitionByPath = {
         ItemValue.path.casefold(): ItemValue.definition_id
@@ -1443,11 +1462,17 @@ def AsmMeshes(Native: NativeAssembly) -> tuple[tuple[MeshValue, ...], dict[int, 
     }
     Result: list[MeshValue] = []
     MeshIds: dict[int, str] = {}
+    Names = IndexMateNames(Native)
     for Component in Native.display_components:
         DefinitionId = DefinitionByPath.get(Component.occurrence_path.casefold())
         if DefinitionId is None:
             try:
-                PathValue = MateInstance(Native, Identity, Component.occurrence_path)
+                PathValue = ResolveMate(
+                    Native.root_definition_id,
+                    Names,
+                    Identity,
+                    Component.occurrence_path,
+                )
             except SldprtFormatError:
                 PathValue = ()
             if PathValue:
@@ -1632,6 +1657,12 @@ def AsmInstances(Native: NativeAssembly) -> tuple[ComponentInstance, ...]:
     )
 
 
+# a source keeps its accepted definition and path maps with the archive that supplied the mates
+KMateSource = tuple[
+    NativeAsm, SldprtArchive, dict[int, int], dict[str, tuple[int, ...]], str
+]
+
+
 # nested mates must come from the selected child revision even if the sibling file changes during import
 def MateSources(
     RootValue: NativeAssembly,
@@ -1641,7 +1672,7 @@ def MateSources(
     Settings: ReadOptions,
     Linked: Mapping[int, CadDocument] | None,
 ) -> tuple[
-    tuple[tuple[NativeAsm, SldprtArchive, dict[int, int], dict[int, int], str], ...],
+    tuple[KMateSource, ...],
     tuple[DiagValue, ...],
 ]:
     Sources = [
@@ -1652,10 +1683,13 @@ def MateSources(
                 Definition.object_id: Definition.object_id
                 for Definition in RootValue.definitions
             },
-            {
-                ItemValue.object_id: ItemValue.object_id
-                for ItemValue in RootValue.occurrences
-            },
+            MapMatePaths(
+                RootValue,
+                {
+                    ItemValue.object_id: ItemValue.object_id
+                    for ItemValue in RootValue.occurrences
+                },
+            ),
             Label,
         )
     ]
@@ -1687,6 +1721,7 @@ def MateSources(
             )
             DefinitionMap = NestedMap(RootValue, Nested, Target.object_id)
             ItemMap = NestedItemMap(RootValue, Nested, DefinitionMap)
+            Paths = MapMatePaths(Nested, ItemMap)
         except (OSError, ValueError, TypeError) as ErrorInfo:
             if Settings.strict:
                 raise
@@ -1704,7 +1739,7 @@ def MateSources(
                 )
             )
             continue
-        Sources.append((Nested, NestedArchive, DefinitionMap, ItemMap, str(Resolved)))
+        Sources.append((Nested, NestedArchive, DefinitionMap, Paths, str(Resolved)))
     return (tuple(Sources), tuple(Diagnostics))
 
 
@@ -1762,12 +1797,10 @@ def NestedItemMap(
     return Result
 
 
-# this definition exists because focused behavior needs one stable owner
+# each accepted source publishes only the occurrence paths resolved against its own definition map
 def AsmMates(
     RootValue: NativeAssembly,
-    Sources: tuple[
-        tuple[NativeAssembly, SldprtArchive, dict[int, int], dict[int, int], str], ...
-    ],
+    Sources: tuple[KMateSource, ...],
 ) -> tuple[
     tuple[BrepPayload, ...],
     tuple[MateEntity, ...],
@@ -1782,7 +1815,7 @@ def AsmMates(
         Source,
         Archive,
         DefinitionMap,
-        ItemMap,
+        Paths,
         SourceLabel,
     ) in enumerate(Sources):
         for ListIndex, MateList in enumerate(Source.mate_lists):
@@ -1812,8 +1845,7 @@ def AsmMates(
                         AsmMateEntity(
                             EntityId,
                             OwnerId,
-                            Source,
-                            ItemMap,
+                            Paths[NativeEntity.component_path],
                             NativeEntity,
                             MateValue,
                             StreamName,
@@ -1916,18 +1948,16 @@ def MatePayload(
     )
 
 
-# this definition exists because focused behavior needs one stable owner
+# entity provenance retains the saved component text separately from the checked occurrence ids
 def AsmMateEntity(
     EntityId: str,
     OwnerId: int,
-    Source: NativeAssembly,
-    ItemMap: dict[int, int],
+    PathValue: tuple[int, ...],
     Entity: NativeMateEntity,
     MateValue: NativeMate,
     StreamName: str,
     SourceLabel: str,
 ) -> MateEntity:
-    PathValue = MateInstance(Source, ItemMap, Entity.component_path)
     SourceEntityId = (
         Entity.persistent_references[-1] if Entity.persistent_references else ""
     )
@@ -1950,45 +1980,13 @@ def AsmMateEntity(
     )
 
 
-# this definition exists because focused behavior needs one stable owner
+# mesh selection and direct path lookups use the same local aliases as assembly mates
 def MateInstance(
     Source: NativeAssembly, ItemMap: dict[int, int], ComponentPath: str
 ) -> tuple[int, ...]:
-    if not ComponentPath:
-        return ()
-    Children: Defaultdict[int, list[NativeAsmItem]] = Defaultdict(list)
-    for ItemValue in Source.occurrences:
-        Children[ItemValue.owner_definition_id].append(ItemValue)
-    OwnerId = Source.root_definition_id
-    Result: list[int] = []
-    for RawSegment in ComponentPath.split("/"):
-        Segment = RawSegment.split("@", 1)[0].strip().casefold()
-        Candidates = tuple(
-            (
-                ItemValue
-                for ItemValue in Children.get(OwnerId, [])
-                if Segment
-                in {
-                    ItemValue.name.strip().casefold(),
-                    f"{ItemValue.name}-{ItemValue.reference_number}".strip().casefold(),
-                }
-            )
-        )
-        if not Candidates:
-            return ()
-        if len(Candidates) != 1:
-            raise SldprtFormatError(
-                f"mate component path segment {RawSegment!r} has {len(Candidates)} hierarchy mappings"
-            )
-        ItemValue = Candidates[0]
-        Mapped = ItemMap.get(ItemValue.object_id)
-        if Mapped is None:
-            raise SldprtFormatError(
-                f"mate component path references unmapped occurrence {ItemValue.object_id}"
-            )
-        Result.append(Mapped)
-        OwnerId = ItemValue.definition_id
-    return tuple(Result)
+    return ResolveMate(
+        Source.root_definition_id, IndexMateNames(Source), ItemMap, ComponentPath
+    )
 
 
 # this definition exists because focused behavior needs one stable owner

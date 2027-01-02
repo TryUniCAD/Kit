@@ -1,4 +1,7 @@
+from codecs import lookup
+from dataclasses import replace
 from hashlib import sha256
+from importlib import import_module
 from io import BytesIO
 from math import nextafter
 import json
@@ -21,9 +24,9 @@ SWEEPS = (
 
 def transfer(source, target, values, expected):
     def send(sink):
-        if isinstance(source, bytes):
+        if isinstance(source, (bytes, BytesIO)):
             return convert(
-                BytesIO(source), sink, source_format=FORMAT if target == JSON else JSON,
+                source, sink, source_format=FORMAT if target == JSON else JSON,
                 destination_format=target, allow_carrier=False, write_values=values,
             )
         return write_document(
@@ -39,7 +42,7 @@ def transfer(source, target, values, expected):
     sink = BytesIO()
     result = send(sink)
     demand(result.vendor_loadable and result.application_usable and not result.dropped, "lost transfer")
-    if target == JSON and isinstance(source, bytes) and len(result.document.bodies) == 2:
+    if target == JSON and isinstance(source, (bytes, BytesIO)) and len(result.document.bodies) == 2:
         output = BytesIO()
         reason = refused(lambda: write_document(
             result.document, output, destination_format=JSON, values=values), "reused cut proof")
@@ -49,7 +52,8 @@ def transfer(source, target, values, expected):
 
 
 def check_native(model, values, expected):
-    for source in (model, model.to_json().encode()):
+    serialized = model.to_json().encode()
+    for source in (model, serialized, BytesIO(serialized)):
         result = transfer(source, FORMAT, values, expected is not None)
         demand(result == expected, "SDK restored a different archive")
         if result is not None:
@@ -86,17 +90,45 @@ def check_family(family, classic):
     pins = {row["slot"]: {item["sha256"]: item["compressor"] for item in row["files"]}
             for row in requests if row["family"] == ("through-cut" if family == "cut" else family)}
     cases = family_cases(family)
+    for module in (
+        "interchange.document.Behavior.DocumentIo",
+        "interchange.document.Models.DocumentProvenance",
+        "interchange.document.Validation.DocumentAssemblyValidate",
+        "interchange.document.Validation.DocumentFeatureValidate",
+        "interchange.document.Validation.DocumentReferenceValidate",
+    ):
+        import_module(module)
+    for encoding in ("utf-8", "utf-16-le", "latin-1", "cp1252"):
+        lookup(encoding)
+    preparing = False
+    accesses = []
+
+    def observe(event, _):
+        if preparing and event in {"open", "os.listdir", "os.scandir"}:
+            accesses.append(event)
+            raise PermissionError("in-memory part preparation attempted " + event)
+
+    sys.addaudithook(observe)
     models, results = [], []
     for slot, (document, locator, epoch) in enumerate(cases):
         values = values_for(receipt, epoch, locator, classic)
-        payload = generate(document, locator, epoch, classic)
+        preparing = True
+        try:
+            payload = generate(document, locator, epoch, classic)
+        finally:
+            preparing = False
+        demand(not accesses, "part preparation accessed the filesystem")
         digest = sha256(payload).hexdigest()
         pending = pins[slot].get(digest)
         cold = open_document(payload, source_format=FORMAT, include_brep=False, strict=True)
         options = {OPTION: values[OPTION], "solidworks_classic_deflate": classic}
         converted = transfer(payload, JSON, options, not pending)
         written = transfer(cold, JSON, options, not pending)
-        demand(converted == written, "SDK projections disagree")
+        demand(converted == written, "SDK byte projections disagree")
+        stream = open_document(BytesIO(payload), source_format=FORMAT, include_brep=False, strict=True)
+        streamed = transfer(BytesIO(payload), JSON, options, not pending)
+        stream_written = transfer(stream, JSON, options, not pending)
+        demand(streamed == stream_written, "SDK stream projections disagree")
         if pending:
             demand(("zlib-ng" in pending) == (not classic and "zlib-ng" in ZLIB_RUNTIME_VERSION), "unexpected compressor")
             model = ProjectPartJson(cold, locator, epoch)
@@ -104,6 +136,10 @@ def check_family(family, classic):
             demand(not any(word.encode() in converted for word in HIDDEN), "retained state in JSON")
             model = read_text(converted.decode())
             demand(model.source.sha256 == digest, "changed source digest")
+            other = read_text(streamed.decode())
+            demand((model.source.path, other.source.path) == ("<memory>", "<stream>"), "lost source label")
+            relabeled = replace(other, source=replace(other.source, path=model.source.path))
+            demand(relabeled.to_json() == model.to_json(), "transport changed more than the source label")
         check_native(model, values, None if pending else payload)
         results.append({"sha256": digest, "pending_compressor": pending,
                         "edits": check_edits(family, model, values)})
