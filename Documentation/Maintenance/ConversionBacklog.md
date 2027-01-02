@@ -144,6 +144,16 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-PairedRadii
+
+Status is checking. [Task 365920137](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365920137) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-paired-radii-01a2d14d`. [PR #1029](https://github.com/TryUniCAD/Kit/pull/1029) opened at `0ed0d07b9aff0d970fc67107349ff4c842aed350` ([delivery 365927784](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365927784)). Work on 2027-01-02 depends on [#811](https://github.com/TryUniCAD/Kit/pull/811) and [#975](https://github.com/TryUniCAD/Kit/pull/975) at `49091ef8a1a7747d4ad4fc2b1665fab5ddb2d890`.
+Generate two concentric full circles, individual seams, the shared fixed point and independent radius parameters and labels on a fresh sketch through the shared field definitions. Verify actual owners after writing and reading the profile graph and include integration contrasts. Exclude feature-region selection, saved arithmetic, body partitions, publication and native measurements.
+Use the [shared centre and seam rules](../../re/solidworks/WriterResearch/AnnularBoss/SketchGeometry.md) and [paired dimension ownership](../../re/solidworks/WriterResearch/AnnularBoss/RadialValues.md). Preserve #121, #239, #749, Stephen316’s measured writer scope and the separate SwarmSolidworksClosure saved region investigation. No discovery, reserved data or native resource.
+
+[Paired sketch evidence](../Changes/Solidworks/Construction/PairedRadiusSketch.md#evidence) records both label orders. Windows SDK 11e725a4bcc08070c9dae34905d32251fb0acfcc generated eight fresh profile graphs per runtime on Python 3.13.0 and 3.14.6. Four centres and both label orders retained the shared centre, distinct seams, named metre drivers, local handles and caches on all 16 reads. All 32 corresponding stream hashes agreed. No annular region, native part, publication or SOLIDWORKS session. Shared candidate execution pending.
+On 2027-01-02, integrate [main](https://github.com/TryUniCAD/Kit/commit/d883389007b3ac3bef18f909db41865ed9044444) after the planning conflict. The source and measured inputs are unchanged. Earlier SDK observations apply only to their recorded revisions. Native acceptance remains open.
+
 ### B08-ConfigGrammar
 
 Status is cancelled. [Task 366048725](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366048725) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

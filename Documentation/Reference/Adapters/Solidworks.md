@@ -492,6 +492,10 @@ Use the [circle receipt](../../../re/solidworks/measurements/2026/SdkCircleNativ
 Read a generated circle part with `include_brep=False`.
 [Circle writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedCircleWriter.md)
 
+The internal [paired radius constructor](../../Changes/Solidworks/Construction/PairedRadiusSketch.md)
+builds one fixed centre and two named, independently driven circles on the Front Plane.
+It stops at the sketch. Selection of the annular region and generation of its solid remain open.
+
 It also writes one free ellipse boss on the Front Plane, forward and blind.
 Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json) in the same option. It covers two exact parts.
 [Ellipse writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedEllipseWriter.md)
