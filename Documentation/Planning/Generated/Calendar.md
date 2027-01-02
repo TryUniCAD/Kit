@@ -8,6 +8,13 @@ gantt
   B08-RingSolids :B08-RingSolids, 2027-01-02, 2027-01-02
   B08-RingBoss :B08-RingBoss, 2027-01-02, 2027-01-02
   B08-PairedRadii :B08-PairedRadii, 2027-01-02, 2027-01-02
+  B08-ColdProcess :B08-ColdProcess, 2027-01-02, 2027-01-02
+  B08-ConfigGrammar :B08-ConfigGrammar, 2027-01-02, 2027-01-02
+  A12-PartObservationEvidence :A12-PartObservationEvidence, 2027-01-01, 2027-01-02
+  B08-JoinedAxisRead :B08-JoinedAxisRead, 2027-01-02, 2027-01-02
+  B08-JoinedEdits :B08-JoinedEdits, 2027-01-02, 2027-01-02
+  B08-JoinedAxis :B08-JoinedAxis, 2027-01-02, 2027-01-02
+  B08-JoinedSolids :B08-JoinedSolids, 2027-01-02, 2027-01-02
   B08-JoinedBoss :B08-JoinedBoss, 2027-01-02, 2027-01-02
   B08-NestedMatePaths :B08-NestedMatePaths, 2027-01-02, 2027-01-02
   B08-DrawingReferences :B08-DrawingReferences, 2027-01-02, 2027-01-02

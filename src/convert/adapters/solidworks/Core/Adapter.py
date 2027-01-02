@@ -203,6 +203,9 @@ from convert.adapters.solidworks.Core.TimelineOrder import TimelineOrder
 from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import (
     BindAxisSources,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Joined.ReadJoinedPart import (
+    ReadJoinedPart,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Ring.ReadRingPart import (
     ReadRingPart,
 )
@@ -225,6 +228,9 @@ from convert.adapters.solidworks.Core.TypedResolved.ReadParents import (
 )
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.WithSketchRefs import (
     WithSketchRefs,
+)
+from convert.adapters.solidworks.Core.TypedResolved.StockBodies.ProjectStocks import (
+    ProjectStocks,
 )
 from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
     TypedProvenance,
@@ -265,6 +271,9 @@ from convert.adapters.solidworks.Core.OrdinaryRead import (
 )
 from convert.adapters.solidworks.Core.Rectangle.RectProjection import ProjectRect
 from convert.adapters.solidworks.Core.RectangleOnly.BodyRoster import ProjectRectBody
+from convert.adapters.solidworks.Core.TypedResolved.ProjectSavedIntent import (
+    ProjectIntent,
+)
 from convert.adapters.solidworks.Core.Scope.ScopeDocument import (
     KScopeUnresolved,
     ReadScopeDoc,
@@ -441,6 +450,9 @@ def ReadNativePart(
             {"file_id": Archive.file_id, "stream_count": len(Archive.records)}
         ),
     )
+    Joined = ReadJoinedPart(Archive, Model, OriginValue, ConfigValues, Settings)
+    if Joined is not None:
+        return FinishPartRead(Joined, Archive, Label, DataValue)
     RingValue = ReadRingPart(Archive, Model, OriginValue, ConfigValues, Settings)
     if RingValue is not None:
         return FinishPartRead(RingValue, Archive, Label, DataValue)
@@ -598,7 +610,7 @@ def ReadNativePart(
     return FinishPartRead(DocValue, Archive, Label, DataValue)
 
 
-# all native parts require source validation before retaining their archive identity
+# both typed joins and ordinary native parts require source validation before retaining their archive identity
 def FinishPartRead(
     DocValue: CadDoc, Archive: SldprtArchive, Label: str, DataValue: bytes
 ) -> CadDoc:
@@ -702,11 +714,13 @@ def ProjectPartDoc(
     Settings: ReadOptions,
 ) -> CadDoc:
     DocValue = ProjectCutDoc(DocValue, Model.cut_source)
+    DocValue = ProjectStocks(DocValue, Model.StockBodies)
     DocValue = ProjectScopeDoc(DocValue, Model, Archive, Payloads, Settings)
     DocValue = ProjectPadDoc(DocValue, Archive, Model.active_configuration_id)
     DocValue = BindBossScene(DocValue, Model, Archive)
     DocValue = ProjectSoloDoc(DocValue, Model, Archive)
     DocValue = ProjectRectBody(DocValue, Model, Archive)
+    DocValue = ProjectIntent(DocValue, Model, Archive)
     DocValue = ProjectAnnular(DocValue, Model, Archive)
     return ProjectOffset(
         ProjectThinDoc(
