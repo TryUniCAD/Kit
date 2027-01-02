@@ -240,10 +240,34 @@
     1016,
     1017,
     1018,
-    1021,
-    1022
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:annotation:note",
+      "TaskId": "B08-DrawingNotes",
+      "Boundary": "Preserve saved plain note strings in native keyword order without graphical placement or attachment claims.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:drawing-document",
+      "TaskId": "B08-DrawingNotes",
+      "Boundary": "Read keyword notes against the existing validated sheet inventory only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:extrude:boss-base-extrude",
       "TaskId": "B08-JoinedBoss",

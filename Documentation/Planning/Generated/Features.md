@@ -6,7 +6,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | --- | --- | --- | --- | --- |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | B08-DrawingReferences, B08-DrawingInspection |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | B08-DrawingNotes, B08-DrawingReferences, B08-DrawingInspection |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | B04-SW2026-SOURCE-DISPLAY |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:origin-and-primary-planes | Origin and primary planes | B04-SW2026-SKETCH-ORIGIN |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-tolerances | Document tolerances | Unmapped — check current claims |
@@ -478,7 +478,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Dimensions and annotations / drawing | sw:family:annotation:ordinate-dimension | Ordinate dimension | Unmapped — check current claims |
 | SOLIDWORKS | Dimensions and annotations / drawing | sw:family:annotation:chamfer-dimension | Chamfer dimension | Unmapped — check current claims |
 | SOLIDWORKS | Dimensions and annotations / drawing | sw:family:annotation:hole-callout | Hole callout | Unmapped — check current claims |
-| SOLIDWORKS | Dimensions and annotations / drawing | sw:family:annotation:note | Note | Unmapped — check current claims |
+| SOLIDWORKS | Dimensions and annotations / drawing | sw:family:annotation:note | Note | B08-DrawingNotes |
 | SOLIDWORKS | Dimensions and annotations / drawing | sw:family:annotation:balloon | Balloon | Unmapped — check current claims |
 | SOLIDWORKS | Dimensions and annotations / drawing | sw:family:annotation:stacked-balloon | Stacked balloon | Unmapped — check current claims |
 | SOLIDWORKS | Dimensions and annotations / drawing | sw:family:annotation:center-mark | Center mark | Unmapped — check current claims |
