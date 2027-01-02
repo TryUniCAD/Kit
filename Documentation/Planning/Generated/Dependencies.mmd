@@ -76,6 +76,9 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-PrismSurface["B08-PrismSurface: Preserve surface area on generated SOLIDWORKS straight-sided solids"]
+  B08-GeneratedCutSolids --> B08-PrismSurface
+  A12-QuickDeflate --> B08-PrismSurface
   B08-GeneratedCutSolids["B08-GeneratedCutSolids: Read both solids of a generated SOLIDWORKS selected through cut"]
   B08-GeneratedSweepSolid --> B08-GeneratedCutSolids
   B08-GeneratedPartSdk --> B08-GeneratedCutSolids

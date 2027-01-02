@@ -174,7 +174,7 @@ def BindSavedPrism(
     Expected = ColdPrism(Typed, Geometry.bodies[0].id)
     if Expected is None:
         raise ValueError("the typed profile cannot reconstruct its expected prism")
-    CheckSavedPrism(Geometry, Expected)
+    CheckSavedPrism(Geometry, Expected.ModelValue)
     return ReplaceValue(
         Typed,
         features=BindEmptyMaster(Typed.features, LinkValue),

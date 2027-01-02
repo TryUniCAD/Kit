@@ -14,6 +14,7 @@ Ten focused SDK cases covered the exact 33,844-byte source-order P03 candidate
 and the absence, malformed framing, unknown geometry and valid cache controls.
 The derived solid has one region, six faces, twelve edges and eight vertices.
 Its volume is 8,000 mm³, area is 2,800 mm², and centroid is (20, 10, 5) mm.
+The [body summary](../Model/SolidworksPrismSurfaceArea.md) now retains the area of that derived shell.
 These values match the existing [native witness](https://github.com/TryUniCAD/Kit/pull/338).
 The existing research candidate still requires separate whole-source and native
 writer qualification.

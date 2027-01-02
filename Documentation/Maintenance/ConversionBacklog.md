@@ -144,6 +144,16 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-PrismSurface
+
+Status is checking. [Task 365466098](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365466098) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-prism-surface-01a2d14d`. [PR #997](https://github.com/TryUniCAD/Kit/pull/997) opened at `652a8d89e55677bfc169323eb1a57d0e27db0c01` ([delivery 365472490](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365472490)). [Nineteen strict readbacks](../Changes/Solidworks/Inspection/Model/SolidworksPrismSurfaceArea.md#evidence) reproduced the measured files on Windows at `da6a4edb5b680829a3bc48d5e61ff0c6a1a00d24`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#996](https://github.com/TryUniCAD/Kit/pull/996) at `33699f664d60c71e5896c782e72d56b5f86c1e6d`.
+Carry the analytic area and check the volume and extents against the closed planar shell. Keep design-only and saved-body reads separate. Exercise strict read, JSON, typed publication, review, CI and candidate execution.
+Keep the active partition authoritative. Compare the eight original and edited generated straight-sided files and keep [#989](https://github.com/TryUniCAD/Kit/pull/989) compression options. Saved prism and native lifecycle work stay separate.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+On 2027-01-02, integrate [#996](https://github.com/TryUniCAD/Kit/pull/996) at `7d5feba9443cbf782e25a0af55d25b9567f779a0`. Carry the generated prism area through both the strict solid and the design body. Preserve the existing saved-part and reversed-profile limits.
+On 2027-01-02, integrate [#996](https://github.com/TryUniCAD/Kit/commit/0faeaafec457e98c0bd79f5d868d125d6fc85861). Keep the original prism measures linked to the active geometry and preserve the updated two-stock archive comparison. Earlier Windows measurements remain bound to their original revision.
+
 ### B08-GeneratedCutSolids
 
 Status is checking. [Task 365454490](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365454490) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
