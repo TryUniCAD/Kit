@@ -16,7 +16,9 @@ def AlterLinksMut(TempPath: Path, CaseName: str) -> None:
     if CaseName == "oversize":
         LinkData["ExtraTasks"][0]["Exit"] += "x" * 160001
     if CaseName == "budget":
-        LinkData["ExtraTasks"][0]["Exit"] += " Coverage process budget boundary"
+        LinkData["ExtraTasks"][0]["Exit"] += " Coverage process budget boundary" + (
+            "&" * 15000 + "|" * 27000
+        )
     if CaseName.startswith("view"):
         TaskData = LinkData["ExtraTasks"][0]
         TaskData["Status"] = "active" if TaskData["Status"] == "blocked" else "blocked"

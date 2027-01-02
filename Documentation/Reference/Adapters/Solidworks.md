@@ -46,6 +46,8 @@ additional ownership and target-writer coverage.
 [Measured writer procedure](../../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md)
 [Measured example inputs](../../../tests/Convert/Solidworks/PlainWriting/MeasurePlainDoc.py)
 
+A fresh process can [restore the editable JSON](../../Changes/Solidworks/Construction/MeasuredJsonProcess.md) without a prior native read. Pass the measurement for the same compression runtime and the measured final destination.
+
 ## Rewrite an unchanged vendor-saved line boss
 
 Use the native source codec when the input is an ordinary saved `.SLDPRT`
@@ -482,6 +484,58 @@ Public output still requires exact native measurement for those candidate bytes.
 Reversed candidates have no new native acceptance evidence while the CAD API is unavailable.
 [Reversed reader scope](../../Changes/Solidworks/Inspection/Parts/SolidworksReverseColdBoss.md)
 [Candidate preparation and limits](../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md)
+
+The same constructor writes one circle boss.
+The circle needs a fixed centre and one driving radius or diameter. The boss is blind: forward on the Front Plane, or reversed on the Top Plane.
+Reversed circle parts have no native measurement, so they are prepared and not published.
+Use the [circle receipt](../../../re/solidworks/measurements/2026/SdkCircleNative01.json) in the same option. It covers two exact parts.
+Read a generated circle part with `include_brep=False`.
+[Circle writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedCircleWriter.md)
+
+It also writes one free ellipse boss on the Front Plane, forward and blind.
+Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json) in the same option. It covers two exact parts.
+[Ellipse writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedEllipseWriter.md)
+
+It also writes one rectangle boss on the Front Plane with a driving width and height, from the origin.
+Use the [size receipt](../../../re/solidworks/measurements/2026/SdkWidthDepthPreparationNative01.json) in the same option. It covers two exact parts.
+[Sized rectangle scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSizedRectangle.md)
+
+It also writes two separate rectangle blocks and one through-all circular cut in the first block.
+Use the [cut receipt](../../../re/solidworks/measurements/2026/TwoStockColdNative01.json) in the same option. It covers one exact part.
+[Through-all cut scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedThroughCut.md)
+
+It also writes one rectangle block with a chamfer of one or two distances on one edge.
+Use the [chamfer receipt](../../../re/solidworks/measurements/2026/ChamferDistancePairDisclosedNative01.json) in the same option. It covers two exact parts.
+[Chamfer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedChamfer.md)
+
+It also writes one round bar: a circle that sweeps along a quarter arc.
+Use the [sweep receipt](../../../re/solidworks/measurements/2026/SdkStandardSweepReceipt01.json) in the same option. It covers two exact parts.
+[Sweep scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSweep.md)
+
+It can prepare one rectangle block with an inward open shell. SOLIDWORKS has not measured one, so none is published.
+[Shell scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedShell.md)
+
+A part of each of these families can be read, converted to Kit JSON, edited in its driving dimensions and written again.
+Kit publishes the result only when it has an exact native measurement.
+[Part conversion scope and limits](../../Changes/Commands/Parts/SolidworksPartConversion.md)
+
+The SDK can also prepare an unpublished pair of joined rectangular bosses.
+Both depths start at the Front plane. The smaller rectangle must rise above the plate.
+[Joined boss inputs and offline measurements](../../Changes/Solidworks/Construction/StandaloneJoinedBoss.md)
+
+The internal [finite intersection axis](../../Changes/Solidworks/Construction/JoinedIntersectionAxis.md)
+can follow the origin-based joined pair. It retains Top and Right references and the clipped line.
+The [axis reader](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md)
+retains both ordered selections. The raised boss still owns the single solid.
+These candidates have no native publication evidence.
+
+Read these [generated joins](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md)
+with the standard SDK reader. Both D1 parameters measure absolute depth from
+the common plane. The full read returns one solid and a trimmed ledge.
+Use `include_brep=False` to retain just the editable design.
+
+[What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
+[What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 
 The combined SDK adapter listing describes the reader for shared formats.
 Use `AdapterRegistry.writers()` after discovery for writer metadata.

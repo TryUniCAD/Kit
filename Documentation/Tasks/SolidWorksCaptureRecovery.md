@@ -13,6 +13,16 @@ Forced cleanup does not qualify a capture for decoding, and a failed attempt doe
 Retain failed runs and use a fresh directory when verifying a changed worker on the same case parameters.
 Recovery does not terminate an existing interactive application or restart a persistent document-reopen owner.
 
+## Application startup
+
+If COM reports server execution failure before a document opens, inspect
+the registered application's dialog. A running license service alone does
+not verify that the application can obtain a seat. Preserve the failed
+control, mark the resource unavailable and release its lease. Require an
+idle, licensed installation before a new attempt. Use a fresh job and
+directory, then repeat both controls around the candidate run.
+See the [part writer observations](../Changes/Research/Verification/SolidworksPartRequestObservations.md).
+
 ## Shared oracle contention
 
 The catalogue launcher reports exit `73` when the shared oracle mutex is busy before application launch.
