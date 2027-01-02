@@ -15,22 +15,26 @@ The [workflow diagram](SolidWorksAutomation.mmd) shows the complete process.
 
 ## Implementation on 2 January 2027
 
-The [observatory](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) and diagram count 37 scoped implementations and eight partial steps.
-Green includes code in open PRs. Dashed amber marks incomplete coverage.
-Arrows show intended handoffs. Offline checks do not establish native acceptance.
+The [observatory](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) and diagram count 43 scoped implementations and two partial steps.
+The snapshot includes open PRs. Green means implemented within the stated scope.
+Five of eleven roadmap criteria have scoped evidence. Six remain open.
+The arrows show intended handoffs. End-to-end native acceptance remains open.
 
-- **Experiment routing.** Shared builders can be extended. [The queue](https://github.com/TryUniCAD/Kit/blob/651dfa35eb8cee52459b4598411c02a099cd0f6c/re/automation/InferenceGrid/Authoring/Independent/ExperimentQueue.py#L260) accepts competing design explanations. Missing primitives and incomplete controls can still stop at a draft or request.
-- **Rule implementation.** [The deterministic generator](https://github.com/TryUniCAD/Kit/blob/651dfa35eb8cee52459b4598411c02a099cd0f6c/re/automation/InferenceGrid/Authoring/Independent/RuleToReader.py#L38) covers a single-join midplane restriction. Model-assisted repairs exist. [Writer correction](https://github.com/TryUniCAD/Kit/blob/6b53478e841b340b65532c55cb22b48291985c21/re/automation/BuildWriterRequest.py) requires a documented rule.
-- **Original replay.** [Replay](https://github.com/TryUniCAD/Kit/blob/651dfa35eb8cee52459b4598411c02a099cd0f6c/re/automation/InferenceGrid/Authoring/Independent/RuleWorker.py#L197-L198) detects individual closures. [Regression comparisons](https://github.com/TryUniCAD/Kit/pull/908) remain separate. The general queue still reports zero or unknown original closures. A fully assessed single-part intake can now report a positive count.
-- **Model selection.** [PR #924](https://github.com/TryUniCAD/Kit/pull/924) supports owner-selected high effort for eligible saved-file repairs. Automatic routing across all levels remains partial.
-- **Offline checks.** The [evidence dashboard](../../Changes/Research/Automation/AutomationEvidenceDashboard.md) covers frozen inventory, source matching, six writer charges and paired recovery rehearsals. Real native acceptance remains unconfirmed.
+| Step | Implementation | Evidence and limits |
+| --- | --- | --- |
+| Learn numeric encoder rules | [#1047](https://github.com/TryUniCAD/Kit/pull/1047) | Learned the width scale from 40 and 44 mm and predicted 41 mm without a supplied rule or donor bytes. Ambiguous and contradicted rules stay held. General layout synthesis is outside this scope. |
+| Compile unfamiliar profiles | [#1048](https://github.com/TryUniCAD/Kit/pull/1048), [#1060](https://github.com/TryUniCAD/Kit/pull/1060) | Generated six-line sketches and forward and reverse rail probes offline. Unsupported signatures, topology changes and unmeasurable solid sections stay held. |
+| Queue outstanding experiments | [#1049](https://github.com/TryUniCAD/Kit/pull/1049), [#1065](https://github.com/TryUniCAD/Kit/pull/1065), [#1066](https://github.com/TryUniCAD/Kit/pull/1066), [#1067](https://github.com/TryUniCAD/Kit/pull/1067), [#1068](https://github.com/TryUniCAD/Kit/pull/1068), [#1069](https://github.com/TryUniCAD/Kit/pull/1069) | Synthetic captures returned only training saves to the missing primitive and incomplete control gaps. Restart kept four charges. Unbound drafts stay held. Native returns remain unverified. |
+| Which rule is needed? | [#1050](https://github.com/TryUniCAD/Kit/pull/1050), [#1070](https://github.com/TryUniCAD/Kit/pull/1070) | Generated guards restored both two-direction saves, preserved offset and thin-wall reads and refused four unsupported conditions. No new rule was promoted. |
+| Generate donor-free parts | [#1058](https://github.com/TryUniCAD/Kit/pull/1058) | Two sweeps and two chamfered bosses match independent native edit, rebuild and reopen records byte for byte. Eight other designs including three patterns still need measurements. |
+| Do all parts and bodies pass? | [#1051](https://github.com/TryUniCAD/Kit/pull/1051) | Per-part comparisons cover disjoint planar bodies. Unsupported geometry stays held. Independent multi-part regression evidence is pending. |
+| Any verified closures? | [#1052](https://github.com/TryUniCAD/Kit/pull/1052) | Aggregate original closures across verified jobs in the same pinned ranking pair. Retries and unverified repairs do not count. A multi-job return is pending. |
+| Choose model effort | [#1053](https://github.com/TryUniCAD/Kit/pull/1053) | Authorized gap work can escalate through high effort within call and cost caps. A live escalation run is pending. |
+| Run six writer stages | [#1054](https://github.com/TryUniCAD/Kit/pull/1054) | An approved observation provider can execute six charged stages with a separate final control. The live run requires an owner permit. |
+| Did all originals pass C1 to C11? | [#1044](https://github.com/TryUniCAD/Kit/pull/1044), [#1056](https://github.com/TryUniCAD/Kit/pull/1056) | On drain, the supervisor can run the completion assessment against independently pinned evidence. Incomplete bundles stay held. Native proof is pending. |
+| Hold the affected part | [#1057](https://github.com/TryUniCAD/Kit/pull/1057) | Recoverable part intake failures stay held across restarts. Independent parts can proceed. Shared faults still stop the batch. |
 
-### Whole-part decision and report
-
-[PR #1044](https://github.com/TryUniCAD/Kit/pull/1044) adds the two final steps to the controller in [PR #974](https://github.com/TryUniCAD/Kit/pull/974).
-The [status procedure](https://github.com/TryUniCAD/Kit/blob/1254e67a6ec2a786a44b61c768ff2e0ed7dd4a87/Documentation/Changes/Research/Working/Status/WholePartEvidence.md) covers a single-body SOLIDWORKS part with an original gap.
-The decision checks C1 through C11 and regression evidence. The report lists each result, measured edits, controls, file hashes and blockers.
-Both steps passed simulated process checks. A real part still requires an independently reviewed bundle and native measurements. No general conversion capability is claimed.
+The assessment records part and body losses, evidence hashes and blockers. The supervisor carries its verdict and report digest. Independent native proof is pending.
 
 ## Historical status on 27 December 2026
 
