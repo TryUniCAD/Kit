@@ -1,0 +1,364 @@
+{
+  "compressor": "1.3.1",
+  "cases": [
+    {
+      "id": "circle-gamma",
+      "file": "circle-gamma.SLDPRT",
+      "sha256": "9ca2395fa5f6007a5631ebffa0b929a8db5c8b27e388321e55924452fbdb1e72",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 14.3,
+          "D1@Boss-Extrude1": 6.35
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 1019.8485472504656,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 1234.0167421730637,
+          "D1@Boss-Extrude1": 1121.8334019755123
+        }
+      }
+    },
+    {
+      "id": "circle-reversed-delta",
+      "file": "circle-reversed-delta.SLDPRT",
+      "sha256": "ffaf381c8caf496616c3e27d2f0cce357c6409249697784aace717ca891b1d2e",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 6.15,
+          "D1@Boss-Extrude1": 21.7
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 2578.456672646679,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 3119.932573902482,
+          "D1@Boss-Extrude1": 2836.302339911347
+        }
+      }
+    },
+    {
+      "id": "circle-reversed-epsilon",
+      "file": "circle-reversed-epsilon.SLDPRT",
+      "sha256": "1cb64520af890faab0b855c471b5f84bf1f8e55c1531853389421e3e401ce775",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 41.6,
+          "D1@Boss-Extrude1": 4.45
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 6048.344973138443,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 7318.497417497518,
+          "D1@Boss-Extrude1": 6653.179470452287
+        }
+      }
+    },
+    {
+      "id": "ellipse-translated",
+      "file": "ellipse-translated.SLDPRT",
+      "sha256": "06506e1545ea9d6c25ef3d7343dd4f93bcf82aa3ecfc59d7ca934194c3918acd",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@EllipseBoss": 15.0
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 56548.66776461627,
+        "edited_volume_mm3": {
+          "D1@EllipseBoss": 62203.534541077905
+        }
+      }
+    },
+    {
+      "id": "sized-equation-gamma",
+      "file": "sized-equation-gamma.SLDPRT",
+      "sha256": "ba84d3d220f62728bb80b8adef2bfa55a87ed6a30b1fea5a327384864064a21d",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 52.75,
+          "D2@Sketch1": 23.625
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 32869.01953125,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 39771.51363281251,
+          "D2@Sketch1": 36155.921484375
+        }
+      }
+    },
+    {
+      "id": "sized-depth-delta",
+      "file": "sized-depth-delta.SLDPRT",
+      "sha256": "89d360346c8046264a2925eaa636ca6e83c3ca8e5ea365a6b132628e6028292e",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 28.375,
+          "D2@Sketch1": 41.25,
+          "D1@Boss-Extrude1": 9.125
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 10680.52734375,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 11748.580078125,
+          "D2@Sketch1": 11748.580078125002,
+          "D1@Boss-Extrude1": 11748.580078125002
+        }
+      }
+    },
+    {
+      "id": "through-hole-gamma",
+      "file": "through-hole-gamma.SLDPRT",
+      "sha256": "47d8fdf11ac7fd85a6982acd6a92cf80d151c7b0dcbc449fd1b7da732761de15",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Drilled plate": 13.625,
+          "D1@Loose block": 31.875
+        },
+        "bodies": 2,
+        "density_kg_m3": null,
+        "volume_mm3": 10456.38568490995,
+        "edited_volume_mm3": {
+          "D1@Drilled plate": 11005.172690900947,
+          "D1@Loose block": 10953.23724740995
+        }
+      }
+    },
+    {
+      "id": "through-notch-delta",
+      "file": "through-notch-delta.SLDPRT",
+      "sha256": "7e1b733cd2279cca8a98273c272ea44ee5665b11c94f42369ebef1fe0616ab99",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Notched plate": 6.75,
+          "D1@Loose block": 18.25
+        },
+        "bodies": 2,
+        "density_kg_m3": null,
+        "volume_mm3": 11163.45041885454,
+        "edited_volume_mm3": {
+          "D1@Notched plate": 11744.614210739996,
+          "D1@Loose block": 11698.631668854541
+        }
+      }
+    },
+    {
+      "id": "chamfer-equal-gamma",
+      "file": "chamfer-equal-gamma.SLDPRT",
+      "sha256": "8a636c358477030691723823d4df1e5e52dde8421a480da97986529ed31be91e",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Bevel block": 31.125,
+          "D1@Even bevel": 2.625
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 23382.4130859375,
+        "edited_volume_mm3": {
+          "D1@Bevel block": 25720.65439453125,
+          "D1@Even bevel": 23359.893662109374
+        }
+      }
+    },
+    {
+      "id": "chamfer-two-delta",
+      "file": "chamfer-two-delta.SLDPRT",
+      "sha256": "674f5190d2b8e3c866c710a68ff7094ad2c7fafee20a67544e4e2c65162c58cd",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Bevel slab": 12.375,
+          "D1@Uneven bevel": 6.125,
+          "D3@Uneven bevel": 3.375
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 13614.64453125,
+        "edited_volume_mm3": {
+          "D1@Bevel slab": 15017.96953125,
+          "D1@Uneven bevel": 13572.783984375,
+          "D3@Uneven bevel": 13572.783984375
+        }
+      }
+    },
+    {
+      "id": "sweep-gamma",
+      "file": "sweep-gamma.SLDPRT",
+      "sha256": "d9690884ee745cf3cef1345870e36d97429f3ac2ba636115f64d2f57a8609c2a",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@SweepSection": 6.35,
+          "D1@SweepPath": 52.875
+        },
+        "bodies": 1,
+        "density_kg_m3": 2710.0,
+        "volume_mm3": 2630.3139566377736,
+        "edited_volume_mm3": {
+          "D1@SweepSection": 3182.679887531707,
+          "D1@SweepPath": 2893.3453523015514
+        }
+      }
+    },
+    {
+      "id": "sweep-delta",
+      "file": "sweep-delta.SLDPRT",
+      "sha256": "cc315762e6dac30a527dd01e49f7f6b233a470f24c3f6f5fe5f54cf2c8eb28ab",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@PipeCircle": 17.25,
+          "D1@PipeElbow": 33.5
+        },
+        "bodies": 1,
+        "density_kg_m3": 7850.0,
+        "volume_mm3": 12297.95116832145,
+        "edited_volume_mm3": {
+          "D1@PipeCircle": 14880.520913668954,
+          "D1@PipeElbow": 13527.746285153595
+        }
+      }
+    },
+    {
+      "id": "line-boss-forward",
+      "file": "line-boss-forward.SLDPRT",
+      "sha256": "64681c0990f65daf7b828a529e8f5faf1c13731be6bc5fbd20e2e606fb021b10",
+      "priority": 3,
+      "expected": {
+        "sizes_mm": {
+          "D1@Boss-Extrude1": 7.625
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 2476.21875,
+        "edited_volume_mm3": {
+          "D1@Boss-Extrude1": 2723.8406250000003
+        }
+      }
+    },
+    {
+      "id": "line-boss-reversed",
+      "file": "line-boss-reversed.SLDPRT",
+      "sha256": "1dfc4ba8ee778fa931000f226065c55adf564dfd0eeeed005ab77eea44eb45b6",
+      "priority": 3,
+      "expected": {
+        "sizes_mm": {
+          "D1@Boss-Extrude1": 7.625
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 2476.21875,
+        "edited_volume_mm3": {
+          "D1@Boss-Extrude1": 2723.8406250000003
+        }
+      }
+    },
+    {
+      "id": "shell-calibration",
+      "file": "shell-calibration.SLDPRT",
+      "sha256": "84cc9032447eefd717f9fb4bc3a6c62ecf941af80aa45da861ca7bd1d456f4a1",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@ShellStockBoss": 28.0,
+          "D1@OpenShell": 2.8
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 18559.408000000003,
+        "edited_volume_mm3": {
+          "D1@ShellStockBoss": 19945.52000000001,
+          "D1@OpenShell": 20176.91244799999
+        }
+      }
+    },
+    {
+      "id": "shell-translated",
+      "file": "shell-translated.SLDPRT",
+      "sha256": "bf778bbd668b5600172f37e3a6c8b842ef4ffdeed72cb61e60b9a691e0b94e84",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@ShellStockBoss": 36.0,
+          "D1@OpenShell": 4.15
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 34018.75349999999,
+        "edited_volume_mm3": {
+          "D1@ShellStockBoss": 36758.7495,
+          "D1@OpenShell": 36834.97084850001
+        }
+      }
+    },
+    {
+      "id": "shell-distinct",
+      "file": "shell-distinct.SLDPRT",
+      "sha256": "df63c4c39f73d50b48cf17fb68361581823195a74b3909e4190c79636c4b1fec",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@ShellStockBoss": 23.0,
+          "D1@OpenShell": 1.875
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 14392.1484375,
+        "edited_volume_mm3": {
+          "D1@ShellStockBoss": 15334.4296875,
+          "D1@OpenShell": 15714.4775390625
+        }
+      }
+    },
+    {
+      "id": "shell-gamma",
+      "file": "shell-gamma.SLDPRT",
+      "sha256": "abf9a382f4ea4558d3be9421cac8b02aa737bfe0450318fd384be432082b3690",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Tray block": 9.625,
+          "D1@Tray cavity": 1.0625
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 4674.701171875,
+        "edited_volume_mm3": {
+          "D1@Tray block": 4902.2421875,
+          "D1@Tray cavity": 5110.340930664061
+        }
+      }
+    },
+    {
+      "id": "shell-delta",
+      "file": "shell-delta.SLDPRT",
+      "sha256": "3c80e60c247e51fb571b2f1db8d0ecfb5ab2368521ec47f9b31b2abcf8ddd2f7",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Cup block": 64.5,
+          "D1@Cup cavity": 7.375000000000001
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 28701.65625,
+        "edited_volume_mm3": {
+          "D1@Cup block": 31531.996875,
+          "D1@Cup cavity": 29866.376632812502
+        }
+      }
+    }
+  ]
+}

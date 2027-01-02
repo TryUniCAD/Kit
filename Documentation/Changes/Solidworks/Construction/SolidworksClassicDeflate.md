@@ -80,3 +80,7 @@ After [moving adapter selection](https://github.com/TryUniCAD/Kit/pull/987) into
 | HeldOutEdited | `d670154e2eca290eba02440d24b28ac1ca11f0ef390aa01c7668909fba930bfd` |
 
 All 19 digests match existing measured outputs. These offline publications do not add new licensed observations or qualify an entire feature family.
+
+## Compression and first writes
+
+The [ordinary writer import rule](../../../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md) covers the classic encoder as well. Loading it inside the first call to `PackStream` would read Python code during an in-memory write. The compression module now loads the encoder with the other writer dependencies. The [family driver](../../../../re/tooling/sw2026/CheckPartSdk.py) rejects file opens and directory reads during archive preparation, including the first call. For both compressor selections it compares direct and typed JSON exports separately for raw bytes and streams. [Source labels](../../../Gotchas/Conversion/Solidworks/Readers/Measurement/MeasuredSdkInputLabels.md) must be the only difference between the two input forms. Earlier publication receipts remain bound to their original revisions.
