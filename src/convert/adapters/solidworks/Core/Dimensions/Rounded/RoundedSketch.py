@@ -26,9 +26,7 @@ def RoundedSketch(
         or not Dimension.name
         or Label is None
         or Label.group(1)
-        not in {"radius": ("R", None), "diameter": ("<MOD-DIAM>",)}.get(
-            Dimension.kind, (None,)
-        )
+        != {"radius": "R", "diameter": "<MOD-DIAM>"}.get(Dimension.kind)
         or Display is None
         or Display.UnitName != "mm"
         or Display.Decimals is None

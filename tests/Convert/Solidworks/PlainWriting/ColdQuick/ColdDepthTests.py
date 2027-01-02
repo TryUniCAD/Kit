@@ -4,7 +4,7 @@ from json import loads as LoadJson
 from pathlib import Path as FilePath
 from sys import platform as PlatformName
 
-from pytest import mark as MarkTests
+from pytest import mark as MarkTests, raises as ExpectError
 
 from convert import convert as ConvertFile, open_document as OpenDocument
 from tests.Convert.Solidworks.PlainWriting.ColdQuick.QuickExport import QuickExport
@@ -33,6 +33,21 @@ def TestQuickDepth(TmpPath: FilePath, Profile: str) -> None:
     Evidence = LoadJson((KEditRoot / Changed).read_bytes())
     Destination = rf"C:\KitEncoderRoundTrip\{Desired.metadata['name']}.SLDPRT"
     Stream = BytesIO()
+    Nearby = EditPartSizes(Model, {Driver.id: 15.626000000000001})
+    with ExpectError(ValueError, match="no unique exact native measurement"):
+        _ = ConvertFile(
+            BytesIO(Nearby.to_json().encode()),
+            Stream,
+            source_format="interchange.json",
+            destination_format="solidworks.sldprt",
+            allow_carrier=False,
+            write_values={
+                **Packing,
+                KPartMeasureOpt: Evidence,
+                "final_destination": Destination,
+            },
+        )
+    assert not Stream.getvalue() and Stream.tell() == 0
     Result = ConvertFile(
         Target,
         Stream,

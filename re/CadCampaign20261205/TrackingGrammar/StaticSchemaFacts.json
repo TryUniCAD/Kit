@@ -1,0 +1,59 @@
+{
+  "module": "NsEntityTracking10.dll",
+  "build": "2706.1.17",
+  "module_sha256": "0df5db278f92d140944fd1d962c89cd7aeb12a3ad300e286395f5ff748726474",
+  "class_guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+  "base_guid": "9899B041-996B-477C-A815-EFAE79D94CBF",
+  "schema_version": 0,
+  "conclusion": "TrackedNsEntity initializes its own member set and attaches the TrackedElement base without registering own members; TrackedElement separately registers two StrongRef fields",
+  "static_analysis_only": true,
+  "native_calls": 0,
+  "vendor_software_copied": false,
+  "vendor_code_included": false,
+  "static_declaration_observations": [
+    {
+      "function_rva": "0xa3d90",
+      "end_rva": "0xa412d",
+      "unresolved_indirect_calls": [],
+      "own_member_registration_count": 0,
+      "referenced_declaration_names": [
+        "TrackedNsEntity"
+      ]
+    },
+    {
+      "function_rva": "0xa3ad0",
+      "end_rva": "0xa3d4b",
+      "unresolved_indirect_calls": [],
+      "own_member_registration_count": 0,
+      "referenced_declaration_names": [
+        "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+        "TrackedNsEntityMetaType"
+      ]
+    },
+    {
+      "function_rva": "0xa1a80",
+      "end_rva": "0xa1d7c",
+      "unresolved_indirect_calls": [],
+      "own_member_registration_count": 2,
+      "referenced_declaration_names": [
+        "m_rRecipe",
+        "m_rTargetOccurrence"
+      ]
+    },
+    {
+      "function_rva": "0xa2250",
+      "end_rva": "0xa2379",
+      "unresolved_indirect_calls": [],
+      "own_member_registration_count": 0,
+      "referenced_declaration_names": [
+        "9899B041-996B-477C-A815-EFAE79D94CBF"
+      ]
+    }
+  ],
+  "private_inspection_sha256": "186843f9e2f6760aeeea6bce7c9eb8e398833797543302b10f1fff7da3f77469",
+  "tool": {
+    "name": "capstone",
+    "version": "5.0.7",
+    "wheel_sha256": "4ab8bcb7da8f221ff45926ca168ca33e76f7237d06fbf3c10780002faa2670e1"
+  }
+}

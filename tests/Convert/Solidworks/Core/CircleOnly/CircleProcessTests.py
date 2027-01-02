@@ -13,7 +13,11 @@ from sys import executable as PythonExe
 
 from pytest import mark as TestMark
 
-from tests.Convert.Solidworks.Core.CircleOnly.Samples import KCases, ReadCircleInput
+from tests.Convert.Solidworks.Core.CircleOnly.Samples import (
+    KCases,
+    ReadCircleInput,
+    ReadUnitSystem,
+)
 
 
 # fresh isolated executions must preserve the same circle after its input file becomes unavailable
@@ -51,6 +55,8 @@ def CheckSourceFree(TmpPath: FilePath, CaseName: str, PlaneId: int) -> None:
             "entities": ["circle", "point"],
             "constraints": ["diameter", "coincident"],
             "support": f"sldprt:plane:{PlaneId}",
+            "system": ReadUnitSystem(CaseName),
+            "precision": 2,
             "guarded": True,
         }
     )
