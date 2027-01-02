@@ -123,7 +123,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="1045.6" y="1241" width="54.2" height="22" rx="2" fill="#9b773f"><title>A12d-SharedPartFeatures: Measured parts are reproduced exactly, a new size reads back, and unsupported input is refused</title></rect>
 <text x="16" y="1288">B08-RingBoss · Prepare a fresh two-loop blind ring boss from an editable ne…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="1107.8" y="1277" width="54.2" height="22" rx="2" fill="#9b773f"><title>B08-RingBoss: Admit one fixed centre, two circles and separately owned radius and depth drivers. Serialize the generated first-body blind graph and recover the actual stream owners, exercising coherent edits and refusals. Exclude inferred region selections, exact saved caches, publication and native acceptance.</title></rect>
 <text x="16" y="1324">B08-PairedRadii · Construct two driving radii on one fixed sketch centre</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>

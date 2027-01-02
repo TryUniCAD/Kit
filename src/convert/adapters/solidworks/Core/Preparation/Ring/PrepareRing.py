@@ -87,7 +87,7 @@ def BuildRing(PlanValue: RingPlan, Inputs: PartBuildInput) -> StockCandidate:
         Allocator,
         DesignIntent=Inputs.DesignIntent,
     )
-    Boss = MakeBlindMut(
+    BossValue = MakeBlindMut(
         PlanValue.FeatureName,
         System.RootValue,
         Profiles[0],
@@ -98,7 +98,7 @@ def BuildRing(PlanValue: RingPlan, Inputs: PartBuildInput) -> StockCandidate:
         Inputs.SelectedLeader,
     )
     SetCfgStampMut(System.ConfigValues[0], Allocator)
-    Roots = (*System.FeatureValues, Profiles[0].ProfileValue, Boss.FeatureValue)
+    Roots = (*System.FeatureValues, Profiles[0].ProfileValue, BossValue.FeatureValue)
     SketchKeys = MakeSketchKeys(Dimensions, Inputs.DocumentUnits.LengthUnit)
     Streams, _, _ = EmitPartArchive(
         System,

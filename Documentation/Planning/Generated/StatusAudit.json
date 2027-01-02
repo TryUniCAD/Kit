@@ -247,7 +247,8 @@
     1027,
     1028,
     1029,
-    1030
+    1030,
+    1031
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -256,7 +257,7 @@
       "Boundary": "Explicitly closed circular loops sharing one fixed centre. No profile discovery or general contour qualification.",
       "Stages": {
         "write": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -266,7 +267,7 @@
       "Boundary": "Only the two one-circle loops of a fresh Front sketch as input to a forward blind boss. No saved selection or native claim.",
       "Stages": {
         "write": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
