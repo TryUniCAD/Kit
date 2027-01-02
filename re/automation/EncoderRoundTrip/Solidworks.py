@@ -1,4 +1,5 @@
 from dataclasses import replace
+from EncoderRoundTrip import Composed
 from hashlib import sha256
 from math import isfinite
 from os import fspath
@@ -105,6 +106,11 @@ def _check_prepared_name(prepared, locator):
 def prepare_generation_input(document, edit=None, *, native_locator, written_at):
     """Qualify the source and build a serializable ordinary part constructor input."""
     locator = _construction_locator(native_locator, written_at)
+    if type(document) is not CadDocument:
+        raise TypeError("expected typed writer intent")
+    if name := Composed.family(document):
+        _check_prepared_name(document, locator)
+        return Composed.prepare(document, name, edit, locator, written_at)
     depth = None
     if edit is not None:
         if (
@@ -122,8 +128,10 @@ def prepare_generation_input(document, edit=None, *, native_locator, written_at)
 def generate_prepared_candidate(prepared, *, native_locator, written_at):
     """Construct an unmeasured part from a persisted constructor input."""
     locator = _construction_locator(native_locator, written_at)
-    PlanPartWrite(prepared)
     _check_prepared_name(prepared, locator)
+    if name := Composed.family(prepared):
+        return Composed.emit(prepared, name, locator, written_at)
+    PlanPartWrite(prepared)
     return construct(prepared, locator, written_at).BytesValue
 
 

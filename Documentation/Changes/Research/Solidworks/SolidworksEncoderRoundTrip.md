@@ -101,3 +101,6 @@ See the [SP04.1 qualification](../../Solidworks/Construction/SolidworksEncoderOr
 
 The full [CAD success criteria](../../../Reference/Operations/CadSuccessCriteria.md) remain mandatory.
 Fresh-process native controls, body and mass measurements, feature-tree comparison, edits, rebuild, save and reopen remain required.
+
+For authored sweep, chamfer and local pattern inputs see
+[composed writer candidates](ComposedWriterCandidates.md).
