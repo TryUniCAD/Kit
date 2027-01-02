@@ -97,6 +97,13 @@ The connector performs no native operations.
 The custody record, regenerated candidate and pinned controls are evidence of offline preparation.
 Native write verification remains pending until separate observation and comparison establish the required results.
 
+When the observer runs its own `author` or `measure` workers, each phase also publishes
+`Custody.json` before its result is admitted. It records the parent-observed worker PID,
+UTC launch and exit observation times, exit status, timeout flag, and SHA-256 digests of
+the request, record, and worker log. The record digest is null if no record was produced.
+The worker PID is separate from the SOLIDWORKS identity in `Record.json`. An empty worker
+log is valid. Direct `phase` invocations do not create this parent custody file.
+
 ## Prepare a fresh candidate reopen offline
 
 Use the phase preparation directory and its separately retained `PhaseInputs.json` SHA-256.

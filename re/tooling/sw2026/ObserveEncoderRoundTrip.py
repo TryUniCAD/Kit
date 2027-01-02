@@ -1,8 +1,10 @@
 from argparse import ArgumentParser
 from contextlib import nullcontext
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -283,17 +285,49 @@ def run_phase(args, phase_dir, label, request):
     request_path = phase_dir / "Request.json"
     response_path = phase_dir / "Record.json"
     record(request_path, supplied)
+    request_sha256 = digest(request_path)
     command = [sys.executable, "-B", str(Path(__file__).resolve()), "--root", str(args.root),
                "phase", str(request_path), str(response_path)]
-    with (phase_dir / "Worker.log").open("xb") as log:
+    log_path = phase_dir / "Worker.log"
+    timed_out = False
+    with log_path.open("xb") as log:
+        started = datetime.now(timezone.utc).isoformat()
+        process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
         try:
-            process = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=180, check=False)
+            process.wait(timeout=180)
         except subprocess.TimeoutExpired:
-            return {"role": label, "passed": False, "error": "native worker exceeded 180 seconds"}
+            timed_out = True
+            process.kill()
+            process.wait()
+        ended = datetime.now(timezone.utc).isoformat()
+    custody = {
+        "schema": "kit.sw2026.encoder-worker-custody.v1",
+        "role": label,
+        "worker_pid": process.pid,
+        "worker_started_utc": started,
+        "worker_ended_utc": ended,
+        "worker_exit_code": process.returncode,
+        "timed_out": timed_out,
+        "request_sha256": request_sha256,
+        "record_sha256": digest(response_path) if response_path.is_file() else None,
+        "worker_log_sha256": digest(log_path),
+    }
+    temporary = phase_dir / "Custody.json.tmp"
+    record(temporary, custody)
+    os.replace(temporary, phase_dir / "Custody.json")
+    if timed_out:
+        return {"role": label, "passed": False, "error": "native worker exceeded 180 seconds"}
+    if digest(request_path) != request_sha256:
+        return {"role": label, "passed": False, "error": "native worker request changed"}
     if not response_path.is_file():
         return {"role": label, "passed": False, "error": "native worker produced no record", "exit_code": process.returncode}
-    result = json.loads(response_path.read_bytes())
-    return {**result, "record_sha256": digest(response_path), "worker_exit_code": process.returncode}
+    response = response_path.read_bytes()
+    if sha256(response).hexdigest() != custody["record_sha256"]:
+        return {"role": label, "passed": False, "error": "native worker record changed"}
+    result = json.loads(response)
+    if process.returncode != 0:
+        return {**result, "passed": False, "error": "native worker exited unsuccessfully", "record_sha256": custody["record_sha256"], "worker_exit_code": process.returncode}
+    return {**result, "record_sha256": custody["record_sha256"], "worker_exit_code": process.returncode}
 
 
 def expected_profile(points, depth):
