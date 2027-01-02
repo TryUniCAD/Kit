@@ -245,7 +245,8 @@
     1024,
     1025,
     1026,
-    1027
+    1027,
+    1028
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -254,7 +255,7 @@
       "Boundary": "Preserve saved plain note strings in native keyword order without graphical placement or attachment claims.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -264,7 +265,7 @@
       "Boundary": "Read keyword notes against the existing validated sheet inventory only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

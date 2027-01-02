@@ -123,7 +123,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="1045.6" y="1241" width="54.2" height="22" rx="2" fill="#9b773f"><title>A12d-SharedPartFeatures: Measured parts are reproduced exactly, a new size reads back, and unsupported input is refused</title></rect>
 <text x="16" y="1288">B08-DrawingNotes · Expose the exact saved note text in SOLIDWORKS drawing k…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="734.4" y="1277" width="54.2" height="22" rx="2" fill="#9b773f"><title>B08-DrawingNotes: Provide opt-in read-only inspection of plain note text from validated drawing keyword records. Preserve sequence and whitespace, distinguish no keyword from empty text and reject ambiguous structure. Compare disclosed originals and independent edits through the shared suite. Exclude inferred sheet, placement, formatting, rendering, publication or native acceptance.</title></rect>
 <text x="16" y="1324">B08-JoinedBoss · Prepare standalone joined rectangular bosses from editable…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>

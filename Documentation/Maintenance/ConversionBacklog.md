@@ -146,8 +146,8 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-DrawingNotes
 
-Status is active. [Task 365913133](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365913133) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-drawing-notes-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1019](https://github.com/TryUniCAD/Kit/pull/1019) at `35161155c67c413517117b371234fea93d06a098`.
+Status is checking. [Task 365913133](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365913133) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-drawing-notes-01a2d14d`. [PR #1028](https://github.com/TryUniCAD/Kit/pull/1028) opened at `d44e4e2fa6b457e178e561b83d6f168288b65892` ([delivery 365917252](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365917252)). Work on 2027-01-02 builds on [#1019](https://github.com/TryUniCAD/Kit/pull/1019) at `35161155c67c413517117b371234fea93d06a098`.
 Provide opt-in read-only inspection of plain note text from validated drawing keyword records. Preserve sequence and whitespace, distinguish no keyword from empty text and reject ambiguous structure. Compare disclosed originals and independent edits through the shared suite. Exclude inferred sheet, placement, formatting, rendering, publication or native acceptance.
 Use the [saved drawing inventory](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md) and [authored note evidence](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/re/tooling/harness/AuthorDrawings.vbs). Keep #121 single-sheet layout research and construction independent. No reserved data or native resource.
 
