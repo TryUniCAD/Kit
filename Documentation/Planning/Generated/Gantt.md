@@ -87,6 +87,8 @@ flowchart LR
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-ViewPlacements["B08-ViewPlacements: Inspect paired saved drawing view positions and scales in model index order"]
+  B08-DrawingReferences --> B08-ViewPlacements
   B08-JoinedEdits["B08-JoinedEdits: Edit joined boss placement and independent depths with an analytic solid preview"]
   B08-JoinedSolids --> B08-JoinedEdits
   B08-JoinedAxis["B08-JoinedAxis: Prepare the finite Top and Right intersection axis on two joined rectangular bosses"]
