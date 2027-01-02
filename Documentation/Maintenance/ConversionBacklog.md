@@ -214,6 +214,8 @@ Require one consistent component definition before binding cached tessellation t
 Preserve the [cache rules](../Gotchas/Conversion/Solidworks/Readers/AssemblyTessellationOptOut.md) and existing source diagnostics. Keep #236, #242, #261 and #1024 independent. No reserved data or native resource.
 [Cache evidence](../Changes/Solidworks/Inspection/Assemblies/AssemblyMeshOwners.md#evidence) records the display geometry. Windows SDK 32118aaf113504ac0014795fd02c510ac546df4a read the pinned #404 component assembly from bytes with no external parts. Both mesh owner IDs and 2,088 triangles survived JSON and produced identical OBJ digests to 3c05335716e0b3706b49766f27e41eea138ee299 on Python 3.13.0 and 3.14.6. Shared candidate execution is pending. No new SOLIDWORKS session, independent holdout or native qualification.
 
+Windows export 2c4826077a336ac7c47721d5ee5395ba71e130e9 reproduced both mesh definitions, occurrence paths, diagnostics, 2,088 triangles and all OBJ hashes on both runtimes after the separator change. The historical caption contrasts await the shared queue.
+
 ### B08-NestedMatePaths
 
 Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1020#pullrequestreview-6587753059) covered excerpts at `90703c5c7c63b8b1d17d7458676358215d81ff6e`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53242026412) passed at `c6437e861ebe025403701e71b44b9f97fbea4e76`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/c6437e861ebe025403701e71b44b9f97fbea4e76) is `c6437e861ebe025403701e71b44b9f97fbea4e76`.

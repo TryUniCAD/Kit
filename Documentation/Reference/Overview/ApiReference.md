@@ -71,6 +71,8 @@ See [assembly tessellation control](../../Changes/Solidworks/Inspection/Assembli
 A [cached assembly mesh](../../Changes/Solidworks/Inspection/Assemblies/AssemblyMeshOwners.md)
 can cover repeated links to one definition. Ambiguous display paths cannot satisfy
 a missing component, including on reads with tessellation disabled.
+An embedded at sign can leave a renamed component without a proven mesh owner.
+Its cached faces remain separate from the preceding component.
 
 When multiple components have the same filename and configuration,
 [nested mate ownership](../../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md)
