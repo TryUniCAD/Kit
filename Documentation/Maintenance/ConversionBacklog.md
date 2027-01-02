@@ -1252,3 +1252,5 @@ The [change entry](../Changes/Research/Workers/SolidWorks/Operations/CaptureGuar
 Run08 completion, future refill execution, the full B13 pilot, and production conversion acceptance remain open.
 
 Task B13-SW-GUARD-RECOVERY-PARALLEL-20261210, owner guard recovery implementation agent, repairs generated cohort counts before same-loop status publication on top of PR #568. Scope and exit evidence are in the [change entry](../Changes/Research/Operations/GuardGeneratedCountsRecovery.md). Run08 drained naturally before sealing; unchanged Run09 resumed at the idle boundary. Five-process concurrency/memory acceptance and current delivery review remain pending. Production milestones are unchanged.
+
+`SW-AUTO-PIPELINE` offline backup inspection is owned by Codex on `codex/inspect-exposure-backup`, dependent on PR #884. The [owning register](../Reference/Research/AutomationSteps.md#sw-auto-pipeline-offline-backup-inspection) records scope and exit. Synthetic checks do not establish recovery or unseen-part acceptance.

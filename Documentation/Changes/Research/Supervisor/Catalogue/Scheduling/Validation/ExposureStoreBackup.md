@@ -23,3 +23,5 @@ The receipt records the file, baseline and inventory digests. Recovery and eligi
 ## Evidence
 
 Run `python -IB CheckExposureBackup.py` from the same directory. The synthetic process check preserved committed WAL rows, including pending and completed projections, and rejected changed pins, extra tables, stale companion files and lock timeouts. A separate synthetic replay accepted two sealed cases from the snapshot and rejected a missing completion marker. No live recovery or native acceptance was exercised.
+
+Inspect an existing backup without restoring it using the [offline inspection command](InspectExposureBackup.md). Its receipt does not assess freshness, recovery or eligibility.
