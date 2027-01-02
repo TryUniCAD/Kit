@@ -98,7 +98,13 @@ def TestAxisOrigin() -> None:
     Baseline = ProjectJoined(OpenAxisPart(False))
     Plate = Baseline.sketches[0]
     Hinge = Baseline.feature_timeline[-1]
-    for Shifted in ((1.0, 0.0, 121.0, 90.0), (0.0, -1.0, 120.0, 89.0)):
+    Tiny = NextFloat(0.0, 1.0)
+    for Shifted in (
+        (1.0, 0.0, 121.0, 90.0),
+        (0.0, -1.0, 120.0, 89.0),
+        (Tiny, 0.0, 120.0, 90.0),
+        (0.0, -Tiny, 120.0, 90.0),
+    ):
         with RaisesError(ValueError):
             _ = EditJoinedPart(Baseline, Bounds={Plate.id: Shifted})
     with RaisesError(ValueError):

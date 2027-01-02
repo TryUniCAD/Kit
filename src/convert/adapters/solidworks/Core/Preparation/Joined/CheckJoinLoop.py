@@ -26,6 +26,8 @@ def CheckJoinLoop(Profile: Sketch, Stock: ThroughStock) -> None:
     Corners = {(PointX.hex(), PointY.hex()) for PointX, PointY in Stock.VerticesValue}
     for Index, Segment in enumerate(Outline):
         Start, Prior = Segment.start, Outline[Index - 1].end
+        if any(Value != 0 and Value * 0.001 == 0 for Value in (Start.x, Start.y)):
+            raise ValueError("joined corner loses a nonzero coordinate in metres")
         if (
             Start != Prior
             or float(Start.x).hex() != float(Prior.x).hex()

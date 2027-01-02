@@ -31,6 +31,8 @@ The preview computes the segment for a newly constructed design at the requested
 
 This route targets the generated Top and Right intersection on origin stock. It excludes vendor saves, general axis definitions, dependent patterns and public part emission. No native session or catalogue qualification is claimed.
 
+A nonzero corner coordinate must remain nonzero in metres. The [underflow guard](../../../Gotchas/Conversion/Solidworks/Readers/StockBodies/JoinedCornerUnderflow.md) applies to both joined profiles before an axis or preview can use their converted coordinates.
+
 ## Evidence
 
 Windows SDK 1c5a485d5ceedb102da8658e34678311578aa3e4 edited 32 readbacks of 16 generated axis files from 7b99aaeb5b82c65f2f5897211e5a213321f90f86. All 128 edits restored their original JSON. The 64 edits changing raised depth moved both endpoints, while the other 64 retained them. Endpoint, area, volume and centroid differences were zero on both Python runtimes. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
