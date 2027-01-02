@@ -256,6 +256,16 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:configuration:equation",
+      "TaskId": "B08-DepthEquationEdit",
+      "Boundary": "Link and release half-width depth on measured rectangle projections only.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A12-QuickDeflate",
       "Boundary": "Explicit quick compression of measured polygons. No new native evidence.",

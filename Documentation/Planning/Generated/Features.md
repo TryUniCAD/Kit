@@ -413,7 +413,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:design-table | Design table | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-table | Configuration table | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:global-variable | Global variable | Unmapped — check current claims |
-| SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:equation | Equation | B08-GeneratedPartSdk, A12-PartWriterNative47, PR258 |
+| SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:equation | Equation | B08-DepthEquationEdit, B08-GeneratedPartSdk, A12-PartWriterNative47, PR258 |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:dimension-link | Dimension link | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-specific-parameter | Configuration specific parameter | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-specific-suppression | Configuration specific suppression | Unmapped — check current claims |

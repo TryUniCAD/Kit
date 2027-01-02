@@ -85,6 +85,9 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-DepthEquationEdit["B08-DepthEquationEdit: Switch a measured SOLIDWORKS boss between independent and half-width depth"]
+  B08-GeneratedPartSdk --> B08-DepthEquationEdit
+  A12-QuickDeflate --> B08-DepthEquationEdit
   A12-QuickDeflate["A12-QuickDeflate: Reproduce Windows zlib-ng compression for generated SOLIDWORKS part interchange"]
   A12-ClassicDeflate --> A12-QuickDeflate
   A12-ClassicDeflate["A12-ClassicDeflate: Reproduce classic level-one compression for generated SOLIDWORKS part interchange"]
