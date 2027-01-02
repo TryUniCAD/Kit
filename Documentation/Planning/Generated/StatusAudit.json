@@ -259,9 +259,30 @@
     1053,
     1054,
     1056,
-    1057
+    1057,
+    1058
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:sketch:closed-contour",
+      "TaskId": "B08-CapsuleRead",
+      "Boundary": "Typed mixed profile of a Kit-generated capsule with verified streams.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-CapsuleRead",
+      "Boundary": "One generated capsule solid. No vendor-authored parts or public writing.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:sketch:closed-contour",
       "TaskId": "B08-CapsuleBoss",

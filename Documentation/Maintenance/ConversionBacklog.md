@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-CapsuleRead
+
+Status is checking. [Task 365651801](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365651801) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-capsule-read-01a2d14d`. [PR #1014](https://github.com/TryUniCAD/Kit/pull/1014) opened at `8a9ccb93837dac68126311e4d831f842066e998d` ([delivery 365663837](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365663837)). [Capsule solids](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedCapsuleSolids.md#evidence) at `2b6d14c7b8f509e2a4112332b1d8f62bdf431970` recovered and measured 32 generated solids on the Windows SDK. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1013](https://github.com/TryUniCAD/Kit/pull/1013) at `6dd3232bdff32ad4a0bb73586ba2c663553db36a`.
+Prove all ordered streams from typed input, read generated capsules in design and geometry modes, calculate six-face solids and compare analytic measures. Require strict refusals and shared candidate checks. No generic mixed loop or native acceptance.
+Use the [shared capsule rules](../Changes/Solidworks/Construction/SharedCapsuleBosses.md) and their disclosed inputs. No reserved data or native resource. Existing author assignments, native lifecycle and production publication remain separate.
+Use the same arc reconstruction as preparation and verify design-only reads against the complete archive. Exercise three short translated centre lines in both read modes.
+On 2027-01-02, integrate [#1013](https://github.com/TryUniCAD/Kit/pull/1013) at `8cbfb3a02b5bec868832ffbd24bd2421e055ab0a`. Verify the common point reconstruction in both strict projections, including short translated centres. Do not treat a surplus partition as evidence for a design-only projection.
+On 2027-01-02, integrate [#1013](https://github.com/TryUniCAD/Kit/pull/1013) at `4e3e1c1a5d45c6e51203b8cabe0f5e5de07e5075`. Retain the complete stream checks, shared arc reconstruction and corrected integration identifiers.
+On 2027-01-02, integrate [#1013](https://github.com/TryUniCAD/Kit/commit/6593e1dac06c1d6eda1b9ed79603f8d9d9a7fd44). Retain the typed support on generated mixed profiles without changing the saved curve fallback. Require strict design proof with either raw flag when BREP is disabled. Prior Windows results remain revision specific. Native acceptance remains open.
+
 ### B08-CapsuleBoss
 
 Status is checking. [Task 365633451](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365633451) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

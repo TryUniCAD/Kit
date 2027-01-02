@@ -6702,13 +6702,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1013",
       "author": "fyoz",
       "headBranch": "codex/sw-capsule-boss-01a2d14d",
-      "headSha": "4e3e1c1a5d45c6e51203b8cabe0f5e5de07e5075",
+      "headSha": "6593e1dac06c1d6eda1b9ed79603f8d9d9a7fd44",
       "baseBranch": "codex/sw-offset-preview-01a2d14d",
       "baseSha": "53027b43b0567f74d7403657c1fa9b5e030bdad3",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T01:09:05Z"
+      "updatedAt": "2027-01-02T15:08:34Z"
     },
     {
       "number": 1014,
@@ -6718,7 +6718,7 @@
       "headBranch": "codex/sw-capsule-read-01a2d14d",
       "headSha": "0c15e79083fcd3ccb8ac6e920eb38ccf1d8bef25",
       "baseBranch": "codex/sw-capsule-boss-01a2d14d",
-      "baseSha": "4e3e1c1a5d45c6e51203b8cabe0f5e5de07e5075",
+      "baseSha": "6593e1dac06c1d6eda1b9ed79603f8d9d9a7fd44",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7311,9 +7311,23 @@
       "isDraft": false,
       "observedOn": "2027-01-02",
       "updatedAt": "2027-01-02T15:05:16Z"
+    },
+    {
+      "number": 1058,
+      "title": "Feat - Generate editable composed candidates in the SOLIDWORKS encoder",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1058",
+      "author": "Stephen316",
+      "headBranch": "codex/composed-writer-candidates",
+      "headSha": "954df2fa39f7ce629da3e9c52c89d434e0106b3f",
+      "baseBranch": "codex/solidworks-2026-native",
+      "baseSha": "2a5df64b86454ac01518b71bb97e57ca0205ef96",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T15:08:22Z"
     }
   ],
-  "ObservedAt": "2027-01-02T15:07:39Z",
+  "ObservedAt": "2027-01-02T15:09:39Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -7328,7 +7342,7 @@
     996, 997, 998, 999, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1013,
     1014, 1015, 1016, 1017, 1018, 1024, 1026, 1027, 1028, 1029, 1031, 1032,
     1033, 1034, 1035, 1036, 1037, 1038, 1039, 1042, 1043, 1044, 1045, 1046,
-    1047, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1056, 1057
+    1047, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1056, 1057, 1058
   ],
   "CurrentMainRevision": "55abd5ee79abcc6ce1af4227d572f94dc31ee8c8",
   "IntegrationBase": "55abd5ee79abcc6ce1af4227d572f94dc31ee8c8",
