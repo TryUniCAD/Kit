@@ -1,0 +1,311 @@
+{
+  "revision": "39e6069d9c328cb826934d5dba73c0ead4624b28",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "scope": "authored controller and supervisor fixtures using a retained P01 archive; no native application execution or qualification",
+  "source_sha256": {
+    "re/automation/Acceptance/AffectedReplay/VerifyComparison.py": "9129dc2f5458594c47cbafd4b4a93a6308c2a336a57971572fb8975d22e81f4d",
+    "re/automation/Acceptance/AffectedReplay/VerifyDownstream.py": "8bd429feb43c1fefb2eeb9aeb0d7cd93cbf9d7af6c540214a2b6610f3857ae09",
+    "re/automation/Acceptance/AffectedReplay/VerifySelection.py": "ec3091a61afe54d63483ad2f7c98589dbefe36dd42fd4b06e4a0dff55fb85845",
+    "re/automation/AffectedReplay/AcceptedJob.py": "b48624716d567e2e48c89d7b05725c84d9d043ddd5f538b57b03c5a15cfb487d",
+    "re/automation/AffectedReplay/AttachComparison.py": "e05e6c762ab14781fe52b126a57ca99e68605d3f741d80078cc57e34a415910b",
+    "re/automation/AffectedReplay/BuildCaseIndex.py": "3efa2ff65df4729b511217065bf193071eec2323410ca4b7b9b9ff2775e2e642",
+    "re/automation/AffectedReplay/CaseEvidence.py": "b62c838c00e3093481d939636a25b0e25cde4c9cecbd68d705efd5631972fa07",
+    "re/automation/AffectedReplay/CompareAffected.py": "03ee34da1e07316c43970b7cceffc18a766eee5fc6df9c71a585a95d0e8e8520",
+    "re/automation/AffectedReplay/ComparisonReuse.py": "774a7e1008798bdcaa30f70940b9efd2981a8fd2a0acd50c6b781b3e16a1ece7",
+    "re/automation/AffectedReplay/IndexCustody.py": "6609ff184e0e6a9c79b45b76f60d9f1a26de5e5ee465a9fefafafa44be7e08a8",
+    "re/automation/AffectedReplay/SelectCases.py": "18ca0e257df40ab3413c8a2437d94d7893c10081a97b7742cf799caa63dec7a4",
+    "re/automation/AffectedReplay/SelectRules.py": "f605894e8ef340c8d83cbee4ab9d16b2566f36c66840d9ccdbb823bf4a18b8df",
+    "re/automation/AffectedReplay/SubmitSelected.py": "6a20ee219b6aefc08c9e7ef2b36c4c6ac8d4134bc6708aba1de6155f4a5688fc",
+    "re/automation/InferenceGrid/Authoring/DecodeWorker.py": "0cc49a39d297debbda470a1c4e8c73fe7506fe82ccc97d8e49a4ce9226befc91",
+    "re/automation/SemanticComparisonRunner.py": "ef2a2e562f6856c375eb37a3dd082f635fab8e9323bc4aa22248151e07a513da"
+  },
+  "selection": {
+    "cases_indexed": 5,
+    "selected": 3,
+    "parked": 1,
+    "timings": {
+      "index_seconds": 0.07633420800266322,
+      "selection_seconds": 6.049999501556158e-05,
+      "total_seconds": 0.13855537500057835
+    },
+    "native_captures_requested": 0,
+    "duplicate_requests_repeated_no_jobs": true,
+    "failed_without_document_selected": true,
+    "unsupported_selected": true,
+    "exhausted_scope_left_independent_claimable": true
+  },
+  "comparisons": {
+    "comparison": {
+      "reuse": {
+        "comparison_seconds": 0.0048757920012576506,
+        "evaluations": 1,
+        "identity_seconds": 0.042156292001891416,
+        "lookup_seconds": 9.57996235229075e-07,
+        "mode": "fresh",
+        "previous_result_sha256": null
+      },
+      "status": "equal_observed_graph",
+      "report_sha256": "618013ad22826dfbb99c778d5274a46932608e245f499d3595c677bb125a3dbf",
+      "input_sha256": {
+        "left": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "right": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "tolerances": "9505dfc460298b4fc49ccc1dfafdfae741ced00abbe92c30541bcb53c8f2e3c6"
+      },
+      "fingerprint": "bb6b05170596eeb1c968c538facbf8b87ba7f81f42a6ce1fedb18750cb09c0b5"
+    },
+    "reuse": {
+      "reuse": {
+        "comparison_seconds": 1.2499367585405707e-07,
+        "evaluations": 0,
+        "identity_seconds": 0.042541875001916196,
+        "lookup_seconds": 0.00022612500470131636,
+        "mode": "reused",
+        "previous_result_sha256": "68373653e5853a4185af9be22d165a692151c3629d826f2b5ffdf6d854614173"
+      },
+      "status": "equal_observed_graph",
+      "report_sha256": "27e9ca8ac7d53dee92664aee6e1b798396639a423907f25b2be83daabc120bf1",
+      "input_sha256": {
+        "left": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "right": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "tolerances": "9505dfc460298b4fc49ccc1dfafdfae741ced00abbe92c30541bcb53c8f2e3c6"
+      },
+      "fingerprint": "f460a55dbf2d6265343c059634bc3f42425ced5b557c9411b35fc9b4b7c2a732"
+    },
+    "uncached": {
+      "reuse": {
+        "comparison_seconds": 0.005043416997068562,
+        "evaluations": 1,
+        "identity_seconds": 0.041563167003914714,
+        "lookup_seconds": 7.90998456068337e-07,
+        "mode": "fresh",
+        "previous_result_sha256": null
+      },
+      "status": "equal_observed_graph",
+      "report_sha256": "fd2b9dfc1fd22b355851373703296e0701bc490824cf389dfd07a3770e3db55a",
+      "input_sha256": {
+        "left": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "right": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "tolerances": "9505dfc460298b4fc49ccc1dfafdfae741ced00abbe92c30541bcb53c8f2e3c6"
+      },
+      "fingerprint": "3373645e534ebe4ceda5f63c84dc10dd6c6dfd16a317629c6fd1d82da2584890"
+    },
+    "checker-change": {
+      "reuse": {
+        "comparison_seconds": 0.005024625002988614,
+        "evaluations": 1,
+        "identity_seconds": 0.0425419170060195,
+        "lookup_seconds": 0.00023841599613660946,
+        "mode": "fresh",
+        "previous_result_sha256": null
+      },
+      "status": "equal_observed_graph",
+      "report_sha256": "fd33caee653db7e94be1874b64d5b35b34bccf4c2ce8e41c52cf4af02a0b31ba",
+      "input_sha256": {
+        "left": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "right": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "tolerances": "9505dfc460298b4fc49ccc1dfafdfae741ced00abbe92c30541bcb53c8f2e3c6"
+      },
+      "fingerprint": "39778229481b303093949d22e87545f7db7ec6a8c3ed5f08b07b615a31a15480"
+    },
+    "budget": {
+      "reuse": {
+        "comparison_seconds": 0.005016041999624576,
+        "evaluations": 1,
+        "identity_seconds": 0.04271145800157683,
+        "lookup_seconds": 0.00024854200455592945,
+        "mode": "fresh",
+        "previous_result_sha256": null
+      },
+      "status": "equal_observed_graph",
+      "report_sha256": "f7ebed54f4ae60d863a29c4c71b8b1e82637e745756f969bc577b2db6a406e9d",
+      "input_sha256": {
+        "left": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "right": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "tolerances": "9505dfc460298b4fc49ccc1dfafdfae741ced00abbe92c30541bcb53c8f2e3c6"
+      },
+      "fingerprint": "0938ca5069ec4c24a321164ac3025fe6afd698371752c42ac983ec593377623e"
+    },
+    "changed-dependency": {
+      "reuse": {
+        "comparison_seconds": 0.005075125001894776,
+        "evaluations": 1,
+        "identity_seconds": 0.04318129200692056,
+        "lookup_seconds": 0.0002409999942756258,
+        "mode": "fresh",
+        "previous_result_sha256": null
+      },
+      "status": "different",
+      "report_sha256": "bed9efff0f600ae9e577cba13e35a7dbc8db56225bf7f5cf9f8aee0978f9c1c7",
+      "input_sha256": {
+        "left": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "right": "8a5ba761c775d7f4f55f08fe9606fb0d6168dc7a5e58b3bd0583794f047fda2e",
+        "tolerances": "9505dfc460298b4fc49ccc1dfafdfae741ced00abbe92c30541bcb53c8f2e3c6"
+      },
+      "fingerprint": "9d17ba0147e8e5acd6485437fdabd52e3b392920ea76a1a6d7c70b88474d5c67"
+    },
+    "changed-relation": {
+      "reuse": {
+        "comparison_seconds": 0.004890999996860046,
+        "evaluations": 1,
+        "identity_seconds": 0.042675791002693586,
+        "lookup_seconds": 0.0002527920005377382,
+        "mode": "fresh",
+        "previous_result_sha256": null
+      },
+      "status": "different",
+      "report_sha256": "739d7593deeb295dc4a28fee1038dba8ac1d38584495fb6eb957eff6d71f5cb0",
+      "input_sha256": {
+        "left": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "right": "4288f85ec67afd47adc0a12b84536f663d5dd5303f7f2d22fc06b3feed029402",
+        "tolerances": "9505dfc460298b4fc49ccc1dfafdfae741ced00abbe92c30541bcb53c8f2e3c6"
+      },
+      "fingerprint": "6ccfd18b0f1f7a7f6657751b5e604d692dc17c391edcebc3edae3da179404659"
+    },
+    "changed-expression_dependency": {
+      "reuse": {
+        "comparison_seconds": 0.0052100000029895455,
+        "evaluations": 1,
+        "identity_seconds": 0.043275999996694736,
+        "lookup_seconds": 0.0002512909995857626,
+        "mode": "fresh",
+        "previous_result_sha256": null
+      },
+      "status": "different",
+      "report_sha256": "aa17f23a3057bdf7a614580c96b35396817b5bde6cfe573580f9527c9bcd9d31",
+      "input_sha256": {
+        "left": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "right": "427d8e6cebeb76e1d9163ab1661949afeca8dfdcdd7599860e8605f1f9af182e",
+        "tolerances": "9505dfc460298b4fc49ccc1dfafdfae741ced00abbe92c30541bcb53c8f2e3c6"
+      },
+      "fingerprint": "e33686f60264d6eb1d930a4d0ff312deda9f104d5d67a07db6c5b42db04f33c2"
+    },
+    "dependent-comparison": {
+      "reuse": {
+        "comparison_seconds": 0.005109000005177222,
+        "evaluations": 1,
+        "identity_seconds": 0.042182959005003795,
+        "lookup_seconds": 5.829933797940612e-07,
+        "mode": "fresh",
+        "previous_result_sha256": null
+      },
+      "status": "equal_observed_graph",
+      "report_sha256": "2159d572fcd0f2c36db0f88a31342fef9733d7744cfef54adc3187cb1191818e",
+      "input_sha256": {
+        "left": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "right": "5c4bbfc23ccee5f76d7d83afae29969e4ac63171e87f0c1097121aeb25c714de",
+        "tolerances": "9505dfc460298b4fc49ccc1dfafdfae741ced00abbe92c30541bcb53c8f2e3c6"
+      },
+      "fingerprint": "d71202fa4a749f9084baa4bd7c8ed99fb90be032a5f6d11d8efab43f7b13fd4a"
+    }
+  },
+  "accepted": {
+    "comparison": {
+      "receipt_sha256": "b5ebea8023ed0c449a5eeba2edc40eb03110b10b5c0b4ce0af9510da85126df7",
+      "result_sha256": "68373653e5853a4185af9be22d165a692151c3629d826f2b5ffdf6d854614173",
+      "attempts": 1,
+      "state": "completed"
+    },
+    "reuse": {
+      "receipt_sha256": "7e5f065cc5f21b383cb8a7131d7849a1ef0050536965b73ef429ae8fa91333fe",
+      "result_sha256": "9d397a9af5eb2569c8572aaf02bb86e519760a8af2f82e33c9364d7d5d1f0aa5",
+      "attempts": 1,
+      "state": "completed"
+    },
+    "uncached": {
+      "receipt_sha256": "b7995f8d71429e51f337da5e78f27a15e4135176b1b99c17ffde29ba09007697",
+      "result_sha256": "b0739fb77a44ab0860b3b6aa670821346ed62ff5c72e63da18474ec0b03664a5",
+      "attempts": 1,
+      "state": "completed"
+    },
+    "checker-change": {
+      "receipt_sha256": "9951dacb2a7d05ea28f0dbf7326ae2ad3c0dd38ff6eb4d7509db4c7b733b406f",
+      "result_sha256": "6a99267a1e2d55a01682b30e1c8a99ced1cd664699a5f86a9258cc37b2f4074b",
+      "attempts": 1,
+      "state": "completed"
+    },
+    "budget": {
+      "receipt_sha256": "0ed673065559926111e003d55fd117b1b92d43d1ecc2a1c040933f229bcd68a4",
+      "result_sha256": "a5beb387a4bcbf93883fc340ab3f55a9444445a1aae216b1c0e4b20e219903bc",
+      "attempts": 1,
+      "state": "completed"
+    },
+    "changed-dependency": {
+      "receipt_sha256": "111a5b53ceb462a643933c0a0b4a7eafe585df3f30dbd22108453b5ce175a900",
+      "result_sha256": "8a61d1580dacf8d86b53cd92d6ee5514ea9c46a90f00e6430be6109688b9a5d7",
+      "attempts": 1,
+      "state": "completed"
+    },
+    "changed-relation": {
+      "receipt_sha256": "7b9f45890b5bfbe06d6417042ba8f79f8c3f80416a4d00ea6abf338134c72e2f",
+      "result_sha256": "7d0e151d30c8321b00e74eff1057624c88bdb2eb064c06f625cb0ebff15362b3",
+      "attempts": 1,
+      "state": "completed"
+    },
+    "changed-expression_dependency": {
+      "receipt_sha256": "d8b7291a05604f9dcd224780aa69bee5c728acc312a79180b31ec91af7289954",
+      "result_sha256": "5cb65cbeda2e6409bf16965f718cb4dff7b2f2af71038a9272753979283e78ec",
+      "attempts": 1,
+      "state": "completed"
+    },
+    "dependent-comparison": {
+      "receipt_sha256": "dc84f2119911fb6193453b492a3840027584d16d6556ff5481cc758b4379345f",
+      "result_sha256": "dc1581a43a96a32c02b514cdfbf95d77b4b8c7836f534411ceecbfe4f0d9002b",
+      "attempts": 1,
+      "state": "completed"
+    }
+  },
+  "downstream": {
+    "submitted": [
+      {
+        "store": "/private/tmp/KitAffectedMainComparison/Store",
+        "job": {
+          "id": "affected-compare:cabee16d3257d906e5c0d775468990222621996c90c7c8e5c7323ff382260017",
+          "kind": "semantic.compare",
+          "state": "queued",
+          "generation": 1,
+          "fingerprint": "fb4b17194fa6ce97f2c897e41ae84c80061ccb8d1f8ede874b3e4768bb1da770",
+          "attempts": 0,
+          "receipt": null,
+          "result": null,
+          "reason": "prerequisites changed",
+          "lease_until": null,
+          "deadline": null
+        },
+        "previous": "dependent-comparison"
+      }
+    ],
+    "parked": [
+      {
+        "previous": {
+          "store": "/private/tmp/KitAffectedMainComparison/Unavailable",
+          "job": {
+            "attempts": 1,
+            "deadline": null,
+            "fingerprint": "d71202fa4a749f9084baa4bd7c8ed99fb90be032a5f6d11d8efab43f7b13fd4a",
+            "generation": 1,
+            "id": "dependent-comparison",
+            "kind": "semantic.compare",
+            "lease_until": null,
+            "reason": "recorded portable semantic observations without native qualification",
+            "receipt": "dc84f2119911fb6193453b492a3840027584d16d6556ff5481cc758b4379345f",
+            "result": "dc1581a43a96a32c02b514cdfbf95d77b4b8c7836f534411ceecbfe4f0d9002b",
+            "state": "completed"
+          }
+        },
+        "reason": "[Errno 2] No such file or directory: '/private/tmp/KitAffectedMainComparison/Unavailable'"
+      }
+    ],
+    "execution_revision": "39e6069d9c328cb826934d5dba73c0ead4624b28",
+    "native_acceptance": "not_established"
+  },
+  "limitations": [
+    "one process run per scenario on macOS arm64",
+    "small authored documents only",
+    "complete byte equality intentionally conservative",
+    "identity checks exceed tiny graph evaluation cost; no overall speedup established",
+    "not a campaign-scale or native timing measurement",
+    "remote CI and automated review still pending"
+  ],
+  "previous_measurement_revision": "a7929c609ee96124673932e33623fa03a78dd3fa"
+}

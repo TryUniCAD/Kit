@@ -34,6 +34,11 @@ def RunDecode(SessionPath, ResultPath=None):
         or JobValue["options"]["application"] not in {"fusion", "solidworks"}
     ):
         raise ValueError("invalid catalogue sample decoding job")
+    if JobValue["id"].startswith("affected-replay:"):
+        from InferenceGrid.Authoring.ReplayRetained import Pin
+
+        if Pin(Path(__file__).resolve().parents[4], "re/automation") != JobValue["tool_version"]:
+            raise ValueError("affected replay requires its exact deployed decoder revision")
     Sources = ReadNative(SessionPath, PacketValue)
     RecordsValue, Artifacts = [], {}
     Started = monotonic_ns()

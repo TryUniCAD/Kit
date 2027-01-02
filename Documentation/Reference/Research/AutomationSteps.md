@@ -2248,3 +2248,53 @@ After integration with main, 19 CLI, assembly, serialization and Fusion cases pa
 The [Windows job](https://github.com/TryUniCAD/Kit/actions/runs/52374639482/job/161999539740) passed `CheckNestedLink` in 217.79 seconds under the unchanged 300-second limit.
 The [merged revision](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) verified 61 linked documents and 772 mates. Assembly writing and native conversion acceptance remain open.
 This offline repair reserves no CAD session and adds no assembly semantics. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505484) records completion of this offline check only.
+
+## A03 affected case selection and downstream reuse
+
+Task `A03-AffectedCases` is owned by Stephen316 with T3 Code Codex session
+`e88d2edd-f0fa-4295-965a-e8294647f433`, on `fix/automator-affected-cases-main` directly
+from main. Native project ownership and In Progress are verified at item
+`PVTI_lADOFJcHKs4BtfoKzhXJ-us`. Dependencies are existing A03 accepted receipts,
+retained native captures and semantic comparison workers. PR #1005 remains separate
+and its commits are not inherited. No native resource is reserved.
+Scope is explained unresolved selection including previously unsupported cases,
+duplicate suppression and whole-document downstream reuse with fresh provenance.
+Progressive qualification is explicitly excluded and belongs to another agent.
+Exit requires process verification, uncached parity, invalidation and overhead
+measurements, current-head CI and configured review; native acceptance stays open.
+The [affected selection procedure](../../Changes/Research/Controller/AffectedCaseSelection.md)
+uses the existing ledger and semantic worker. At
+`39e6069d9c328cb826934d5dba73c0ead4624b28`, authored process checks selected
+formerly unsupported and failed cases, suppressed duplicates, reused an unchanged
+downstream document, and kept independent work claimable after exhaustion.
+The [measurement summary](../../../re/automation/Acceptance/AffectedReplay/Measurements.json)
+records uncached parity and overhead. Identity checks exceeded the tiny graph
+comparison cost; no campaign speedup or native qualification is claimed.
+Current-head remote CI and configured review remain pending; this child stays
+In Progress. The already diagnosed planning fixture repair is carried separately
+because main does not contain it yet; PR #1005's Automator changes stay separate.
+
+Delivery is [PR #1008](https://github.com/TryUniCAD/Kit/pull/1008), based on main
+`999de7ca0c242533e8cc7855a084b9d32b446fd6`. Live project publication and branch synchronization recovered after the GraphQL rate limit reset.
+Native In Progress, Stephen316, the recorded Codex session and OpenAI were read back.
+At `063f53142d`, the resolved-history regression passed through the real ledger and selection CLI.
+Newest sample state suppresses older unresolved history and retains resolved receipt provenance.
+The user approved merging main `9bf5c1dbb7` into this working branch; planning conflicts were resolved from both source inputs and regenerated.
+Current-head CI and reassessment remain pending. The PR itself has no merge authorization.
+At `be929222d2`, six unreadable-newer-cohort process controls passed through the selection CLI and real ledger.
+Validated plans reserve their entire sample scope before loading results.
+Unknown plan rosters park older history conservatively; newer independent selections remain runnable.
+Missing/corrupt plans and results, hash mismatch and result-plan mismatch cannot revive stale cases.
+The existing resolved-history, duplicate, exhaustion and zero-recapture assertions also passed.
+At `82d5b3d34f`, five contradictory campaign-read controls passed alongside the six unreadable-cohort controls.
+Resolution requires complete accepted observations bound to each native source, read statuses and no unresolved observations.
+Unsupported, unresolved, read-with-gaps, empty and duplicate observations keep the latest case selectable as unresolved.
+Campaign labels remain recorded separately; valid accepted reads still suppress older history.
+Duplicate suppression, exhaustion isolation and zero recaptures remained verified. Current-head CI and reassessment remain pending.
+At `3c0e91bdc3`, six partial-applicability process controls passed using multi-archive accepted captures and the selection CLI.
+Unknown diagnostics survive mixed observations and unlabeled unresolved entries; omitted native options remain unknown despite recorded recipe and campaign mode.
+Known diagnostic and option mismatches remain excluded. Selection explanations identify the missing requested option.
+Repeated requests preserve controller jobs and native capture attempts. Five contradictory-read and six unreadable-cohort controls also remained green.
+Main advanced again to `34ee9fc80b` and conflicted in planning inputs and generated views.
+The existing branch-integration approval was used to retain main's scope changes and this task's claim, then regenerate the combined views.
+The prior CI aggregate failure reported an unavailable verified merge revision during this conflict; no CI gate was relaxed.
