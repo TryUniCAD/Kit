@@ -6946,7 +6946,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T08:28:01Z"
+      "updatedAt": "2027-01-02T08:30:50Z"
     },
     {
       "number": 1031,
@@ -7017,9 +7017,23 @@
       "isDraft": false,
       "observedOn": "2027-01-02",
       "updatedAt": "2027-01-02T07:56:37Z"
+    },
+    {
+      "number": 1036,
+      "title": "feat(solidworks): keep finite reference axes attached when resizing joined bosses",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1036",
+      "author": "fyoz",
+      "headBranch": "codex/sw-axis-edits-01a2d14d",
+      "headSha": "0d51a5b20863c009cdda8f5418ed3f27d9caa4ca",
+      "baseBranch": "codex/sw-joined-axis-read-01a2d14d",
+      "baseSha": "b8b1c7e4b8e778c2b9e473069cf28bcc3b0b10f6",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T08:35:17Z"
     }
   ],
-  "ObservedAt": "2027-01-02T08:28:30Z",
+  "ObservedAt": "2027-01-02T08:35:27Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -7033,7 +7047,7 @@
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 985,
     987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004, 1005,
     1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018,
-    1024, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035
+    1024, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034, 1035, 1036
   ],
   "CurrentMainRevision": "b915be6391cdb79542501131fd113bdfd0a12bd4",
   "IntegrationBase": "b915be6391cdb79542501131fd113bdfd0a12bd4",

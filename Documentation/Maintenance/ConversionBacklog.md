@@ -146,8 +146,8 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-JoinedAxisEdits
 
-Status is active. [Task 366016267](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366016267) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-axis-edits-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1030](https://github.com/TryUniCAD/Kit/pull/1030) at `b8b1c7e4b8e778c2b9e473069cf28bcc3b0b10f6` for development and its acceptance for integration. Joined edits landed via [#1023](https://github.com/TryUniCAD/Kit/pull/1023) at `b915be6391cdb79542501131fd113bdfd0a12bd4`.
+Status is checking. [Task 366016267](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366016267) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-axis-edits-01a2d14d`. [PR #1036](https://github.com/TryUniCAD/Kit/pull/1036) opened at `0d51a5b20863c009cdda8f5418ed3f27d9caa4ca` ([delivery 366020692](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366020692)). Work on 2027-01-02 depends on [#1030](https://github.com/TryUniCAD/Kit/pull/1030) at `b8b1c7e4b8e778c2b9e473069cf28bcc3b0b10f6` for development and its acceptance for integration. Joined edits landed via [#1023](https://github.com/TryUniCAD/Kit/pull/1023) at `b915be6391cdb79542501131fd113bdfd0a12bd4`.
 Resize both sketches and independent blind depths in generated axis designs. Preserve ordered supports, identities, raised body and undo precision through JSON. Recompute the directed endpoints and the connected solid. Reject moved plate origins and stale endpoints or owners. Require shared checks. Exclude native or catalogue acceptance.
 Use the [generated finite axis](../Changes/Solidworks/Construction/JoinedIntersectionAxis.md) and its disclosed pairs. Preserve the separate plane query #1035, #243 pattern, #802 saved reader and CadCampaign20261204. No new capture, reserved asset or native resource.
 

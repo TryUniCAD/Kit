@@ -27,6 +27,8 @@ The two axial coordinates on this preview are approximately 16.66875 mm and −0
 
 The reader validates the [existing clipped line](../../../Gotchas/Conversion/Solidworks/Readers/StockBodies/AxisDepthClipping.md) before applying changes. A stale endpoint, reordered support, different owner or modified source measurement prevents projection. A plate without the axis can still move away from the origin. Restoration requires the original encoder to reproduce the source digest. No archive bytes, endpoint snapshots for undo or solved solid are needed in the portable edit.
 
+The preview computes the segment for a newly constructed design at the requested height. Whether SOLIDWORKS refreshes the same display extent after changing a previously saved boss remains unmeasured.
+
 This route targets the generated Top and Right intersection on origin stock. It excludes vendor saves, general axis definitions, dependent patterns and public part emission. No native session or catalogue qualification is claimed.
 
 ## Evidence
