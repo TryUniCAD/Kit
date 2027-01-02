@@ -151,6 +151,8 @@ Branch `codex/sw-joined-axis-read-01a2d14d`. Delivery PR pending. Work on 2027-0
 Recover both principal selections by native identity, the finite endpoints and dependent history without changing the solid owner. Reproduce the ordered streams for the exact generated graph before exposing editable data. Check full, design and inconsistent inputs through the shared suite. Exclude patterns, saved sources, publication and native acceptance.
 Keep [the disclosed support measurements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternFiniteHinge2026.md) separate from the #243 pattern, #802 saved reader and CadCampaign20261204. No new capture, reserved data or native resource.
 
+[Axis readback](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md#evidence) records both projections. Windows SDK 7b99aaeb5b82c65f2f5897211e5a213321f90f86 recovered the two direct plane selections, axis and both metre depths through 32 JSON exports from 16 generated part archives at 3e3b67478207ffbbd5b283fc3da87de161d519ce. The endpoints matched the source vectors, the raised boss remained the body owner and calculated volumes and areas agreed exactly on Python 3.13.0 and 3.14.6. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+
 ### B08-JoinedAxis
 
 Status is checking. [Task 365872467](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365872467) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
