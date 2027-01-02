@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-ConicProfileEdit
+
+Status is checking. [Task 365407796](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365407796) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-conic-edits-01a2d14d`. [PR #992](https://github.com/TryUniCAD/Kit/pull/992) opened at `7d6fd7305bb7aaa7e8e6d7f730a4d6e24ab19116` ([delivery 365412898](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365412898)). [All four profile edits](../Changes/Commands/Parts/SolidworksConicProfiles.md#evidence) reproduced their independently generated archives and Kit JSON on Windows at `c100d3b105864d4810c8360c3960ba6ab770a9a3`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#991](https://github.com/TryUniCAD/Kit/pull/991) at `142557510246e3b2d675ca6ba89544b4b346d54f`.
+Change the centre and driving convention of a circle or the centre, radii and orientation of a full ellipse. Reproduce the four existing measured archives and verify source integrity, independent geometry and refusal through shared integration, CI and review.
+This SDK child uses [#987](https://github.com/TryUniCAD/Kit/pull/987) and [#988](https://github.com/TryUniCAD/Kit/pull/988). The [circle](../../re/solidworks/records/CircleBossWriter2026.md) and [ellipse](../../re/solidworks/records/EllipseBossWriter2026.md) constructors in #811 and #975 and the CLI on #976 remain separate.
+Existing measured Front Plane profiles only. No native session reserved. B-rep work and new catalogue qualification stay open.
+On 2027-01-02, integrate [#991](https://github.com/TryUniCAD/Kit/pull/991) at `83f9bc565b32f6fbd7687672aebf36dd8eee9481`. The original conic profile and chamfer face markers still require independent source regeneration. Earlier evidence remains specific to the four files.
+On 2027-01-02, integrate [#991](https://github.com/TryUniCAD/Kit/commit/7257f5f43ec74fc5af72624524a153fd1811e224). Keep the measured directions of both ellipses across the revised SDK transport and encoder startup checks. The four measured outputs and the profile edits are unchanged. Earlier Windows results remain bound to their original revision.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/2e9fcb96ec7d16ed6158865a5dcae833446ed14f) after the [chamfer note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53302296880/job/165070636147). The product and integration source are unchanged.
+
 ### B08-ChamferDistanceEdit
 
 Status is checking. [Task 365394000](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365394000) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
