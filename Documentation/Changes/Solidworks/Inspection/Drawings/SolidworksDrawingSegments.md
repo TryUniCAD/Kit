@@ -25,11 +25,15 @@ if len(result.Views) == 1:
 
 The [published record layout](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/Documentation/Gotchas/Conversion/Drawing/SolidworksDrawingEdgeRecords.md) uses printable UTF-16LE labels such as `poly5a-1@Drawing View1`. Require the numbered model stem to agree with the saved part reference, allowing ASCII case variation. The entire view name must identify exactly one view. The [numbered label and complete block](../../../../../Documentation/Gotchas/Conversion/Solidworks/Readers/Drawings/NumberedEdgeBlocks.md) determine the join. Sheet order, anonymous display order and matching screen coordinates cannot assign model segments.
 
+Only [complete counted labels](../../../../Gotchas/Conversion/Solidworks/Readers/Drawings/CountedViewLabels.md) with a short wide-string header, printable ASCII text and a following zero unit are supported. The name offset points to the first character. The vertex search ends before the header. Extended lengths and other encodings are unqualified.
+
 Each supported section has a single four-byte aligned count from 2 through 5,000. The first pair begins 20 bytes later. Records repeat every 204 bytes. Each pair consists of six finite doubles with magnitude less than a metre and a model span of at least one nanometre. These limits define the admitted profile. Missing, ambiguous, incomplete and inconsistent inputs raise `ValueError`. A drawing can support sheet inspection even when no edge block qualifies.
 
 The observations establish no persistent [model topology identity](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/DrawingEdgeCorrespondence2026.md), occlusion, hidden-line state, drawing regeneration or conversion. Multiple views can return model edges. Mapping those edges into sheet coordinates remains open until display ownership is established independently.
 
 ## Evidence
+
+Pinned comparison at 5900cab166b0b4589516d9eed3541ad6735696ff on Windows Python 3.13.0 and 3.14.6 matches 246ab24072c1cedb9a43ae92811e6af51bee0bfb on 12 inventory outcomes, 18 counted labels, 125 stored segments, 36 projected segments and two refusals per runtime. Reject partial UTF-16 names and exclude the header from coordinate data. Native acceptance remains open.
 
 Windows SDK 089cc2affb6c8760a9f8c1b5e52e400fec070c79 read 125 stored model segments in 18 views on 10 of 12 original #108 drawings. The large and minimal controls were refused. All nine published counts and first points matched exactly. Five sole views projected 36 segments with endpoint differences below 1.4e-17 m against a separate calculation using #1038 frames. Python 3.13.0 and 3.14.6 exports agreed. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
 

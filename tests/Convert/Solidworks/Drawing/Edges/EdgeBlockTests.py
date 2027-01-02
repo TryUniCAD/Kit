@@ -155,11 +155,31 @@ def TestEdgeEnds(Invalid: tuple[float, float, float]) -> None:
 )
 def TestModelLabel(Model: str) -> None:
     Source, _ = OrientDrawing(MakeTurn())
-    LabelBytes = MakeEdgeName(1).replace(
-        "poly5a-1".encode("utf-16le"), Model.encode("utf-16le")
-    )
+    Label = f"{Model}@Drawing View1".encode("utf-16le")
+    LabelBytes = PackValue("<BHB", 255, 65534, len(Label) // 2) + Label + bytes(4)
     Payload = AddEdgeBlocks(Source, MakeSegments() + LabelBytes)
     with RaisesError(ValueError):
         _ = InspectEdges(Payload)
     with RaisesError(ValueError):
         _ = ProjectEdges(Payload)
+
+
+# full counted fields must exclude partial matches at both ends even when the visible ascii portion agrees
+def TestLabelFrame() -> None:
+    Source, _ = OrientDrawing(MakeTurn())
+    Valid = MakeEdgeName(1)
+    for Label in (
+        MakeEdgeName(1, Model="époly5a"),
+        MakeEdgeName(1, Suffix="é"),
+        MakeEdgeName(1, Suffix="1"),
+        bytes(4) + Valid[4:],
+        Valid[:3] + bytes((Valid[3] - 1,)) + Valid[4:],
+        Valid[:3] + bytes((Valid[3] + 1,)) + Valid[4:],
+        Valid[:-4] + "é".encode("utf-16le") + bytes(4),
+        Valid[:-5],
+    ):
+        Payload = AddEdgeBlocks(Source, MakeSegments() + Label)
+        with RaisesError(ValueError):
+            _ = InspectEdges(Payload)
+        with RaisesError(ValueError):
+            _ = ProjectEdges(Payload)

@@ -19,9 +19,9 @@ def MakeSegments(Third: bool = False) -> bytes:
 
 
 # independent labels allow the same complete geometry to test competing view identities
-def MakeEdgeName(Index: int) -> bytes:
-    Label = f"poly5a-{Index}@Drawing View{Index}".encode("utf-16le")
-    return bytes(4) + Label + bytes(4)
+def MakeEdgeName(Index: int, Model: str = "poly5a", Suffix: str = "") -> bytes:
+    Label = f"{Model}-{Index}@Drawing View{Index}{Suffix}".encode("utf-16le")
+    return PackValue("<BHB", 255, 65534, len(Label) // 2) + Label + bytes(4)
 
 
 # changing only the vertex buffer keeps every other saved drawing record independent
