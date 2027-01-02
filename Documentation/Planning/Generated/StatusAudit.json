@@ -254,6 +254,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B10-GeneratedPartJson",
+      "Boundary": "Kit JSON round trip and dimension edits of Kit-generated part families only. No new native claim.",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/records/PartConversion2026.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:reference:reference-axis",
       "TaskId": "B08-JoinedAxisRead",
       "Boundary": "Recover the generated finite intersection axis above two joined profiles on the Front plane. Keep saved data and all native campaigns separate. No publication or catalogue qualification.",

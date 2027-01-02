@@ -13,11 +13,12 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 # only a fresh native read can recover the scaffold and derived state needed by the ordinary writer
 def RebuildPart(Document: CadDocument, Locator: str, Epoch: int) -> CadDocument:
-    if len(Document.sketches) != 1:
-        raise ValueError("Measured part JSON requires one sketch")
     InputValue = ReplaceValue(
         Document,
-        sketches=(ReplaceValue(Document.sketches[0], attributes=FreezeMapping()),),
+        sketches=tuple(
+            ReplaceValue(Profile, attributes=FreezeMapping())
+            for Profile in Document.sketches
+        ),
         metadata=FreezeMapping({"name": PureWindowsPath(Locator).stem}),
     )
     Candidate = PrepareNative(
@@ -33,5 +34,5 @@ def RebuildPart(Document: CadDocument, Locator: str, Epoch: int) -> CadDocument:
         SldprtArchive.from_bytes(Payload, Label),
         Payload,
         Label,
-        ReadOptions(),
+        ReadOptions(include_brep=False),
     )
