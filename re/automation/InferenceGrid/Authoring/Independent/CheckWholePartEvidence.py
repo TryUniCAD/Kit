@@ -12,7 +12,7 @@ from GapProgress import advance, GapIntake
 from WholePartEvidence import AUDITS, CONTROL
 
 
-def simulate(save, identity, original, output, before, after, *, offset=0, two_bodies=False, lose_body=False):
+def simulate(save, identity, original, output, before, after, *, offset=0, two_bodies=False, lose_body=False, move_body=False):
     revision, source = identity['revision'], original['sha256']
     audits = {}
     extras = dict(C2=dict(clean_output_sha256=output['sha256']),
@@ -32,7 +32,10 @@ def simulate(save, identity, original, output, before, after, *, offset=0, two_b
                                    parameters=[dict(name='Depth', role='driving', expression=None)]))
 
         if multiple:
-            result['bodies'].append(dict(result['bodies'][0], center_mm=[80, 10, depth / 2]))
+            first = result['bodies'][0]
+            x = 65 if shifted else 60
+            boundary = dict(first['geometry'], vertices_mm=[[x, 0, depth]])
+            result['bodies'].append(dict(first, geometry=boundary, center_mm=[x + 20, 10, depth / 2]))
         return result
 
     def measure(name, pin, depth, edits, pid):
@@ -62,16 +65,19 @@ def simulate(save, identity, original, output, before, after, *, offset=0, two_b
             for key in ('body_geometry', 'center_mm', 'body_topology', *(k for k in actual if ':brep:' in k)):
                 value = actual.pop(key)
                 for index, body in enumerate(bodies):
-                    actual[f'body:{index}:{key}'] = body['center_mm'] if key == 'center_mm' else value
+                    fields = {'center_mm': body['center_mm'], 'body_geometry': body['geometry']}
+                    actual[f'body:{index}:{key}'] = fields.get(key, value)
             for index, body in enumerate(bodies):
                 actual[f'body:{index}:volume_mm3'] = body['volume_mm3']
-        return save(f'Checks{depth}{"Pair" if multiple else ""}.json', [dict(field=k, status='passed', expected=actual[k],
+        suffix = 'Shifted' if shifted else 'Pair' if multiple else ''
+        return save(f'Checks{depth}{suffix}.json', [dict(field=k, status='passed', expected=actual[k],
                                                 actual=actual[k]) for k in actual])
-    multiple = False
+    multiple = shifted = False
     controls = dict(before=measure('First', CONTROL, 10, [], 10), after=measure('Last', CONTROL, 10, [], 15))
     cases = []
     for pin, name, pid in [(source, 'Original', 11), (output['sha256'], 'Generated', 13)]:
         multiple = two_bodies and (name == 'Original' or not lose_body)
+        shifted = multiple and move_body and name == 'Generated'
         raw = dict(parameter='Depth', original_value=.012, edited_value=.013, unit='m', measured=state(13), restored=state(12))
         saved = sha256((str(offset) + name).encode()).hexdigest()
         edit = dict(ok, parameter='Depth', saved_sha256=saved, restored=True, geometry_changed=True, checks=checks(13),

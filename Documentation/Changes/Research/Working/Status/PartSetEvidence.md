@@ -24,9 +24,16 @@ Run CheckPartSet.py in re/automation/InferenceGrid/Authoring/Independent
 for the standalone simulated CLI scenario. It pairs a repaired part with a
 two-body control. The intact set must pass. Losing the second body must
 hold the set and report the original hash and both counts even when the
-first part still passes. The final variant removes the repaired part's
+first part still passes. Moving only the second body by 5 mm must also
+block acceptance and identify index 1 even though both counts and total
+volume stay unchanged. The final variant removes the repaired part's
 manifest while retaining the body loss. Both original hashes must appear
 in the blockers. Review of the decision path confirms that missing
 manifests and comparison errors block acceptance while other supplied
 children still undergo assessment. The simulated scenario is pending
 execution and cannot attest to native usability.
+
+The existing merge-queue suite discovers CheckPartSetRegression in
+[IndependentRuleTests.py](../../../../../tests/Research/Inference/Scope/IndependentRuleTests.py).
+It uses the research process runner to invoke CheckPartSet.py and checks
+the four JSON verdicts. This adds no CI job or CAD dependency.

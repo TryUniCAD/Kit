@@ -20,7 +20,8 @@ def store(home, name, value):
     return dict(path=name, sha256=sha256(data).hexdigest())
 
 
-def scenario(home, lose_body, omit_repair=False):
+def scenario(home, *, lose_body=False, omit_repair=False, move_body=False):
+    blocked = lose_body or omit_repair or move_body
     revision = 'a' * 40
     sources = {}
     for label in ('repair', 'control'):
@@ -43,7 +44,7 @@ def scenario(home, lose_body, omit_repair=False):
         identity = dict(source_sha256=original['sha256'], output_sha256=output['sha256'], revision=revision)
         child, *_ = simulate(save, identity, original, output, save('Before.json', before),
                              save('After.json', after), offset=index * 10,
-                             two_bodies=label == 'control', lose_body=lose_body)
+                             two_bodies=label == 'control', lose_body=lose_body, move_body=move_body)
         roster[original['sha256']] = store(home, label + '/Manifest.json', child)
     if omit_repair:
         del roster[repair]
@@ -53,19 +54,21 @@ def scenario(home, lose_body, omit_repair=False):
     result = subprocess.run([sys.executable, '-B', str(HERE / 'PipelineStatus.py'), '--json',
                              '--whole-part', str(home / ref['path']), '--owner-sha256', ref['sha256'],
                              '--revision', revision], capture_output=True, timeout=60)
-    if result.returncode != (3 if lose_body or omit_repair else 0):
+    if result.returncode != (3 if blocked else 0):
         raise RuntimeError(result.stderr or result.stdout[:1500])
     report = json.loads(result.stdout)
-    if (report['complete'] != (not lose_body and not omit_repair) or set(report['parts']) != set(roster)
+    if (report['complete'] != (not blocked) or set(report['parts']) != set(roster)
             or (not omit_repair and not report['parts'][repair]['complete'])
             or report['comparison']['parts'][repair]['closed'] != ['depth']
-            or report['parts'][control]['complete'] != (not lose_body)):
+            or report['parts'][control]['complete'] != (not (lose_body or move_body))):
         raise ValueError('inconsistent verdict or missing part')
     expected = {repair} if omit_repair else set()
     if omit_repair and report['blockers'].get(repair) != 'missing from manifest':
         raise ValueError(report['blockers'])
-    if lose_body:
-        if set(report['blockers']) != expected | {control} or 'original count 2, output count 1' not in report['blockers'][control]:
+    if lose_body or move_body:
+        loss = ('original count 2, output count 1' if lose_body else
+                'original count 2, output count 2, changed paired indices [1]')
+        if set(report['blockers']) != expected | {control} or loss not in report['blockers'][control]:
             raise ValueError(report['blockers'])
     elif len(report['parts'][control]['measurements'][1]['rebuilt']['bodies']) != 2:
         raise ValueError('missing second body')
@@ -75,6 +78,7 @@ def scenario(home, lose_body, omit_repair=False):
 
 if __name__ == '__main__':
     with TemporaryDirectory() as root:
-        scenario(Path(root) / 'intact', False)
-        scenario(Path(root) / 'loss', True)
-        scenario(Path(root) / 'incomplete', True, omit_repair=True)
+        scenario(Path(root) / 'intact')
+        scenario(Path(root) / 'loss', lose_body=True)
+        scenario(Path(root) / 'shift', move_body=True)
+        scenario(Path(root) / 'incomplete', lose_body=True, omit_repair=True)

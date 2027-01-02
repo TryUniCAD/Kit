@@ -7,7 +7,7 @@
 # to you under it immediately and permanently.
 
 from hashlib import sha256 as HashBytes
-from json import dumps as EncodeJson
+from json import dumps as EncodeJson, loads as DecodeJson
 from pathlib import Path as FilePath
 from sqlite3 import connect as OpenDatabase
 
@@ -139,3 +139,18 @@ def CheckHeldRead(TmpPath: FilePath) -> None:
 def CheckEditReuse() -> None:
     Output = RunAutomation("Acceptance/EditDifferentials/CheckExposure.py")
     assert "disjoint plans 12 overlap refusals" in Output
+
+
+# a repaired part must never conceal a second part losing or moving a body
+def CheckPartSetRegression() -> None:
+    Output = RunAutomation("InferenceGrid/Authoring/Independent/CheckPartSet.py")
+    Intact, Loss, Shift, Missing = map(DecodeJson, Output.splitlines())
+    assert Intact["complete"] is True
+    assert Intact["blockers"] == {}
+    assert Loss["complete"] is False
+    assert Shift["complete"] is False
+    assert Missing["complete"] is False
+    assert len(Loss["blockers"]) == 1
+    assert len(Shift["blockers"]) == 1
+    assert len(Missing["blockers"]) == 2
+    assert Missing["blockers"][Missing["repaired"]] == "missing from manifest"
