@@ -6372,7 +6372,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T13:10:36Z"
+      "updatedAt": "2027-01-02T13:14:38Z"
     },
     {
       "number": 990,
@@ -6386,7 +6386,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T13:12:06Z"
+      "updatedAt": "2027-01-02T13:14:53Z"
     },
     {
       "number": 991,
@@ -6394,13 +6394,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/991",
       "author": "fyoz",
       "headBranch": "codex/sw-chamfer-edit-01a2d14d",
-      "headSha": "7257f5f43ec74fc5af72624524a153fd1811e224",
+      "headSha": "2e9fcb96ec7d16ed6158865a5dcae833446ed14f",
       "baseBranch": "codex/sw-depth-equation-01a2d14d",
       "baseSha": "4c4027ab3d06619bc03207a00e22e067d90f5a52",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T13:13:49Z"
+      "updatedAt": "2027-01-02T13:19:43Z"
     },
     {
       "number": 992,
@@ -6408,13 +6408,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/992",
       "author": "fyoz",
       "headBranch": "codex/sw-conic-edits-01a2d14d",
-      "headSha": "de36003740a6640021fc2f0f56b11d85156df4ce",
+      "headSha": "c18fb3824d4783ac7e3f9766402da0a83f702e52",
       "baseBranch": "codex/sw-chamfer-edit-01a2d14d",
-      "baseSha": "7257f5f43ec74fc5af72624524a153fd1811e224",
+      "baseSha": "2e9fcb96ec7d16ed6158865a5dcae833446ed14f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:33:31Z"
+      "updatedAt": "2027-01-02T13:18:01Z"
     },
     {
       "number": 993,
@@ -6422,13 +6422,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/993",
       "author": "fyoz",
       "headBranch": "codex/sw-conic-solids-01a2d14d",
-      "headSha": "3487c4bc5b5e96cb4e581247c4b200a58467b4a5",
+      "headSha": "78b92369df45b95e78b077f86cbfafb2e1ad7f4f",
       "baseBranch": "codex/sw-conic-edits-01a2d14d",
-      "baseSha": "de36003740a6640021fc2f0f56b11d85156df4ce",
+      "baseSha": "c18fb3824d4783ac7e3f9766402da0a83f702e52",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:34:50Z"
+      "updatedAt": "2027-01-02T13:17:56Z"
     },
     {
       "number": 994,
@@ -6438,7 +6438,7 @@
       "headBranch": "codex/sw-block-solids-01a2d14d",
       "headSha": "ed288491c6e10a2db7c66b1a9b7a63db076441e3",
       "baseBranch": "codex/sw-conic-solids-01a2d14d",
-      "baseSha": "3487c4bc5b5e96cb4e581247c4b200a58467b4a5",
+      "baseSha": "78b92369df45b95e78b077f86cbfafb2e1ad7f4f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7173,7 +7173,7 @@
       "updatedAt": "2027-01-02T12:30:57Z"
     }
   ],
-  "ObservedAt": "2027-01-02T13:14:13Z",
+  "ObservedAt": "2027-01-02T13:20:38Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
