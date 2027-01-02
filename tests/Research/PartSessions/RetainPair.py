@@ -6,7 +6,7 @@ from tests.Convert.Solidworks.PlainWriting.MeasurePlainDoc import KMeasureRoot
 
 
 # only the original edit and two independent reopens establish a real matching and mismatched input
-def RetainPair(TmpPath: FilePath) -> None:
+def RetainPair(TmpPath: FilePath) -> tuple[str, ...]:
     Source = (
         KMeasureRoot / "re/solidworks/measurements/2026/SerialTen20261203/Run01.tar.xz"
     )
@@ -26,3 +26,15 @@ def RetainPair(TmpPath: FilePath) -> None:
                 assert Member is not None
                 with Member:
                     _ = (Target / Filename).write_bytes(Member.read())
+    return (
+        "inspect-edit",
+        "--candidate",
+        str(TmpPath / "Case02"),
+        "--index",
+        "0",
+        "--source-sha256",
+        "bb457171029fd821667fcc036088cda6ddc5590cb3ff8caef14ee1324a3f2aac",
+        "--edit-sha256",
+        "0a586ffa0954d8fbf01d820246e9f17957c35752beea8543fed547da72165846",
+        "--reopen",
+    )

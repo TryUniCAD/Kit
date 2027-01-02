@@ -95,12 +95,6 @@ flowchart LR
   B08-GeneratedConicSolids["B08-GeneratedConicSolids: Read exact generated SOLIDWORKS circle and full ellipse bosses as solids"]
   B08-GeneratedPartSdk --> B08-GeneratedConicSolids
   B08-ConicProfileEdit --> B08-GeneratedConicSolids
-  A12-PartObservationEvidence["A12-PartObservationEvidence: Preserve SOLIDWORKS part batch edit and reopen evidence"]
-  A03 --> A12-PartObservationEvidence
-  B08-GeneratedPartSdk["B08-GeneratedPartSdk: Convert and write generated SOLIDWORKS part families in the Python SDK"]
-  B10-GeneratedPartJson --> B08-GeneratedPartSdk
-  A12-ClassicDeflate["A12-ClassicDeflate: Reproduce classic level-one compression for generated SOLIDWORKS part interchange"]
-  B08-GeneratedPartSdk --> A12-ClassicDeflate
   B08-ConicProfileEdit["B08-ConicProfileEdit: Edit the circle or full ellipse of a generated SOLIDWORKS boss in the SDK"]
   B08-GeneratedPartSdk --> B08-ConicProfileEdit
   B08-ChamferDistanceEdit --> B08-ConicProfileEdit
@@ -112,15 +106,38 @@ flowchart LR
   A12-QuickDeflate --> B08-DepthEquationEdit
   A12-QuickDeflate["A12-QuickDeflate: Reproduce Windows zlib-ng compression for generated SOLIDWORKS part interchange"]
   A12-ClassicDeflate --> A12-QuickDeflate
+  A12-ClassicDeflate["A12-ClassicDeflate: Reproduce classic level-one compression for generated SOLIDWORKS part interchange"]
+  B08-GeneratedPartSdk --> A12-ClassicDeflate
+  B08-GeneratedPartSdk["B08-GeneratedPartSdk: Convert and write generated SOLIDWORKS part families in the Python SDK"]
+  B10-GeneratedPartJson --> B08-GeneratedPartSdk
+  A12-PartObservationEvidence["A12-PartObservationEvidence: Preserve SOLIDWORKS part batch edit and reopen evidence"]
+  A03 --> A12-PartObservationEvidence
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
   A12c-SharedCircleWriter["A12c-SharedCircleWriter: Write a circle boss from the reader field definitions"]
   A12 --> A12c-SharedCircleWriter
-  A08c-CutEmptyProps["A08c-CutEmptyProps: Check empty property owners on centered cuts"]
-  B04-SW2026-SKETCH-PROPS --> A08c-CutEmptyProps
-  B04-SW2026-SKETCH-PROPS["B04-SW2026-SKETCH-PROPS: Qualify absent cut list property ownership"]
-  B04 --> B04-SW2026-SKETCH-PROPS
-  A08c-CircleDiameterPrecision["A08c-CircleDiameterPrecision: Restore standalone circle diameter precision"]
+  B10-FirstConversion["B10-FirstConversion: CLI conversion"]
+  B10-CliRecovery --> B10-FirstConversion
+  B01-FormatVerification --> B10-FirstConversion
+  B11-FirstUseVerification --> B10-FirstConversion
+  B08-PlanningInputs["B08-PlanningInputs: Keep SOLIDWORKS interchange planning records within review limits"]
+  B08-AssemblyOccurrencePaths --> B08-PlanningInputs
+  B08-NestedMateSources["B08-NestedMateSources: Keep linked SOLIDWORKS assemblies and their nested mates on the same source revision"]
+  B08-AssemblyOccurrencePaths --> B08-NestedMateSources
+  B08-NestedMateLinks --> B08-NestedMateSources
+  B08-AssemblyOccurrencePaths["B08-AssemblyOccurrencePaths: Preserve expanded SOLIDWORKS occurrence and mate owner paths by native ID"]
+  B08-NestedMateLinks --> B08-AssemblyOccurrencePaths
+  B08-NestedMateLinks["B08-NestedMateLinks: Map nested assembly mates when components share names"]
+  B08-AssemblyConfigLinks["B08-AssemblyConfigLinks: Resolve assembly part links by referenced configuration"]
+  B04-SW2026-SKETCH-ORIGIN["B04-SW2026-SKETCH-ORIGIN: Retain standalone sketch origin dependencies"]
+  B04-SW2026-SOURCE-DISPLAY["B04-SW2026-SOURCE-DISPLAY: Source linear display precision and unit system for native parts"]
+  B08-MeasuredDocumentWrite["B08-MeasuredDocumentWrite: Direct measured SOLIDWORKS document writes through the SDK"]
+  B08-MeasuredPartSdk --> B08-MeasuredDocumentWrite
+  B11-GuideEvaluation["B11-GuideEvaluation: Guide review"]
+  B11-FirstUseVerification --> B11-GuideEvaluation
+  B10-CliRecovery --> B11-GuideEvaluation
+  B08-MeasuredPartSdk["B08-MeasuredPartSdk: Measured SOLIDWORKS part interchange through the Python SDK"]
+  B10-MeasuredPartJson --> B08-MeasuredPartSdk
   B10-MeasuredPartJson["B10-MeasuredPartJson: Measured SOLIDWORKS part interchange through Kit JSON"]
   AccountReviewerFailureCategories["AccountReviewerFailureCategories: Safe review runtime failure categories"]
   ReviewerCoverage --> AccountReviewerFailureCategories
@@ -271,11 +288,6 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
-  DecoderOptimisations["DecoderOptimisations: Offline decoding optimisations and shared Fusion indexes"]
-  B04-SW2026-PARTPROPS-EMPTY["B04-SW2026-PARTPROPS-EMPTY: Qualify empty advanced part property owners"]
-  B04 --> B04-SW2026-PARTPROPS-EMPTY
-  A08c-FinishExtentOwnership["A08c-FinishExtentOwnership: Decode owned SOLIDWORKS finish dimensions"]
-  A08 --> A08c-FinishExtentOwnership
   ProjectDecoderStatuses["ProjectDecoderStatuses: Separate project categories and automatic decoder status synchronization"]
   NormalPrHandoffs["NormalPrHandoffs: Normal PR handoffs"]
   ReadmeLiveProgress["ReadmeLiveProgress: Live README feature progress and streamlined onboarding"]
@@ -284,6 +296,42 @@ flowchart LR
   ReviewerOpening["ReviewerOpening: Review new pull requests independently of merge authority"]
   ReviewerTenSlots["ReviewerTenSlots: Prepare ten independent reviewer slots and verify assessment outcomes"]
   ReviewerConcurrency --> ReviewerTenSlots
+  CadCampaignCompletion20261205["CadCampaignCompletion20261205: CAD decoding"]
+  CadCampaign20261204 --> CadCampaignCompletion20261205
+  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture"]
+  CadCampaign20261204 --> CadCampaignCaptureDelivery
+  CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
+  CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
+  CadOffsetFaceStrict20261205["CadOffsetFaceStrict20261205: Fusion top-face offset"]
+  CadCampaignCompletion20261205 --> CadOffsetFaceStrict20261205
+  CadHoleStrict20261205["CadHoleStrict20261205: Fusion blind hole"]
+  CadCampaignCompletion20261205 --> CadHoleStrict20261205
+  CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
+  ReadmeProgressRefresh["ReadmeProgressRefresh: Report measured reader progress and reconcile recent project deliveries"]
+  B11-FirstUseVerification["B11-FirstUseVerification: Verify first use of the installed Kit package"]
+  A08c-CutEmptyProps["A08c-CutEmptyProps: Check empty property owners on centered cuts"]
+  B04-SW2026-SKETCH-PROPS --> A08c-CutEmptyProps
+  B04-SW2026-SKETCH-PROPS["B04-SW2026-SKETCH-PROPS: Qualify absent cut list property ownership"]
+  B04 --> B04-SW2026-SKETCH-PROPS
+  A08c-CircleDiameterPrecision["A08c-CircleDiameterPrecision: Restore standalone circle diameter precision"]
+  DecoderOptimisations["DecoderOptimisations: Offline decoding optimisations and shared Fusion indexes"]
+  B04-SW2026-PARTPROPS-EMPTY["B04-SW2026-PARTPROPS-EMPTY: Qualify empty advanced part property owners"]
+  B04 --> B04-SW2026-PARTPROPS-EMPTY
+  A08c-FinishExtentOwnership["A08c-FinishExtentOwnership: Decode owned SOLIDWORKS finish dimensions"]
+  A08 --> A08c-FinishExtentOwnership
+  B10-CliRecovery["B10-CliRecovery: Recover from blocked CLI conversion destinations"]
+  B01-FormatVerification["B01-FormatVerification: Check installed format reports against public discovery and the support matrix"]
+  B08-FusionActMirror["B08-FusionActMirror: Fusion ACT storage and historical mirror fields"]
+  B08 --> B08-FusionActMirror
+  B08-FusionActExtent --> B08-FusionActMirror
+  CadMirrorStrict20261205 --> B08-FusionActMirror
+  B08-FusionActExtent["B08-FusionActExtent: Fusion ACT typed and retained byte extents"]
+  B08 --> B08-FusionActExtent
+  CadCampaignCompletion20261205 --> B08-FusionActExtent
+  CadMirrorStrict20261205["CadMirrorStrict20261205: Fusion body mirror"]
+  CadHoleStrict20261205 --> CadMirrorStrict20261205
+  A02d-PairedCutAdmission["A02d-PairedCutAdmission: Sealed P04 cut readback"]
+  A14b-PinnedAssemblyReplay["A14b-PinnedAssemblyReplay: Keep pinned assembly replay within the Windows process limit"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

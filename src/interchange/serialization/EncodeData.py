@@ -28,6 +28,8 @@ def OrderData(SourceValues: SetBase[object]) -> list[KWireData]:
 
 # recursive encoding preserves every supported container and model type losslessly
 def ToData(SourceValue: object) -> KWireData:
+    if type(SourceValue) is float or type(SourceValue) is int:
+        return SourceValue
     if IsDataClass(SourceValue) and not isinstance(SourceValue, type):
         ResultValue: dict[str, KWireData] = {"$type": GetWireType(type(SourceValue))}
         for FieldValue in GetFields(SourceValue):
@@ -42,18 +44,13 @@ def ToData(SourceValue: object) -> KWireData:
         }
     if isinstance(SourceValue, bytes):
         return {"$bytes": BaseCodec.b64encode(SourceValue).decode("ascii")}
-    if isinstance(SourceValue, tuple):
-        TupleValue = CastValue(tuple[object, ...], SourceValue)
-        return {"$tuple": [ToData(ItemValue) for ItemValue in TupleValue]}
-    if isinstance(SourceValue, frozenset):
-        FrozenValues = CastValue(frozenset[object], SourceValue)
-        return {"$frozenset": OrderData(FrozenValues)}
-    if isinstance(SourceValue, set):
-        MutableValues = CastValue(set[object], SourceValue)
-        return {"$set": OrderData(MutableValues)}
-    if isinstance(SourceValue, list):
-        ListValue = CastValue(list[object], SourceValue)
-        return [ToData(ItemValue) for ItemValue in ListValue]
+    if isinstance(SourceValue, (tuple, list)):
+        Items = CastValue(tuple[object, ...] | list[object], SourceValue)
+        Values = [ToData(ItemValue) for ItemValue in Items]
+        return {"$tuple": Values} if isinstance(SourceValue, tuple) else Values
+    if isinstance(SourceValue, (frozenset, set)):
+        TagName = "$frozenset" if isinstance(SourceValue, frozenset) else "$set"
+        return {TagName: OrderData(CastValue(SetBase[object], SourceValue))}
     if isinstance(SourceValue, MappingBase):
         MapValue = CastValue(MappingBase[object, object], SourceValue)
         ResultValue = {}

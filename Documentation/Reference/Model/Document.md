@@ -61,6 +61,7 @@ Information excluded at this boundary cannot be assumed present during writing.
 ## Validate a document
 
 Document validation checks relationships across model domains.
+Supply at least one [configuration](../../Gotchas/Interchange/DocumentNeedsConfiguration.md), even for a document with one parameter.
 The validation modules cover feature, assembly, mesh, and reference consistency.
 A valid model does not prove that a target writer implements all its features.
 It also does not prove geometric acceptance in a vendor application.
