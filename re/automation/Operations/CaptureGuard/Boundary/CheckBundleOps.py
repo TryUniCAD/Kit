@@ -312,6 +312,33 @@ def LauncherHandoff(directory):
     assert child.returncode == 0 and output.split() == ['False', 'True'], output
 
 
+def CheckSeedHashes(fixture):
+    previous = fixture.status['cohorts']
+    entries = json.loads((fixture.stage / 'SeedEntries.json').read_bytes())
+    fixture.status['cohorts'] = entries
+    fixture.ops.boundary(candidate=True)
+    for entry in entries:
+        run = pathlib.Path(entry['run'])
+        catalogue = run / 'CatalogueResult.json'
+        assert entry['hashes'][catalogue.name] == digest(catalogue.read_bytes())
+        for capture in entry['captures']:
+            report = capture['report']
+            assert report != entry['hashes'][catalogue.name]
+            assert digest((run / 'Store/objects' / report[:2] / report).read_bytes()) == report
+        original = catalogue.read_bytes()
+        try:
+            catalogue.write_bytes(original + b' ')
+            try:
+                fixture.ops.boundary(candidate=True)
+            except AssertionError as error:
+                assert str(error) == 'sealed bytes changed'
+            else:
+                raise AssertionError('changed seed catalogue passed the boundary')
+        finally:
+            catalogue.write_bytes(original)
+    fixture.ops.boundary(candidate=True)
+    fixture.status['cohorts'] = previous
+
 def Main(directory, worktree):
     directory.mkdir(parents=True)
     passed = []
@@ -368,6 +395,7 @@ def Main(directory, worktree):
 
     fixture = Fixture(directory, 'InstalledLaunchFailed')
     populate(fixture)
+    CheckSeedHashes(fixture)
     fixture.ops.install()
     assert fixture.ops.verify_runtime() == 'installed' and not (fixture.runtime / 'Stop.json').exists()
     fixture.fail_creates = 1

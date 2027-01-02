@@ -51,8 +51,10 @@ scope, owner, branch, blocker, schedule, dependency, PR or acceptance evidence c
 Use stable scope/task IDs and record exact tested revisions and evidence separately
 for capture, decode, semantic qualification, writing and native acceptance.
 Preserve unfinished requirements, cancelled work and superseded delivery history.
-Update explicit catalogue/task links and engineering windows in
-`Documentation/Planning/Links.json`, refresh the forge snapshot when selecting work,
+Update existing catalogue/task links and tasks in their original file under
+`Documentation/Planning/`, either `Links.json` or `SupplementalLinks.json`.
+Use `Links.json` for new records and engineering windows.
+Refresh the forge snapshot when selecting work
 and regenerate the views with `uv run --locked python re/automation/Planning/Build.py`.
 Verify freshness with the same command plus `--check`; never edit generated views.
 Every new feature or decoding scope must be represented in the owning register or
