@@ -36,3 +36,19 @@ def OrientDrawing(
     Prefix = Definition[:-10] + b"gap"
     Streams["Contents/Definition"] = Prefix + Records + Definition[-10:]
     return BuildSldprt(Streams, Template=Payload), len(Prefix)
+
+
+# both damaged frames borrow valid neighbouring bytes without damaging the root itself
+def OverlapDrawing(Explicit: bool, AtStart: bool) -> bytes:
+    Payload, _ = OrientDrawing(b"")
+    Streams = SldprtArchive.from_bytes(Payload).streams
+    Definition = Streams["Contents/Definition"]
+    ClassName = b"moDrawing_c"
+    Prefix = Definition[: Definition.index(ClassName) + len(ClassName)]
+    Record = MakeIdentity(Explicit)
+    if AtStart:
+        BodyBytes = Record[1:] + Definition[-10:]
+    else:
+        BodyBytes = Record[:-8] + bytes.fromhex("af0d00000000f03f0000")
+    Streams["Contents/Definition"] = Prefix + BodyBytes
+    return BuildSldprt(Streams, Template=Payload)

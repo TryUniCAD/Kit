@@ -3,6 +3,7 @@ from struct import pack as PackValue, unpack_from as UnpackFrom
 from sys import float_info as FloatInfo
 
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
+from convert.adapters.solidworks.SheetInventory.CheckSheetRoot import BodyBounds
 from convert.adapters.solidworks.SheetInventory.Orientation.ReadViewPose import (
     KShortPrefix,
     ReadViewPose,
@@ -34,10 +35,11 @@ def ReadTransform(Definition: bytes, Center: SpaceVector) -> ViewTransform:
         raise ValueError("drawing model centre requires finite coordinates") from Error
     if any(abs(Value) > FloatInfo.max / 4.0 for Value in Point):
         raise ValueError("drawing model centre exceeds the safe rotation range")
+    Lower, Upper = BodyBounds(Definition)
     Result = None
     for Marker in KFactorEnds:
-        Cursor = KShortPrefix + 4
-        while (Location := Definition.find(Marker, Cursor)) >= 0:
+        Cursor = Lower + KShortPrefix + 4
+        while (Location := Definition.find(Marker, Cursor, Upper)) >= 0:
             Cursor = Location + 1
             FactorOffset = Location - 4
             (Factor,) = UnpackFrom("<d", Definition, FactorOffset)
@@ -47,7 +49,7 @@ def ReadTransform(Definition: bytes, Center: SpaceVector) -> ViewTransform:
                 Candidate = ReadViewPose(
                     Definition, Point, FactorOffset, Factor, Explicit
                 )
-                if Candidate is None:
+                if Candidate is None or Candidate.Offset < Lower:
                     continue
                 if Result is not None:
                     raise ValueError("drawing view has multiple matching transforms")
