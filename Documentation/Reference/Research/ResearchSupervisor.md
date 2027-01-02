@@ -834,4 +834,4 @@ For a stopped installation, the [gap rollout preflight](Supervisor/GapRolloutPre
 ## Whole-part evidence
 
 Use the [whole-part status procedure](../../Changes/Research/Working/Status/WholePartEvidence.md) to check one independently reviewed SOLIDWORKS part and retain the evidence report.
-A drained queue alone cannot establish completion.
+The controller requires a matching final ranking, verified native comparisons and owner-pinned audits. A drained queue alone cannot establish completion.

@@ -3232,6 +3232,6 @@ The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749
 
 ## SW-AUTO-PIPELINE whole-part status
 
-Codex owns the [single-part completion report](../../Changes/Research/Working/Status/WholePartEvidence.md) on `codex/part-evidence-jan02` above [#974](https://github.com/TryUniCAD/Kit/pull/974).
+Codex owns the [single-part completion report](../../Changes/Research/Working/Status/WholePartEvidence.md) in [PR #1044](https://github.com/TryUniCAD/Kit/pull/1044) above [#974](https://github.com/TryUniCAD/Kit/pull/974).
 The status process checks the native batch, original replay and independent audits. The simulated command and controller checks passed.
 The exit for a real part requires the complete independently reviewed evidence at the pinned revision. Native acceptance remains open.

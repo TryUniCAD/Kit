@@ -7,7 +7,8 @@ from pathlib import Path
 import re
 
 from GapRanking import Compare
-from NativeAcceptance.CompareDocument import SemanticEqual
+from NativeAcceptance.CompareDocument import SemanticEqual, UnorderedEqual
+from NativeAcceptance.NeutralSemantics import Expression
 from NativeAcceptance.SolidWorksProjection import NativeRows
 from NativeAcceptance.VerifyBatch import CheckMeasurement, DesktopLoadClean, HealthyControl, SameValues
 
@@ -42,6 +43,47 @@ def decode(raw):
 
 def digest(value):
     return isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) is not None
+
+
+def geometry_changed(before, after):
+    left, right = before['bodies'][0], after['bodies'][0]
+    return any(not SemanticEqual(left[key], right[key]) for key in ('geometry', 'volume_mm3', 'center_mm'))
+
+
+def verify_semantics(state, fields):
+    semantics = state['semantics']
+    require(semantics['schema'] == 1 and semantics['gaps'] == [], 'unresolved native semantics')
+    require(state['configuration'] and fields['active_configuration'] == state['configuration'],
+            'wrong active configuration')
+    for group in ('features', 'sketches', 'parameters'):
+        for row in semantics[group]:
+            name = row['name']
+            if group == 'parameters':
+                row = dict(row, expression=Expression(row.get('expression'), row.get('dependencies', [])))
+            if group == 'sketches':
+                entities = row['entities']
+                require(entities and UnorderedEqual(entities, entities, unique=True)
+                        and all(fields[f'{side}:sketch:{name}:entity_identity'] is True for side in ('decoded', 'native')),
+                        'missing or ambiguous sketch entities')
+            require(SemanticEqual(fields[f'semantic_{group}:{name}'], row), 'semantic content differs: ' + name)
+    require(sorted(s['name'] for s in state['sketches']) == fields['semantic_sketches_inventory'],
+            'measured sketch inventory differs')
+    for parameter in state['parameters']:
+        unit = parameter.get('value_unit', parameter['unit'])
+        require(type(parameter['value']) in (int, float) and unit in ('m', 'rad')
+                and SameValues(fields['parameter:' + parameter['name']], parameter['value'] * (1000 if unit == 'm' else 1)),
+                'parameter value differs from measurement')
+    body, = state['bodies']
+    require(fields['body_topology'] == {key: body[key] for key in ('faces', 'edges', 'vertices')},
+            'body topology differs from measurement')
+    require(all(type(body[k]) is int and body[k] > 0 and body[k] == len(body['geometry'][field])
+                for k, field in (('faces', 'faces'), ('edges', 'edges'), ('vertices', 'vertices_mm'))),
+            'geometry inventory differs from measured topology')
+    for key in ('vertices_mm', 'edges'):
+        values = body['geometry'][key]
+        require(values and UnorderedEqual(values, values, unique=True)
+                and all(fields[f'{side}:brep:{key}:identity'] is True for side in ('decoded', 'native')),
+                'missing or ambiguous boundary geometry')
 
 
 class Evidence:
@@ -120,6 +162,8 @@ class Evidence:
                     c['status'] == 'passed' and c['expected'] is not None and SemanticEqual(c['expected'], c['actual'])
                     for c in checks), 'missing or failed semantic checks')
                 by_field = {c['field']: c['actual'] for c in checks}
+                require(len(by_field) == len(checks), 'duplicate comparison field')
+                verify_semantics(state, by_field)
                 native = NativeRows(state)
                 require(native and by_field['feature_tree'] == [[p['name'], p['suppressed']] for p in native]
                         and by_field['feature_types'] == [p['type'] for p in native], 'feature tree differs from measurement')
@@ -145,13 +189,13 @@ class Evidence:
                 passed(edit)
                 require(edit['restored'] is True and edit['geometry_changed'] is True
                         and edit['parameter'] == raw['parameter'] and digest(edit['saved_sha256'])
-                        and edit['saved_sha256'] != row['source_sha256']
+                        and edit['saved_sha256'] not in (original, output, CONTROL)
                         and all(any(p['name'] == raw['parameter'] and p['unit'] == raw['unit']
                                     and SameValues(p['value'], raw[key]) for p in state['parameters'])
                                 for state, key in ((rebuilt, 'original_value'), (raw['measured'], 'edited_value')))
                         and not SameValues(raw['original_value'], raw['edited_value'])
                         and SameValues(raw['restored'], rebuilt)
-                        and not SameValues(raw['measured']['bodies'], rebuilt['bodies']), 'invalid driving edit')
+                        and geometry_changed(rebuilt, raw['measured']), 'invalid driving edit')
                 fresh = self.measure(edit['reopened'], edit['saved_sha256'], parent)
                 require(SameValues(raw['measured'], fresh['rebuilt']), 'saved edit failed fresh reopen')
                 edits.append({key: raw[key] for key in ('parameter', 'original_value', 'edited_value', 'unit', 'measured')})
@@ -185,10 +229,13 @@ def audit(bundle, ref, key, identity):
         blind, training = receipt['blind'], receipt['training']
         require(isinstance(blind, list) and blind and isinstance(training, list) and training
                 and all(map(digest, blind + training)) and set(blind).isdisjoint(training)
+                and len(set(blind)) == len(blind) and set(blind).isdisjoint(
+                    (identity['source_sha256'], identity['output_sha256'], CONTROL))
                 and receipt['unvalidated_rules'] == [], 'missing or exposed blind cases')
     if key == 'C11':
         require(receipt['unmapped_fields'] == [] and isinstance(receipt['findings'], list) and receipt['findings']
-                and all(name.startswith('re/') and '..' not in Path(name).parts for name in receipt['findings']),
+                and all(name.startswith('re/') and Path(name).as_posix() == name and '..' not in Path(name).parts
+                        and name in {item['path'] for item in receipt['evidence']} for name in receipt['findings']),
                 'missing field provenance')
     if key == 'regression':
         before, after = (bundle.read(receipt[k]) for k in ('before', 'after'))
@@ -242,9 +289,9 @@ def assess(path, owner_pin, revision):
         observations = bundle.batch(manifest['native'], original, output, revision)
         result.update(measurements=observations, build=bundle.build, tolerances=dict(relative=1e-9, absolute=1e-6,
                       basis='NativeAcceptance.CompareDocument.SameValues, mm and cubic mm'))
+        bundle.verify_files()
         for key in ('C4', 'C5', 'C6', 'C7', 'C8'):
             checks[key] = 'passed'
-        bundle.verify_files()
         result['controls'] = [bundle.sessions[0], bundle.sessions[-1]]
         result.update(complete=not failures, vendor_loadable=True, application_usable=True)
     except ERRORS as error:
