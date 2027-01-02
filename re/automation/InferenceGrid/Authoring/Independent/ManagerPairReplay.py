@@ -11,7 +11,7 @@ def check(ok, reason):
         raise ValueError(reason)
 
 
-def manager(data):
+def manager(data, appearance=False):
     import ClassIdentity as identity
     from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
     from convert.adapters.solidworks.Archive.Cmgr.MakeCmgrContext import MakeCmgrContext
@@ -22,6 +22,9 @@ def manager(data):
     fields = ('f08', 'f0c', 'f10')
     context.LayoutsValue = {**context.LayoutsValue, name: tuple(NativeField('Scalar', key, 'i32') for key in fields)}
     context.SchemasValue = {**context.SchemasValue, name: (1,)}
+    if appearance:
+        from ManagerAppearance import extend, inspect_row
+        extend(context)
     cursor = identity.BinaryReader(data)
     reader = identity.GraphReader(cursor, identity.ArchiveMaps(1), partial(identity.ReadBodyMut, context))
     root = identity.ReadNodeMut(reader)
@@ -43,19 +46,22 @@ def manager(data):
     slots = {i for i, entry in reader.MapValue.EntryMap.items()
              if getattr(entry.EntryValue, 'ClassValue', None) == identity.RuntimeClass(name, 1)}
     check(pairs and len(pairs) == len(slots) and slots == {p['slot'] for p in pairs}, 'unbound or repeated pair')
-    return SimpleNamespace(VersionValue=19000, RootValue=root), pairs
+    graph = SimpleNamespace(VersionValue=19000, RootValue=root)
+    if appearance:
+        graph.appearance = inspect_row(data, reader.MapValue.EntryMap)
+    return graph, pairs
 
 
-def diagnose(raw, walk):
+def diagnose(raw, walk, appearance=False):
     import ClassIdentity as identity
 
     archive = identity.SldprtArchive.from_bytes(raw)
     check(archive.format_version == 4 and identity.ContainerMo(archive.streams) == 19000
           and identity.KitResolvedStream not in archive.streams, 'unsupported generation')
     data = archive.require('Contents/CMgr')
-    graph, pairs = manager(data)
+    graph, pairs = manager(data, appearance)
     trial = walk(raw, graph)
-    return dict(status='diagnostic_only', source_sha256=sha256(raw).hexdigest(),
+    return dict(**({'appearance': graph.appearance} if appearance else {}), status='diagnostic_only', source_sha256=sha256(raw).hexdigest(),
                 manager_sha256=sha256(data).hexdigest(), manager_end=len(data), pairs=pairs,
                 completed_roots=len(trial.roots), configuration_stop=trial.configuration_stop,
                 next_stop=trial.stop, native_acceptance='not_established')
