@@ -46,26 +46,31 @@ def CheckAxisIds(Document: CadDocument, AxisStep: FeatureStep) -> None:
         raise ValueError("finite axis requires distinct nonempty owner ids")
 
 
-# endpoint snapshots must match the measured top display after the seed rises above the origin plate
-def CheckAxisStep(Document: CadDocument, Depth: float) -> str:
-    _, Raised, Final = Document.feature_timeline
-    CheckAxisIds(Document, Final)
+# clipping in metres before display conversion preserves the measured endpoints through depth edits and restoration
+def FiniteAxis(Document: CadDocument, Depth: float) -> PlaneAxis:
     Center = Depth * 0.5
     Border = Center + Depth * 0.05
     First, Second = Document.selections
-    Definition = PlaneAxis(
+    return PlaneAxis(
         First.id,
         Second.id,
         SpaceVector(0.0, 0.0, (Center + Border) / 0.001),
         SpaceVector(0.0, 0.0, (Center - Border) / 0.001),
     )
+
+
+# endpoint snapshots must match the measured top display after the seed rises above the origin plate
+def CheckAxisStep(Document: CadDocument, Depth: float) -> str:
+    _, Raised, Final = Document.feature_timeline
+    CheckAxisIds(Document, Final)
+    First, Second = Document.selections
     Expected = FeatureStep(
         Final.id,
         Final.name,
         FeatureKind.KReference,
         Final.order,
         selection_ids=(First.id, Second.id),
-        definition=Definition,
+        definition=FiniteAxis(Document, Depth),
     )
     if type(Final.order) is not int or Final.order <= Raised.order or Final != Expected:
         raise ValueError(

@@ -114,7 +114,6 @@
     770,
     769,
     768,
-    767,
     939,
     938,
     937,
@@ -194,7 +193,6 @@
     789,
     941,
     958,
-    957,
     954,
     952,
     948,
@@ -204,7 +202,6 @@
     942,
     963,
     967,
-    966,
     964,
     962,
     961,
@@ -252,9 +249,23 @@
     1037,
     1038,
     1039,
-    1040
+    1042,
+    1043,
+    1044,
+    1045,
+    1046
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:reference:reference-axis",
+      "TaskId": "B08-JoinedAxisEdits",
+      "Boundary": "Regenerate the finite Top and Right axis above an edited origin plate and raised boss, preserving both ordered selections. Exclude saved and patterned axes.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B08-ColdProcess",

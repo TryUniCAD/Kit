@@ -1,0 +1,5498 @@
+{
+  "revision": "1c5a485d5ceedb102da8658e34678311578aa3e4",
+  "origin": "7b99aaeb5b82c65f2f5897211e5a213321f90f86",
+  "runtime": "3.14.6",
+  "zlib": "1.3.1.zlib-ng",
+  "mode": "offline generated archives",
+  "native_accepted": false,
+  "records": [
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "ab3edc1f503c9a890fa32a9a8b99bcc89e2b44ce32bff531c92a35444b0fc149",
+      "preview": "b64db8c9bb15a9112ba526c7d9936ed72a570d1a01a9769fe2d0cd6a7315e064",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 23455.625,
+      "volume": 39669.46875,
+      "centroid": [
+        60.702088665480304,
+        44.85958226690394,
+        1.929191710032826
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          16.66875
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7937499999999993
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 15.875
+      },
+      "bounds_mm": {},
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "a301999c649983cd57656481be415227c612696bd7b780c73557b048c95e8c3a",
+      "preview": "07c3cc7f67279e1e551494f831e5db33ef80816a5a291971547b4e356b54b501",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 24420.0,
+      "volume": 63102.375,
+      "centroid": [
+        60.5162592929347,
+        44.89674814141306,
+        3.0010864042359735
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.015875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "166f0bc8b3262e017d1c409f9a222a6ecd482eca85fe0133e4779badd474fb8f",
+      "preview": "3cfa15724421af953f018633cf2d971adc9a21e626c35be4746639441665b84f",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 25038.75,
+      "volume": 71971.875,
+      "centroid": [
+        56.91383352872216,
+        44.22845838218054,
+        3.7151230949589684
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          20.475
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.9750000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 16.25,
+        "sldprt:parameter:22:D1": 19.5
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "587303a8841e0a36065395511109fb892ad6e900eadbd6d869774e7d6695bfb1",
+      "preview": "6d09a236d3a5898f21068a7ffa6952ae82202f38dc28f25929dad258eea226f1",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 136584.5,
+      "volume": 1015946.75,
+      "centroid": [
+        139.09618872741115,
+        110.9952191145845,
+        8.593756298004791
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.01625,
+        0.0195
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "ab3edc1f503c9a890fa32a9a8b99bcc89e2b44ce32bff531c92a35444b0fc149",
+      "preview": "b64db8c9bb15a9112ba526c7d9936ed72a570d1a01a9769fe2d0cd6a7315e064",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 23455.625,
+      "volume": 39669.46875,
+      "centroid": [
+        60.702088665480304,
+        44.85958226690394,
+        1.929191710032826
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          16.66875
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7937499999999993
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 15.875
+      },
+      "bounds_mm": {},
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "a301999c649983cd57656481be415227c612696bd7b780c73557b048c95e8c3a",
+      "preview": "07c3cc7f67279e1e551494f831e5db33ef80816a5a291971547b4e356b54b501",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 24420.0,
+      "volume": 63102.375,
+      "centroid": [
+        60.5162592929347,
+        44.89674814141306,
+        3.0010864042359735
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.015875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "166f0bc8b3262e017d1c409f9a222a6ecd482eca85fe0133e4779badd474fb8f",
+      "preview": "3cfa15724421af953f018633cf2d971adc9a21e626c35be4746639441665b84f",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 25038.75,
+      "volume": 71971.875,
+      "centroid": [
+        56.91383352872216,
+        44.22845838218054,
+        3.7151230949589684
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          20.475
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.9750000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 16.25,
+        "sldprt:parameter:22:D1": 19.5
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "587303a8841e0a36065395511109fb892ad6e900eadbd6d869774e7d6695bfb1",
+      "preview": "6d09a236d3a5898f21068a7ffa6952ae82202f38dc28f25929dad258eea226f1",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 136584.5,
+      "volume": 1015946.75,
+      "centroid": [
+        139.09618872741115,
+        110.9952191145845,
+        8.593756298004791
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.01625,
+        0.0195
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "ab3edc1f503c9a890fa32a9a8b99bcc89e2b44ce32bff531c92a35444b0fc149",
+      "preview": "b64db8c9bb15a9112ba526c7d9936ed72a570d1a01a9769fe2d0cd6a7315e064",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 23455.625,
+      "volume": 39669.46875,
+      "centroid": [
+        60.702088665480304,
+        44.85958226690394,
+        1.929191710032826
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          16.66875
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7937499999999993
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 15.875
+      },
+      "bounds_mm": {},
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "a301999c649983cd57656481be415227c612696bd7b780c73557b048c95e8c3a",
+      "preview": "07c3cc7f67279e1e551494f831e5db33ef80816a5a291971547b4e356b54b501",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 24420.0,
+      "volume": 63102.375,
+      "centroid": [
+        60.5162592929347,
+        44.89674814141306,
+        3.0010864042359735
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.015875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "166f0bc8b3262e017d1c409f9a222a6ecd482eca85fe0133e4779badd474fb8f",
+      "preview": "3cfa15724421af953f018633cf2d971adc9a21e626c35be4746639441665b84f",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 25038.75,
+      "volume": 71971.875,
+      "centroid": [
+        56.91383352872216,
+        44.22845838218054,
+        3.7151230949589684
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          20.475
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.9750000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 16.25,
+        "sldprt:parameter:22:D1": 19.5
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "587303a8841e0a36065395511109fb892ad6e900eadbd6d869774e7d6695bfb1",
+      "preview": "6d09a236d3a5898f21068a7ffa6952ae82202f38dc28f25929dad258eea226f1",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 136584.5,
+      "volume": 1015946.75,
+      "centroid": [
+        139.09618872741115,
+        110.9952191145845,
+        8.593756298004791
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.01625,
+        0.0195
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "ab3edc1f503c9a890fa32a9a8b99bcc89e2b44ce32bff531c92a35444b0fc149",
+      "preview": "b64db8c9bb15a9112ba526c7d9936ed72a570d1a01a9769fe2d0cd6a7315e064",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 23455.625,
+      "volume": 39669.46875,
+      "centroid": [
+        60.702088665480304,
+        44.85958226690394,
+        1.929191710032826
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          16.66875
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7937499999999993
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 15.875
+      },
+      "bounds_mm": {},
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "a301999c649983cd57656481be415227c612696bd7b780c73557b048c95e8c3a",
+      "preview": "07c3cc7f67279e1e551494f831e5db33ef80816a5a291971547b4e356b54b501",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 24420.0,
+      "volume": 63102.375,
+      "centroid": [
+        60.5162592929347,
+        44.89674814141306,
+        3.0010864042359735
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.015875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "166f0bc8b3262e017d1c409f9a222a6ecd482eca85fe0133e4779badd474fb8f",
+      "preview": "3cfa15724421af953f018633cf2d971adc9a21e626c35be4746639441665b84f",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 25038.75,
+      "volume": 71971.875,
+      "centroid": [
+        56.91383352872216,
+        44.22845838218054,
+        3.7151230949589684
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          20.475
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.9750000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 16.25,
+        "sldprt:parameter:22:D1": 19.5
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "edited": "587303a8841e0a36065395511109fb892ad6e900eadbd6d869774e7d6695bfb1",
+      "preview": "6d09a236d3a5898f21068a7ffa6952ae82202f38dc28f25929dad258eea226f1",
+      "restored": "5bd14e319ad5dca3c2f9fbe81dbb9c9a2c2a7d0a453d2cf200eafeeda6bd157c",
+      "area": 136584.5,
+      "volume": 1015946.75,
+      "centroid": [
+        139.09618872741115,
+        110.9952191145845,
+        8.593756298004791
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.01625,
+        0.0195
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          9.056250000000002
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.4312500000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "ac66ab711ccc5983de3776480667f2f4ef132d64498996a6dd99bb62cfda9e5d",
+      "preview": "15fc3b056ee3b014368b4b56ab48753e1c35ccb96b9a918c5dcb40adfe9503a7",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 23310.625,
+      "volume": 39310.59375,
+      "centroid": [
+        60.41179858482804,
+        44.917640283034395,
+        1.8515175045252592
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.008625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 12.25
+      },
+      "bounds_mm": {},
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "779d28d2747b06b9e5408ef343c73b25e35ace016df845cc43f527d1ec2aea47",
+      "preview": "091008f384c2352fd256ff878cc431e15bbe6d06587470a826b1f733c4510930",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 24275.0,
+      "volume": 62743.5,
+      "centroid": [
+        60.33332137990389,
+        44.93333572401922,
+        2.937818260058811
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          9.056250000000002
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.4312500000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "baf4dc1674939ce28a59f016f6113d32b202706eea324c8fe8187a10073672ba",
+      "preview": "1329d0659056e3b0c969dea71b7ea966713ed73cb414ffea5ac07f1663172caa",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 24467.8125,
+      "volume": 66466.40625,
+      "centroid": [
+        58.52189781021898,
+        44.63047445255474,
+        3.1583029197080292
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.008625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          16.66875
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7937499999999993
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 12.625,
+        "sldprt:parameter:22:D1": 15.875
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "ab9955021b6ea888991f26c8c7335599586325a96def76c08bac11fb157a884c",
+      "preview": "25626ad7fd19c6b818103f55122ba109d806b50349bcabc072308476fda443dc",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 133024.75,
+      "volume": 800208.5,
+      "centroid": [
+        139.79612782168647,
+        111.53313527037017,
+        6.797000270085859
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.012625,
+        0.015875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          9.056250000000002
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.4312500000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "ac66ab711ccc5983de3776480667f2f4ef132d64498996a6dd99bb62cfda9e5d",
+      "preview": "15fc3b056ee3b014368b4b56ab48753e1c35ccb96b9a918c5dcb40adfe9503a7",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 23310.625,
+      "volume": 39310.59375,
+      "centroid": [
+        60.41179858482804,
+        44.917640283034395,
+        1.8515175045252592
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.008625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 12.25
+      },
+      "bounds_mm": {},
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "779d28d2747b06b9e5408ef343c73b25e35ace016df845cc43f527d1ec2aea47",
+      "preview": "091008f384c2352fd256ff878cc431e15bbe6d06587470a826b1f733c4510930",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 24275.0,
+      "volume": 62743.5,
+      "centroid": [
+        60.33332137990389,
+        44.93333572401922,
+        2.937818260058811
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          9.056250000000002
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.4312500000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "baf4dc1674939ce28a59f016f6113d32b202706eea324c8fe8187a10073672ba",
+      "preview": "1329d0659056e3b0c969dea71b7ea966713ed73cb414ffea5ac07f1663172caa",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 24467.8125,
+      "volume": 66466.40625,
+      "centroid": [
+        58.52189781021898,
+        44.63047445255474,
+        3.1583029197080292
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.008625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          16.66875
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7937499999999993
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 12.625,
+        "sldprt:parameter:22:D1": 15.875
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "ab9955021b6ea888991f26c8c7335599586325a96def76c08bac11fb157a884c",
+      "preview": "25626ad7fd19c6b818103f55122ba109d806b50349bcabc072308476fda443dc",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 133024.75,
+      "volume": 800208.5,
+      "centroid": [
+        139.79612782168647,
+        111.53313527037017,
+        6.797000270085859
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.012625,
+        0.015875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          9.056250000000002
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.4312500000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "ac66ab711ccc5983de3776480667f2f4ef132d64498996a6dd99bb62cfda9e5d",
+      "preview": "15fc3b056ee3b014368b4b56ab48753e1c35ccb96b9a918c5dcb40adfe9503a7",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 23310.625,
+      "volume": 39310.59375,
+      "centroid": [
+        60.41179858482804,
+        44.917640283034395,
+        1.8515175045252592
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.008625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 12.25
+      },
+      "bounds_mm": {},
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "779d28d2747b06b9e5408ef343c73b25e35ace016df845cc43f527d1ec2aea47",
+      "preview": "091008f384c2352fd256ff878cc431e15bbe6d06587470a826b1f733c4510930",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 24275.0,
+      "volume": 62743.5,
+      "centroid": [
+        60.33332137990389,
+        44.93333572401922,
+        2.937818260058811
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          9.056250000000002
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.4312500000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "baf4dc1674939ce28a59f016f6113d32b202706eea324c8fe8187a10073672ba",
+      "preview": "1329d0659056e3b0c969dea71b7ea966713ed73cb414ffea5ac07f1663172caa",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 24467.8125,
+      "volume": 66466.40625,
+      "centroid": [
+        58.52189781021898,
+        44.63047445255474,
+        3.1583029197080292
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.008625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          16.66875
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7937499999999993
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 12.625,
+        "sldprt:parameter:22:D1": 15.875
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "ab9955021b6ea888991f26c8c7335599586325a96def76c08bac11fb157a884c",
+      "preview": "25626ad7fd19c6b818103f55122ba109d806b50349bcabc072308476fda443dc",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 133024.75,
+      "volume": 800208.5,
+      "centroid": [
+        139.79612782168647,
+        111.53313527037017,
+        6.797000270085859
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.012625,
+        0.015875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          9.056250000000002
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.4312500000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "ac66ab711ccc5983de3776480667f2f4ef132d64498996a6dd99bb62cfda9e5d",
+      "preview": "15fc3b056ee3b014368b4b56ab48753e1c35ccb96b9a918c5dcb40adfe9503a7",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 23310.625,
+      "volume": 39310.59375,
+      "centroid": [
+        60.41179858482804,
+        44.917640283034395,
+        1.8515175045252592
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.008625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          12.8625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.6125000000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 12.25
+      },
+      "bounds_mm": {},
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "779d28d2747b06b9e5408ef343c73b25e35ace016df845cc43f527d1ec2aea47",
+      "preview": "091008f384c2352fd256ff878cc431e15bbe6d06587470a826b1f733c4510930",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 24275.0,
+      "volume": 62743.5,
+      "centroid": [
+        60.33332137990389,
+        44.93333572401922,
+        2.937818260058811
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.01225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          9.056250000000002
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.4312500000000002
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "baf4dc1674939ce28a59f016f6113d32b202706eea324c8fe8187a10073672ba",
+      "preview": "1329d0659056e3b0c969dea71b7ea966713ed73cb414ffea5ac07f1663172caa",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 24467.8125,
+      "volume": 66466.40625,
+      "centroid": [
+        58.52189781021898,
+        44.63047445255474,
+        3.1583029197080292
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.008625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          16.66875
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7937499999999993
+        ],
+        "preview_match": true
+      },
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 12.625,
+        "sldprt:parameter:22:D1": 15.875
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "edited": "ab9955021b6ea888991f26c8c7335599586325a96def76c08bac11fb157a884c",
+      "preview": "25626ad7fd19c6b818103f55122ba109d806b50349bcabc072308476fda443dc",
+      "restored": "0cdd494e1282f081da961ae0ab98410b936fea364a20c9ebe140964deac6bca4",
+      "area": 133024.75,
+      "volume": 800208.5,
+      "centroid": [
+        139.79612782168647,
+        111.53313527037017,
+        6.797000270085859
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.012625,
+        0.015875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          21.393750000000004
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.0187500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "bd366fb2d488ac91d7810b53380b735bdbfe1a66c10b0bd8372ff24b7c2fdd46",
+      "preview": "cfe0f93ab7782a63104819b7e859f3444b98d6ee1636ad0853fcf7d4ceda4ee4",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 23780.625,
+      "volume": 40473.84375,
+      "centroid": [
+        61.334038649961435,
+        44.73319227000771,
+        2.2150448075840647
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.020375
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          25.2
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.1999999999999997
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 24.0
+      },
+      "bounds_mm": {},
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "286f8ea2538afa8bfca9ca39cb26ffa22029b0b2965fc284e3be9f715cd179bf",
+      "preview": "5487260b5c61539cd97065674b922211c8bbaa82132ea9d9aba7e137718cf8c6",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 24745.0,
+      "volume": 63906.75,
+      "centroid": [
+        60.918828996936945,
+        44.81623420061261,
+        3.2142599373305636
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.024
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          21.393750000000004
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.0187500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "cb467a498b0841c40d9b9326cd5d1aa98b919f3de3d1351b872650b277e7eb9e",
+      "preview": "198287a7463fe4cf59c7de6104b7d59732fbc8a0f4e8018482c8eed6c235029b",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 26318.4375,
+      "volume": 84311.71875,
+      "centroid": [
+        54.07242932199149,
+        43.51810733049788,
+        5.558872279209407
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.020375
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          29.00625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.3812500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 24.375,
+        "sldprt:parameter:22:D1": 27.625
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "4887819fb1919cfe91b3824838cd57b4b79d71bc8f28ab024ff9a74f82c44f85",
+      "preview": "56a6df5b2f61a5f25d2501901e38dcba384d58373223d1b3a3a84f0cc8ad3206",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 144563.25,
+      "volume": 1499498.0,
+      "centroid": [
+        138.25898167253308,
+        110.35180998907634,
+        12.637424710219687
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.024375,
+        0.027625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          21.393750000000004
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.0187500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "bd366fb2d488ac91d7810b53380b735bdbfe1a66c10b0bd8372ff24b7c2fdd46",
+      "preview": "cfe0f93ab7782a63104819b7e859f3444b98d6ee1636ad0853fcf7d4ceda4ee4",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 23780.625,
+      "volume": 40473.84375,
+      "centroid": [
+        61.334038649961435,
+        44.73319227000771,
+        2.2150448075840647
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.020375
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          25.2
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.1999999999999997
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 24.0
+      },
+      "bounds_mm": {},
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "286f8ea2538afa8bfca9ca39cb26ffa22029b0b2965fc284e3be9f715cd179bf",
+      "preview": "5487260b5c61539cd97065674b922211c8bbaa82132ea9d9aba7e137718cf8c6",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 24745.0,
+      "volume": 63906.75,
+      "centroid": [
+        60.918828996936945,
+        44.81623420061261,
+        3.2142599373305636
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.024
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          21.393750000000004
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.0187500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "cb467a498b0841c40d9b9326cd5d1aa98b919f3de3d1351b872650b277e7eb9e",
+      "preview": "198287a7463fe4cf59c7de6104b7d59732fbc8a0f4e8018482c8eed6c235029b",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 26318.4375,
+      "volume": 84311.71875,
+      "centroid": [
+        54.07242932199149,
+        43.51810733049788,
+        5.558872279209407
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.020375
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          29.00625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.3812500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 24.375,
+        "sldprt:parameter:22:D1": 27.625
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "4887819fb1919cfe91b3824838cd57b4b79d71bc8f28ab024ff9a74f82c44f85",
+      "preview": "56a6df5b2f61a5f25d2501901e38dcba384d58373223d1b3a3a84f0cc8ad3206",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 144563.25,
+      "volume": 1499498.0,
+      "centroid": [
+        138.25898167253308,
+        110.35180998907634,
+        12.637424710219687
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.024375,
+        0.027625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          21.393750000000004
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.0187500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "bd366fb2d488ac91d7810b53380b735bdbfe1a66c10b0bd8372ff24b7c2fdd46",
+      "preview": "cfe0f93ab7782a63104819b7e859f3444b98d6ee1636ad0853fcf7d4ceda4ee4",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 23780.625,
+      "volume": 40473.84375,
+      "centroid": [
+        61.334038649961435,
+        44.73319227000771,
+        2.2150448075840647
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.020375
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          25.2
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.1999999999999997
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 24.0
+      },
+      "bounds_mm": {},
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "286f8ea2538afa8bfca9ca39cb26ffa22029b0b2965fc284e3be9f715cd179bf",
+      "preview": "5487260b5c61539cd97065674b922211c8bbaa82132ea9d9aba7e137718cf8c6",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 24745.0,
+      "volume": 63906.75,
+      "centroid": [
+        60.918828996936945,
+        44.81623420061261,
+        3.2142599373305636
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.024
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          21.393750000000004
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.0187500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "cb467a498b0841c40d9b9326cd5d1aa98b919f3de3d1351b872650b277e7eb9e",
+      "preview": "198287a7463fe4cf59c7de6104b7d59732fbc8a0f4e8018482c8eed6c235029b",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 26318.4375,
+      "volume": 84311.71875,
+      "centroid": [
+        54.07242932199149,
+        43.51810733049788,
+        5.558872279209407
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.020375
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          29.00625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.3812500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 24.375,
+        "sldprt:parameter:22:D1": 27.625
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "4887819fb1919cfe91b3824838cd57b4b79d71bc8f28ab024ff9a74f82c44f85",
+      "preview": "56a6df5b2f61a5f25d2501901e38dcba384d58373223d1b3a3a84f0cc8ad3206",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 144563.25,
+      "volume": 1499498.0,
+      "centroid": [
+        138.25898167253308,
+        110.35180998907634,
+        12.637424710219687
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.024375,
+        0.027625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          21.393750000000004
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.0187500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.59375
+      },
+      "bounds_mm": {},
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "bd366fb2d488ac91d7810b53380b735bdbfe1a66c10b0bd8372ff24b7c2fdd46",
+      "preview": "cfe0f93ab7782a63104819b7e859f3444b98d6ee1636ad0853fcf7d4ceda4ee4",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 23780.625,
+      "volume": 40473.84375,
+      "centroid": [
+        61.334038649961435,
+        44.73319227000771,
+        2.2150448075840647
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00359375,
+        0.020375
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          25.2
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.1999999999999997
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 24.0
+      },
+      "bounds_mm": {},
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "286f8ea2538afa8bfca9ca39cb26ffa22029b0b2965fc284e3be9f715cd179bf",
+      "preview": "5487260b5c61539cd97065674b922211c8bbaa82132ea9d9aba7e137718cf8c6",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 24745.0,
+      "volume": 63906.75,
+      "centroid": [
+        60.918828996936945,
+        44.81623420061261,
+        3.2142599373305636
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.024
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          21.393750000000004
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.0187500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          15.0,
+          22.5,
+          60.0,
+          56.25
+        ]
+      },
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "cb467a498b0841c40d9b9326cd5d1aa98b919f3de3d1351b872650b277e7eb9e",
+      "preview": "198287a7463fe4cf59c7de6104b7d59732fbc8a0f4e8018482c8eed6c235029b",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 26318.4375,
+      "volume": 84311.71875,
+      "centroid": [
+        54.07242932199149,
+        43.51810733049788,
+        5.558872279209407
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.020375
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          29.00625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.3812500000000005
+        ],
+        "preview_match": true
+      },
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 24.375,
+        "sldprt:parameter:22:D1": 27.625
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          273.0,
+          218.0
+        ],
+        "sldprt:sketch:21": [
+          124.0,
+          94.0,
+          257.0,
+          207.0
+        ]
+      },
+      "baseline": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "edited": "4887819fb1919cfe91b3824838cd57b4b79d71bc8f28ab024ff9a74f82c44f85",
+      "preview": "56a6df5b2f61a5f25d2501901e38dcba384d58373223d1b3a3a84f0cc8ad3206",
+      "restored": "b1124b605a22e157314b881ea60e84d90cc1c7d4149b555c3dd4811a54350cb1",
+      "area": 144563.25,
+      "volume": 1499498.0,
+      "centroid": [
+        138.25898167253308,
+        110.35180998907634,
+        12.637424710219687
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.024375,
+        0.027625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          15.75
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7500000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 2.5
+      },
+      "bounds_mm": {},
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "e15217dc93feecc85eee43addf085453f182467884a021ba5e2799b0c6616622",
+      "preview": "18e2715cf09fdb5d4988c8a39e443aad6635502074349f953992a5736019697d",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 24925.0,
+      "volume": 30900.0,
+      "centroid": [
+        75.75242718446601,
+        34.43689320388349,
+        1.7597087378640777
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0025,
+        0.015
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          19.55625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.9312499999999998
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 18.625
+      },
+      "bounds_mm": {},
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "f5549e287ccbed684c74d2bea364c1572a645ffd092519629fac78caa7b0e236",
+      "preview": "40fafe289359efbde97cc93a75872dc1f413cd677529dc75d34a960e73484b80",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 25744.25,
+      "volume": 48537.0,
+      "centroid": [
+        76.83617652512517,
+        34.83571296124606,
+        2.471409697756351
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.004,
+        0.018625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          15.75
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7500000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          20.0,
+          18.0,
+          80.0,
+          45.0
+        ]
+      },
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "1ff9f0ef1256f2bca8327e90f023f3e85f1a8296635d4d0ad8b5e0cbc1701384",
+      "preview": "0213d04b1f3df8a2b6ad462ce4b7494adb884a0116532829692363e8be8d80da",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 26810.0,
+      "volume": 63900.0,
+      "centroid": [
+        71.63380281690141,
+        34.745070422535214,
+        4.091549295774648
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.004,
+        0.015
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          23.3625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.1125000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 19.0,
+        "sldprt:parameter:22:D1": 22.25
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          353.0,
+          182.0
+        ],
+        "sldprt:sketch:21": [
+          164.0,
+          76.0,
+          337.0,
+          171.0
+        ]
+      },
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "00f5020f526af0154fff0d2aedd8143e2f9363e80c21b96bceb5e7bf2e961f04",
+      "preview": "831f28b69a32a504b82aa355024c61cd75ba401b86f5dbb8b03139ca4afcd378",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 150564.0,
+      "volume": 1274087.75,
+      "centroid": [
+        179.60231183056268,
+        92.36250181747685,
+        9.96639485290554
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.019,
+        0.02225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          15.75
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7500000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 2.5
+      },
+      "bounds_mm": {},
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "e15217dc93feecc85eee43addf085453f182467884a021ba5e2799b0c6616622",
+      "preview": "18e2715cf09fdb5d4988c8a39e443aad6635502074349f953992a5736019697d",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 24925.0,
+      "volume": 30900.0,
+      "centroid": [
+        75.75242718446601,
+        34.43689320388349,
+        1.7597087378640777
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0025,
+        0.015
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          19.55625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.9312499999999998
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 18.625
+      },
+      "bounds_mm": {},
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "f5549e287ccbed684c74d2bea364c1572a645ffd092519629fac78caa7b0e236",
+      "preview": "40fafe289359efbde97cc93a75872dc1f413cd677529dc75d34a960e73484b80",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 25744.25,
+      "volume": 48537.0,
+      "centroid": [
+        76.83617652512517,
+        34.83571296124606,
+        2.471409697756351
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.004,
+        0.018625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          15.75
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7500000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          20.0,
+          18.0,
+          80.0,
+          45.0
+        ]
+      },
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "1ff9f0ef1256f2bca8327e90f023f3e85f1a8296635d4d0ad8b5e0cbc1701384",
+      "preview": "0213d04b1f3df8a2b6ad462ce4b7494adb884a0116532829692363e8be8d80da",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 26810.0,
+      "volume": 63900.0,
+      "centroid": [
+        71.63380281690141,
+        34.745070422535214,
+        4.091549295774648
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.004,
+        0.015
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          23.3625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.1125000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 19.0,
+        "sldprt:parameter:22:D1": 22.25
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          353.0,
+          182.0
+        ],
+        "sldprt:sketch:21": [
+          164.0,
+          76.0,
+          337.0,
+          171.0
+        ]
+      },
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "00f5020f526af0154fff0d2aedd8143e2f9363e80c21b96bceb5e7bf2e961f04",
+      "preview": "831f28b69a32a504b82aa355024c61cd75ba401b86f5dbb8b03139ca4afcd378",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 150564.0,
+      "volume": 1274087.75,
+      "centroid": [
+        179.60231183056268,
+        92.36250181747685,
+        9.96639485290554
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.019,
+        0.02225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          15.75
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7500000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 2.5
+      },
+      "bounds_mm": {},
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "e15217dc93feecc85eee43addf085453f182467884a021ba5e2799b0c6616622",
+      "preview": "18e2715cf09fdb5d4988c8a39e443aad6635502074349f953992a5736019697d",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 24925.0,
+      "volume": 30900.0,
+      "centroid": [
+        75.75242718446601,
+        34.43689320388349,
+        1.7597087378640777
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0025,
+        0.015
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          19.55625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.9312499999999998
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 18.625
+      },
+      "bounds_mm": {},
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "f5549e287ccbed684c74d2bea364c1572a645ffd092519629fac78caa7b0e236",
+      "preview": "40fafe289359efbde97cc93a75872dc1f413cd677529dc75d34a960e73484b80",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 25744.25,
+      "volume": 48537.0,
+      "centroid": [
+        76.83617652512517,
+        34.83571296124606,
+        2.471409697756351
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.004,
+        0.018625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          15.75
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7500000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          20.0,
+          18.0,
+          80.0,
+          45.0
+        ]
+      },
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "1ff9f0ef1256f2bca8327e90f023f3e85f1a8296635d4d0ad8b5e0cbc1701384",
+      "preview": "0213d04b1f3df8a2b6ad462ce4b7494adb884a0116532829692363e8be8d80da",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 26810.0,
+      "volume": 63900.0,
+      "centroid": [
+        71.63380281690141,
+        34.745070422535214,
+        4.091549295774648
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.004,
+        0.015
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          23.3625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.1125000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 19.0,
+        "sldprt:parameter:22:D1": 22.25
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          353.0,
+          182.0
+        ],
+        "sldprt:sketch:21": [
+          164.0,
+          76.0,
+          337.0,
+          171.0
+        ]
+      },
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "00f5020f526af0154fff0d2aedd8143e2f9363e80c21b96bceb5e7bf2e961f04",
+      "preview": "831f28b69a32a504b82aa355024c61cd75ba401b86f5dbb8b03139ca4afcd378",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 150564.0,
+      "volume": 1274087.75,
+      "centroid": [
+        179.60231183056268,
+        92.36250181747685,
+        9.96639485290554
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.019,
+        0.02225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          15.75
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7500000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 2.5
+      },
+      "bounds_mm": {},
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "e15217dc93feecc85eee43addf085453f182467884a021ba5e2799b0c6616622",
+      "preview": "18e2715cf09fdb5d4988c8a39e443aad6635502074349f953992a5736019697d",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 24925.0,
+      "volume": 30900.0,
+      "centroid": [
+        75.75242718446601,
+        34.43689320388349,
+        1.7597087378640777
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0025,
+        0.015
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          19.55625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.9312499999999998
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 18.625
+      },
+      "bounds_mm": {},
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "f5549e287ccbed684c74d2bea364c1572a645ffd092519629fac78caa7b0e236",
+      "preview": "40fafe289359efbde97cc93a75872dc1f413cd677529dc75d34a960e73484b80",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 25744.25,
+      "volume": 48537.0,
+      "centroid": [
+        76.83617652512517,
+        34.83571296124606,
+        2.471409697756351
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.004,
+        0.018625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          15.75
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -0.7500000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          20.0,
+          18.0,
+          80.0,
+          45.0
+        ]
+      },
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "1ff9f0ef1256f2bca8327e90f023f3e85f1a8296635d4d0ad8b5e0cbc1701384",
+      "preview": "0213d04b1f3df8a2b6ad462ce4b7494adb884a0116532829692363e8be8d80da",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 26810.0,
+      "volume": 63900.0,
+      "centroid": [
+        71.63380281690141,
+        34.745070422535214,
+        4.091549295774648
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.004,
+        0.015
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "axis": {
+        "id": "sldprt:feature:24",
+        "owner": "sldprt:feature:22",
+        "selection_ids": [
+          "sldprt:feature:24:plane:0",
+          "sldprt:feature:24:plane:1"
+        ],
+        "targets": [
+          "sldprt:plane:15",
+          "sldprt:plane:16"
+        ],
+        "planes": [
+          [
+            "sldprt:plane:14",
+            "Front Plane"
+          ],
+          [
+            "sldprt:plane:15",
+            "Top Plane"
+          ],
+          [
+            "sldprt:plane:16",
+            "Right Plane"
+          ]
+        ],
+        "start_mm": [
+          0.0,
+          0.0,
+          23.3625
+        ],
+        "end_mm": [
+          0.0,
+          0.0,
+          -1.1125000000000007
+        ],
+        "preview_match": true
+      },
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "label": "Expand",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 19.0,
+        "sldprt:parameter:22:D1": 22.25
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          0.0,
+          0.0,
+          353.0,
+          182.0
+        ],
+        "sldprt:sketch:21": [
+          164.0,
+          76.0,
+          337.0,
+          171.0
+        ]
+      },
+      "baseline": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "edited": "00f5020f526af0154fff0d2aedd8143e2f9363e80c21b96bceb5e7bf2e961f04",
+      "preview": "831f28b69a32a504b82aa355024c61cd75ba401b86f5dbb8b03139ca4afcd378",
+      "restored": "14991a6db13c6e4b1cbd9076f751cc610bb52e4166c2ea6a39b5cc73eca675f1",
+      "area": 150564.0,
+      "volume": 1274087.75,
+      "centroid": [
+        179.60231183056268,
+        92.36250181747685,
+        9.96639485290554
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.019,
+        0.02225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    }
+  ]
+}
