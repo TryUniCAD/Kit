@@ -6,8 +6,8 @@ Each shard verifies the requested commit, full history and absence of an origin 
 Shards that need sealed research inputs still fetch them separately.
 
 Only the checkout step sets [Git's HTTP low-speed limits](https://git-scm.com/docs/git-config#Documentation/git-config.txt-httplowSpeedLimit).
-Git aborts a transfer below one byte per second for 120 seconds. The entire step has an [eight-minute deadline](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepstimeout-minutes).
-An unsuccessful checkout fails the shard and blocks acceptance. Full fetches can transfer more historical data.
+Git can abort a transfer below one byte per second for 120 seconds. A [full fetch can still stall](../../../Gotchas/Ci/Shards/FullFetchTimeout.md).
+The [checkout retry](ShardCheckoutRetry.md) splits the eight-minute allowance between two attempts. If both fail, the shard blocks acceptance. Full fetches can transfer more historical data.
 
 ## Verification
 

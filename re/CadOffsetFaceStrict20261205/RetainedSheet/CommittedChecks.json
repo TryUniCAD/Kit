@@ -1,0 +1,49 @@
+{
+  "source_revision": "025b52c24603be9544045dbbc5471d398163e7c2",
+  "source_pins_verified_against_git_commit": 4916,
+  "source_pin_mismatches": 0,
+  "archive_process": {
+    "passed": 42,
+    "seconds": 26.24,
+    "receipt": "CommittedIntegrationResults.xml",
+    "sha256": "78f6e3ad4f6701d4581b39bba012b4dee361aa96a0abf5b8f7227d501edefc97"
+  },
+  "public_replay": {
+    "report": "ReplayReport.json",
+    "cli_processes": 4,
+    "repeat_identical": true,
+    "actual_edited_source_admitted": false,
+    "isolated_edited_downstream_check": "research only and unproven ACT removal assumption"
+  },
+  "mypy": {
+    "files": 6,
+    "result": "passed"
+  },
+  "pyright": {
+    "files": 6,
+    "errors": 0,
+    "warnings": 0,
+    "preexisting_config_notices": [
+      "reportImplicitAbstractClass",
+      "reportIncompleteStubValue",
+      "reportUnsafeMultipleInheritance"
+    ]
+  },
+  "steering": {
+    "files": 6,
+    "result": "passed"
+  },
+  "black": {
+    "files": 6,
+    "result": "passed"
+  },
+  "protected_source_files_unchanged": [
+    "src/convert/adapters/Fusion/Native/Offsets/CheckOffsetType.py",
+    "src/convert/adapters/Fusion/Native/Offsets/CheckOffsetBrep.py",
+    "src/convert/adapters/Fusion/Native/Offsets/CheckOffsetMass.py"
+  ],
+  "native_calls": 0,
+  "completed_features": 0,
+  "qualification": "implementation and exposed control evidence only; unused independent same-family native qualification pending",
+  "publication": "not pushed; root independent re-review required"
+}

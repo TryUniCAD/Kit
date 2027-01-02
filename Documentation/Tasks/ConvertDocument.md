@@ -14,45 +14,53 @@ It includes the output checks needed before acceptance.
 - Select an unused destination path.
 - Identify the configuration and required capabilities.
 
-The paths `bracket.SLDPRT` and `bracket.FCStd` are example paths.
-Supply a real input at the source path before executing the example.
+For a reproducible example, copy [edited.f3d](../../re/Fusion/WriterMeasurement/edited.f3d) into an empty working directory.
+Use Python in your installed SDK environment. The isolated command-line tool has a separate environment.
+For terminal instructions, follow the [sample CLI conversion](FirstConversion.md).
+
+## Procedure
+
+Request a Kit JSON model at the unused path `SdkBox.json`.
+
+```python
+from convert import convert
+
+# keep evidence for each write
+Result = convert(
+    "edited.f3d",
+    "SdkBox.json",
+    allow_carrier=False,
+)
+print(Result.source_format)
+print(Result.destination_format)
+print(
+    Result.output.bytes_written
+)
+```
+
+1. Check that the formats are `fusion.f3d` and `interchange.json`.
+2. Compare the printed count with the size of `SdkBox.json` in bytes.
+3. Inspect `Result.output` with the [result procedure](InspectResult.md#read-a-python-result).
+4. Record all capability transfers.
+5. Check any required vendor acceptance evidence separately.
+
+The saved file is an interchange model. A returned result supplies writer evidence.
+For separate read and write operations, use [the same sample in the SDK](ReadWrite.md).
+
+For another format, replace the two paths with a supported source and an unused destination.
+For example, `bracket.SLDPRT` to `bracket.FCStd` requests FreeCAD output.
 A file with unsupported content can fail even when its suffix has an adapter.
 SOLIDWORKS fallback or unframed sketch supports prevent export, including interchange JSON.
 Reading and inspection remain available. See [the support restriction](../Changes/Research/SolidWorksSupportWriteGate.md).
 
-## Procedure
-
-1. Request a conversion with output policy enabled.
-
-   ```python
-   from convert import convert as ConvertDoc
-
-   Result = ConvertDoc(
-       "bracket.SLDPRT",
-       "bracket.FCStd",
-       allow_carrier=False,
-   )
-   ```
-
-2. Record `Result.source_format` and `Result.destination_format`.
-3. Inspect `Result.output` with the [result procedure](InspectResult.md).
-4. Record all capability transfers.
-5. Check the required vendor acceptance evidence.
-
-Expected result: the API returns a `ConversionResult`, or it raises an error.
-A returned result is writer evidence.
-It is not an independent measurement from the target application.
-
 ## Select options
 
-| Need                    | Option                | Effect                                               |
-| ----------------------- | --------------------- | ---------------------------------------------------- |
-| Explicit reader         | `source_format`       | Selects the input adapter                            |
-| Explicit writer         | `destination_format`  | Selects the output adapter                           |
-| Named configuration     | `configuration`       | Passes the selection to reader and writer options    |
-| Reader validation       | `strict=True`         | Applies the reader's strict policy                   |
-| Output usability policy | `allow_carrier=False` | Rejects results that fail the registry output policy |
-| Adapter-specific values | `write_values`        | Passes values to the writer                          |
+- `source_format` selects the input adapter.
+- `destination_format` selects the output adapter.
+- `configuration` names the configuration for reading and writing.
+- `strict=True` applies the reader's strict policy.
+- `allow_carrier=False` applies the [writer policy](../../src/convert/adapters/base/WritePolicy.py). Inspect every transfer for carrier components.
+- `write_values` passes adapter-specific values to the writer.
 
 Keep `include_brep=True` and `include_tessellation=True` for lossless conversion.
 Read filters can change the information available to the writer.

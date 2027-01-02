@@ -1,0 +1,32 @@
+{
+  "job": "a90e7f679b6e399089bbdc26edb0ee5e",
+  "source_sha256": "f957bda53f7f006b2ab7b29b0236484df974ef5913fe979c0ecff19c33e6b1c7",
+  "bundle_sha256": "5e370bdecb27487df41cccffd3c26fc15033fa262e4d6c5de62668bfa08c2efc",
+  "process": {
+    "pid": 29528,
+    "creation_filetime": 134409574447882429,
+    "build": "2706.1.17",
+    "session_id": 1,
+    "executable_name": "Fusion360.exe"
+  },
+  "stages": 5,
+  "errors": 0,
+  "documents_after": 0,
+  "healthy_controls_equal": true,
+  "candidate_equals_original": true,
+  "restored_equals_original": true,
+  "candidate_driving_delta_mm": 0.125,
+  "native_report_sha256": "dc7a66fa9f638eb0b6ed289803882eafd414d1cc74f35f286ca7d6bbdc1bb687",
+  "service_result_nonce": "036d52249a588e7b653d229b978bc075191aa70c9dc4c042",
+  "service_result_pid": 29528,
+  "original_sources_unchanged": true,
+  "only_modified_archive_member": "FusionAssetName[Active]/FusionACTSegmentType1/BulkStream.dat",
+  "removed_bytes": 2,
+  "production_act_guard_changed": false,
+  "completed_features": 0,
+  "native_conversion_qualified": false,
+  "remaining": "Only one exposed Move edit tested; complete physical extent serialization, independent extrema and unused same-family holdouts remain unqualified",
+  "source_custody": "SourceCustody.json",
+  "native_report_raw_preserved": "NativeReport.json.xz",
+  "native_report_published_lf_sha256": "6559fc521957bbc8169ba00484e55b4b474229e539357874e13ce7b7bb80a4ce"
+}

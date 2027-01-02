@@ -49,7 +49,7 @@ Then give the native measurement of the edited result. Kit does not write an edi
 - The route accepts only parts that Kit can write again exactly. It refuses other SOLIDWORKS files.
 - Byte equality with the measured files needs stock zlib 1.3.1.
 - Kit does not calculate the solid of these families. The route does not use the kernel body.
-- The reader reports two bodies for a cut part only when the stored body numbers and the sizes prove them. Otherwise it keeps [one fallback body](../../../Gotchas/Conversion/Solidworks/Readers/StoredMergeKeepsTwoBodies.md). It does not read suppression.
+- The reader reports two bodies for a cut part only when the stored body numbers and the sizes prove them. Otherwise it keeps [one fallback body](../../../Gotchas/Conversion/Solidworks/Readers/StockBodies/StoredMergeKeepsTwoBodies.md). It does not read suppression.
 - Only parts with two stocks and one round through cut were checked. Files that SOLIDWORKS saved use another reader route, and that route did not change.
 - No open shell part has a native measurement. Kit rebuilds these parts from JSON offline, but does not publish them.
 

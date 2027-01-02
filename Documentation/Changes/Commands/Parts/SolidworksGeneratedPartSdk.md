@@ -4,6 +4,8 @@ Use `convert` for files or streams and `write_document` for a model in memory. B
 
 ## Export and restore
 
+Use an empty, writable, seekable stream at position zero for measured JSON. Binary and text streams are supported. For a native part use a binary stream and the original final destination. The SDK rejects conflicting JSON fields and changes to a measured projection during import. This includes explicit configuration reads. See [the JSON boundary](../../../Gotchas/Conversion/Solidworks/Readers/Measurement/MeasuredJsonBoundary.md).
+
 Pass a measurement envelope to `convert` in `write_values` or to `write_document` in `values`. The envelope contains the integer creation epoch under `written_at` and the complete native report under `receipt`. Supply the envelope for the input file on export and the one for the requested result on restoration.
 
 ```python

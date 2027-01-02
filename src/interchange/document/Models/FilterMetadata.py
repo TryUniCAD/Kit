@@ -2,6 +2,7 @@ from interchange.Core.Common import FreezeMapping
 from typing import Mapping as TypeMap
 
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Features.Mirrors.BoundMirror import BoundMirror
 from interchange.Features.Offsets.FaceOffset import FaceOffset
 
 
@@ -16,7 +17,7 @@ def FilterMetadata(
         not IncludeBrep
         and Document.brep is not None
         and any(
-            isinstance(Feature.definition, FaceOffset)
+            isinstance(Feature.definition, (FaceOffset, BoundMirror))
             for Feature in Document.feature_timeline
         )
     ):
