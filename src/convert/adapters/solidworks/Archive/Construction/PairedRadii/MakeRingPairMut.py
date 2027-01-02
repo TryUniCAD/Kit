@@ -1,5 +1,8 @@
 from typing import cast as CastValue
 
+from convert.adapters.solidworks.Archive.Construction.Circles.CircleGraph import (
+    CircleGraph,
+)
 from convert.adapters.solidworks.Archive.Construction.Circles.CircleInput import (
     CircleInput,
 )
@@ -61,6 +64,61 @@ def MakeRingPairMut(
     DesignIntent: bool,
     InnerFirst: bool = False,
 ) -> ArchiveNode:
+    AnnotationId = ReadPairIndex(
+        OwnerValue, Outer, Inner, Labels, InnerFirst, DesignIntent
+    )
+    Scratch = PersistentIds(Allocator.NextValue, tuple(Allocator.ReservedSet))
+    Profile, Reference, Frame = BeginProfileMut(
+        NameValue, OwnerValue, PlaneValue, "z", TargetValue, Scratch
+    )
+    Curves = MakeRingArcs(Outer, Inner, Profile)
+    Sketch = Curves[0].SketchValue
+    Profile.FieldsValue.update(MakeProfileData(Sketch, Reference, Frame))
+    Graphs = tuple(ProfileGraph(Profile, Curve, Reference, Frame) for Curve in Curves)
+    Values = tuple(
+        MakeRadialVal(Graph, False, NameValue=Labels[Index].NameValue, ArcIndex=Index)
+        for Index, Graph in enumerate(Graphs)
+    )
+    BindRingDimsMut(Curves, Values, Scratch)
+    Displays: list[dict[str, ArchiveNode]] = []
+    for SlotValue in ((1, 0) if InnerFirst else (0, 1)):
+        Graph = Graphs[SlotValue]
+        Label = Labels[SlotValue]
+        Handle = MakeRadialGroup(Graph, Values, SlotValue)
+        Display = MakeRadialView(
+            Graph,
+            Handle,
+            Curves[SlotValue].RadiusValue,
+            Label.TextPoint,
+            False,
+            DesignIntent,
+            Label.SelectedLeader,
+        )
+        Display.FieldsValue.update(
+            f58=AnnotationId + len(Displays),
+            fa38=dict(RequireRecord(Display.FieldsValue["f880"])),
+        )
+        Displays.append({"o": Display})
+    DisplayList = ArchiveNode.RequireNode(
+        RequireRecord(Sketch.FieldsValue["dims"])["f118"]
+    )
+    DisplayList.FieldsValue.update(items=tuple(Displays), n=len(Displays))
+    _ = Scratch.NextValue
+    Allocator.Allocations.update(Scratch.Allocations)
+    Allocator.CounterValue = Scratch.CounterValue
+    OwnerValue.FieldsValue["fd44"] = AnnotationId + len(Displays)
+    return Profile
+
+
+# validate both labels and the available display indices before allocating the first sketch identity
+def ReadPairIndex(
+    OwnerValue: ArchiveNode,
+    Outer: CircleInput,
+    Inner: CircleInput,
+    Labels: tuple[RadiusLabel, ...],
+    InnerFirst: bool,
+    DesignIntent: bool,
+) -> int:
     CheckRings(Outer, Inner)
     if Inner.RadiusValue <= 1e-8:
         raise ValueError("paired radii require active radial placement distances")
@@ -81,19 +139,17 @@ def MakeRingPairMut(
         raise ValueError(
             "model annotation counter cannot allocate both radial displays"
         )
-    Scratch = PersistentIds(Allocator.NextValue, tuple(Allocator.ReservedSet))
-    Profile, Reference, Frame = BeginProfileMut(
-        NameValue, OwnerValue, PlaneValue, "z", TargetValue, Scratch
-    )
-    Curves = MakeRingArcs(Outer, Inner, Profile)
+    return AnnotationId
+
+
+# register the fixed point once and each radius against its own arc before attaching displays
+def BindRingDimsMut(
+    Curves: tuple[CircleGraph, CircleGraph],
+    Values: tuple[ArchiveNode, ...],
+    Scratch: PersistentIds,
+) -> None:
     Sketch = Curves[0].SketchValue
-    Profile.FieldsValue.update(MakeProfileData(Sketch, Reference, Frame))
-    Graphs = tuple(ProfileGraph(Profile, Curve, Reference, Frame) for Curve in Curves)
     Fields = RequireDimRows(Sketch)
-    Values = tuple(
-        MakeRadialVal(Graph, False, NameValue=Labels[Index].NameValue, ArcIndex=Index)
-        for Index, Graph in enumerate(Graphs)
-    )
     Constraint = MakeOriginFix(Sketch, Curves[0].CenterValue)
     Fields.update(
         log_g1=({"d": Constraint.FieldsValue},),
@@ -105,29 +161,3 @@ def MakeRingPairMut(
     for Curve, Value in zip(Curves, Values, strict=True):
         Curve.ArcValue.FieldsValue["f20"] = 1
         _ = Scratch.AllocateMut(Value, "f50")
-    Displays: list[dict[str, ArchiveNode]] = []
-    for SlotValue in ((1, 0) if InnerFirst else (0, 1)):
-        Graph = Graphs[SlotValue]
-        Label = Labels[SlotValue]
-        Handle = MakeRadialGroup(Graph, Values, SlotValue)
-        Display = MakeRadialView(
-            Graph,
-            Handle,
-            Curves[SlotValue].RadiusValue,
-            Label.TextPoint,
-            False,
-            DesignIntent,
-            Label.SelectedLeader,
-        )
-        Display.FieldsValue.update(
-            f58=AnnotationId + len(Displays),
-            fa38=dict(RequireRecord(Display.FieldsValue["f880"])),
-        )
-        Displays.append({"o": Display})
-    DisplayList = ArchiveNode.RequireNode(Fields["f118"])
-    DisplayList.FieldsValue.update(items=tuple(Displays), n=len(Displays))
-    _ = Scratch.NextValue
-    Allocator.Allocations.update(Scratch.Allocations)
-    Allocator.CounterValue = Scratch.CounterValue
-    OwnerValue.FieldsValue["fd44"] = AnnotationId + len(Displays)
-    return Profile

@@ -438,3 +438,4 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1026](https://github.com/TryUniCAD/Kit/pull/1026) | fix(solidworks): require a unique component definition for cached meshes | fyoz | codex/sw-assembly-mesh-owners-01a2d14d → main |
 | [#1027](https://github.com/TryUniCAD/Kit/pull/1027) | feat(solidworks): preserve drawing sheet indexes and saved property captions | fyoz | codex/sw-sheet-properties-01a2d14d → main |
 | [#1028](https://github.com/TryUniCAD/Kit/pull/1028) | feat(solidworks): read literal note text from saved drawing keywords | fyoz | codex/sw-drawing-notes-01a2d14d → main |
+| [#1029](https://github.com/TryUniCAD/Kit/pull/1029) | feat(solidworks): construct two named radii on one fixed sketch centre | fyoz | codex/sw-paired-radii-01a2d14d → main |

@@ -6918,10 +6918,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T05:43:44Z"
+      "updatedAt": "2027-01-02T05:46:49Z"
+    },
+    {
+      "number": 1029,
+      "title": "feat(solidworks): construct two named radii on one fixed sketch centre",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1029",
+      "author": "fyoz",
+      "headBranch": "codex/sw-paired-radii-01a2d14d",
+      "headSha": "0ed0d07b9aff0d970fc67107349ff4c842aed350",
+      "baseBranch": "main",
+      "baseSha": "3c05335716e0b3706b49766f27e41eea138ee299",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T05:58:45Z"
     }
   ],
-  "ObservedAt": "2027-01-02T05:45:38Z",
+  "ObservedAt": "2027-01-02T05:58:55Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6935,7 +6949,7 @@
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 985,
     987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004, 1005,
     1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018,
-    1022, 1023, 1024, 1025, 1026, 1027, 1028
+    1022, 1023, 1024, 1025, 1026, 1027, 1028, 1029
   ],
   "CurrentMainRevision": "3c05335716e0b3706b49766f27e41eea138ee299",
   "IntegrationBase": "3c05335716e0b3706b49766f27e41eea138ee299",
