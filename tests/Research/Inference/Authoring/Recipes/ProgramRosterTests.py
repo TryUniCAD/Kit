@@ -15,8 +15,24 @@ from tests.Research.Inference.Authoring.Recipes.RecipeTargets import KRecipeTarg
 from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 
 
+# insert recipes with target edits need the same unit-only challenge as the original roster
+KEditableInserts = (
+    "dome-face",
+    "wrap-emboss",
+    "surface-radiate",
+    "sm-hem-open",
+    "cosmetic-thread-blind",
+    "sm-lofted-bend",
+    "sm-rip",
+    "surface-ruled-edge",
+    "surface-knit",
+    "surface-thicken-cut",
+    "pattern-fill-perforation",
+)
+
+
 # every exposed dimension must have an independent legal edit rather than a copied baseline challenge
-@CaseMark.parametrize("RecipeKey", tuple(KRecipeTargets))
+@CaseMark.parametrize("RecipeKey", (*KRecipeTargets, *KEditableInserts))
 def CheckEditRoster(TmpPath: FilePath, RecipeKey: str) -> None:
     Process = RunProbe(TmpPath, "compile", {"recipe": RecipeKey})
     assert Process.returncode == 0, Process.stderr
@@ -47,11 +63,12 @@ def CheckEditRoster(TmpPath: FilePath, RecipeKey: str) -> None:
 
 
 # declared variations must form explicit recompilable requests with unsupported written variations absent
-@CaseMark.parametrize("RecipeKey", tuple(KRecipeTargets))
+@CaseMark.parametrize("RecipeKey", (*KRecipeTargets, *KEditableInserts))
 def CheckVariants(TmpPath: FilePath, RecipeKey: str) -> None:
     Process = RunProbe(TmpPath, "compile", {"recipe": RecipeKey})
     assert Process.returncode == 0, Process.stderr
-    Program = DecodeJson(Process.stdout)["options"]["program"]
+    Compiled = DecodeJson(Process.stdout)
+    Program = Compiled["options"]["program"]
     Expected = {"units-inch"}
     if RecipeKey == "hole-simple":
         Expected.add("through-all")
@@ -65,6 +82,13 @@ def CheckVariants(TmpPath: FilePath, RecipeKey: str) -> None:
         Expected.add("midplane-wall")
     assert {Entry["name"] for Entry in Program["variants"]} == Expected
     for Entry in Program["variants"]:
+        if RecipeKey in KEditableInserts:
+            assert Entry["parameters"] == Compiled["parameters"]
+            assert Entry["program"] == {
+                Field: Value
+                for Field, Value in Program.items()
+                if Field not in {"edits", "variants"}
+            }
         Variant = RunProbe(
             TmpPath,
             "compile",

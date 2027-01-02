@@ -56,3 +56,8 @@ The owner capture route ran in SOLIDWORKS 34.4.1 on source copies of this branch
 The evidence is local qualification output. It is not a production writer claim or an owner qualification.
 
 Other quirks found here: [combine sources](../../../../Gotchas/Research/Recipes/Authoring/CombineSourceWriteback.md), [vertex chamfer distances](../../../../Gotchas/Research/Recipes/Authoring/VertexChamferDistanceOrder.md) and [composite curve segment counts](../../../../Gotchas/Research/Recipes/Readback/CompositeCurveSegmentCount.md).
+
+## Further insert controls
+
+[Editable inserts](InsertDisplayControls.md) now derive their unit variant
+from the definition readback and argument bindings.

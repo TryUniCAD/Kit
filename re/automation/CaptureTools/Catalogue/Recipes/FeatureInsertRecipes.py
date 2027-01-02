@@ -12,7 +12,6 @@ SEEDS = {
     "cylinder": dict(kind="cylinder", diameter_mm=20, height_mm=10),
     "sheet": dict(kind="sheet", thickness_mm=1),
 }
-UNIT_VARIANTS = {"InsertCosmeticThread3", "InsertProjectedSketch2"}
 DATUM_PLANES = {"Front Plane", "Top Plane", "Right Plane"}
 
 
@@ -56,6 +55,17 @@ def check_setup(row):
             raise ValueError(f"{row['id']}: unknown surface owner {selection['feature']}")
 
 
+def unit_variants(row):
+    controls = row["controls"]
+    if not controls:
+        return ("units-inch",) if row["member"] == "InsertProjectedSketch2" else ()
+    for name, control in controls.items():
+        argument = row["readback"].get(control["property"])
+        if not isinstance(argument, str) or row["arguments"].get(argument) != "$" + name:
+            return ()
+    return ("units-inch",)
+
+
 def descriptor(row):
     check_setup(row)
     source_hash = sha256(json.dumps(
@@ -86,7 +96,7 @@ def descriptor(row):
         units=dict.fromkeys(controls, "mm"),
         native_fields={name: ("RecipeFeature", "definition." + control["property"])
                        for name, control in controls.items()},
-        basis=("XY",), direction=(1,), supported_variants=("units-inch",) if row["member"] in UNIT_VARIANTS else (), unsupported_variants=(),
+        basis=("XY",), direction=(1,), supported_variants=unit_variants(row), unsupported_variants=(),
         written_edit=None, insert=row,
         written_recipe_sha256=source_hash,
     )
