@@ -21,3 +21,6 @@ Source review identified the primary end helper and nullable secondary end in
 BuildExtrude. The existing publication gate still requires original and
 registry replay, including unchanged unrelated values. No eligible missing
 validated rule was available for that replay. No tests or local CI ran.
+
+[Final operation scope](TypedReaderScope.md) binds the generated predicates
+and replay comparison to the same native operation and code.
