@@ -61,9 +61,7 @@ public sealed partial class SolidWorksCapture
         var Instance=RunSketchCommand(Document,"InsertSketchBlockInstance",
             ()=>Document.SketchManager.InsertSketchBlockInstance(Definition,Position,1,0),
             Result=>Result!=null,null,Definition.GetFeature().Name,Position.ArrayData,1.0,0.0);
-        Check(Instance.Select(false,null),"Select inserted block instance "+Instance.Name);
-        Document.SketchAddConstraints("sgFIXED");
-        Document.ClearSelection2(true);
+        FixSketchBlock(Document,NativeCast<ISketch>(Document.SketchManager.ActiveSketch),Instance);
     }
 
     Dictionary<string,object> SketchBlockMeasure(IModelDoc2 Document,string Label)

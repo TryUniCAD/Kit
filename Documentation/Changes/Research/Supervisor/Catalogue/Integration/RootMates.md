@@ -10,6 +10,6 @@ Nested streams remain owned by their source documents.
 [Replay evidence](../../../../../../re/automation/Acceptance/AssemblyCoverage/RootMates.json)
 covers 772 root mates across five publications. The held V8 returned 489 mates
 and 1,002 entities twice, with 425 mates backed by paired occurrence paths.
-[Missing paths](../../../../../Gotchas/Research/Offline/MissingMatePaths.md)
+[Missing paths](../../../../../Gotchas/Research/Offline/Readback/MissingMatePaths.md)
 remain unresolved. Exit 3 preserves the missing source hold. These checks do
 not validate geometry selections, solver behavior or conversion.

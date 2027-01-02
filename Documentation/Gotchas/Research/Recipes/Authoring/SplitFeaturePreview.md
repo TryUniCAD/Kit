@@ -1,3 +1,5 @@
 ﻿# Split feature preview and finalization
 
 The native Split operation uses a preview followed by a finalization call. The [native API documentation](https://help.solidworks.com/2024/english/api/sldworksapi/Create_Split-body_Feature_Example_CSharp.htm) illustrates that selected tools feed the preview and that finalization receives the resulting bodies and optional external file names. The qualification builder requires exactly two preview bodies and supplies empty file names, then checks the typed reopened Split tool and both physical body witnesses. Native behavior remains unverified until controlled capture.
+
+`ISplitBodyFeatureData.Consume` can be written after creation. The API help says that consumed bodies are removed from the part. This recipe splits one body and saves no piece, so an edit to consumed is expected to leave a part with no solid body, and the checker requires exactly that.

@@ -84,4 +84,9 @@ def CheckPartialUse(TmpPath: FilePath) -> None:
     Converted = TmpPath / "converted.json"
     Conversion = CliProcess(TmpPath, "convert", str(Target), str(Converted), "--json")
     assert Conversion.returncode == 1 and not Converted.exists()
-    assert "Traceback" not in Conversion.stderr
+    assert Conversion.stdout == "" and "Traceback" not in Conversion.stderr
+    Refusal = LoadJson(Conversion.stderr)
+    assert Refusal["error"] == "TypeError"
+    assert "kit decode report" in Refusal["message"]
+    assert "original source" in Refusal["message"]
+    assert LoadJson(Target.read_text()) == Report

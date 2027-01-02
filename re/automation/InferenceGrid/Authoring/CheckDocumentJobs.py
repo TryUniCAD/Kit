@@ -209,7 +209,7 @@ def check_contrasts(root, mode):
         case = dict(recipe="P03", parameters={"depth_mm":value})
         samples["solidworks:"+digest(case)[:16]] = dict(application="solidworks",case=case)
     plan = dict(samples=samples, mode=mode, source_revision="a"*40, solidworks_batch_version=1,
-                solidworks_batch_size=3, inputs_sha256=digest([mode,samples]),
+                solidworks_native_evidence_version=1, solidworks_batch_size=3, inputs_sha256=digest([mode,samples]),
                 features={"solidworks":{"fixture":dict(status="planned",samples=list(samples))}})
     with Ledger(root/"Store",create=True) as db:
         db.resource("solidworks",available=True,capacity=1)

@@ -11,7 +11,7 @@ Reject ambiguity within 1e-8 of every coordinate. Require maximum absolute
 difference at most 128 binary64 epsilons in native metres and rotation entries.
 These conservative research bounds do not establish geometry identity.
 Require direct path controls and no conflicting comparisons.
-[Selection multiplicity](../../../../../Gotchas/Research/Offline/MateSelectionMultiplicity.md)
+[Selection multiplicity](../../../../../Gotchas/Research/Offline/Readback/MateSelectionMultiplicity.md)
 limits the two-endpoint reader.
 
 [Replay](../../../../../../re/automation/Acceptance/AssemblyCoverage/MatePlacements.json)

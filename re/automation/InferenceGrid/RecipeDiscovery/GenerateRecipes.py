@@ -28,7 +28,11 @@ def GenerateRecipes(Catalogue, Revision, ModeValue="discovery", GridValue="three
     Inventory = DiscoverRecipes(Catalogue, ModeValue)
     Samples, Errors = {}, {}
     for Feature, Entry in Inventory["entries"].items():
-        if Entry["status"] != "ready" or Entry["builder_id"] in Excluded or Entry["recipe_id"] in Excluded:
+        if Entry.get("builder_id") in Excluded or Entry["recipe_id"] in Excluded:
+            continue
+        if Entry["status"] == "invalid_executable_builder":
+            Errors[Feature] = Entry["error"]
+        if Entry["status"] != "ready":
             continue
         try:
             Expanded = ExpandCaseGrid([Entry["selection"]], ModeValue, GridValue)

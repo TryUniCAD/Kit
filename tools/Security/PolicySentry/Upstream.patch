@@ -1,0 +1,223 @@
+--- a/README.md
++++ b/README.md
+@@ -479 +478,0 @@
+-
+--- a/policy_sentry/__init__.py
++++ b/policy_sentry/__init__.py
+@@ -5 +4,0 @@
+-from logging import NullHandler
+@@ -8 +7 @@
+-logging.getLogger(__name__).addHandler(NullHandler())
++logging.getLogger(__name__).addHandler(logging.NullHandler())
+--- a/policy_sentry/analysis/expand.py
++++ b/policy_sentry/analysis/expand.py
+@@ -49 +49 @@
+-                action,
++                str(action).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"),
+--- a/policy_sentry/bin/version.py
++++ b/policy_sentry/bin/version.py
+@@ -2 +2 @@
+-__version__ = "0.13.2"
++__version__ = "0.13.2+kit.1"
+--- a/policy_sentry/shared/awsdocs.py
++++ b/policy_sentry/shared/awsdocs.py
+@@ -282,3 +282,3 @@
+-                            service_prefix,
+-                            action_name,
+-                            access_level,
++                            str(service_prefix).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"),
++                            str(action_name).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"),
++                            str(access_level).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"),
+@@ -286,4 +285,0 @@
+-                #     else:
+-                #         access_level = access_level
+-                # else:
+-                #     access_level = access_level
+--- a/policy_sentry/shared/constants.py
++++ b/policy_sentry/shared/constants.py
+@@ -44 +44,5 @@
+-    BUNDLED_ACCESS_OVERRIDES_FILE = Path(__file__).parent / CUSTOM_ACCESS_OVERRIDES_FILE
++    _override_base = os.path.realpath(Path(__file__).parent)
++    _override_path = os.path.realpath(os.path.join(_override_base, CUSTOM_ACCESS_OVERRIDES_FILE))
++    if not _override_path.startswith(_override_base + os.sep):
++        raise ValueError("custom access override must remain inside the policy-sentry shared directory")
++    BUNDLED_ACCESS_OVERRIDES_FILE = Path(_override_path)
+--- a/policy_sentry/shared/iam_data.py
++++ b/policy_sentry/shared/iam_data.py
+@@ -10 +10 @@
+-import orjson
++from policy_sentry.shared.strict_json import Loads
+@@ -29 +29 @@
+-    data: dict[str, Any] = orjson.loads(iam_definition_path.read_bytes())
++    data: dict[str, Any] = Loads(iam_definition_path.read_bytes())
+@@ -64 +64 @@
+-    except:  # noqa: E722
++    except KeyError:
+@@ -70 +70 @@
+-        logger.info(f"Service prefix not {service_prefix} found.")
++        logger.info(str(f"Service prefix not {service_prefix} found.").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+--- /dev/null
++++ b/policy_sentry/shared/strict_json.py
+@@ -0,0 +1,47 @@
++import json as JsonTools
++import math as MathTools
++
++
++# nonfinite constants are not accepted by the upstream decoder
++def ParseConst(ValueText):
++    raise ValueError("non-finite JSON number")
++
++
++# finite floats preserve the upstream treatment of overflow
++def ParseFloat(ValueText):
++    Number = float(ValueText)
++    if not MathTools.isfinite(Number):
++        raise ValueError("non-finite JSON number")
++    return Number
++
++
++# integer bounds preserve upstream integer and floating point representation
++def ParseInt(ValueText):
++    Number = int(ValueText)
++    if -(1 << 63) <= Number <= (1 << 64) - 1:
++        return Number
++    return ParseFloat(ValueText)
++
++
++# valid unicode strings must not contain unpaired surrogate code points
++def CheckStrings(ValueInfo):
++    Pending = [ValueInfo]
++    while Pending:
++        ItemInfo = Pending.pop()
++        if isinstance(ItemInfo, str):
++            ItemInfo.encode("utf-8", "strict")
++        elif isinstance(ItemInfo, list):
++            Pending.extend(ItemInfo)
++        elif isinstance(ItemInfo, dict):
++            Pending.extend(ItemInfo.keys())
++            Pending.extend(ItemInfo.values())
++
++
++# strict decoding prevents malformed policies from being silently accepted
++def Loads(DataBytes):
++    TextValue = DataBytes.decode("utf-8", "strict")
++    ValueInfo = JsonTools.loads(
++        TextValue, parse_constant=ParseConst, parse_float=ParseFloat, parse_int=ParseInt
++    )
++    CheckStrings(ValueInfo)
++    return ValueInfo
+--- a/policy_sentry/util/access_levels.py
++++ b/policy_sentry/util/access_levels.py
+@@ -36 +36 @@
+-        logger.debug(f"AttributeError: {a_e}\nService overrides config is {service_override_config}")
++        logger.debug(str(f"AttributeError: {a_e}\nService overrides config is {service_override_config}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+--- a/policy_sentry/util/file.py
++++ b/policy_sentry/util/file.py
+@@ -27 +27,2 @@
+-            logger.critical(exc)
++            logger.critical(str(exc).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
++            raise
+--- a/policy_sentry/util/policy_files.py
++++ b/policy_sentry/util/policy_files.py
+@@ -9 +9 @@
+-import orjson
++from policy_sentry.shared.strict_json import Loads
+@@ -71,0 +72 @@
++    data = Loads(Path(file).read_bytes())
+@@ -75 +75,0 @@
+-        data = orjson.loads(Path(file).read_bytes())
+@@ -77 +77 @@
+-    except:  # noqa: E722
++    except Exception:
+--- a/policy_sentry/writing/sid_group.py
++++ b/policy_sentry/writing/sid_group.py
+@@ -227 +227 @@
+-                        logger.debug(f"\tExcluded action: {temp_action}")
++                        logger.debug(str(f"\tExcluded action: {temp_action}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -251,2 +251,2 @@
+-            logger.debug(f"{sid} SID has the actions: {actions}")
+-            logger.debug(f"{sid} SID has the resources: {group['arn']}")
++            logger.debug(str(f"{sid} SID has the actions: {actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
++            logger.debug(str(f"{sid} SID has the resources: {group['arn']}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -297 +297 @@
+-                logger.debug(f"Not supported service {service_prefix} found in ARN {arn}")
++                logger.debug(str(f"Not supported service {service_prefix} found in ARN {arn}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -386 +386 @@
+-        logger.debug(f"Supplied actions: {supplied_actions}")
++        logger.debug(str(f"Supplied actions: {supplied_actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -427 +427 @@
+-        logger.debug(f"Supplied actions: {supplied_actions}")
++        logger.debug(str(f"Supplied actions: {supplied_actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -466 +466 @@
+-                    logger.debug(f"Requested wildcard-only actions: {provided_wildcard_actions}")
++                    logger.debug(str(f"Requested wildcard-only actions: {provided_wildcard_actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -471 +471 @@
+-                    logger.debug(f"Requested wildcard-only actions: {service_read}")
++                    logger.debug(str(f"Requested wildcard-only actions: {service_read}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -476 +476 @@
+-                    logger.debug(f"Requested wildcard-only actions: {service_write}")
++                    logger.debug(str(f"Requested wildcard-only actions: {service_write}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -481 +481 @@
+-                    logger.debug(f"Requested wildcard-only actions: {service_list}")
++                    logger.debug(str(f"Requested wildcard-only actions: {service_list}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -486 +486 @@
+-                    logger.debug(f"Requested wildcard-only actions: {service_tagging}")
++                    logger.debug(str(f"Requested wildcard-only actions: {service_tagging}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -491 +491 @@
+-                    logger.debug(f"Requested wildcard-only actions: {service_permissions_management}")
++                    logger.debug(str(f"Requested wildcard-only actions: {service_permissions_management}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -500 +500 @@
+-                logger.debug(f"Requested access to arns: {cfg_read}")
++                logger.debug(str(f"Requested access to arns: {cfg_read}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -504 +504 @@
+-                logger.debug(f"Requested access to arns: {cfg_write}")
++                logger.debug(str(f"Requested access to arns: {cfg_write}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -508 +508 @@
+-                logger.debug(f"Requested access to arns: {cfg_list}")
++                logger.debug(str(f"Requested access to arns: {cfg_list}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -512 +512 @@
+-                logger.debug(f"Requested access to arns: {tagging}")
++                logger.debug(str(f"Requested access to arns: {tagging}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -516 +516 @@
+-                logger.debug(f"Requested access to arns: {cfg_mgmt}")
++                logger.debug(str(f"Requested access to arns: {cfg_mgmt}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -522 +522 @@
+-                logger.debug(f"Requested override: the actions {cfg_skip} will skip resource constraints.")
++                logger.debug(str(f"Requested override: the actions {cfg_skip} will skip resource constraints.").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -555 +555 @@
+-                logger.debug(f"Attempting to add the following actions to the policy: {verified_wildcard_actions}")
++                logger.debug(str(f"Attempting to add the following actions to the policy: {verified_wildcard_actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+@@ -557 +557 @@
+-                logger.debug(f"Added the following wildcard-only actions to the policy: {verified_wildcard_actions}")
++                logger.debug(str(f"Added the following wildcard-only actions to the policy: {verified_wildcard_actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+--- a/policy_sentry/writing/validate.py
++++ b/policy_sentry/writing/validate.py
+@@ -34,3 +34,2 @@
+-            # for error in schema_error.autos:
+-        except:  # noqa: E722
+-            logger.critical(schema_error)
++        except (IndexError, AttributeError, TypeError):
++            logger.critical(str(schema_error).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -71,0 +72,10 @@
++
++[tool.uv]
++exclude-newer = "7 days"
++cache-keys = [
++    { file = "pyproject.toml" },
++    { file = "setup.py" },
++    { file = "setup.cfg" },
++    { dir = "src" },
++    { file = "Manifest.json" },
++]
+--- a/setup.py
++++ b/setup.py
+@@ -11 +11 @@
+-VERSION_RE = re.compile(r"""__version__ = ['"]([0-9.]+)['"]""")
++VERSION_RE = re.compile(r"""__version__ = ['"]([0-9.+a-z]+)['"]""")
+@@ -19 +18,0 @@
+-    "orjson",
+@@ -52 +51 @@
+-    (HERE / "README.md").read_text()
++    return (HERE / "README.md").read_text(encoding="utf-8")

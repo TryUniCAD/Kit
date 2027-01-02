@@ -5,7 +5,9 @@ from pathlib import Path as FilePath
 
 
 # process coverage needs isolated files for reproducible native scalar scenarios
-def DecodeInchCase(RootPath: FilePath, Keywords: bytes, Resolved: bytes) -> str:
+def DecodeInchCase(
+    RootPath: FilePath, Keywords: bytes, Resolved: bytes, UnitName: str = "in"
+) -> str:
     KeywordFile = RootPath / "Keywords.xml"
     ResolvedFile = RootPath / "Resolved.bin"
     _ = KeywordFile.write_bytes(Keywords)
@@ -19,6 +21,7 @@ def DecodeInchCase(RootPath: FilePath, Keywords: bytes, Resolved: bytes) -> str:
         [
             System.executable,
             str(FilePath(__file__).with_name("NativeRoster.py")),
+            UnitName,
         ],
         cwd=RootPath,
         capture_output=True,

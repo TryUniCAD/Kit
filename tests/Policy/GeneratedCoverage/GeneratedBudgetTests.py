@@ -21,7 +21,7 @@ def CheckPlanBudget(TmpPath: Path, CaseName: str) -> None:
     Baseline = RunPlanContext(TmpPath, Request, EnvState)
     Initial = JsonTools.loads(Baseline)
     assert len(Baseline.encode()) <= 900000
-    VerifyPlanInput(Initial, CaseName)
+    VerifyPlanInput(Initial, CaseName, TmpPath, BeforeSha, EnvState)
     if CaseName == "oversize":
         return
     assert Initial["input_complete"] is True
@@ -65,6 +65,7 @@ def VerifyCount(Context: dict[str, object], Initial: dict[str, object]) -> None:
     Expected = {
         "Documentation/Planning/Generated/BoardData.js",
         "Documentation/Planning/Generated/BoardData.json",
+        "Documentation/Planning/Generated/DependencyTiers.svg",
         "Documentation/Planning/Generated/Tasks.md",
     }
     assert {
@@ -91,6 +92,7 @@ def AssertReceipts(
     assert {
         "Documentation/Planning/Generated/BoardData.js",
         "Documentation/Planning/Generated/BoardData.json",
+        "Documentation/Planning/Generated/DependencyTiers.svg",
     } <= Verified.keys()
     for FileName, Receipts in Verified.items():
         for PhaseName, Revision in (("before", BeforeSha), ("after", HeadValue)):

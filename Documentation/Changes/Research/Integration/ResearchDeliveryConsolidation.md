@@ -12,6 +12,10 @@ GitHub returns at most 300 changed files for a comparison, and CodeQL reports fi
 
 The owner evidence delivery follows in the same way: [#773](https://github.com/TryUniCAD/Kit/pull/773), [#774](https://github.com/TryUniCAD/Kit/pull/774), [#775](https://github.com/TryUniCAD/Kit/pull/775), [#776](https://github.com/TryUniCAD/Kit/pull/776), then [#749](https://github.com/TryUniCAD/Kit/pull/749).
 
+The base refresh retains the newer dated PR snapshot and carries the consolidation's task and scope changes into the split planning register. The [earlier snapshot](https://github.com/TryUniCAD/Kit/blob/696815917f058cdbb00fa3ba2a38ff1738921251/Documentation/Planning/PullRequests.json) remains available with its original observation dates.
+
+On Windows with Python 3.14.6, the generated views matched their recorded sources and the full-tree path policy passed. Six focused planning and review-process cases passed. The review-budget case reached its existing 180-second local subprocess timeout, leaving its hosted result pending.
+
 ## Source inventory
 
 The following heads were observed through the GitHub REST API on 2026-12-17 and were all verified as ancestors of local commit `b21b170923c4e61ec4bb23e0e72e8906468a31ad`. This is a revision-bound local ancestry observation; publication and any subsequent source closure require a fresh remote readback. #747 and #748 were already merged to their source base.

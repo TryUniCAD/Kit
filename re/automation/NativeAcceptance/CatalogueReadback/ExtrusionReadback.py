@@ -18,7 +18,7 @@ EXTRUSION_RECIPES = {
 END_CONDITIONS = {0: "blind", 6: "mid_plane"}
 
 
-def CompareExtrusion(compare, document, observed, features, recipe):
+def CompareExtrusion(compare, document, observed, features, recipe, compare_profile):
     end, both, start = EXTRUSION_RECIPES[recipe]
     boss, = [feature for feature in features if feature["type"] == "Extrusion"]
     native = boss["operation"]
@@ -54,6 +54,7 @@ def CompareExtrusion(compare, document, observed, features, recipe):
     compare("support", plane.name if plane else None, native_sketch["support_name"])
     compare("origin_mm", Vector(frame.origin) if frame else None, [0, 0, 0])
     compare("axes", [Vector(a) for a in (frame.x_axis, frame.y_axis, frame.z_axis)] if frame else None, axes)
+    compare_profile(sketch, frame, native_sketch)
     compare("operation", step.operation.value, "create")
 
     from interchange import ExtrusionFeature

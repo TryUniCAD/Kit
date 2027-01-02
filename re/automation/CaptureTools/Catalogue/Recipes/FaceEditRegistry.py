@@ -6,6 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import AddControl, DrivingControl
+
 PINS={"move-face":"dce1f4518c399cd0e1d24623288b99fc9a5b3253cebd261c5a3ba8b264a92caf",
       "offset-face":"89c1e8588057e031ca8309e767b52bd026f4c4fa7a5ccfc929b0dc8361d71394"}
 KFaceEditBuilders={name:{"applications":("solidworks",),"modes":("qualification",),"profile":"face_seed",
@@ -24,6 +26,9 @@ KFaceEditBuilders.update({name:{"applications":("solidworks",),"modes":("qualifi
     for name,pin in {"delete-face":"5e7d6f279876b6804d0d0443a28eeb8fc4572e8a5f139a701989c76c6ba7d981",
     "delete-fill-face":"21089425e9b1c5779c2924592d9517381d646ad85fab9d144cef0d46d0ab757a",
     "delete-patch-face":"3399e14860b56645977bef4cc8c90594c64ec07ea171d41f97d96f16b3c0b2e5"}.items()})
+for name, option, options in (("delete-face", 0, (0, 2)), ("delete-fill-face", 2, (0, 2)), ("delete-patch-face", 1, (0, 1))):
+    KFaceEditBuilders[name].update(supported_variants=("units-inch",), **DrivingControl(
+        "RecipeFeature", "face_option", "delete_face.option", option, options, "choice", 0 if option else 2, Planned=False))
 
 KFaceEditBuilders["rotate-face"]={"applications":("solidworks",),"modes":("qualification",),"profile":"face_seed",
     "operation":"face_edit","extent":"none","effect":"adds","seed":"block","defaults":{},"units":{},"domains":{},
@@ -53,8 +58,10 @@ KFaceEditBuilders["surface-planar"]={"applications":("solidworks",),"modes":("qu
     "operation":"planar_surface","extent":"none","effect":"none","seed":None,
     "defaults":{"width_mm":40},"units":{"width_mm":"mm"},"domains":{"width_mm":(40.0,50.0)},
     "native_fields":{"width_mm":("SurfaceProfile","profile.width_mm")},"basis":("XY",),"direction":(1,),
-    "supported_variants":(),"unsupported_variants":(),"written_edit":("width_mm",50),
+    "supported_variants":("units-inch",),"unsupported_variants":(),"written_edit":("width_mm",50),
     "written_recipe_sha256":"ec269ff47bb0db2f6e41b4b7005aaa0a7a3900ca3c28d8e56b75ecfd7ad3fe3e"}
+AddControl(KFaceEditBuilders["surface-planar"], DrivingControl(
+    "PlanarSurfaceFeature", "boundary_choice", "planar.boundary", 0, (0, 1), "choice", 1, Planned=False))
 
 KFaceEditBuilders["surface-offset"]={"applications":("solidworks",),"modes":("qualification",),"profile":"surface_rectangle",
     "operation":"offset_surface","extent":"none","effect":"none","seed":"surface",
@@ -93,8 +100,10 @@ KFaceEditBuilders["sweep-boss"]={"applications":("solidworks",),"modes":("qualif
     "operation":"boss_sweep","extent":"none","effect":"none","seed":None,
     "defaults":{"diameter_mm":4},"units":{"diameter_mm":"mm"},"domains":{"diameter_mm":(4.0,6.0)},
     "native_fields":{"diameter_mm":("SweepProfile","profile.diameter_mm")},"basis":("XY",),"direction":(1,),
-    "supported_variants":(),"unsupported_variants":("Twist 90 degrees along the path.","Path with a tangent arc."),"written_edit":("diameter_mm",6),
+    "supported_variants":("units-inch",),"unsupported_variants":("Path with a tangent arc.",),"written_edit":("diameter_mm",6),
     "written_recipe_sha256":"becffd3a316eafaa330c0886a98d9dcf2c9c0e356ecaaf2c8903e154bf74dc67"}
+AddControl(KFaceEditBuilders["sweep-boss"], DrivingControl(
+    "SweepFeature", "twist_deg", "sweep.twist_deg", 0, (0, 90), "choice", 90, Planned=False))
 
 KFaceEditBuilders["sweep-surface"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sweep_lines",
     "operation":"surface_sweep","extent":"none","effect":"none","seed":None,
@@ -102,11 +111,11 @@ KFaceEditBuilders["sweep-surface"]={"applications":("solidworks",),"modes":("qua
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"817cf952d9b4382e266928e9d3be6a4a435bea58bcdada565306fb5f33fba799"}
 
-KFaceEditBuilders["sweep-thin"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sweep_lines",
+KFaceEditBuilders["sweep-thin"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sweep_circle",
     "operation":"thin_sweep","extent":"none","effect":"none","seed":None,
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
-    "written_recipe_sha256":"c9165b5edc9467422c578af1af3d3de21587fadeb4dff13a8d7e45400c712d18"}
+    "written_recipe_sha256":"d6e4c19987f69528b6414d53483a806ae63b29964b88e952ff2ddca01e45b932"}
 
 KFaceEditBuilders["sweep-cut"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sweep_circle",
     "operation":"cut_sweep","extent":"none","effect":"removes","seed":"block",

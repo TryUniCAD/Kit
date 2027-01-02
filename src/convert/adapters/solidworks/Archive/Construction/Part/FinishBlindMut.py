@@ -4,6 +4,12 @@ from convert.adapters.solidworks.Archive.Construction.Blind.BlindEndInput import
 from convert.adapters.solidworks.Archive.Construction.Configuration.SetCfgStampMut import (
     SetCfgStampMut,
 )
+from convert.adapters.solidworks.Archive.Construction.Dimensions.DimensionGraph import (
+    DimensionGraph,
+)
+from convert.adapters.solidworks.Archive.Construction.Part.Equations.BindWidthMut import (
+    BindWidthMut,
+)
 from convert.adapters.solidworks.Archive.Construction.Extrusion.MakeBlindMut import (
     MakeBlindMut,
 )
@@ -19,8 +25,8 @@ from convert.adapters.solidworks.Archive.Construction.Part.EmitPartStreams impor
 from convert.adapters.solidworks.Archive.Construction.Part.MakePartHeaders import (
     MakePartHeaders,
 )
-from convert.adapters.solidworks.Archive.Construction.Part.Neutral.BlindPlan import (
-    BlindPlan,
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
+    KPartPlan,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import (
     PartBuildInput,
@@ -45,9 +51,11 @@ def FinishBlindMut(
     SystemValue: PartSystem,
     ProfileValue: ProfileGraph,
     InputValue: PartBuildInput,
-    PlanValue: BlindPlan,
+    PlanValue: KPartPlan,
     Allocator: PersistentIds,
     SketchDims: tuple[KeywordDim, ...] = (),
+    *,
+    WidthDriver: DimensionGraph | None = None,
 ) -> PartCandidate:
     BossValue = MakeBlindMut(
         PlanValue.FeatureName,
@@ -59,6 +67,8 @@ def FinishBlindMut(
         InputValue.DesignIntent,
         InputValue.SelectedLeader,
     )
+    if WidthDriver is not None:
+        BindWidthMut(SystemValue.RootValue, WidthDriver, BossValue.DimensionsValue[0])
     SetCfgStampMut(SystemValue.ConfigValues[0], Allocator)
     HeadersValue = MakePartHeaders(SystemValue, InputValue, Allocator)
     DefinitionValue = MakePartDef(InputValue.DefinitionValue, InputValue.DensityValue)

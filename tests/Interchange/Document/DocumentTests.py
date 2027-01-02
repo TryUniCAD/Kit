@@ -22,6 +22,7 @@ from interchange.Features.FeatureBoundPlane import BoundDatum
 from interchange.Features.FeatureBoundScale import BoundScale
 from interchange.Features.Move.FeatureBoundMove import BoundMove
 from interchange.Features.Hole.FeatureBoundHole import BoundHole
+from interchange.Features.Mirrors.BoundMirror import BoundMirror
 from interchange.Features.Thin.FeatureThinExt import ThinExtrude
 from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
 from interchange.Features.FeatureDistExt import DistanceExtrude
@@ -30,6 +31,7 @@ from interchange.Features.Offsets.FaceOffset import FaceOffset
 from interchange.Features.Fillets.RadiusFillet import RadiusFillet
 from interchange.Features.FeaturePlaneExt import PlaneExtrude
 from interchange.Features.FeaturePlaneRev import PlaneRevolve
+from interchange.Features.SweepFeature import SweepFeature
 from interchange.serialization.Deserialize import FromData
 from interchange.serialization.EncodeData import ToData
 from interchange.serialization.TypeRegistry import KTypeRegistry
@@ -92,6 +94,7 @@ def CheckRegistry() -> None:
             BoundScale,
             BoundMove,
             BoundHole,
+            BoundMirror,
             ThinExtrude,
             OffsetPlane,
             DistanceExtrude,
@@ -100,6 +103,7 @@ def CheckRegistry() -> None:
             RadiusFillet,
             PlaneExtrude,
             PlaneRevolve,
+            SweepFeature,
         )
     )
     assert set(KTypeRegistry.values()) == ExpectedValues

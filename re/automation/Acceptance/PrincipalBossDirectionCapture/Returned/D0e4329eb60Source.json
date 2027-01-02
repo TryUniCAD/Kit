@@ -1,0 +1,53 @@
+{
+  "case_id": "0e4329eb6042680a",
+  "centre_of_mass_mm": [
+    -25.77339174,
+    -27.583319206,
+    -15.32
+  ],
+  "native_body_count": 1,
+  "open_status": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "parameters": {
+    "depth_mm": 30.64,
+    "profile_mm": [
+      [
+        -25.83,
+        -37.03
+      ],
+      [
+        -18.93,
+        -28.52
+      ],
+      [
+        -19.25,
+        -22.62
+      ],
+      [
+        -27.26,
+        -20.18
+      ],
+      [
+        -34.11,
+        -26.73
+      ]
+    ],
+    "reverse_direction": true,
+    "sketch_plane": "Front Plane"
+  },
+  "save": "D0e4329eb60Source",
+  "save_status": {
+    "errors": 0,
+    "saved": true,
+    "warnings": 0
+  },
+  "schema_version": 1,
+  "solidworks_revision": "34.4.1",
+  "source_file": "D0e4329eb60Source.SLDPRT",
+  "source_sha256": "5a0ec39ff6a2dee2a634caf3e3fc8e17e94d51006620004db79dc404bc25cc4d",
+  "surface_body_count": 0,
+  "synthetic": false,
+  "volume_mm3": 4591.42698
+}
