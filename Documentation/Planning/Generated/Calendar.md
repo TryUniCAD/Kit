@@ -6,8 +6,9 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d %b
   A12-ClassicDeflate :A12-ClassicDeflate, 2027-01-01, 2027-01-02
-  B08-GeneratedPartSdk :B08-GeneratedPartSdk, 2027-01-01, 2027-01-01
-  A12-PartObservationEvidence :A12-PartObservationEvidence, 2027-01-01, 2027-01-01
+  B08-GeneratedPartSdk :B08-GeneratedPartSdk, 2027-01-01, 2027-01-02
+  A12-PartObservationEvidence :A12-PartObservationEvidence, 2027-01-01, 2027-01-02
+  B08-PlanningInputs :B08-PlanningInputs, 2027-01-01, 2027-01-01
   B08-NestedMateSources :B08-NestedMateSources, 2027-01-01, 2027-01-01
   B08-AssemblyOccurrencePaths :B08-AssemblyOccurrencePaths, 2027-01-01, 2027-01-01
   B08-NestedMateLinks :B08-NestedMateLinks, 2027-01-01, 2027-01-01
