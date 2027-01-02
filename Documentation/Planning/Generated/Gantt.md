@@ -88,6 +88,8 @@ flowchart LR
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
   B10-MeasuredPartJson --> B10-GeneratedPartJson
   A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-ColdProcess["B08-ColdProcess: Reconstruct measured SOLIDWORKS parts from JSON in a fresh guarded process"]
+  B08-MeasuredDocumentWrite --> B08-ColdProcess
   B08-ConfigGrammar["B08-ConfigGrammar: Keep the SOLIDWORKS part layout grammar available during guarded readback"]
   B08-MeasuredDocumentWrite --> B08-ConfigGrammar
   A12-PartObservationEvidence["A12-PartObservationEvidence: Preserve SOLIDWORKS part batch edit and reopen evidence"]

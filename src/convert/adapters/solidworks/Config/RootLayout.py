@@ -1,28 +1,13 @@
 from dataclasses import dataclass as DataClass, replace as ReplaceData
-from functools import cache as Cache
-from pkgutil import get_data as ReadPackage
-import json as JsonModule
-
-from convert.adapters.solidworks.Container.Archive import (
-    ArchiveError,
-    IsLayoutObject,
-    LayoutTable,
-)
+from convert.adapters.solidworks.Config.Rules.RootRules import PrefixRules
+from convert.adapters.solidworks.Config.Rules.TailRules import AtomRules, MaterialRules
+from convert.adapters.solidworks.Container.Archive import LayoutTable
 
 # the root seed and inline fields have been independently checked for this generation
 KConfigGen = 19000
 
 # native configuration archives enter through the same registered part class
 KRootClass = "moPart_c"
-
-
-# plain writers need no grammar at import and cold readback reuses only immutable schema bytes
-@Cache
-def ReadLayoutData() -> bytes:
-    Resource = ReadPackage("convert.adapters.solidworks.Config", "RootLayout.json")
-    if Resource is None:
-        raise ArchiveError("missing packaged configuration layout")
-    return Resource
 
 
 # staged layout scopes prevent early wildcard children from seeing later definitions
@@ -33,15 +18,12 @@ class PartLayouts:
     Atoms: LayoutTable
 
 
-# the format grammar must remain available when the package is installed alone
+# exact readback comparison must resolve the existing format grammar without runtime file reads
 def LoadPartLayouts() -> PartLayouts:
-    Value: object = JsonModule.loads(ReadLayoutData().decode("utf-8"))
-    if not IsLayoutObject(Value):
-        raise ArchiveError("invalid packaged configuration layout")
     return PartLayouts(
-        LayoutTable.FromMapping({"classes": Value["prefix"]}),
-        LayoutTable.FromMapping({"classes": Value["material"]}),
-        LayoutTable.FromMapping({"classes": Value["atoms"]}),
+        LayoutTable.FromMapping({"classes": PrefixRules()}),
+        LayoutTable.FromMapping({"classes": MaterialRules()}),
+        LayoutTable.FromMapping({"classes": AtomRules()}),
     )
 
 

@@ -46,6 +46,8 @@ additional ownership and target-writer coverage.
 [Measured writer procedure](../../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md)
 [Measured example inputs](../../../tests/Convert/Solidworks/PlainWriting/MeasurePlainDoc.py)
 
+A fresh process can [restore the editable JSON](../../Changes/Solidworks/Construction/MeasuredJsonProcess.md) without a prior native read. Pass the measurement for the same compression runtime and the measured final destination.
+
 ## Rewrite an unchanged vendor-saved line boss
 
 Use the native source codec when the input is an ordinary saved `.SLDPRT`
