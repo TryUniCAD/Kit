@@ -1174,7 +1174,7 @@ The [Linux report](https://github.com/TryUniCAD/Kit/actions/runs/53166087987/art
 Provide an explicit level-one zlib-ng encoder for the SDK and CLI. Match measured Skew, Step and both depth-edit pairs with explicit quick compression, preserve host defaults and receipt refusals. Verify in the shared candidate with CI and review.
 No exclusive CAD resource requested. No new receipt or feature acceptance.
 On 2027-01-02, integrate [#988](https://github.com/TryUniCAD/Kit/pull/988) at `01b83c232118e3b7ffd3e0ec713f9c5714f00755`. The split planning inputs replace the original oversized review fixture. Keep the unmeasured refusal and measured depth writes on the same stream.
-On 2027-01-02, integrate [#988](https://github.com/TryUniCAD/Kit/commit/54e62ba7ec09f259ae53bb23cd0edfc99cfe61d0) and load both encoders before the first in-memory preparation. Recheck the six measured part states on both Windows runtimes. Shared candidate and native acceptance remain open.
+On 2027-01-02, integrate [#988](https://github.com/TryUniCAD/Kit/commit/54e62ba7ec09f259ae53bb23cd0edfc99cfe61d0) and load both encoders before the first in-memory preparation. [Windows SDK `ceffbdaf826bb0329eb46e1fa107709fe3d54a5a`](../../Changes/Solidworks/Construction/SolidworksQuickDeflate.md#paired-sdk-transfers) restored all six states through both input forms on Python 3.13.0 and 3.14.6. All 24 archives matched the original hashes. Shared candidate and native acceptance remain open.
 
 ### A12-ClassicDeflate
 
