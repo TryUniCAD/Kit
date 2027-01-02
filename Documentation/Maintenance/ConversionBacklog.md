@@ -154,6 +154,7 @@ The [subsequent Windows export](https://github.com/TryUniCAD/Kit/commit/68b88329
 Following [the API boundary failure on #979](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/job/164629336150), move all concrete adapter selection and publication into qualified conversion. The revised branch needs its own checks and review.
 Require exact JSON field identity before returning a measured projection and empty seekable destinations for measured streams. Expose coherent driving-size edits, require canonical JSON and an exact measured file for each publication. Measured file and typed SDK round trips, coherent dimension edits and rejection coverage with integration, CI and review evidence.
 No exclusive CAD resource requested. Candidate integration and native acceptance remain outstanding.
+On 2027-01-02, integrate [#985](https://github.com/TryUniCAD/Kit/pull/985) at `274dad29f9782e924442c0ebd55a40b03f90ff93`. The integrated writer is #976 at `4bb792280cd6473fb119f0064cd9c0549d6658d4`. Retain the previous SDK evidence at its tested revisions. No new SOLIDWORKS runs.
 
 ### B08-AssemblyConfigLinks
 
@@ -172,6 +173,13 @@ review, CI and merge-group evidence. No native session is reserved.
 Nested assembly switching, mates, writing, broader B07 semantics and native
 acceptance remain separate.
 [Assembly configuration links](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md)
+
+### B08-PlanningInputs
+
+Status is checking. [Task 365623636](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365623636) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-planning-inputs-01a2d14d`. [PR #1012](https://github.com/TryUniCAD/Kit/pull/1012) opened at `68b6ae9082d7ae0e52dbec0a6a9b139a45935e2d` ([delivery 365628419](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365628419)). [Planning input evidence](../Changes/Planning/InterchangePlanningInputs.md#evidence) at `73b069d58828a4712283dacd2a089ac62748e7e2` retained 130 tasks, 124 links and all 5,463 board items. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) and [#1001](https://github.com/TryUniCAD/Kit/pull/1001).
+Split the ordered planning records into tracked inputs. Retain every task, link, schedule, status and evidence field, validate the combined graph, protect schedule exports and pass the existing reconstruction and queue checks.
+Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md) for all subsequent SOLIDWORKS work. No CAD resource requested or catalogue status changed.
 
 ### B08-NestedMateSources
 
