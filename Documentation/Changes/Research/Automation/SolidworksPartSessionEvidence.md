@@ -24,3 +24,19 @@ Both preparation commands at [the prepared runner](https://github.com/TryUniCAD/
 | Python 3.14.6 with 1.3.1.zlib-ng | 28 | `3dcfa719170f598fe850c85f0d62b9d90b26ae11a195ffc786df32668835432b` |
 
 The exact input list has SHA-256 `a4b60b45fd16a4cee0a907b16a5e5f264d0c34f5755ff7d8b9ba4f3b8bf36eca`. The batch script has SHA-256 `9ad496fb67a5a5aef210123b61e6267c7892267f2ae23be52edd7f2cbf86c49c`. The working tree remained clean. This evidence covers preparation only. No live application, edit, save, reopen, or native acceptance was observed at this revision.
+
+## Grouped preparation on 2027-01-02
+
+The [updated runner](https://github.com/TryUniCAD/Kit/commit/3c8349c903987a9661df5bd717ccc87553ce9725) has script SHA-256 `fd7b326e23e49915b16613f053b941802d8e88f5d9c2a8f680ec3bf3b1b44875`. Both Windows packet files matched the preceding digests byte for byte. The complete plan also matched the earlier plan at SHA-256 `a3913a3c86226d0a3eb6568860e9950c072cff8146d96f789937da6599ea2660`. The single batch would require 143 sessions.
+
+Separate calls to `plan` with the selected IDs covered every requested ID and compressor exactly once. Each group adds its own two control sessions. All five plans together include 47 source sessions, 94 edit reopens and ten controls. The first pair is `circle-gamma` on both compressors. Those files must stay together.
+
+| Group | Files | Reopens | Sessions | Windows plan SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| Group03 | 2 | 4 | 8 | `0637e280760a6eedae6b2d9b2a58d49a5a3356f0451bf04601d6e49fd034fdd6` |
+| Group04 | 12 | 24 | 38 | `619fdbaaeb4b51c2f2c64251a21cf3e05a84eceea1eeae25b90e6bf2d9f2f5af` |
+| Group05 | 10 | 22 | 34 | `1fb88db7c88b02ac7269c1bf0d7a449c04029c48639217f5298f90ce32485624` |
+| Group06 | 12 | 23 | 37 | `1e99543ef7bb623edc3e4278827a6dc443c7b099d4be6153be79b86e4768ccdd` |
+| Group07 | 11 | 21 | 34 | `281a7d82e9210b773038e49e59b214751428ec9d6d36cc8c45405a9e9c85e3b6` |
+
+The controller has separate bindings for the updated worker, its inputs, both packets and each plan. No batch ran. A healthy licensed seat, paired controls and a separate acceptance decision remain outstanding.
