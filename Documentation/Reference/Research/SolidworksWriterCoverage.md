@@ -48,7 +48,7 @@ The field lists on those branches are separate from the reader lists. They were 
 | 14 | Closed loop of lines and arcs | 4 | [yes][written] | [part][capsule-doc], two lines and two semicircles | [part][capsule-doc], four shared joins and two centres | [part][capsule-solid], analytic capsule only | unresolved |
 | 15 | Boss that joins or cuts an existing body, other end types | 4 | [yes][extrudes] | [part][extrudes], some values were not detected when changed | [part][cut-doc], one cut only | unresolved | unresolved |
 | 16 | Angle and arc length sizes, symmetric relation | 4 | [yes][tools] | [part][angles], angles below 180 degrees | unresolved | unresolved | unresolved |
-| 17 | Slot | 4 | [yes][tools] | [part][tools], width only | unresolved | unresolved | unresolved |
+| 17 | Slot | 4 | [yes][tools] | [part][tools], width only | unresolved | [part][straight-slot-preview], authored straight profile and blind extrusion | unresolved |
 | 18 | Mirror body, split, and sweep twist | 4 | [yes][choices] | [part][choices], choices and twist only | unresolved | unresolved | unresolved |
 | 19 | Circular and linear sketch patterns | 4 | [yes][shapes] | [part][learned], one direction and arc seeds | unresolved | unresolved | unresolved |
 | 20 | Fillet | 4 | [yes][tools] | [part][learned], first radius only | unresolved | unresolved | unresolved |
@@ -123,6 +123,7 @@ The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) t
 [reverse]: ../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md
 [annular-geometry]: ../../../re/solidworks/WriterResearch/AnnularBoss/SketchGeometry.md
 [capsule-doc]: ../../Changes/Solidworks/Construction/SharedCapsuleBosses.md
+[straight-slot-preview]: ../../Changes/Solidworks/Inspection/Parts/Curves/StraightSlotPreviews.md
 [capsule-solid]: ../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedCapsuleSolids.md
 [annular-values]: ../../../re/solidworks/WriterResearch/AnnularBoss/RadialValues.md
 [annular-display]: ../../../re/solidworks/WriterResearch/AnnularBoss/RadialPresentation.md
