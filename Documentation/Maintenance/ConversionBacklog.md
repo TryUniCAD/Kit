@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-RingSolids
+
+Status is active. [Task 365948832](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365948832) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-ring-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1031](https://github.com/TryUniCAD/Kit/pull/1031) at `79a39bd1c050cf70c551b7d94250110254ab21d0` for development and its acceptance for integration.
+Restore the shared fixed centre, independent names and radii, blind depth and profile history through the SDK. Construct a closed annular solid from the proven dimensions. Require regenerated stream agreement, design-only and full reads, parameter edits and refusal of conflicting evidence. Exclude saved inputs, selection inference, publication and native measurements.
+Use [the published annular model](../../re/solidworks/WriterResearch/AnnularBoss/AnnularModel.py) from [#440](https://github.com/TryUniCAD/Kit/pull/440) and the existing [full meridian boundary builder](../../src/convert/Geometry/Revolve/FullPolySweep.py). Preserve SwarmSolidworksClosure, saved partitions, #749 and #239. No discovery, reserved data or native resource.
+
 ### B08-RingBoss
 
 Status is checking. [Task 365931751](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365931751) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

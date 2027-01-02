@@ -253,6 +253,26 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:sketch:closed-contour",
+      "TaskId": "B08-RingSolids",
+      "Boundary": "Recover complete circle loops and verify their common fixed centre before deriving the generated annular solid.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketch:multiple-contours",
+      "TaskId": "B08-RingSolids",
+      "Boundary": "Only the generated annular sketch and its first blind boss on the Front Plane. No saved selection or native claim.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketch:closed-contour",
       "TaskId": "B08-RingBoss",
       "Boundary": "Explicitly closed circular loops sharing one fixed centre. No profile discovery or general contour qualification.",
       "Stages": {
