@@ -84,6 +84,12 @@ uses the linked assembly revision. An explicit configuration must match the
 saved root. On partial reads, inspect `sldasm.nested_mates_missing` and
 `sldasm.nested_mates_unmapped` before using the parent mate list.
 An [ambiguous child occurrence](../../Changes/Solidworks/Inspection/Assemblies/NestedMatePaths.md) omits that child's complete mate set from a partial read. The diagnostic can also include `sldasm.component_decode_failed` when the child loads as a linked document.
+
+Use [WorldPlacements](../../Changes/Solidworks/Inspection/Assemblies/AssemblyWorldPlacements.md)
+to obtain each rigid occurrence's local and root-space transforms in millimetres.
+Index by the entire instance path. The query includes suppressed occurrences,
+retains the selected configuration and rejects flexible or inconsistent paths.
+Check the returned path flags and the original document diagnostics before using geometry.
 A strict read still rejects the collision.
 
 ## Options by operation
