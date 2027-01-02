@@ -177,6 +177,13 @@ def readback(source, native_bytes, original, expected_path):
     archive = SldprtArchive.from_bytes(native_bytes)
     link = ReadNativeLink(archive, config_id)
     linked = IndexFeatures(link)
+    folder = link.ConfigValue.RootValue.FieldsValue["f1e0"]
+    environment, = [step for step in document.feature_timeline
+                    if step.provenance.native_id == str(NativeNodeId(folder))]
+    span, = environment.provenance.spans
+    if (span.stream, span.offset, span.offset + span.length) != (
+            link.ConfigName, folder.StartOffset, folder.EndOffset):
+        raise ValueError("the inherited environment must point to its configuration body")
     native = GetFileRef(link.ConfigValue.HeaderValue.FieldsValue["f38"])
     native_boss, = [node for node in linked.values() if node.ClassValue.NameValue == "moExtrusion_c"]
     extrusion = ReadExtrude(link, native_boss, linked)
@@ -188,6 +195,7 @@ def readback(source, native_bytes, original, expected_path):
     return {
         "tree_rows": len(document.feature_timeline),
         "linked_root_rows": len(linked),
+        "anchored_rows": sum(bool(step.provenance.spans) for step in document.feature_timeline),
         "line_count": len(sketch.entities),
         "driving_dimension": [driving.name, driving.value.unit, driving.value.value,
                               driving.owner_id == boss.id],
