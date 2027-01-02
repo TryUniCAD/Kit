@@ -8,6 +8,7 @@ import re
 
 from GapRanking import Compare
 from NativeAcceptance.CompareDocument import SemanticEqual
+from NativeAcceptance.SolidWorksProjection import NativeRows
 from NativeAcceptance.VerifyBatch import CheckMeasurement, DesktopLoadClean, HealthyControl, SameValues
 
 CONTROL = 'db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357'
@@ -107,7 +108,8 @@ class Evidence:
                     and all(rebuilt['semantics'][k] for k in ('features', 'sketches', 'parameters')),
                     'incomplete semantic inventory')
             driving = {p['name'] for p in rebuilt['semantics']['parameters'] if p['role'] == 'driving'}
-            expected = [p['name'] for p in rebuilt['parameters'] if p['driving'] is True and p['name'] in driving]
+            expected = [p['name'] for p in rebuilt['parameters'] if p['driving'] is True]
+            require(set(expected) == driving and len(expected) == len(driving), 'driving inventories disagree')
             require(expected == [edit['parameter'] for edit in detail['edits']], 'incomplete driving edit roster')
             for record, state in zip([detail, *detail['edits']], [rebuilt, *(r['measured'] for r in observed['edits'])], strict=True):
                 checks = self.read(record['checks'], parent)
@@ -118,6 +120,19 @@ class Evidence:
                     c['status'] == 'passed' and c['expected'] is not None and SemanticEqual(c['expected'], c['actual'])
                     for c in checks), 'missing or failed semantic checks')
                 by_field = {c['field']: c['actual'] for c in checks}
+                native = NativeRows(state)
+                require(native and by_field['feature_tree'] == [[p['name'], p['suppressed']] for p in native]
+                        and by_field['feature_types'] == [p['type'] for p in native], 'feature tree differs from measurement')
+                for group in ('features', 'sketches', 'parameters'):
+                    names = [item['name'] for item in state['semantics'][group]]
+                    require(names and len(set(names)) == len(names)
+                            and by_field['semantic_' + group + '_inventory'] == (names if group == 'features' else sorted(names)),
+                            'semantic inventory differs from measurement: ' + group)
+                parameters = [p['name'] for p in state['parameters']]
+                require(sorted(parameters) == by_field['semantic_parameters_inventory'] and all(type(p['driving']) is bool for p in state['parameters'])
+                        and {p['name'] for p in state['parameters'] if p['driving']} == driving
+                        and {p['name'] for p in state['semantics']['parameters'] if p['role'] == 'driving'} == driving,
+                        'parameter measurements disagree')
                 bodies = state['bodies']
                 require(len(bodies) == 1 and by_field['body_count'] == len(bodies)
                         and SameValues(by_field['volume_mm3'], bodies[0]['volume_mm3'])

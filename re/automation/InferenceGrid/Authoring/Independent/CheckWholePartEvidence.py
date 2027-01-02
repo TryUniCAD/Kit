@@ -52,10 +52,10 @@ def exercise(home):
                           owner='simulation', evidence=[save(key + '.log', name)], **extras.get(key, {})))
 
     def state(depth):
-        return dict(features=[dict(name='Boss', health=0, message='')], sketches=['Profile'],
+        return dict(features=[dict(name='Boss', type='Boss', suppressed=False, health=0, message='')], sketches=['Profile'],
                     bodies=[dict(geometry=dict(depth=depth), volume_mm3=800 * depth, center_mm=[20, 10, depth / 2])],
                     parameters=[dict(name='Depth', unit='m', driving=True, value=depth / 1000)],
-                    semantics=dict(schema=1, gaps=[], sketches=['Profile'], features=['Boss'],
+                    semantics=dict(schema=1, gaps=[], sketches=[dict(name='Profile')], features=[dict(name='Boss')],
                                    parameters=[dict(name='Depth', role='driving')]))
 
     def measure(name, pin, depth, edits, pid):
@@ -64,12 +64,14 @@ def exercise(home):
                     opened=state(depth), rebuilt=state(depth), edits=edits))
 
     ok = dict(status='passed', measurement_status='passed', full_semantics_verified=True)
-    fields = 'body_count volume_mm3 feature_tree parameter_names body_geometry center_mm semantic_features_inventory semantic_sketches_inventory semantic_parameters_inventory'
+    fields = 'body_count volume_mm3 feature_tree feature_types parameter_names body_geometry center_mm semantic_features_inventory semantic_sketches_inventory semantic_parameters_inventory'
     def checks(depth):
         actual = dict(body_count=1, volume_mm3=800 * depth, center_mm=[20, 10, depth / 2],
-                      body_geometry=dict(depth=depth), parameter_names=['Depth'])
-        return save(f'Checks{depth}.json', [dict(field=k, status='passed', expected=actual.get(k, k),
-                                                actual=actual.get(k, k)) for k in fields.split()])
+                      body_geometry=dict(depth=depth), parameter_names=['Depth'], feature_tree=[['Boss', False]],
+                      feature_types=['Boss'], semantic_features_inventory=['Boss'], semantic_sketches_inventory=['Profile'],
+                      semantic_parameters_inventory=['Depth'])
+        return save(f'Checks{depth}.json', [dict(field=k, status='passed', expected=actual[k],
+                                                actual=actual[k]) for k in fields.split()])
     controls = dict(before=measure('First', CONTROL, 10, [], 10), after=measure('Last', CONTROL, 10, [], 15))
     cases = []
     for pin, name, pid in [(source, 'Original', 11), (output['sha256'], 'Generated', 13)]:
@@ -115,6 +117,21 @@ def exercise(home):
         run(3, dict(manifest, audits=dict(audits, **{key: save('Refused.json', changed)})))
     run(3, dict(manifest, vendor_loadable=False))
     run(3, dict(manifest, native=save('WrongControl.json', dict(batch, controls=dict(controls, after=controls['before'])))))
+    def substitute(detail):
+        altered = dict(cases[0], evidence=save('AlteredDetail.json', detail))
+        report = save('AlteredBatch.json', dict(batch, cases=[altered, cases[1]]))
+        run(3, dict(manifest, native=report))
+    original_detail = json.loads((home / 'OriginalDetail.json').read_bytes())
+    for field in ('feature_tree', 'semantic_features_inventory', 'semantic_sketches_inventory',
+                  'semantic_parameters_inventory'):
+        changed = json.loads((home / 'Checks12.json').read_bytes())
+        next(c for c in changed if c['field'] == field).update(expected=['Other'], actual=['Other'])
+        substitute(dict(original_detail, checks=save('WrongInventory.json', changed)))
+    observation = json.loads((home / 'Original.json').read_bytes())
+    for state_name in ('opened', 'rebuilt'):
+        observation[state_name]['parameters'].append(dict(name='Width', driving=True, unit='m', value=.02))
+    observation['edits'][0]['restored'] = observation['rebuilt']
+    substitute(dict(original_detail, measurement=save('Unedited.json', observation)))
     save('Parts/Additional.SLDPRT', 'new input')
     run(3, manifest, *live)
     save('GeneratedReopen.json', 'changed after submission')
