@@ -164,7 +164,14 @@ def late_publication(work, old, new, profile, base, key, old_group, original_fol
         second_gate.set()
         final = repairs.close()
     if final["repair_blocked"]:
-        raise RuntimeError("superseded dependency blockers still blocked the aggregate queue")
+        failures = []
+        for active in final["active_blocked_entries"]:
+            result = read(repairs.queue / (active + ".Result.json"))
+            failures.append((active, Path(result["entry"]["source"]).name,
+                             result.get("error", "").split(":", 1)[0],
+                             result.get("missing_supplemental_rules"),
+                             sorted(set(result.get("groups", {}).values()))))
+        raise RuntimeError(f"superseded dependency blockers still blocked the aggregate queue: {failures}")
     complete = [read(path) for path in repairs.queue.glob("*.Result.json")
                 if read(path).get("supplemental_evidence_requests") and not read(path).get("missing_supplemental_rules")]
     if not complete or not any(len(row["supplemental_evidence_requests"]) >= 2 for row in complete):
