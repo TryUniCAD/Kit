@@ -21,3 +21,11 @@ The previously disclosed pair also appears in the corpus holdout inventory. This
 ## Limits
 
 Ambiguity in the root still fails the read. The change leaves the treatment of empty and unmatched component strings unchanged. It does not interpret new persistent references, switch configurations, solve constraints, write an assembly or establish native acceptance.
+
+## Accepted offline delivery
+
+[Scoped approval](https://github.com/TryUniCAD/Kit/pull/1020#pullrequestreview-6587753059) covered excerpts at `90703c5c7c63b8b1d17d7458676358215d81ff6e`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53242026412) passed at `c6437e861ebe025403701e71b44b9f97fbea4e76`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/c6437e861ebe025403701e71b44b9f97fbea4e76) is `c6437e861ebe025403701e71b44b9f97fbea4e76`.
+
+All six Linux mate source cases passed including the new nested alias and ambiguous path case. The wider assembly selection passed 22 calls with 15 skipped for absent external corpora (8 random, 6 conrod, 1 companion). First candidate fda213035074bbfa172f4cdd22f356b5b61262df failed CheckWinLogs on Windows. The same case passed in the fresh candidate in 7.78 s (https://github.com/TryUniCAD/Kit/actions/runs/53242026412/artifacts/18443570516). No native session or catalogue qualification.
+
+Linux call records for this scope (6 passed) · [TestReport-6](https://github.com/TryUniCAD/Kit/actions/runs/53242026412/artifacts/18443335959) · [TestReport-14](https://github.com/TryUniCAD/Kit/actions/runs/53242026412/artifacts/18442952006) · [TestReport-15](https://github.com/TryUniCAD/Kit/actions/runs/53242026412/artifacts/18442049000) · [TestReport-23](https://github.com/TryUniCAD/Kit/actions/runs/53242026412/artifacts/18443351733) · [TestReport-28](https://github.com/TryUniCAD/Kit/actions/runs/53242026412/artifacts/18443486149) · [TestReport-35](https://github.com/TryUniCAD/Kit/actions/runs/53242026412/artifacts/18442928384)
