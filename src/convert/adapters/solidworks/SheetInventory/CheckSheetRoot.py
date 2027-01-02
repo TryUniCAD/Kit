@@ -27,11 +27,11 @@ def CheckSheetRoot(Archive: SldprtArchive) -> None:
         or any(Label.startswith("Kit/") for Label in Names)
     ):
         raise ValueError("drawing contains competing document streams")
-    DefinitionBounds(Archive.Require("Contents/Definition"))
+    BodyBounds(Archive.Require("Contents/Definition"))
 
 
 # a record cannot consume the root descriptor or the reserved drawing trailer
-def DefinitionBounds(Definition: bytes) -> tuple[int, int]:
+def BodyBounds(Definition: bytes) -> tuple[int, int]:
     if Definition[20:36] != KDrawingClsid:
         raise ValueError("drawing document class is absent")
     ClassTag, Offset = ReadTag(Definition, 36)

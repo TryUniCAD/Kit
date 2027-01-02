@@ -3,7 +3,7 @@ from struct import pack as PackValue, unpack_from as UnpackFrom
 from sys import float_info as FloatInfo
 
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
-from convert.adapters.solidworks.SheetInventory.CheckSheetRoot import DefinitionBounds
+from convert.adapters.solidworks.SheetInventory.CheckSheetRoot import BodyBounds
 from convert.adapters.solidworks.SheetInventory.Orientation.ReadViewPose import (
     KShortPrefix,
     ReadViewPose,
@@ -35,7 +35,7 @@ def ReadTransform(Definition: bytes, Center: SpaceVector) -> ViewTransform:
         raise ValueError("drawing model centre requires finite coordinates") from Error
     if any(abs(Value) > FloatInfo.max / 4.0 for Value in Point):
         raise ValueError("drawing model centre exceeds the safe rotation range")
-    Lower, Upper = DefinitionBounds(Definition)
+    Lower, Upper = BodyBounds(Definition)
     Result = None
     for Marker in KFactorEnds:
         Cursor = Lower + KShortPrefix + 4

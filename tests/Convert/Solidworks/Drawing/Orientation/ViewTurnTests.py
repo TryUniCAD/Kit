@@ -142,7 +142,7 @@ def TestScaleBand(Scale: float, Effective: float) -> None:
     assert Projected.y == 0.0625
 
 
-# valid framing bytes can complete an otherwise truncated near-zero direction or near-unit factor
+# framing bytes can complete a truncated direction or a factor close to unity
 @TestMark.parametrize("Explicit", (False, True))
 @TestMark.parametrize("AtStart", (False, True))
 def TestPoseBounds(Explicit: bool, AtStart: bool) -> None:
