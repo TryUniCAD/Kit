@@ -17,7 +17,7 @@ namespace SolidWorks.Interop.sldworks {
         public bool ConstructionGeometry;
         public ISelectionMgr Manager;
         public bool Select4(bool append, SelectionData data) {
-            if (!append || data.Mark != 4) throw new InvalidOperationException("axis selection");
+            if (!append || data == null || data.Mark != 4) throw new InvalidOperationException("axis selection");
             Manager.Marks.Add(data.Mark);
             return true;
         }
@@ -41,13 +41,15 @@ namespace SolidWorks.Interop.sldworks {
     public class IBody2 {
         public ISelectionMgr Manager;
         public bool Select2(bool append, SelectionData data) {
-            if (!append || data.Mark != 1) throw new InvalidOperationException("stock selection");
+            if (!append || data == null || data.Mark != 1) throw new InvalidOperationException("stock selection");
             Manager.Marks.Add(data.Mark);
             return true;
         }
     }
-    public class IPartDoc {
-        public ISelectionMgr SelectionManager = new ISelectionMgr();
+    public interface IPartDoc {
+        object[] GetBodies2(int kind, bool visible);
+    }
+    public sealed class ProbePart : IModelDoc2, IPartDoc {
         public object[] GetBodies2(int kind, bool visible) {
             if (kind != 0 || visible) throw new InvalidOperationException("solid body scope");
             return new object[]{new IBody2{Manager=SelectionManager}};
@@ -71,7 +73,8 @@ namespace SolidWorks.Interop.sldworks {
             return ReturnNull ? null : new Feature();
         }
     }
-    public class IModelDoc2 : IPartDoc {
+    public class IModelDoc2 {
+        public ISelectionMgr SelectionManager = new ISelectionMgr();
         public Manager FeatureManager = new Manager();
         public void ClearSelection2(bool all) { SelectionManager.Marks.Clear(); }
     }
@@ -103,7 +106,7 @@ public sealed partial class SolidWorksCapture {
     }
     public static void Main() {
         foreach (string effect in new[]{"join","cut"}) foreach (bool thin in new[]{false,true}) foreach (bool fail in new[]{false,true}) {
-            var doc = new IModelDoc2();
+            var doc = new ProbePart();
             var profile = new IFeature{Manager=doc.SelectionManager};
             var manager = doc.FeatureManager;
             manager.Profile = profile;

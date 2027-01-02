@@ -25,7 +25,7 @@ public sealed partial class SolidWorksCapture
             return Row("kind","point","id",Point.GetID(),"owner",Sketch==null?"Origin":NativeCast<IFeature>(Sketch).Name,"position_mm",Sketch==null?Scale(V(Point),1000):RelationPosition(Sketch,V(Point)));
         }
         if(Face!=null) return Row("kind","face","normal",Face.Normal,"vertices_mm",Array(Face.GetEdges()).Cast<IEdge>().SelectMany(Edge=>new[]{Edge.GetStartVertex(),Edge.GetEndVertex()}).Cast<IVertex>().Select(Vertex=>Scale((double[])Vertex.GetPoint(),1000)).ToArray());
-        Check(Segment!=null,"Unexpected native relation operand");
+        if(Segment==null) throw new InvalidOperationException("Unexpected native relation operand: "+(Value==null?"null":Value.GetType().FullName));
         var Owner=NativeCast<ISketch>(Segment.GetSketch()); var Line=NativeAs<ISketchLine>(Segment); var Arc=NativeAs<ISketchArc>(Segment);
         var Entity=Row("kind",Line!=null?"line":Arc!=null?(Arc.IsCircle()!=0?"circle":"arc"):"spline",
             "id",Segment.GetID(),"owner",NativeCast<IFeature>(Owner).Name,"construction",Segment.ConstructionGeometry,"length_mm",Segment.GetLength()*1000);
