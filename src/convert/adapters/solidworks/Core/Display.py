@@ -77,21 +77,35 @@ def DecodeFaces(DataValue: bytes) -> tuple[NativeFace, ...]:
     return tuple(Result)
 
 
-# this definition exists because focused behavior needs one stable owner
-def DecodeDisplay(DataValue: bytes) -> tuple[NativeDisplay, ...]:
+# even an ambiguous expanded label starts a new record before its triangles can reach another component
+def IsDisplayLabel(Value: str, Expanded: frozenset[str]) -> bool:
+    if IsComponentPath(Value):
+        return True
+    return (
+        ("/" in Value or Value.count("@") > 1)
+        and Value.casefold() in Expanded
+        and "^" not in Value
+        and not IsCadPath(Value)
+    )
+
+
+# display records must preserve component boundaries when a local name includes a path separator
+def DecodeDisplay(
+    DataValue: bytes, *, Expanded: frozenset[str] = frozenset()
+) -> tuple[NativeDisplay, ...]:
     Faces = DecodeFaces(DataValue)
     Strings = Serialized(DataValue)
     Records: list[tuple[int, str, str]] = []
     for Index, StringData in enumerate(Strings):
         Offset = StringData[0]
         Value = StringData[1]
-        if not IsComponentPath(Value):
+        if not IsDisplayLabel(Value, Expanded):
             continue
         NextComponent = next(
             (
                 OtherData[0]
                 for OtherData in Strings[Index + 1 :]
-                if IsComponentPath(OtherData[1])
+                if IsDisplayLabel(OtherData[1], Expanded)
             ),
             len(DataValue),
         )

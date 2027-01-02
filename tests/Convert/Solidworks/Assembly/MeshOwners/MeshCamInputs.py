@@ -82,6 +82,23 @@ def AddTwinsMut(
         Owner.append(Added)
 
 
+# equal length substitutions keep the preceding mesh boundary and every face offset independently comparable
+def PatchLabelMut(Streams: dict[str, bytes], MeshData: MeshValue, Changed: str) -> None:
+    assert MeshData.provenance is not None
+    (Record,) = MeshData.provenance.spans
+    assert Record.stream == KDisplayListsStream
+    Display = Streams[Record.stream]
+    Start = Record.offset
+    Finish = Start + Record.length
+    Before = str(MeshData.attributes["occurrence_path"]).encode("utf-16le")
+    After = Changed.encode("utf-16le")
+    Section = Display[Start:Finish]
+    assert Section.count(Before) == 1 and len(Before) == len(After) and Before != After
+    Streams[Record.stream] = (
+        Display[:Start] + Section.replace(Before, After) + Display[Finish:]
+    )
+
+
 # changing one digit in the first cached path preserves all face data and every later record offset
 def MakeMeshPair(
     Payload: bytes, First: MeshValue, Order: str, Direct: bool
@@ -90,17 +107,37 @@ def MakeMeshPair(
     TreeValue = XmlRoot(Streams[KComponentTreeStream])
     Changed = AddOwnersMut(TreeValue, First, Order, Direct)
     Streams[KComponentTreeStream] = EncodeNativeXml(TreeValue)
-    assert First.provenance is not None
-    (Record,) = First.provenance.spans
-    assert Record.stream == KDisplayListsStream
-    Display = Streams[Record.stream]
-    Start = Record.offset
-    Finish = Start + Record.length
-    Before = str(First.attributes["occurrence_path"]).encode("utf-16le")
-    After = Changed.encode("utf-16le")
-    Section = Display[Start:Finish]
-    assert Section.count(Before) == 1 and len(Before) == len(After) and Before != After
-    Streams[Record.stream] = (
-        Display[:Start] + Section.replace(Before, After) + Display[Finish:]
+    PatchLabelMut(Streams, First, Changed)
+    return BuildSldprt(Streams, Template=Payload), Changed
+
+
+# a separator in the second label exposes any triangles assigned to the preceding record by mistake
+def MakeSlashPair(
+    Payload: bytes, Second: MeshValue, Contrast: str
+) -> tuple[bytes, str]:
+    Streams = SldprtArchive.from_bytes(Payload).streams
+    TreeValue = XmlRoot(Streams[KComponentTreeStream])
+    RootId = Elements(TreeValue, "swConfiguration")[0].attrib["swModelRef"]
+    (Owner,) = (
+        Model for Model in Elements(TreeValue, "swModel") if Model.get("id") == RootId
     )
+    assert Second.provenance is not None
+    TargetId = Second.provenance.native_id
+    Children = Elements(Owner, "swReference")
+    (Target,) = (Entry for Entry in Children if Entry.get("swModelRef") == TargetId)
+    (Other,) = (Entry for Entry in Children if Entry.get("swModelRef") != TargetId)
+    Length = len(str(Second.attributes["occurrence_path"]).encode("utf-16le")) // 2
+    Caption = "R" * (Length - len("A/B-1@"))
+    assert Caption
+    Owner.set("swName", Caption)
+    Sibling = Target if Contrast == "same" else Other
+    AddTwinsMut(TreeValue, Owner, (Target, Sibling), "A/B", "1")
+    Latest = Elements(Owner, "swReference")[-1]
+    if Contrast == "unique":
+        Owner.remove(Latest)
+    elif Contrast == "alias":
+        Latest.set("swName", "a/b-1")
+    Changed = f"A/B-1@{Caption}"
+    Streams[KComponentTreeStream] = EncodeNativeXml(TreeValue)
+    PatchLabelMut(Streams, Second, Changed)
     return BuildSldprt(Streams, Template=Payload), Changed

@@ -15,6 +15,7 @@ from interchange import (
 from interchange.document.Models.DocumentModel import AssemblyData
 from tests.Convert.Solidworks.Assembly.MeshOwners.MeshCamInputs import (
     MakeMeshPair,
+    MakeSlashPair,
     ReadCamSource,
 )
 
@@ -138,4 +139,35 @@ def TestMeshOwners(Direct: bool, Order: str) -> None:
         for Document, Skipped in ((Result, False), (Deferred, True)):
             Assembly = AssertCamRead(Document, Original, Expected, Include, Skipped)
             AssertCamPaths(Assembly, Original, Owners[Order], Changed, Direct)
+        assert CadDocument.from_json(Result.to_json()) == Result
+
+
+# exact names containing a slash must separate the records even when competing aliases invalidate the second mesh
+@TestMark.parametrize("Contrast", ("unique", "same", "conflict", "alias"))
+def TestMeshSlash(Contrast: str) -> None:
+    Source, Baseline = ReadCamSource()
+    Original = Baseline.assembly
+    assert Original is not None
+    First, Second = Baseline.meshes
+    Payload, Changed = MakeSlashPair(Source, Second, Contrast)
+    Target = MeshOwner(Original, Second)
+    Missing = (
+        Original.definition(Target).name if Contrast in ("conflict", "alias") else ""
+    )
+    Updated = ReplaceValue(
+        Second,
+        attributes=FreezeMapping({**Second.attributes, "occurrence_path": Changed}),
+    )
+    Expected = (First,) if Missing else (First, Updated)
+    for Include in (True, False):
+        Result = ReadPair(Payload, Include, Missing)
+        Assembly = AssertCamRead(Result, Original, Expected, Include, False)
+        assert Assembly.mates == Original.mates
+        assert Assembly.mate_entities == Original.mate_entities
+        RootId = Assembly.root_definition_id
+        Added = Assembly.children(RootId)[2:]
+        assert Added[0].definition_id == Target
+        assert Changed == f"{Added[0].name}@{Assembly.definition(RootId).name}"
+        if Contrast == "alias":
+            assert Added[1].name == "a/b-1-1" and Added[1].definition_id != Target
         assert CadDocument.from_json(Result.to_json()) == Result

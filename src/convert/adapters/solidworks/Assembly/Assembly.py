@@ -416,7 +416,9 @@ def DecodeNativeAsm(
     DisplayComponents: tuple[NativeDisplayComponent, ...] = ()
     Display = Archive.get(DisplayListsStream)
     if IncludeTessellation and Display:
-        DisplayComponents = DecodeDisplayLists(Display)
+        DisplayComponents = DecodeDisplayLists(
+            Display, Expanded=frozenset(Entry.path.casefold() for Entry in ItemPaths)
+        )
     return NativeAsm(
         name=DefinitionById[RootDefinitionId].name,
         root_definition_id=RootDefinitionId,
