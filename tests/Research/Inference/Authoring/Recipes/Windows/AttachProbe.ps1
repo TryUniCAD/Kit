@@ -30,8 +30,17 @@ $ReleaseArgs[1]=$ReleaseErrors
 $Release.Invoke($null,$ReleaseArgs)
 if ($ReleaseErrors.Count -ne 1 -or $ReleaseErrors[0].error_type -ne 'ArgumentException') { throw 'ROT release failure evidence missing' }
 Add-Type -Path $InteropAssembly
+$Constants=Join-Path (Split-Path -Parent $InteropAssembly) 'SolidWorks.Interop.swconst.dll'
+Add-Type -Path $Constants
 $Programs=@(Get-ChildItem (Join-Path $Catalogue 'Programs') -Filter '*.cs' -Recurse | ForEach-Object FullName)
-Add-Type -Path (@((Join-Path $Catalogue '../../SolidWorksAuthoring/SolidWorksCapture.cs'),(Join-Path $Catalogue 'ConfiguredCapture.cs'),(Join-Path $Catalogue 'SolidOwner.cs'))+$Programs) -ReferencedAssemblies @($InteropAssembly,'System.Core.dll',$Web,'System.Numerics.dll')
+$Sources=@(
+    (Join-Path $Catalogue '../../SolidWorksAuthoring/SolidWorksCapture.cs')
+    (Join-Path $Catalogue 'ConfiguredCapture.cs')
+    (Join-Path $Catalogue 'SolidOwner.cs')
+    (Join-Path $Catalogue 'Reference/ReferenceBuild.cs')
+    (Join-Path $Catalogue 'Reference/ReferenceRead.cs')
+)
+Add-Type -Path ($Sources+$Programs) -ReferencedAssemblies @($InteropAssembly,$Constants,'System.Core.dll',$Web,'System.Numerics.dll')
 $WindowScript=@'
 Add-Type -AssemblyName System.Windows.Forms
 $Window=[Windows.Forms.Form]::new()

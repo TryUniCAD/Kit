@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: MIT
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 
 public sealed class AttachDiagnostics
@@ -15,8 +17,9 @@ public sealed class AttachDiagnostics
     readonly string path, nonce, phase;
     readonly long created;
     Thread rotThread;
+    Task rotTask;
     Dictionary<string,object> rotResult;
-    readonly object rotLock=new object();
+    List<object> rotNames;
     bool disabled;
     public Action<string,int,int,double> Callback { get { return Observe; } }
 
@@ -125,20 +128,39 @@ public sealed class AttachDiagnostics
         catch(COMException error) { failures.Add(new Dictionary<string,object>{{"error_type",error.GetType().Name},{"hresult",error.HResult}}); }
     }
 
-    void ReadRot()
+    static Dictionary<string,object> ProbeError(Exception error)
     {
-        var result=new Dictionary<string,object>{{"at",DateTime.UtcNow.ToString("o")}};
-        var names=new List<object>(); var releaseErrors=new List<object>(); IRunningObjectTable table=null; IEnumMoniker enumerator=null; IBindCtx context=null;
+        return new Dictionary<string,object>{{"error_type",error.GetType().Name},{"hresult",error.HResult}};
+    }
+
+    static void RecordRotError(Dictionary<string,object> result,List<object> names,Exception error)
+    {
+        result["status"]="error";
+        result["hresult"]=error.HResult;
+        result["names"]=names;
+        result["error_type"]=error.GetType().Name;
+    }
+
+    static void ReadRot(Dictionary<string,object> result,List<object> names)
+    {
+        result["at"]=DateTime.UtcNow.ToString("o");
+        var releaseErrors=new List<object>(); IRunningObjectTable table=null; IEnumMoniker enumerator=null; IBindCtx context=null;
         try {
             Marshal.ThrowExceptionForHR(GetRunningObjectTable(0,out table));
             Marshal.ThrowExceptionForHR(CreateBindCtx(0,out context));
             if(table==null || context==null) throw new InvalidOperationException("ROT services returned null");
             table.EnumRunning(out enumerator);
+            if(enumerator==null) throw new InvalidOperationException("ROT enumerator returned null");
             var item=new IMoniker[1]; bool truncated=false; int characters=0;
-            while(enumerator.Next(1,item,IntPtr.Zero)==0) {
+            while(true) {
+                int status=enumerator.Next(1,item,IntPtr.Zero);
                 try {
+                    if(status<0) throw new COMException("ROT enumeration failed",status);
+                    if(status!=0) break;
                     if(names.Count==4096) { truncated=true; break; }
+                    if(item[0]==null) throw new InvalidOperationException("ROT moniker returned null");
                     string name; item[0].GetDisplayName(context,null,out name);
+                    if(name==null) throw new InvalidOperationException("ROT display name returned null");
                     if(name.Length>8192) { name=name.Substring(0,8192); truncated=true; }
                     characters+=name.Length;
                     if(characters>524288) { truncated=true; break; }
@@ -146,27 +168,30 @@ public sealed class AttachDiagnostics
                 } finally { ReleaseRot(item[0],releaseErrors); item[0]=null; }
             }
             result["names"]=names; result["truncated"]=truncated; result["status"]="complete";
-        } catch(Exception error) { result["status"]="error"; result["hresult"]=error.HResult; result["names"]=names; }
-        finally {
+        } finally {
             ReleaseRot(enumerator,releaseErrors);
             ReleaseRot(context,releaseErrors);
             ReleaseRot(table,releaseErrors);
             if(releaseErrors.Count!=0) result["release_errors"]=releaseErrors;
         }
-        lock(rotLock) rotResult=result;
     }
 
     object Rot()
     {
         if(rotThread==null) {
-            lock(rotLock) rotResult=null;
-            rotThread=new Thread(ReadRot); rotThread.IsBackground=true;
+            rotResult=new Dictionary<string,object>();
+            rotNames=new List<object>();
+            rotTask=new Task(() => ReadRot(rotResult,rotNames));
+            rotThread=new Thread(() => rotTask.RunSynchronously(TaskScheduler.Default));
+            rotThread.IsBackground=true;
             rotThread.SetApartmentState(ApartmentState.STA); rotThread.Start();
         }
         if(!rotThread.Join(250)) return new Dictionary<string,object>{{"status","pending"},{"budget_ms",250},
             {"reason","display-name enumeration exceeded observation budget; no additional thread started"}};
         rotThread=null;
-        lock(rotLock) return rotResult;
+        if(rotTask.IsFaulted) RecordRotError(rotResult,rotNames,rotTask.Exception.GetBaseException());
+        rotTask=null;
+        return rotResult;
     }
 
     public void Observe(string state,int missing,int rejected,double elapsed)
@@ -184,15 +209,27 @@ public sealed class AttachDiagnostics
             foreach(var probe in new string[]{"memory","desktop","windows","rot"}) {
                 try {
                     row[probe]=probe=="memory"?(object)Memory():probe=="desktop"?Desktop():probe=="windows"?Windows():Rot();
-                } catch(Exception error) { row[probe]=new Dictionary<string,object>{{"error_type",error.GetType().Name},{"hresult",error.HResult}}; }
+                } catch(Win32Exception error) { row[probe]=ProbeError(error); }
+                catch(InvalidOperationException error) { row[probe]=ProbeError(error); }
+                catch(ArgumentException error) { row[probe]=ProbeError(error); }
+                catch(UnauthorizedAccessException error) { row[probe]=ProbeError(error); }
             }
             using(var stream=new FileStream(path,state=="start"?FileMode.CreateNew:FileMode.Append,FileAccess.Write,FileShare.Read)) {
                 byte[] bytes=new UTF8Encoding(false).GetBytes(new JavaScriptSerializer(){MaxJsonLength=4194304}.Serialize(row)+"\n");
                 stream.Write(bytes,0,bytes.Length); stream.Flush(true);
             }
-        } catch(Exception error) {
-            disabled=true;
-            Console.Error.WriteLine("Attachment diagnostics disabled: "+error.GetType().Name+" hresult="+error.HResult);
-        }
+        } catch(IOException error) { Disable(error); }
+        catch(UnauthorizedAccessException error) { Disable(error); }
+        catch(System.Security.SecurityException error) { Disable(error); }
+        catch(NotSupportedException error) { Disable(error); }
+        catch(ArgumentException error) { Disable(error); }
+        catch(InvalidOperationException error) { Disable(error); }
+        catch(Win32Exception error) { Disable(error); }
+    }
+
+    void Disable(Exception error)
+    {
+        disabled=true;
+        Console.Error.WriteLine("Attachment diagnostics disabled: "+error.GetType().Name+" hresult="+error.HResult);
     }
 }

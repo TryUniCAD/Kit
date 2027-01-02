@@ -15,3 +15,8 @@ The designated Windows interpreter passed five shared process checks.
 The new check exercises a live test-owned window, actual missing-moniker attachment, real ROT inventory and failed diagnostic output.
 It does not launch CAD.
 Native registration success, actual prompt recovery, current-head remote CI and configured approval remain separate evidence requirements.
+
+The diagnostics record expected probe and output errors by exception type.
+The background ROT task retains errors and partial names, including when enumeration returns a failing HRESULT.
+The Windows attachment probe passed with a live test window, a registered test moniker and an invalid output path.
+See the [probe assembly requirements](../../../Gotchas/Research/Supervisor/Runtime/AttachProbeNeedsConstantsAssembly.md).
