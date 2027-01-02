@@ -4,7 +4,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 
 | Format | Family / wave | Scope ID | Feature | Linked tasks |
 | --- | --- | --- | --- | --- |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | B10-GeneratedPartJson, A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | B08-ConfigGrammar, A12-PartObservationEvidence, B10-GeneratedPartJson, A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | B08-DrawingReferences, B08-DrawingInspection |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | B04-SW2026-SOURCE-DISPLAY |
