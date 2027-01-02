@@ -111,10 +111,6 @@
     773,
     772,
     771,
-    770,
-    769,
-    768,
-    767,
     939,
     938,
     937,
@@ -194,7 +190,6 @@
     789,
     941,
     958,
-    957,
     954,
     952,
     948,
@@ -204,7 +199,6 @@
     942,
     963,
     967,
-    966,
     964,
     962,
     961,
@@ -252,16 +246,106 @@
     1037,
     1038,
     1039,
-    1040
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "Generated family SDK conversion and typed writes. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK refusal for unmeasured open shells. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sweep:circular-profile-sweep",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK section and path edits. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK chamfer distances. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:cut-extrude",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK through cut and stock edits. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:ellipse",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK ellipse bosses. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK circle bosses. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:configuration:equation",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK size edits that maintain the half-width equation. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B08-ColdProcess",
       "Boundary": "Start with a measured Kit JSON document in a clean process and require guarded reconstruction without reading the source or a layout resource. No native promotion.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53289357947",
+          "Revision": "53e56b29b792cbc13767d85360277bfab7985af1"
         }
       }
     },
