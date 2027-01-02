@@ -28,7 +28,7 @@ from tests.Convert.Solidworks.StockCut.MakeCutDoc import (
 
 
 # the selected stock keeps its original atom while its final feature changes to a depthless through cut
-def CheckCutOwner(Document: CadDocument, Request: CutCase) -> None:
+def AssertCutOwner(Document: CadDocument, Request: CutCase) -> None:
     First, Other, Cutter = (
         Entry for Entry in Document.feature_timeline if Entry.operation is not None
     )
@@ -81,7 +81,7 @@ def ReadCutSolid(Payload: bytes, Request: CutCase) -> CadDocument:
         assert Stock.id == Solid.id and Stock.final_feature_id == Solid.final_feature_id
         assert Stock.topology.volume is None and Stock.topology.surface_area is None
         assert "solidworks.body_centroid_mm" not in Stock.attributes
-    CheckCutOwner(Document, Request)
+    AssertCutOwner(Document, Request)
     Result, Untouched = Document.bodies
     Angle = CheckCutMass(Result, Request)
     CheckLooseMass(Untouched, Request.StocksValue[1])

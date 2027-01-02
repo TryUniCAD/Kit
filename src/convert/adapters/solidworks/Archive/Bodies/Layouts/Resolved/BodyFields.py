@@ -5,6 +5,28 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBody
 )
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
+# both saved and generated consumers must reference the actual prior atom through the same array layout
+KConsumedAtoms = (NativeField("Embed", "f530", "rf.suObArray"),)
+
+# a generated base feature cannot consume stock and only the ordinary existing body flag is supported
+KColdAtomInput = NativeField(
+    "Branch",
+    "",
+    BodyValue=KConsumedAtoms,
+    OtherValue=(NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+    ModeValue="Expression",
+    ExpressionValue=(
+        "And",
+        ("compare", ("Eq",), ("class_of", ("node",)), ("literal", "moICE_c")),
+        (
+            "compare",
+            ("Eq",),
+            ("lookup", ("scope",), ("literal", "has_f530")),
+            ("literal", 1),
+        ),
+    ),
+)
+
 # current resolved owner field order comes from proven serializer rules rather than saved programs
 KBodyFields = MappingProxyType(
     {
@@ -49,10 +71,7 @@ KBodyFields = MappingProxyType(
                     NativeField(
                         "Branch",
                         "",
-                        BodyValue=SavedBodyRules(
-                            (NativeField("Embed", "f530", "rf.suObArray"),),
-                            (NativeField("Fail", "alternate moAtomFeature_c Branch"),),
-                        ),
+                        BodyValue=SavedBodyRules(KConsumedAtoms, (KColdAtomInput,)),
                         ModeValue="Expression",
                         ExpressionValue=(
                             "compare",

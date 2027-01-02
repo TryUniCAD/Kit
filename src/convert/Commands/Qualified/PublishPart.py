@@ -4,7 +4,6 @@ from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WriteResult import WriteResult
 from convert.adapters.json.Adapter import JsonAdapter
 from convert.adapters.registry.ThroughProof import KThroughProof
-from convert.api.ApiContext import GetRegistry
 from convert.Commands.Qualified.ProjectMeasured import ProjectMeasured
 from interchange.document.Models.DocumentModel import CadDocument
 
@@ -16,6 +15,8 @@ def PublishPart(
     Writer: CadWriterAdapter,
     Options: WriteOptions,
 ) -> tuple[CadDocument, WriteResult]:
+    from convert.api.ApiContext import GetRegistry
+
     Projected = ProjectMeasured(Document, Target, Writer, Options)
     Proven = (Projected, Writer) if type(Writer) is JsonAdapter else None
     Previous = KThroughProof.set(Proven)
