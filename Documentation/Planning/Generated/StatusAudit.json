@@ -240,19 +240,34 @@
     1016,
     1017,
     1018,
-    1022,
     1023,
     1024,
-    1025
+    1025,
+    1026,
+    1027,
+    1028,
+    1029
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:reference:reference-axis",
+      "TaskId": "B08-JoinedAxis",
+      "Boundary": "Internal generation of the finite Top then Right axis on the origin plate and raised boss. Preserve the campaign owner and #243. No pattern, source qualification, native claim or publication.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:extrude:boss-base-extrude",
       "TaskId": "B08-JoinedSolids",
       "Boundary": "Typed pair of joined rectangular bosses from Kit-generated archives only. No vendor saves, pattern readback or publication.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53255324328",
+          "Revision": "8003be1ec9f402eeefdad8566120e729de18196b"
         }
       }
     },
