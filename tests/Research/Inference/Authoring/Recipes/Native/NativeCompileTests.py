@@ -76,7 +76,7 @@ def CheckInteropPin(TmpPath: FilePath) -> None:
     assert not OutputPath.exists()
 
 
-# the compiled authoring process must distinguish profile-only bosses from scoped solid cuts on success and failure
+# the compiled authoring process must distinguish bosses selected by profile alone from scoped solid cuts on success and failure
 @CaseMark.skipif(KPlatform != "win32", reason="Windows Framework compiler")
 def CheckRevPick(TmpPath: FilePath) -> None:
     Compiler = FilePath("C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe")

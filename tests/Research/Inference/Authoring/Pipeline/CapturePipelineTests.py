@@ -69,10 +69,10 @@ def VerifyPartial(
 ) -> None:
     assert set(Artifacts) == {"research.partial-neutral.0"}
     Receipt = Artifacts["research.partial-neutral.0"]
-    Raw = ReadAccepted(StorePath, str(Receipt["sha256"]))
-    assert len(Raw) == Receipt["size_bytes"]
-    assert HashBytes(Raw).hexdigest() == Receipt["sha256"]
-    Partial = DecodeJson(Raw)
+    Payload = ReadAccepted(StorePath, str(Receipt["sha256"]))
+    assert len(Payload) == Receipt["size_bytes"]
+    assert HashBytes(Payload).hexdigest() == Receipt["sha256"]
+    Partial = DecodeJson(Payload)
     assert Partial["schema"] == 1
     assert Partial["artifact_kind"] == "research.partial-neutral"
     assert Partial["status"] == Sample["status"]

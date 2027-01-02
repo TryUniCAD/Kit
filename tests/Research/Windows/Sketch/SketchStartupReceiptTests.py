@@ -8,7 +8,7 @@ from pytest import mark as TestMark
 
 # windows startup refusal must stop after the first owned process fails readiness
 @TestMark.skipif(HostPlatform != "win32", reason="Windows startup process boundary")
-def CheckStartupReceipt(TmpPath: FilePath) -> None:
+def CheckStartup(TmpPath: FilePath) -> None:
     RootPath = FilePath(__file__).resolve().parents[4]
     Result = RunChild(
         [

@@ -7,6 +7,26 @@ from shutil import copytree as CopyTree
 from time import monotonic as ClockTime, sleep as SleepFor
 
 
+# the catalogue receipt must seal the exact plan associated with this programme revision
+def BindPlan(Catalogue: FilePath) -> None:
+    Program = LoadJson((Catalogue.parent / "ProgrammeCataloguePlan.json").read_bytes())
+    PlanPath = Catalogue / "AuthoringPlan.json"
+    CapturePlan = LoadJson(PlanPath.read_bytes())
+    CapturePlan["source_revision"] = Program["source_revision"]
+    PlanBytes = DumpJson(
+        CapturePlan,
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
+    _ = PlanPath.write_bytes(PlanBytes)
+    _ = (Catalogue / "AuthoringRun.json").write_text(
+        DumpJson({"plan_sha256": HashBytes(PlanBytes).hexdigest()}),
+        encoding="utf-8",
+    )
+
+
 # native progress must remain independent while a provider process waits for new capture evidence
 def PublishReport() -> None:
     Parser = ArgumentParser()
@@ -20,24 +40,7 @@ def PublishReport() -> None:
         _ = Trace.write("catalogue-child\n")
     if not IsResume:
         _ = CopyTree(FixturePath / "Capture", Catalogue)
-        Program = LoadJson(
-            (Catalogue.parent / "ProgrammeCataloguePlan.json").read_bytes()
-        )
-        PlanPath = Catalogue / "AuthoringPlan.json"
-        Plan = LoadJson(PlanPath.read_bytes())
-        Plan["source_revision"] = Program["source_revision"]
-        PlanBytes = DumpJson(
-            Plan,
-            sort_keys=True,
-            ensure_ascii=False,
-            separators=(",", ":"),
-            allow_nan=False,
-        ).encode("utf-8")
-        _ = PlanPath.write_bytes(PlanBytes)
-        _ = (Catalogue / "AuthoringRun.json").write_text(
-            DumpJson({"plan_sha256": HashBytes(PlanBytes).hexdigest()}),
-            encoding="utf-8",
-        )
+        BindPlan(Catalogue)
     else:
         WaitForModel(FixturePath)
         if (

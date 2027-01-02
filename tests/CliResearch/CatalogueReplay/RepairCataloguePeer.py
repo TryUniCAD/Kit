@@ -18,10 +18,14 @@ def PublishReport() -> None:
     _ = CopyTree(FixturePath / "Capture", Catalogue)
     Program = LoadJson((Catalogue.parent / "ProgrammeCataloguePlan.json").read_bytes())
     PlanPath = Catalogue / "AuthoringPlan.json"
-    Plan = LoadJson(PlanPath.read_bytes())
-    Plan["source_revision"] = Program["source_revision"]
+    CapturePlan = LoadJson(PlanPath.read_bytes())
+    CapturePlan["source_revision"] = Program["source_revision"]
     PlanBytes = DumpJson(
-        Plan, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+        CapturePlan,
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+        allow_nan=False,
     ).encode("utf-8")
     _ = PlanPath.write_bytes(PlanBytes)
     _ = (Catalogue / "AuthoringRun.json").write_text(
