@@ -1,3 +1,5 @@
+from typing import cast as CastValue
+
 from convert.adapters.solidworks.Archive.Construction.Profile.ProfileGraph import (
     ProfileGraph,
 )
@@ -13,6 +15,18 @@ from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClas
 
 # radial display ownership uses the actual local sketch and its value group index
 def MakeRadialRef(GraphValue: ProfileGraph, DimensionValue: ArchiveNode) -> ArchiveNode:
+    return MakeRadialGroup(GraphValue, (DimensionValue,), 0)
+
+
+# presentation order is independent of the driving value slot for sketches with two circles
+def MakeRadialGroup(
+    GraphValue: ProfileGraph, Values: tuple[ArchiveNode, ...], IndexValue: int
+) -> ArchiveNode:
+    if type(CastValue(object, IndexValue)) is not int or not 0 <= IndexValue < len(
+        Values
+    ):
+        raise ValueError("radial reference requires an allocated value slot")
+    DimensionValue = Values[IndexValue]
     SketchValue = NeedCircle(GraphValue).SketchValue
     if (
         DimensionValue.ClassValue != RuntimeClass("sgCircleDim", 1)
@@ -23,7 +37,7 @@ def MakeRadialRef(GraphValue: ProfileGraph, DimensionValue: ArchiveNode) -> Arch
     FieldsValue.update(
         {
             "owner": GraphValue.ProfileValue,
-            "_values": (DimensionValue,),
+            "_values": Values,
             "has_f120": 0,
             "has_f128": 0,
             "f130": None,
@@ -36,7 +50,7 @@ def MakeRadialRef(GraphValue: ProfileGraph, DimensionValue: ArchiveNode) -> Arch
             "f154": -1,
             "f118": 0,
             "ff0": SketchValue,
-            "ff8": 0,
+            "ff8": IndexValue,
         }
     )
     return ArchiveNode(RuntimeClass("moSkDimHandleRadial_c", 1), FieldsValue)
