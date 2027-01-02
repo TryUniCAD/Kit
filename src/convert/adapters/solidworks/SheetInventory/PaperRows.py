@@ -1,8 +1,8 @@
 from decimal import Decimal
 from re import fullmatch as MatchNumber
 
-# both saved scale terms must retain every decimal digit until the keyword comparison
-KPaperRow = tuple[Decimal, Decimal, Decimal, Decimal]
+# each sheet owns its exact decimal measurements and any external format reference
+KPaperRow = tuple[Decimal, Decimal, Decimal, Decimal, str | None]
 
 
 # sheet dimensions and ratio terms cannot admit zero denominators or nonfinite measurements
@@ -24,8 +24,9 @@ def ReadPaperRows(TextValue: str) -> dict[str, KPaperRow]:
         Parts = Record.split("@")
         if len(Parts) not in (7, 10) or not all(Parts) or Parts[0] in Result:
             raise ValueError("drawing sheet format row is incomplete or repeated")
-        if len(Parts) == 10 and not Parts[7].casefold().endswith(".slddrt"):
+        FormatPath = Parts[7] if len(Parts) == 10 else None
+        if FormatPath is not None and not FormatPath.casefold().endswith(".slddrt"):
             raise ValueError("extended paper row requires a sheet format reference")
         Width, Height, Numerator, Denominator = map(ReadPositive, Parts[2:6])
-        Result[Parts[0]] = Width, Height, Numerator, Denominator
+        Result[Parts[0]] = Width, Height, Numerator, Denominator, FormatPath
     return Result

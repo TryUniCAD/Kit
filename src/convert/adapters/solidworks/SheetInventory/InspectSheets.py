@@ -12,6 +12,11 @@ from convert.adapters.solidworks.SheetInventory.SheetXml import ReadSheetXml
 
 # an explicit inspection result keeps saved sheet references separate from resolved geometry and editable documents
 def InspectSheets(Payload: bytes) -> SheetInventory:
+    return OpenInventory(Payload)[1]
+
+
+# one bounded parse binds sheet properties and any optional directory check to the same bytes
+def OpenInventory(Payload: bytes) -> tuple[SldprtArchive, SheetInventory]:
     if type(Payload) is not bytes:
         raise TypeError("drawing inspection requires immutable bytes")
     Archive = SldprtArchive.FromBytes(Payload, SizeLimit=128 * 1024 * 1024)
@@ -20,6 +25,6 @@ def InspectSheets(Payload: bytes) -> SheetInventory:
     Information = ReadSheetXml(Archive.Require(KInformationStream), Keywords=False)
     Props = ReadSheetProps(Information)
     Sheets = ReadSheetList(Keywords, Props)
-    return SheetInventory(
+    return Archive, SheetInventory(
         HashBytes(Payload).hexdigest(), Props["SW-Sheet Name"], Sheets
     )

@@ -89,6 +89,8 @@ flowchart LR
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
   B08-NestedMatePaths["B08-NestedMatePaths: Isolate ambiguous SOLIDWORKS mate occurrence paths during nested imports"]
   B08-NestedMateSources --> B08-NestedMatePaths
+  B08-DrawingReferences["B08-DrawingReferences: Inspect saved SOLIDWORKS drawing model links and sheet format references"]
+  B08-DrawingInspection --> B08-DrawingReferences
   A12-PartWriterNative47["A12-PartWriterNative47: Native measurements for 47 SOLIDWORKS writer outputs"]
   A03 --> A12-PartWriterNative47
   B08-DrawingInspection["B08-DrawingInspection: Inspect saved SOLIDWORKS drawing sheets and view references"]

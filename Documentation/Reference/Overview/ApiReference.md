@@ -36,6 +36,9 @@ The [type contract](../../../src/convert/adapters/base/ContractTypes.py) defines
 Pass immutable drawing bytes to `convert.adapters.solidworks.SheetInventory.InspectSheets.InspectSheets`.
 The [drawing inventory](../../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md) returns the source digest, current sheet, named sheets, paper sizes, sheet scales and model references for the documented 2026 profile.
 Each view reports its referenced configuration name in `Description` and its model-local number in `ConfigId`. Several views can share that number.
+Each sheet's `FormatPath` is the saved external sheet format reference or `None`.
+For a [checked part directory](../../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md), pass the same bytes to `convert.adapters.solidworks.SheetInventory.InspectLinks.InspectLinks`.
+Its `Inventory` retains those sheets. Each entry in `Parts` lists its full saved path and all associated sheet and view owners. This additional check requires a native external part directory.
 Treat each indexed path as untrusted text. The reader opens no linked models. Drawing conversion remains unavailable.
 
 ## Conversion options
