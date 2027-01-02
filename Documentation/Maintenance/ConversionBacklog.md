@@ -203,6 +203,18 @@ Branch `codex/sw-planning-inputs-01a2d14d`. [PR #1012](https://github.com/TryUni
 Split the ordered planning records into tracked inputs. Retain every task, link, schedule, status and evidence field, validate the combined graph, protect schedule exports and pass the existing reconstruction and queue checks.
 Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md) for all subsequent SOLIDWORKS work. No CAD resource requested or catalogue status changed.
 
+### B08-NestedMatePaths
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1020#pullrequestreview-6587753059) covered excerpts at `90703c5c7c63b8b1d17d7458676358215d81ff6e`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53242026412) passed at `c6437e861ebe025403701e71b44b9f97fbea4e76`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/c6437e861ebe025403701e71b44b9f97fbea4e76) is `c6437e861ebe025403701e71b44b9f97fbea4e76`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/NestedMatePaths.md#accepted-offline-delivery) record the exact limits. All six Linux mate source cases passed including the new nested alias and ambiguous path case. The wider assembly selection passed 22 calls with 15 skipped for absent external corpora (8 random, 6 conrod, 1 companion). First candidate fda213035074bbfa172f4cdd22f356b5b61262df failed CheckWinLogs on Windows. The same case passed in the fresh candidate in 7.78 s (https://github.com/TryUniCAD/Kit/actions/runs/53242026412/artifacts/18443570516). No native session or catalogue qualification.
+
+[Task 365813973](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365813973) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-nested-mate-paths-01a2d14d`. [PR #1020](https://github.com/TryUniCAD/Kit/pull/1020) opened at `8bb991e22204d61d52d8632422dd688668b91495` ([delivery 365820520](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365820520)). Work on 2027-01-02 builds on [#1001](https://github.com/TryUniCAD/Kit/pull/1001) at `34ee9fc80b237a0bf35d7e9902976deee84c1e30`.
+Keep an ambiguous nested mate occurrence from aborting a partial import after definition and item mapping. Preserve strict refusal, valid parent mates, groups and payloads, and identify the failed child. Exercise the SDK, deferred loading, JSON, shared CI and the queue. No new interpretation of unmatched labels, reference decoding or assembly writing.
+Use the [pinned nested assembly sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md) and the existing occurrence mapper. Keep #236, #242 and #261 independent. No new reserved data or native resource. The disclosed #1001 pair remains regression-only.
+
+[Path resolution](../Changes/Solidworks/Inspection/Assemblies/NestedMatePaths.md#evidence) at `0c2f73c68444db74387fb53709a351fc70498e97` is ready for shared verification of partial and strict imports. Assembly writing and native verification remain outside this child.
+
 ### B08-NestedMateSources
 
 Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1001#pullrequestreview-6586164219) covered excerpts at `9d8b2649004d81bbbbba4867dfc53bc66ebf7bb0`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53203040519) passed at `34ee9fc80b237a0bf35d7e9902976deee84c1e30`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/34ee9fc80b237a0bf35d7e9902976deee84c1e30) is `34ee9fc80b237a0bf35d7e9902976deee84c1e30`.
