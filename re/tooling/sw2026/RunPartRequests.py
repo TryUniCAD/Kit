@@ -7,7 +7,6 @@ opens every part and every saved edit in a fresh owned process.
 """
 
 from argparse import ArgumentParser
-from contextlib import closing
 from io import BytesIO
 import json
 from math import acos, isclose, pi, prod, sqrt
@@ -116,7 +115,13 @@ FAMILIES = {
 
 
 def requested():
-    rows = json.loads(REQUESTS.read_bytes())["generated_files"]
+    data = REQUESTS.read_bytes()
+    committed = subprocess.run(["git", "--no-replace-objects", "-C", str(ROOT), "show",
+                                "HEAD:" + REQUESTS.relative_to(ROOT).as_posix()],
+                               check=True, capture_output=True, timeout=15).stdout
+    demand(data.replace(b"\r\n", b"\n") == committed.replace(b"\r\n", b"\n"),
+           "part requests differ from the committed revision")
+    rows = json.loads(committed)["generated_files"]
     return [{**row, **file} for row in rows for file in row["files"]]
 
 
@@ -154,20 +159,37 @@ def prepare(args):
 
 
 def packet_cases(args):
-    """Return the prepared cases by priority after a check against the committed requests."""
-    allowed = {(row["compressor"], row["id"]): row["sha256"] for row in requested()}
+    from NativeAcceptance.PartSession import UniqueFields
+    from NativeAcceptance.Records import ReadBytes
+
+    requests = requested()
+    allowed = {(row["compressor"], row["id"]): row for row in requests}
+    demand(len(allowed) == len(requests), "duplicate request key")
+    selected = set(args.only or ())
+    demand(selected <= {key[1] for key in allowed}, "an unknown request was selected")
+    needed = {key for key in allowed if not selected or key[1] in selected}
     cases, found = [], set()
     for path in sorted(args.packet.glob("*/Packet.json")):
-        packet = json.loads(path.read_bytes())
+        packet = json.loads(ReadBytes(path, 1024 * 1024), object_pairs_hook=UniqueFields)
+        compressor = packet["compressor"]
+        demand(path.parent.name == compressor, "packet folder differs from its compressor")
         for case in packet["cases"]:
-            key = packet["compressor"], case["id"]
-            source = path.parent / case["file"]
-            demand(allowed.get(key) == case["sha256"] == digest(source.read_bytes()), f"{key}: the prepared file is not the requested file")
+            key = compressor, case["id"]
+            demand(key in allowed and key not in found, f"{key}: unknown or duplicate part")
             found.add(key)
-            if not args.only or case["id"] in args.only:
-                cases.append({**case, "compressor": packet["compressor"], "source": source})
-    demand(cases and (args.only or found == allowed.keys()), f"files are missing from the packet: {sorted(allowed.keys() - found)}")
-    demand(set(args.only or ()) <= {case["id"] for case in cases}, "an unknown request was selected")
+            row = allowed[key]
+            name = row["id"] + ".SLDPRT"
+            demand(case["file"] == name and case["priority"] == row["priority"], f"{key}: file or priority changed")
+            payload = ReadBytes(path.parent / name, row["bytes"])
+            demand(len(payload) == row["bytes"] and digest(payload) == row["sha256"] == case["sha256"],
+                   f"{key}: the prepared file is not the requested file")
+            if key in needed:
+                expected = describe(row, payload)
+                demand(json.dumps(case["expected"], sort_keys=True) == json.dumps(expected, sort_keys=True),
+                       f"{key}: prepared measurements differ from the design")
+                cases.append({"id": row["id"], "compressor": compressor, "priority": row["priority"],
+                              "sha256": row["sha256"], "expected": expected, "payload": payload})
+    demand(cases and needed <= found, f"files are missing from the packet: {sorted(needed - found)}")
     return sorted(cases, key=lambda case: (case["priority"], case["id"], case["compressor"]))
 
 
@@ -194,60 +216,89 @@ def check_state(state, expected, volume, sizes):
 def run(args):
     from ApplicationWorkers.SolidWorksAvailability import HoldMutex, IsSolidWorksRunning, OracleMutex
     from NativeAcceptance.Availability import ApiStatus
-    from NativeAcceptance.CompareDocument import SameValues
-    from NativeAcceptance.Records import WriteJson
-    from NativeAcceptance.VerifyBatch import CheckMeasurement, HealthyControl, MeasureFile, ReadControl, Revision
+    from NativeAcceptance.PartSession import CompareReopen, RetainedSession, SavedPart, WindowsTicks
+    from NativeAcceptance.Records import FileHash, WriteJson
+    from NativeAcceptance.RunCase import RunCase
+    from NativeAcceptance.VerifyBatch import HealthyControl, ReadControl, Revision
 
+    revision = Revision(ROOT)
+    requests_hash = FileHash(REQUESTS)
     cases = packet_cases(args)
+    demand(Revision(ROOT) == revision and FileHash(REQUESTS) == requests_hash, "writer requests changed during preparation")
     availability = ApiStatus("solidworks")
     demand(availability["status"] == "available", availability.get("action"))
     with HoldMutex(OracleMutex) as held:
         demand(held and not IsSolidWorksRunning(), "SOLIDWORKS is in use; pause the capture pool and wait until no SLDWORKS process runs")
-    args.output.mkdir(parents=True)
+    args.output = args.output.resolve()
+    args.output.mkdir(parents=True, mode=0o700)
     control = ReadControl(ROOT, "solidworks")
-    processes = []
-    report = {"schema": "kit.sw2026.part-writer-native-batch.v1", "source_revision": Revision(ROOT),
-              "requests_sha256": digest(REQUESTS.read_bytes()), "planned_sessions": sessions(cases),
-              "started": time.time(), "passed": False, "controls": {}, "cases": []}
+    processes, nonces = [], set()
+    report = {"schema": "kit.sw2026.part-writer-native-batch.v2", "source_revision": revision,
+              "requests_sha256": requests_hash, "planned_sessions": sessions(cases),
+              "started": time.time(), "passed": False, "controls": {}, "cases": [], "observations": []}
 
     def measure(name, payload, role):
-        """Yield the work folder and one measurement, and keep the raw response in the output."""
-        with closing(MeasureFile("solidworks", availability, payload, ".SLDPRT", role)) as measurement:
-            work, result = next(measurement)
-            WriteJson(args.output / f"{name}.json", result)
-            if result["status"] == "unavailable":
-                raise RuntimeError(result["error"])
-            demand(CheckMeasurement(result), result.get("error", "open, rebuild or feature health failed"))
-            demand(result["build"] == BUILD, f"build {result['build']} is not {BUILD}")
-            demand(result["pid"] not in processes[-1:], "SOLIDWORKS did not start a fresh process")
-            processes.append(result["pid"])
-            yield work, result
+        work = args.output / "NativeInputs" / name
+        work.mkdir(parents=True, mode=0o700)
+        source = work / "source.SLDPRT"
+        with source.open("xb") as stream:
+            stream.write(payload)
+        source_hash = digest(payload)
+        entry = {"directory": f"NativeInputs/{name}", "role": role, "source_sha256": source_hash}
+        report["observations"].append(entry)
+        WriteJson(args.output / "Result.json", report)
+        try:
+            result = RunCase("solidworks", work, source, role, availability, part_evidence=True)
+        except ValueError as error:
+            raise RuntimeError(f"{name}: unbound measurement: {error}") from error
+        WriteJson(args.output / f"{name}.json", result)
+        if result["status"] == "unavailable":
+            raise RuntimeError(result["error"])
+        result, hashes = RetainedSession(work, role, source_hash, live=result)
+        entry.update(hashes, pid=result["pid"], process_start=result["process_start"], process_end=result["process_end"],
+                     exit_code=result["exit_code"], nonce=result["nonce"])
+        demand(result["build"] == BUILD, f"build {result['build']} is not {BUILD}")
+        identity = result["pid"], WindowsTicks(result["process_start"]), WindowsTicks(result["process_end"])
+        demand(result["nonce"] not in nonces, "SOLIDWORKS session nonce reused")
+        demand(not processes or identity[1] > processes[-1][2], "SOLIDWORKS did not start a later process")
+        if processes:
+            demand(identity[0] != processes[0][0], "SOLIDWORKS reused the initial control process ID")
+        if name == "control-after":
+            demand(all(identity[0] != prior[0] for prior in processes), "SOLIDWORKS reused a process ID for the final control")
+        processes.append(identity)
+        nonces.add(result["nonce"])
+        return work, result
 
     def check_control(name):
-        with closing(measure(name, control, "control")) as measurement:
-            demand(HealthyControl(next(measurement)[1]), "the healthy control changed")
+        _, result = measure(name, control, "control")
+        demand(HealthyControl(result), "the healthy control changed")
         report["controls"][name] = "healthy"
 
     def check_case(label, case, row):
         expected = case["expected"]
         sizes = expected["sizes_mm"]
-        saved = {}
-        with closing(measure(label, case["source"].read_bytes(), "candidate")) as measurement:
-            work, result = next(measurement)
-            for name in ("opened", "rebuilt"):
-                check_state(result[name], expected, expected["volume_mm3"], sizes)
-            edits = {edit["parameter"]: edit for edit in result["edits"]}
-            demand(edits.keys() == sizes.keys(), f"edited sizes differ: {sorted(edits)}")
-            for name, edit in edits.items():
-                check_state(edit["measured"], expected, expected["edited_volume_mm3"][name], {**sizes, name: sizes[name] * EDIT})
-                demand(SameValues(edit["restored"], result["rebuilt"]), f"{name}: the part did not return to its first state")
-                saved[name] = (work / edit["saved"]).read_bytes()
+        work, result = measure(label, case["payload"], "candidate")
+        for name in ("opened", "rebuilt"):
+            check_state(result[name], expected, expected["volume_mm3"], sizes)
+        edits = result["edits"]
+        names = [edit["parameter"] for edit in edits]
+        demand(len(names) == len(sizes) and set(names) == sizes.keys(), f"edited sizes differ: {names}")
         row["bodies"] = result["rebuilt"]["bodies"]
-        for index, (name, payload) in enumerate(saved.items()):
-            with closing(measure(f"{label}-reopen-{index}", payload, "control")) as measurement:
-                reopened = next(measurement)[1]["rebuilt"]
-            demand(SameValues(reopened, edits[name]["measured"]), f"{name}: the saved edit differs after a fresh reopen")
-        row["edits"] = {name: digest(payload) for name, payload in saved.items()}
+        row["edits"] = {}
+        for index, edit in enumerate(edits):
+            name = edit["parameter"]
+            payload = SavedPart(work, result, index)
+            row["edits"][name] = digest(payload)
+            demand(edit["unit"] == "m" and close(edit["original_value"] * 1000, sizes[name])
+                   and close(edit["edited_value"] * 1000, sizes[name] * EDIT), f"{name}: edit values differ")
+            check_state(edit["measured"], expected, expected["edited_volume_mm3"][name], {**sizes, name: sizes[name] * EDIT})
+        WriteJson(args.output / "Result.json", report)
+        for index, name in enumerate(names):
+            payload = SavedPart(work, result, index)
+            demand(digest(payload) == row["edits"][name], f"{name}: saved edit changed before reopen")
+            _, reopened = measure(f"{label}-reopen-{index}", payload, "control")
+            CompareReopen(result, index, reopened)
+            demand(FileHash(work / edits[index]["saved"]) == row["edits"][name], f"{name}: saved edit changed during reopen")
 
     try:
         check_control("control-before")
@@ -262,8 +313,9 @@ def run(args):
             WriteJson(args.output / "Result.json", report)
             print(f"{index + 1}/{len(cases)} {case['id']} {row['status']}", flush=True)
         check_control("control-after")
-        report["passed"] = all(row["status"] == "passed" for row in report["cases"])
-    except (AssertionError, ValueError, OSError, RuntimeError, subprocess.SubprocessError) as error:
+        demand(Revision(ROOT) == revision and FileHash(REQUESTS) == requests_hash, "writer requests changed during measurement")
+        report["passed"] = len(processes) == report["planned_sessions"] and all(row["status"] == "passed" for row in report["cases"])
+    except (AssertionError, ValueError, OSError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
         report["error"] = f"{type(error).__name__}: {error}"[:2048]
     finally:
         report.update(sessions=len(processes), seconds=time.time() - report["started"],
@@ -280,6 +332,13 @@ def plan(args):
                                  **case["expected"]} for case in cases]}, indent=2))
 
 
+def inspect_edit(args):
+    from NativeAcceptance.PartSession import InspectPair
+
+    report = InspectPair(args.candidate, args.reopen, args.index, args.source_sha256, args.edit_sha256)
+    print(json.dumps(report, indent=2))
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -291,6 +350,13 @@ def main():
             command.add_argument("--only", action="append", help="measure one request id; repeat for more")
         if name == "run":
             command.add_argument("--output", type=Path, required=True, help="new folder for the results")
+    inspect = commands.add_parser("inspect-edit", help="compare two retained session directories offline")
+    inspect.add_argument("--candidate", type=Path, required=True)
+    inspect.add_argument("--reopen", type=Path, required=True)
+    inspect.add_argument("--index", type=int, required=True)
+    inspect.add_argument("--source-sha256", required=True)
+    inspect.add_argument("--edit-sha256", required=True)
+    inspect.set_defaults(action=inspect_edit)
     args = parser.parse_args()
     return args.action(args)
 
