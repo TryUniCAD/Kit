@@ -275,6 +275,18 @@ The reader combines available feature, geometry, and assembly information.
 Source metadata and diagnostics qualify the decoded result.
 The cached body geometry and feature history provide different evidence.
 
+For native parts, inspect `metadata["source_display_units"]` when available.
+The optional `source_display_decimal_places` records primary decimal precision,
+including zero. The optional `source_display_unit_system` records a confirmed
+`MMGS` or `IPS` setting. Lengths in the neutral model remain in millimetres.
+See [source display preferences](../../Changes/Solidworks/Inspection/Properties/SolidworksSourceDisplayPreferences.md)
+for the independent source checks and omissions.
+
+For assembly inspection, follow each part definition's `document_id` into
+`assembly.documents`. A source file may supply several [configuration
+views](../../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md).
+Check `source_resolved` and diagnostics before using a partial result.
+
 For the proved terminal rectangular boss profile, the neutral extrusion uses
 `Create` when the saved feature produces the first body. Kit retains the stored
 operation code in the native feature attributes.
@@ -291,6 +303,11 @@ principal datum dependency independently of the authored sketch support.
 The SDK also records the saved unsigned Origin profile state and its stream
 span in source provenance.
 [Origin profile state provenance](../../Changes/Solidworks/Inspection/Parts/SolidworksOriginProfileState.md)
+
+For a standalone rectangle with a verified origin coincidence, the sketch
+step lists both its own support and the system Origin. The Origin retains
+its own Front Plane dependency even for a sketch on Right Plane.
+[Standalone rectangle history](../../Changes/Solidworks/Inspection/Model/SolidworksStandaloneOriginHistory.md)
 
 For the measured saved concentric blind Boss profile, the full and design-only
 readers keep both closed circle loops and link each driving radius to its saved
@@ -448,6 +465,16 @@ the supplied document with the corresponding regenerated readback and verifies
 the complete output digest before exposing bytes. Native saves with extra
 state remain outside this path.
 
+The [measured CLI interchange route](../../Changes/Commands/Parts/SolidworksMeasuredJson.md)
+uses this same check before exporting an editable Kit JSON constructor.
+The return command rebuilds the baseline, verifies its complete projection and requires
+the exact destination receipt. Only the paired D1 and boss length may change.
+The generic SDK JSON writer continues to reject native-only feature definitions.
+
+For [measured Python interchange](../../Changes/Solidworks/Construction/MeasuredPartSdk.md), supply the envelope in `write_values["solidworks_native_measurement"]` to `convert()`.
+Use the source measurement for JSON export and the destination measurement for native output.
+For a binary part stream, supply the measured output path in `write_values["final_destination"]`.
+
 The same constructor can prepare a reversed blind-boss candidate from
 `ExtrudeFeature.reversed=True`. The strict reader reconstructs its signed
 interval `[-depth, 0]` while retaining positive driving depth.
@@ -455,6 +482,58 @@ Public output still requires exact native measurement for those candidate bytes.
 Reversed candidates have no new native acceptance evidence while the CAD API is unavailable.
 [Reversed reader scope](../../Changes/Solidworks/Inspection/Parts/SolidworksReverseColdBoss.md)
 [Candidate preparation and limits](../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md)
+
+The same constructor writes one circle boss.
+The circle needs a fixed centre and one driving radius or diameter. The boss is blind: forward on the Front Plane, or reversed on the Top Plane.
+Reversed circle parts have no native measurement, so they are prepared and not published.
+Use the [circle receipt](../../../re/solidworks/measurements/2026/SdkCircleNative01.json) in the same option. It covers two exact parts.
+Read a generated circle part with `include_brep=False`.
+[Circle writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedCircleWriter.md)
+
+It also writes one free ellipse boss on the Front Plane, forward and blind.
+Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json) in the same option. It covers two exact parts.
+[Ellipse writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedEllipseWriter.md)
+
+It also writes one rectangle boss on the Front Plane with a driving width and height, from the origin.
+Use the [size receipt](../../../re/solidworks/measurements/2026/SdkWidthDepthPreparationNative01.json) in the same option. It covers two exact parts.
+[Sized rectangle scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSizedRectangle.md)
+
+It also writes two separate rectangle blocks and one through-all circular cut in the first block.
+Use the [cut receipt](../../../re/solidworks/measurements/2026/TwoStockColdNative01.json) in the same option. It covers one exact part.
+[Through-all cut scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedThroughCut.md)
+
+It also writes one rectangle block with a chamfer of one or two distances on one edge.
+Use the [chamfer receipt](../../../re/solidworks/measurements/2026/ChamferDistancePairDisclosedNative01.json) in the same option. It covers two exact parts.
+[Chamfer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedChamfer.md)
+
+It also writes one round bar: a circle that sweeps along a quarter arc.
+Use the [sweep receipt](../../../re/solidworks/measurements/2026/SdkStandardSweepReceipt01.json) in the same option. It covers two exact parts.
+[Sweep scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSweep.md)
+
+It can prepare one rectangle block with an inward open shell. SOLIDWORKS has not measured one, so none is published.
+[Shell scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedShell.md)
+
+A part of each of these families can be read, converted to Kit JSON, edited in its driving dimensions and written again.
+Kit publishes the result only when it has an exact native measurement.
+[Part conversion scope and limits](../../Changes/Commands/Parts/SolidworksPartConversion.md)
+
+The SDK can also prepare an unpublished pair of joined rectangular bosses.
+Both depths start at the Front plane. The smaller rectangle must rise above the plate.
+[Joined boss inputs and offline measurements](../../Changes/Solidworks/Construction/StandaloneJoinedBoss.md)
+
+The internal [finite intersection axis](../../Changes/Solidworks/Construction/JoinedIntersectionAxis.md)
+can follow the origin-based joined pair. It retains Top and Right references and the clipped line.
+The [axis reader](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md)
+retains both ordered selections. The raised boss still owns the single solid.
+These candidates have no native publication evidence.
+
+Read these [generated joins](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md)
+with the standard SDK reader. Both D1 parameters measure absolute depth from
+the common plane. The full read returns one solid and a trimmed ledge.
+Use `include_brep=False` to retain just the editable design.
+
+[What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
+[What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 
 The combined SDK adapter listing describes the reader for shared formats.
 Use `AdapterRegistry.writers()` after discovery for writer metadata.

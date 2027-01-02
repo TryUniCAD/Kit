@@ -6,38 +6,49 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedAnch
 )
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
+# plane and face selections share the same reference metadata and solved plane geometry
+KPlaneRefTail = (
+    *KRefWrapperTailFields,
+    NativeField("Scalar", "fb0", "f64"),
+    NativeField("Scalar", "fb8", "f64"),
+    NativeField("Scalar", "fc0", "f64"),
+    NativeField("Scalar", "fc8", "f64"),
+    NativeField("Embed", "fd0", "mgPoint_c.restore"),
+    NativeField("Embed", "fe8", "mgVector_c.restore"),
+    NativeField("Embed", "f100", "mgXform_c.restore"),
+    NativeField("Embed", "f188", "mgPoint_c.restore"),
+)
+
 # an extrusion into an existing body can end at a separately referenced component plane
 KSavedExtrudeFields = MappingProxyType(
     {
         "moICE_c": (NativeField("Base", "moExtrusion_c"),),
         "moPlaneRef_w": (
             *KAnchorContext,
-            NativeField("Node", "f58", "moCompRefPlane_c"),
+            NativeField("Node", "f58"),
             NativeField(
                 "Branch",
                 "",
                 BodyValue=(
                     NativeField(
-                        "Fail", "end plane reference without a component plane"
+                        "Fail", "plane reference without a component plane or face"
                     ),
                 ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
-                    ("NotEq",),
+                    ("NotIn",),
                     ("class_of", ("lookup", ("scope",), ("literal", "f58"))),
-                    ("literal", "moCompRefPlane_c"),
+                    (
+                        "sequence",
+                        (
+                            ("literal", "moCompRefPlane_c"),
+                            ("literal", "moCompFace_c"),
+                        ),
+                    ),
                 ),
             ),
-            *KRefWrapperTailFields,
-            NativeField("Scalar", "fb0", "f64"),
-            NativeField("Scalar", "fb8", "f64"),
-            NativeField("Scalar", "fc0", "f64"),
-            NativeField("Scalar", "fc8", "f64"),
-            NativeField("Embed", "fd0", "mgPoint_c.restore"),
-            NativeField("Embed", "fe8", "mgVector_c.restore"),
-            NativeField("Embed", "f100", "mgXform_c.restore"),
-            NativeField("Embed", "f188", "mgPoint_c.restore"),
+            *KPlaneRefTail,
         ),
     }
 )

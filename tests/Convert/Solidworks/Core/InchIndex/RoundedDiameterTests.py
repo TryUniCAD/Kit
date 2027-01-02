@@ -1,5 +1,6 @@
 import json as JsonCodec
 from pathlib import Path as FilePath
+from struct import pack as PackBytes
 
 from tests.Convert.Solidworks.Core.InchIndex.DecodeInchCase import DecodeInchCase
 from tests.Convert.Solidworks.Core.InchIndex.OwnerFrame import OwnerFrame
@@ -45,3 +46,24 @@ def TestRoundInch(TmpPath: FilePath) -> None:
         assert RowItems[NameValue]["operands"] == Scalar["operands"]
     for NameValue in ("Outside", "Duplicate", "Missing", "Display", "Excess"):
         assert RowItems[NameValue]["native_offset"] is None
+
+
+# a matching display value in an anonymous cell cannot identify a dimension in the same feature
+def TestCellOwner(TmpPath: FilePath) -> None:
+    Keywords = (
+        b'<Root><Feature id="20" Name="Owned" Type="Datum">'
+        b'<Dimension Name="Length">10.00</Dimension>'
+        b'<Dimension Name="Radius">R13.42</Dimension></Feature></Root>'
+    )
+    Resolved = (
+        OwnerFrame("Owned", 20)
+        + ScalarFrame("Radius", 0.0134162, 12, 0)
+        + PackBytes("<IdIIIId", 4294967295, 0.010004, 8, 16, 1, 1, 0.010004)
+    )
+    Report = JsonCodec.loads(DecodeInchCase(TmpPath, Keywords, Resolved, "mm"))
+    Length, Radius = Report["features"][0]["dimensions"]
+    assert Length["value_mm"] == 10.0
+    assert Length["native_offset"] is None
+    assert Length["native_value"] is None
+    assert Radius["value_mm"] == 13.4162
+    assert Radius["native_offset"] == Report["scalars"][0]["value_offset"]

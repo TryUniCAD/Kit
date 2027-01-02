@@ -99,7 +99,7 @@ class CalibrationWindows(WindowsProcess):
     def bind_interpreter(self):
         try:
             record = read_bounded(self.interpreter_path)
-        except FileNotFoundError:
+        except (FileNotFoundError, PermissionError):
             return
         pid, started = record["pid"], record["process_start"]
         if (
@@ -146,11 +146,7 @@ class CalibrationWindows(WindowsProcess):
         return sum(self.member_working_set(pid) for pid in members if pid != self.pid)
 
     def member_working_set(self, pid):
-        access = (
-            win32con.PROCESS_QUERY_INFORMATION
-            | win32con.PROCESS_VM_READ
-            | win32con.SYNCHRONIZE
-        )
+        access = win32con.PROCESS_QUERY_LIMITED_INFORMATION | win32con.SYNCHRONIZE
         try:
             handle = win32api.OpenProcess(access, False, pid)
         except pywintypes.error as error:
