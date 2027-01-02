@@ -44,7 +44,7 @@ The field lists on those branches are separate from the reader lists. They were 
 | 10 | Ring boss from two circles with one centre | 2 | [yes][written] | [yes][annular-geometry] | [yes][annular-values] | [part][annular-display], some display points differ in the last bits | unresolved |
 | 11 | Offset plane | 3 | [yes][plane-layout] | [yes][plane-doc] | unresolved | [part][plane-doc], frame only | unresolved |
 | 12 | Simple sketch hole | 3 | [yes][holes] | [yes][holes] | unresolved | unresolved | unresolved |
-| 13 | Axis, coordinate system, point and three-point plane | 3 | [yes][datums] | [yes][datums] | unresolved | unresolved | unresolved |
+| 13 | Axis, coordinate system, point and three-point plane | 3 | [yes][datums] | [yes][datums] | [part][joined-axis], Top and Right | [part][joined-axis], finite axis on an origin plate | [pending][joined-axis], this axis only |
 | 14 | Closed loop of lines and arcs | 4 | [yes][written] | [part][annular-geometry], full circles only | [part][annular-geometry], full circles only | unresolved | unresolved |
 | 15 | Boss that joins or cuts an existing body, other end types | 4 | [yes][extrudes] | [part][extrudes], some values were not detected when changed | [part][cut-doc], one cut and an [offline rectangular join][joined-boss] | unresolved | unresolved |
 | 16 | Angle and arc length sizes, symmetric relation | 4 | [yes][tools] | [part][angles], angles below 180 degrees | unresolved | unresolved | unresolved |
@@ -128,6 +128,7 @@ The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) t
 [holes]: ../../Changes/Solidworks/Archive/Features/SavedHoleRecords.md
 [extrudes]: ../../Changes/Solidworks/Archive/Features/SavedExtrudeRecords.md
 [choices]: ../../Changes/Solidworks/Archive/Features/SavedFeatureChoices.md
+[joined-axis]: ../../Changes/Solidworks/Construction/JoinedIntersectionAxis.md
 [datums]: ../../Changes/Solidworks/Archive/Features/SavedReferenceGeometry.md
 [shapes]: ../../Changes/Solidworks/Archive/Features/SavedSketchShapes.md
 [learned]: ../../Changes/Solidworks/Archive/Features/SavedLearnedValues.md
