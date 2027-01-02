@@ -14,6 +14,7 @@ from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasInput import (
     ReadMeasInput,
 )
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
+from convert.Commands.Qualified.ChamferEdit import KFaceSwap
 from convert.Commands.Qualified.SetPartSizes import SetPartSizes
 from convert.Commands.Qualified.PartBaseline import PartBaseline
 from convert.Commands.Qualified.ProjectPartJson import (
@@ -85,7 +86,7 @@ def RestorePart(
     Expected = ProjectPartJson(Original, Locator, Epoch)
     if ToJson(Baseline, IndentSize=None) != ToJson(Expected, IndentSize=None):
         raise ValueError("Measured part JSON differs from its regenerated source")
-    if Sizes == Recorded:
+    if Sizes == Recorded and KFaceSwap not in Document.metadata:
         return Original
     Edited = RebuildPart(Document, FinalPath, WrittenAt, Packing)
     Changed = ProjectPartJson(Edited, FinalPath, WrittenAt)
@@ -93,7 +94,11 @@ def RestorePart(
         MatchEditSizes(Document, Changed, FinalPath, WrittenAt, Packing),
         source=ReplaceValue(Document.source, sha256=Edited.source.sha256),
         metadata={
-            **Document.metadata,
+            **{
+                FieldName: Value
+                for FieldName, Value in Document.metadata.items()
+                if FieldName != KFaceSwap
+            },
             "name": PureWindowsPath(FinalPath).stem,
             KPartLocator: FinalPath,
             KPartEpoch: WrittenAt,
