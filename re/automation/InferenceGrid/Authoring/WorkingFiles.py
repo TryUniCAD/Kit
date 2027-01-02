@@ -446,7 +446,7 @@ def CheckedReader(reader):
     return sdk, revision
 
 
-def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,guard=None,snapshot=None,defer_publication=False):
+def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,guard=None,snapshot=None,defer_publication=False,isolate_sources=False):
     sdk, revision = CheckedReader(reader)
     catalogue = None
     if "scalar_catalogue" in reader:
@@ -488,13 +488,37 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
     from WorkingComponents import Enqueue,Reconcile
     expected={}
     queue=sorted(files.items(),key=lambda pair:pair[0].suffix.lower()==".sldasm")
+    if isolate_sources:
+        if learning or libraries or not runner_revision or any(path.suffix.lower() != ".sldprt" for path in files):
+            raise ValueError("source isolation requires a pinned offline part-only run")
+        report["isolated"] = {}
     for number,(path,search) in enumerate(queue,1):
         key = str(path)
         print(f"[{number}/{len(files)}] {key}", flush=True)
+        marker = None
+        failed_source = False
+        if isolate_sources:
+            pin = path.stem
+            if len(pin) != 64 or set(pin) - set("0123456789abcdef"):
+                raise ValueError("content-addressed intake copy changed")
+            marker = output / ("Source-" + pin + ".json")
+            identity = dict(source=key, sha256=pin, reader=reader, runner=runner_revision,
+                            reviewed=reviewed[-1] if reviewed else None)
+            if marker.exists():
+                prior = json.loads(marker.read_bytes())
+                if prior["identity"] != identity:
+                    raise ValueError("source isolation binding changed")
+                errors[key] = report["isolated"][pin] = prior["reason"]
+                Save(index, report)
+                continue
+            Save(marker, dict(identity=identity, reason="interrupted source read, awaiting owner review"))
         try:
             if path.suffix.lower() not in (".sldprt",".sldasm"):
                 raise ValueError("unsupported document type")
-            pin = Hash(path)
+            current_pin = Hash(path)
+            if marker is not None and current_pin != pin:
+                raise ValueError("intake copy changed after binding")
+            pin = current_pin
             if path in expected and expected[path]!=pin:
                 raise ValueError("assembly component changed before read")
             folder = output / hashlib.sha256(key.encode()).hexdigest()
@@ -571,10 +595,21 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                 break
             else:
                 errors[key] = " | ".join(failures)
-        except (ValueError, KeyError, OSError, RuntimeError) as exc:
-            errors[key] = str(exc)
+        except (ValueError, KeyError, OSError, RuntimeError, TypeError, IndexError, AttributeError,
+                OverflowError, subprocess.SubprocessError) as exc:
+            if not isolate_sources and not isinstance(exc, (ValueError, KeyError, OSError, RuntimeError)):
+                raise
+            failed_source = True
+            documents.pop(key, None)
+            errors[key] = str(exc) or type(exc).__name__
         finally:
             Save(index, report)
+        if marker is not None:
+            if not failed_source:
+                marker.unlink()
+            else:
+                report["isolated"][pin] = errors[key]
+                Save(marker, dict(identity=identity, reason=errors[key]))
     if learning:
         learned=LearnBatch(learning,documents,run.parent.parent)
         for key,entry in documents.items():

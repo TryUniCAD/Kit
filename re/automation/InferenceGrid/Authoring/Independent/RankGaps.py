@@ -78,8 +78,19 @@ def Main():
             if not isinstance(reviewed, dict) or roster(reader) != reviewed:
                 raise ValueError("reviewed rule roster changed since the working read")
         pin = reviewed["sha256"] if reviewed is not None else None
-        ranking = Rank(report["documents"], report["holds"], args.run / "Output", reader["revision"], Hash, pin)
-        if not ranking["parts"]:
+        isolated = report.get("isolated", {})
+        holds = report["holds"]
+        if isolated:
+            affected = [Path(k) for k in holds if Path(k).stem in isolated]
+            if {p.stem for p in affected} != set(isolated) or any(
+                    p.suffix.lower() != ".sldprt" or Hash(p) != p.stem for p in affected):
+                raise ValueError("isolated source does not match the held input")
+            holds = {k: v for k, v in holds.items() if Path(k).stem not in isolated}
+        ranking = Rank(report["documents"], holds, args.run / "Output", reader["revision"], Hash, pin)
+        if set(isolated) & set(ranking["parts"]):
+            raise ValueError("isolated source still has a document")
+        ranking["unavailable"].update(isolated)
+        if not ranking["parts"] and not isolated:
             raise ValueError("no part evidence is available")
         exposure_requested = any((args.exposure_store, args.exposure_baseline, args.exposure_snapshot,
                                   args.exposure_snapshot_sha256, args.claim_root, args.archive_root))
