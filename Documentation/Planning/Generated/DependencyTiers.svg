@@ -173,7 +173,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="741.8" y="1241" width="8.5" height="22" rx="2" fill="#9b773f"><title>B10-GeneratedPartJson: Each family has a native measurement of a part that was edited in JSON, and unsupported input is refused</title></rect>
 <text x="16" y="1288">B08-HoleSolids · Build analytic upper-face simple holes from explicit SOLID…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="1153.5" y="1277" width="8.5" height="22" rx="2" fill="#9b773f"><title>B08-HoleSolids: Given explicit rectangular seed and upper-face hole inputs, build a neutral design with owned dimensions and reconstruct a closed blind or through solid. Compare topology, mass, centroid and edited dimensions with documented measurements and additional authored designs. Exclude native identity inference, saved data extraction, publication and native measurements.</title></rect>
 <text x="16" y="1324">B08-PocketSolids · Read generated SOLIDWORKS blind pockets as editable desi…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>

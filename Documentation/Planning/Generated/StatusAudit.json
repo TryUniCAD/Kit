@@ -250,7 +250,8 @@
     1030,
     1031,
     1032,
-    1033
+    1033,
+    1034
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -259,7 +260,7 @@
       "Boundary": "Offline reconstruction and analytic geometry for explicit simple holes on the upper end of one rectangular stock. No saved-source interpretation or native qualification.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
