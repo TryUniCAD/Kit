@@ -13,13 +13,14 @@ from pathlib import Path, PurePosixPath
 
 from Corpus import git, open_blob_batch, read_pinned_blob, read_tree
 from ReaderEvidence import reader_evidence
+from ReaderSources import reader_sources
 
 MANIFEST_LIMIT = 32 * 1024 * 1024
 DOCUMENT_LIMIT = 64 * 1024 * 1024
 RECEIPT_LIMIT = 32 * 1024 * 1024
 RUN_LIMIT = 4 * 1024 * 1024 * 1024
 ASSET_LIMIT = 1000
-TOOL_FILES = ("FusionReader.py", "ReaderEvidence.py", "Corpus.py", "Evidence.py")
+TOOL_FILES = ("FusionReader.py", "ReaderEvidence.py", "ReaderSources.py", "Corpus.py", "Evidence.py")
 
 
 def load_manifest(manifest_path):
@@ -51,16 +52,7 @@ def pinned_asset(manifest, entries, asset_path):
 
 
 def source_digests(root):
-    top = os.path.join(root, "src")
-    paths = []
-    for directory, directories, names in os.walk(top):
-        relative = "src" + directory[len(top):]
-        paths.extend(os.path.join(relative, name) for name in directories + names if os.path.normcase(name).endswith(".py"))
-    digests = {}
-    for path in sorted(paths, key=lambda path: os.path.normcase(path).split(os.sep)):
-        with open(os.path.join(root, path), "rb", buffering=0) as handle:
-            digests[path] = hashlib.sha256(handle.read()).hexdigest()
-    return digests
+    return reader_sources(root, "fusion")
 
 
 class ReadRefusal(ValueError):

@@ -131,8 +131,13 @@ def CheckProgress(TmpPath: FilePath) -> None:
     ScopeOrder = PlanValue["scope_order"]
     assert Report["scopes"][ScopeOrder[0]]["status"] == "queued"
     assert all(
-        Report["scopes"][ScopeName]["status"] == "waiting_evidence"
-        for ScopeName in ScopeOrder[1:]
+        Report["scopes"][ScopeName]["status"]
+        == (
+            "waiting_evidence"
+            if PlanValue["scope_dependencies"][ScopeName]
+            else "queued"
+        )
+        for ScopeName in ScopeOrder
     )
     assert all(
         JobValue["attempts"] == 0

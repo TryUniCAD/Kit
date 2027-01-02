@@ -8,6 +8,7 @@
 
 from InferenceGrid.FeatureRoutes import FeatureRecipes
 from InferenceGrid.ScopeOrder import OrderScopes
+from InferenceGrid.ScopeDependencies import ScopeDependencies
 from Records import digest
 
 
@@ -48,6 +49,7 @@ def BuildRunPlan(Catalogues, Revision):
         "features": Features,
         "scopes": dict(sorted(Scopes.items())),
         "scope_order": OrderScopes(Catalogues, Scopes),
+        "scope_dependencies": ScopeDependencies(Catalogues, Scopes),
     }
 
 

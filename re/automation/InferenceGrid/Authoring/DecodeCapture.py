@@ -8,6 +8,7 @@
 
 from hashlib import sha256
 from json import loads
+from time import perf_counter
 
 from ReaderEvidence import reader_evidence
 from NativeSourceEvidence import native_source_evidence
@@ -23,15 +24,21 @@ def SolidworksDecodeOptions():
 
 
 # fresh native samples must exercise the public reader and retain every unresolved field
-def DecodeCapture(Content, Application, NameValue, NativeEvidence=None, *, parts=None, components=None):
-    from convert import open_document
+def DecodeCapture(
+    Content, Application, NameValue, NativeEvidence=None, *, parts=None, components=None, Timings=None
+):
+    from InferenceGrid.Authoring.ReadCaptured import ReadCaptured
 
     FormatValue = {"fusion": "fusion.f3d", "solidworks": "solidworks.sldprt"}[
         Application
     ]
+    Started = perf_counter()
     if Application == "solidworks":
         suffix = NameValue.lower().rsplit(".", 1)[-1]
         if suffix == "slddrw":
+            if Timings is not None:
+                Timings["decoding_seconds"] = perf_counter() - Started
+                Timings["comparison_seconds"] = 0.0
             return {
                 "file": NameValue,
                 "source_sha256": sha256(Content).hexdigest(),
@@ -48,7 +55,7 @@ def DecodeCapture(Content, Application, NameValue, NativeEvidence=None, *, parts
             return LinkedDocument(Content, parts, components)
         if FormatValue == "solidworks.sldasm":
             raise ValueError("assembly capture requires authenticated component dependencies")
-        return open_document(
+        return ReadCaptured(
             Content,
             source_format=FormatValue,
             strict=Application == "solidworks",
@@ -62,6 +69,9 @@ def DecodeCapture(Content, Application, NameValue, NativeEvidence=None, *, parts
         if Neutral != Repeated:
             raise ValueError("public reader produced different neutral bytes on repeat")
     except (ValueError, TypeError, RuntimeError, NotImplementedError) as ErrorValue:
+        if Timings is not None:
+            Timings["decoding_seconds"] = perf_counter() - Started
+            Timings["comparison_seconds"] = 0.0
         return {
             "file": NameValue,
             "source_sha256": sha256(Content).hexdigest(),
@@ -75,10 +85,14 @@ def DecodeCapture(Content, Application, NameValue, NativeEvidence=None, *, parts
             ),
             "reason": str(ErrorValue)[:2048],
         }, None
+    Decoded = perf_counter()
     Evidence = reader_evidence(loads(Neutral), native_evidence=NativeEvidence)
     Issues = sorted(
         {(Entry["path"], Entry["reason"]) for Entry in Evidence["unresolved"]}
     )
+    if Timings is not None:
+        Timings["decoding_seconds"] = Decoded - Started
+        Timings["comparison_seconds"] = perf_counter() - Decoded
     return {
         "file": NameValue,
         "source_sha256": sha256(Content).hexdigest(),

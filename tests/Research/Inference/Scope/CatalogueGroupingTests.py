@@ -70,4 +70,10 @@ def CheckGrouping(TmpPath: FilePath) -> None:
                 (CutScope["assessment_job"],),
             )
         }
-    assert {JobRow["id"] for JobRow in Scope["jobs"]} <= Parents
+    assert Parents == {
+        JobRow["id"]
+        for Parent in PlanValue["scope_dependencies"]["p04-through-all-body-selection"]
+        for JobRow in Report["scopes"][Parent]["jobs"]
+    }
+    assert not ({JobRow["id"] for JobRow in Scope["jobs"]} & Parents)
+    assert CutScope["status"] == "waiting_evidence"

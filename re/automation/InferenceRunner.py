@@ -127,11 +127,11 @@ def scan_archive(scope, assessment, content, source_format):
     source = str(Path(__file__).resolve().parents[2] / "src")
     if source not in sys.path:
         sys.path.insert(0, source)
-    from convert import open_document
+    from InferenceGrid.Authoring.ReadCaptured import ReadCaptured
 
     await_rescan_peers()
     started = monotonic_ns()
-    document = open_document(
+    document = ReadCaptured(
         content,
         source_format=source_format,
         strict=source_format == "solidworks.sldprt",

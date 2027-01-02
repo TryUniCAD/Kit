@@ -15,6 +15,7 @@ from pathlib import Path, PurePosixPath
 
 from Corpus import git, open_blob_batch, read_pinned_blob, read_tree
 from ReaderEvidence import reader_evidence
+from ReaderSources import reader_sources, research_sources
 
 
 def load_manifest(manifest_path):
@@ -46,36 +47,21 @@ def pinned_asset(manifest, entries, asset_path):
 
 
 def source_digests(root):
-    top = os.path.join(root, "src")
-    paths = []
-    for directory, directories, names in os.walk(top):
-        relative = "src" + directory[len(top):]
-        paths.extend(os.path.join(relative, name) for name in directories + names if os.path.normcase(name).endswith(".py"))
-    digests = {}
-    for path in sorted(paths, key=lambda path: os.path.normcase(path).split(os.sep)):
-        with open(os.path.join(root, path), "rb", buffering=0) as handle:
-            digests[path] = hashlib.sha256(handle.read()).hexdigest()
-    return digests
+    return reader_sources(root, "solidworks")
 
 
 def reader_state(root, *, resident=False, inference=False):
-    tool_names = ("SolidworksReader.py", "ReaderEvidence.py", "Corpus.py", "Evidence.py")
+    tool_names = ("SolidworksReader.py", "ReaderEvidence.py", "ReaderSources.py", "Corpus.py", "Evidence.py")
     if resident:
         tool_names += ("SolidworksReadSession.py",)
     tools = {
         name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
         for name in tool_names
     }
-    if resident:
-        tools.update({
-            "sdk-data:" + path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted((root / "src").rglob("*.json"))
-        })
     if inference:
-        tools.update({
-            "inference:" + path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted((root / "re/automation").rglob("*.py"))
-        })
+        tools.update({"inference:" + name: pin for name, pin in research_sources(
+            root, ("CatalogueReader/Execute.py", "SolidworksReadSession.py")
+        ).items()})
     return (
         source_digests(root),
         tools,
