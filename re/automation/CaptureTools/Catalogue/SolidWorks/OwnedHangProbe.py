@@ -81,10 +81,10 @@ def session(root, capacity, modes):
     desktop.modes_by_pid = {}
     real = CatalogueDesktop.launch
 
-    def launch():
+    def launch(folder, streams, assignment, author_created):
         mode = desktop.modes[0]
         desktop.native_command = [binary, "-c", WINDOW, "2" if mode in {"hang", "slow"} else "600"]
-        started, delay = real(desktop)
+        started, delay = real(desktop, folder, streams, assignment, author_created)
         if started is None:
             return started, delay
         desktop.modes.pop(0)
@@ -337,13 +337,17 @@ def standby_replacement(root):
                 victim.wait(timeout=10)
             expected = wait_ready(victim.pid)
             assignment = {}
-            launch = partial(CatalogueDesktop.launch, desktop, assignment)
+            streams = []
+            launch = partial(CatalogueDesktop.launch, desktop, root, streams, assignment, None)
             with capacity.admit_phase(root / "group.json", "first", launch, file_count=1) as (_, owned):
                 try:
                     assert owned is expected and owned is not victim and assignment["prestarted"] is True
                     assert capacity.standby_credit_pid() is None
                 finally:
                     stop_owned(owned, root, {}, capacity)
+                    for stream in streams:
+                        stream.thread.join(timeout=1)
+            assert len(streams) == 2 and all(not stream.thread.is_alive() for stream in streams)
     events = [json.loads(line) for line in (root / "PhaseScheduling.jsonl").read_text().splitlines()]
     discarded = next(event for event in events if event["event"] == "standby_discarded" and event["pid"] == victim.pid)
     assert discarded["standby_discard_reason"] == "idle_exit" and discarded["exit_observed"] is True

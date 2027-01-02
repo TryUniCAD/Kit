@@ -7,8 +7,17 @@ from pathlib import Path
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--directory',required=True,type=Path);args=parser.parse_args()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--directory',required=True,type=Path)
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--startup-only',action='store_true')
+    mode.add_argument('--verifier-only',action='store_true')
+    args=parser.parse_args()
     root=Path(__file__).resolve().parents[4];out=args.directory;out.mkdir(parents=True,exist_ok=True)
+    if args.startup_only:
+        check_startup(root,out)
+        print(json.dumps(dict(status='passed',startup_process_cases=1,real_native_launches=0)))
+        return
     source=out/'Input.SLDPRT';source.write_bytes(b'independently authored lifecycle protocol fixture')
     digest=hashlib.sha256(source.read_bytes()).hexdigest()
     manifest=out/'Manifest.json';manifest.write_text(json.dumps(dict(role='discovery',samples=[dict(role='discovery',recipe='P03',path=str(source.resolve()),sha256=digest)])))
@@ -33,6 +42,14 @@ def main():
     invoke(start=dict(startup,max_attempts=3));invoke(start=dict(startup,attempts=startup['attempts']*2))
     invoke(start=dict(startup,attempts=[dict(startup['attempts'][0],forced_owned_cleanup=True)]))
     invoke(dict(owner,forced_owned_cleanup=True))
+    if not args.verifier_only:
+        check_startup(root,out)
+    assert hashlib.sha256(source.read_bytes()).hexdigest()==digest
+    proof=dict(status='passed',verifier_cases=8,startup_process_cases=0 if args.verifier_only else 1,real_native_launches=0,model_calls=0)
+    (out/'LifecycleProof.json').write_text(json.dumps(proof,indent=2));print(json.dumps(proof))
+
+
+def check_startup(root,out):
     script=out/'StartupFixture.ps1'
     helper=root/'re/automation/CaptureTools/Catalogue/SolidWorks/StartOwnedSolid.ps1'
     text=r'''
@@ -58,9 +75,6 @@ Write-Output 'single_failed_startup_verified'
     startup_out=out/'Startup';startup_out.mkdir()
     child=subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(script),'-Helper',str(helper),'-Output',str(startup_out)],capture_output=True,timeout=45)
     assert child.returncode==0,(child.stdout,child.stderr)
-    assert hashlib.sha256(source.read_bytes()).hexdigest()==digest
-    proof=dict(status='passed',verifier_cases=8,startup_process_cases=1,real_native_launches=0,model_calls=0)
-    (out/'LifecycleProof.json').write_text(json.dumps(proof,indent=2));print(json.dumps(proof))
 
 
 if __name__=='__main__':main()
