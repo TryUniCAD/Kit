@@ -16,6 +16,7 @@ from InferenceGrid.BuilderDevelopment.Verification.CheckSessions import CheckCon
 from InferenceGrid.BuilderDevelopment.Verification.FreezeExpectations import DefaultControl, VerifierPins
 from InferenceGrid.BuilderDevelopment.Verification.ReportChecks import ReportChecks
 from InferenceGrid.RecipeDiscovery.PrimitiveCompiler import compile_primitive, native_source
+from InferenceGrid.RecipeDiscovery.PrimitiveGeometry import inspect_program
 from Records import canonical, digest
 
 PHASES = ("first", "second", "third")
@@ -33,9 +34,10 @@ def pin(path):
 
 def freeze(draft, build):
     program, cases, expected = compile_primitive(draft)
+    geometry = inspect_program(program, cases, expected)
     source = native_source(program)
     revision, pins = PlaneSourcePins(ROOT)
-    for name in ("RunPrimitive.py", "PrimitiveCompiler.py", "PrimitiveCollector.cs.in"):
+    for name in ("RunPrimitive.py", "PrimitiveCompiler.py", "PrimitiveGeometry.py", "PrimitiveCollector.cs.in"):
         path = Path(__file__).with_name(name)
         relative = path.relative_to(ROOT).as_posix()
         if path.is_symlink() or path.read_bytes() != git(ROOT, "show", revision + ":" + relative):
@@ -43,7 +45,7 @@ def freeze(draft, build):
         pins.append({"path": relative, "sha256": pin(path)})
     if not build.strip():
         raise ValueError("require the expected native build")
-    return dict(program=program, source_revision=revision, sources_sha256=digest(pins),
+    return dict(program=program, geometry=geometry, source_revision=revision, sources_sha256=digest(pins),
                 application_build=build, controls=cases, expected=expected,
                 candidate_sha256=sha256(source.encode()).hexdigest(), control=DefaultControl(),
                 verifier=VerifierPins(), draft_sha256=digest(draft),
