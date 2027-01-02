@@ -5,6 +5,9 @@ from pytest import approx as Approx, mark as TestMark
 
 from convert import open_document as OpenDocument
 from tests.Convert.Api.ApiTestPaths import KRootPath
+from tests.Convert.Integration.Solidworks.RectangleHistory.AssertOrigin import (
+    AssertOrigin,
+)
 
 # these unchanged native saves include repeated state units edits and a different principal support
 KCaptureDir = KRootPath / "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e"
@@ -25,9 +28,8 @@ KCaptureDir = KRootPath / "re/automation/PairedCaptures/P01/solidworks-75b9308cf
 @TestMark.parametrize("IncludeBrep", (False, True))
 def TestRectRead(Suffix: str, IncludeBrep: bool) -> None:
     Source = KCaptureDir / f"P01-solidworks-{Suffix}.SLDPRT"
-    Measured = LoadJson((KCaptureDir / "measurements.json").read_bytes())[
-        "observations"
-    ]["reopened_files"][Source.name]
+    Payload = (KCaptureDir / "measurements.json").read_bytes()
+    Measured = LoadJson(Payload)["observations"]["reopened_files"][Source.name]
     Document = OpenDocument(
         Source, strict=True, include_brep=IncludeBrep, include_tessellation=False
     )
@@ -36,6 +38,7 @@ def TestRectRead(Suffix: str, IncludeBrep: bool) -> None:
     assert Measured["body_count"] == 0
     assert len(Sketch.closed_profile_entity_ids[0]) == 4
     (Native,) = Measured["sketches"]
+    AssertOrigin(Document, Source, Payload, Native["support_name"])
     Rules = tuple(
         Value
         for Value in Sketch.constraints
