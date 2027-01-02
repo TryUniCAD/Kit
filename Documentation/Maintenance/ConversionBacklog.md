@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-JoinedEdits
+
+Status is active. [Task 365854126](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365854126) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-edits-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1022](https://github.com/TryUniCAD/Kit/pull/1022) at `169df651442ba0bd754dd3abdd1f65eba9646310`.
+Edit the two rectangular sketch bounds in millimetres and both blind depths by independent driver identity. Validate the complete original on full and design-only inputs. Authenticate the editable JSON by regenerating the original without archive bytes. Preview the resulting solid and require exact restoration. Require refusal cases and shared queue checks. Exclude general booleans, patterns, saved sources, publication and native acceptance.
+Use the [generated join reader](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md) and its disclosed designs. No reserved data or native resource. The campaign, original source selection and measured publication remain separate.
+
 ### B08-JoinedSolids
 
 Status is checking. [Task 365837093](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365837093) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

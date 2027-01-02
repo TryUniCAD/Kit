@@ -5,6 +5,7 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-JoinedEdits :B08-JoinedEdits, 2027-01-02, 2027-01-02
   B08-JoinedSolids :B08-JoinedSolids, 2027-01-02, 2027-01-02
   B08-JoinedBoss :B08-JoinedBoss, 2027-01-02, 2027-01-02
   B08-DrawingReferences :B08-DrawingReferences, 2027-01-02, 2027-01-02
