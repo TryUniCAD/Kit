@@ -21,6 +21,12 @@ from convert.adapters.solidworks.Core.Native import NativeModel
 from convert.adapters.solidworks.Core.Preparation.Joined.PrepareJoined import (
     PrepareJoined,
 )
+from convert.adapters.solidworks.Core.Preparation.JoinedAxis.PrepareAxis import (
+    PrepareAxis,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Joined.RecoverAxis import (
+    RecoverAxis,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Joined.JoinedDesign import (
     JoinedDesign,
 )
@@ -36,7 +42,7 @@ from interchange.Records.RecordSource import CadSource
 
 # a common front sketch datum needs the actual native feature identity in the public design
 def JoinPlaneId(Linked: NativeLink) -> int:
-    Profile = RequireNative(Linked.ResolvedValue.RootsValue[-4], "moProfileFeature_c")
+    Profile = RequireNative(Linked.ResolvedValue.RootsValue[17], "moProfileFeature_c")
     Support = RequireNative(Profile.FieldsValue["pd_f78"], "moCompRefPlane_c")
     return FieldInt(RequireRecord(Support.FieldsValue["ff0"]), "f00")
 
@@ -80,7 +86,11 @@ def ProveJoined(
     Plain = ReplaceValue(Source, attributes=FreezeMapping())
     Design = JoinedDesign(Plain, Plate, Raised, f"sldprt:plane:{PlaneId}")
     Options = WriteOptions(values={"final_destination": Locator})
-    Prepared = PrepareJoined(Design, BytesIO(), Epoch, Options)
+    if len(Linked.ResolvedValue.RootsValue) == 22:
+        Design = RecoverAxis(Design, Linked)
+        Prepared = PrepareAxis(Design, BytesIO(), Epoch, Options)
+    else:
+        Prepared = PrepareJoined(Design, BytesIO(), Epoch, Options)
     if tuple((Record.name, Record.data) for Record in Archive.records) != tuple(
         Prepared.StreamsValue.items()
     ):
