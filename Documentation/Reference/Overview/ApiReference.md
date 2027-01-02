@@ -41,6 +41,9 @@ For a [checked part directory](../../Changes/Solidworks/Inspection/Drawings/Soli
 Its `Inventory` retains those sheets. Each entry in `Parts` lists its full saved path and all associated sheet and view owners. This additional check requires a native external part directory.
 Treat each indexed path as untrusted text. The reader opens no linked models. Drawing conversion remains unavailable.
 
+For [saved view positions](../../Changes/Solidworks/Inspection/Drawings/SolidworksViewPlacements.md), pass the drawing bytes to `convert.adapters.solidworks.SheetInventory.Placement.InspectViews.InspectViews`.
+The result keeps the same `Inventory`. Each item in `Views` pairs its sheet and view owner with a position in metres and a separate view scale. This operation requires a complete display pair per indexed view.
+
 ## Conversion options
 
 | Keyword                | Default | Meaning                                           |
