@@ -244,6 +244,16 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:extrude:cut-extrude",
+      "TaskId": "B08-PocketEdits",
+      "Boundary": "Independent depth and circle size edits on one generated blind pocket. No vendor saves, public writing or generic cuts.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:cut-extrude",
       "TaskId": "B08-PocketSolids",
       "Boundary": "Typed circular blind pocket on a single rectangular boss from Kit-generated archives only. No vendor saves, new construction or publication.",
       "Stages": {

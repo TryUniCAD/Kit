@@ -6310,13 +6310,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/985",
       "author": "fyoz",
       "headBranch": "codex/sw-retain-measurements-01a2d14d",
-      "headSha": "274dad29f9782e924442c0ebd55a40b03f90ff93",
+      "headSha": "f66184a9c6e39a93d35a4e5362d89ddbf7d181f3",
       "baseBranch": "codex/prove-parametric-conversion",
       "baseSha": "885ef384017f68c8483f0f8f031ab89ea7e121cf",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:24:26Z"
+      "updatedAt": "2027-01-02T01:53:17Z"
     },
     {
       "number": 986,
@@ -6758,16 +6758,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1017",
       "author": "fyoz",
       "headBranch": "codex/sw-pocket-solids-01a2d14d",
-      "headSha": "f490fa6ed542f927c486ecd57e01fe71826509f5",
+      "headSha": "75c08242753fa23778b82b1a56ee2128aa34e6f1",
       "baseBranch": "codex/sw-shared-pocket-01a2d14d",
       "baseSha": "6fe04093ceb1618c727bff20337f5ae260a996e1",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T01:50:04Z"
+      "updatedAt": "2027-01-02T01:53:26Z"
     }
   ],
-  "ObservedAt": "2027-01-02T01:50:28Z",
+  "ObservedAt": "2027-01-02T01:54:01Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

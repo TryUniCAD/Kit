@@ -5,6 +5,7 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-PocketEdits :B08-PocketEdits, 2027-01-02, 2027-01-02
   B08-PocketSolids :B08-PocketSolids, 2027-01-02, 2027-01-02
   B08-SharedPocket :B08-SharedPocket, 2027-01-02, 2027-01-02
   B08-CapsuleDepth :B08-CapsuleDepth, 2027-01-01, 2027-01-02
