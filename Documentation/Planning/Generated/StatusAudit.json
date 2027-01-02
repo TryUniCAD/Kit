@@ -240,7 +240,6 @@
     1016,
     1017,
     1018,
-    1021,
     1022,
     1023,
     1024,
@@ -268,12 +267,26 @@
       }
     },
     {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-JoinedBoss",
+      "Boundary": "Internal joined pair from two independent rectangular Front sketches. Excludes pattern, measured qualification, public writing and other end types.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53247067179",
+          "Revision": "3c05335716e0b3706b49766f27e41eea138ee299"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:assembly:subassembly",
       "TaskId": "B08-NestedMatePaths",
       "Boundary": "Diagnostic isolation by child source, no alternate configuration selection.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53242026412",
+          "Revision": "c6437e861ebe025403701e71b44b9f97fbea4e76"
         }
       }
     },
@@ -283,7 +296,9 @@
       "Boundary": "Refuse ambiguous nested mate labels without retaining incomplete owners.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53242026412",
+          "Revision": "c6437e861ebe025403701e71b44b9f97fbea4e76"
         }
       }
     },
