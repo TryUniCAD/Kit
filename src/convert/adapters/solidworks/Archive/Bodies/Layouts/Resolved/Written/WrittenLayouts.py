@@ -4,6 +4,7 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedLayouts
     KResolvedLayouts,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
+    KSavedAuxTypes,
     KSavedLayouts,
     KSavedSchemas,
     KSavedVirtuals,
@@ -12,14 +13,39 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Written.AdmitLa
     AdmitLayouts,
 )
 
-# only object classes with a model derived constructor may leave the reader table for emission
-KWrittenClasses = (
+# feature and reference objects are kept apart from sketch objects so each roster stays reviewable
+KWrittenFeatures = (
+    "Chamfer_c",
+    "ThreeDRadiusDim_c",
+    "moCStringHandle_c",
+    "moCompEdge_c",
+    "moCompFace_c",
+    "moCompProfile_c",
+    "moEdgeRef_c",
+    "moEndFaceSurfIdRep_c",
+    "moExtObject_c",
+    "moFaceRef_c",
+    "moFR_c",
+    "moFilletSurfIdRep_c",
+    "moFromSktEntSurfIdRep_c",
+    "moSurfaceIdRep_c",
     "moCompSketchEntHandle_c",
+    "moCompSolidBody_c",
     "moDisplayRadialDim_c",
+    "moGeneralCurveRef_w",
+    "moICE_c",
+    "moNotesAreaFtrFolder_c",
     "moPointBackedUpData_c",
+    "moShell_c",
     "moSkDimHandleRadial_c",
     "moSkDimHandleValG2_c",
     "moSketchExtRef_w",
+    "moSweep_c",
+    "moWireContact_c",
+)
+
+# sketch handles and dimensions share the sketch library prefix and its own serializers
+KWrittenSketches = (
     "sgArcHandle",
     "sgCircleDim",
     "sgEllipseHandle",
@@ -27,6 +53,9 @@ KWrittenClasses = (
     "sgExtEnt_c",
     "sgPntPntDist",
 )
+
+# only object classes with a model derived constructor may leave the reader table for emission
+KWrittenClasses = KWrittenFeatures + KWrittenSketches
 
 # inline sketch entities and the body map have field rows but no archive class of their own
 KWrittenRecords = (
@@ -48,7 +77,10 @@ KWrittenLayouts = MappingProxyType(
 
 # schema numbers come from the same reader roster as their field rows
 KWrittenSchemas = MappingProxyType(
-    {NameValue: KSavedSchemas[NameValue] for NameValue in KWrittenClasses}
+    {
+        NameValue: (KSavedAuxTypes | KSavedSchemas)[NameValue]
+        for NameValue in KWrittenClasses
+    }
 )
 
 # virtual dispatch values stay bound to the admitted reader class

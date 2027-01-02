@@ -1,11 +1,14 @@
 from collections.abc import Mapping
 from dataclasses import replace as ReplaceValue
 
+from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
 from convert.adapters.solidworks.Core.Native import (
     Constraints,
+    KRefSupportSource,
     NativeModel,
     NativeProfile,
+    NativeSketch,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Curves.ReadTypedCurve import (
     ReadTypedCurve,
@@ -32,17 +35,40 @@ def BindTypedShapes(Model: NativeModel, LinkValue: NativeLink) -> NativeModel:
         return Model
     SketchNode = RequireNative(Profile.FieldsValue.get("pd_f80"), "sgSketch")
     Model = BindOutline(Model, SketchNode.FieldsValue)
-    (PlacedSketch,) = Model.sketches
+    (SketchValue,) = Model.sketches
     try:
-        SketchValue = ReplaceValue(
-            PlacedSketch, TypedCurve=ReadTypedCurve(SketchNode, LinkValue)
-        )
+        CurveValue = ReadTypedCurve(SketchNode, LinkValue)
     except (KeyError, TypeError, ValueError):
-        SketchValue = PlacedSketch
+        BoundSketch = SketchValue
+    else:
+        BoundSketch = ReplaceValue(
+            PlaceSketch(SketchValue, Model, Profile), TypedCurve=CurveValue
+        )
     return ReplaceValue(
         Model,
-        sketches=(SketchValue,),
+        sketches=(BoundSketch,),
         operations=(ReplaceValue(Operation, creates_base_body=True),),
+    )
+
+
+# the stored plane reference outranks the guess from bytes because a reversed boss keeps the same prefix on every plane
+def PlaceSketch(
+    SketchValue: NativeSketch, Model: NativeModel, Profile: ArchiveNode
+) -> NativeSketch:
+    try:
+        Reference = RequireNative(Profile.FieldsValue["pd_f78"], "moCompRefPlane_c")
+        PlaneId = NativeRecord(Reference.FieldsValue["ff0"])["f00"]
+    except (KeyError, TypeError, ValueError):
+        return SketchValue
+    if type(PlaneId) is not int or not any(
+        Plane.object_id == PlaneId for Plane in Model.planes
+    ):
+        return SketchValue
+    return ReplaceValue(
+        SketchValue,
+        support_plane_id=PlaneId,
+        support_source=KRefSupportSource,
+        unframed_support_plane_id=None,
     )
 
 

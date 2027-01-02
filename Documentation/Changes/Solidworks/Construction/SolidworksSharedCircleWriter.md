@@ -7,13 +7,13 @@ It takes the record layouts from the live reader. There is no second field list 
 
 The neutral part must have:
 
-- one closed circle on the Front Plane, in millimetres
+- one closed circle on the Front Plane or the Top Plane, in millimetres
 - a fixed relation on the centre of the circle
 - one driving radius or diameter
-- one forward blind boss with one driving depth
+- one blind boss with one driving depth: forward on the Front Plane, reversed on the Top Plane
 - one active configuration and one solid
 
-The writer refuses every other input before it writes. This includes a reversed circle boss, another plane, a second circle and a free centre.
+The writer refuses every other input before it writes. This includes a reversed boss on the Front Plane, a forward boss on the Top Plane, a second circle and a free centre.
 
 ## Use
 
@@ -34,11 +34,17 @@ The constructors come from [PR #239](https://github.com/TryUniCAD/Kit/pull/239).
 
 - Two parts equal the files that SOLIDWORKS measured, byte for byte, with stock zlib 1.3.1.
 - A third part with new sizes reads back correctly. Its native measurement is **pending**.
+- Two reversed parts on the Top Plane, with a radius and with a diameter, read back correctly. Their native measurement is **pending**, so the writer does not publish them.
 - Each part was generated twice with the same bytes.
 - 11 refusal checks pass, and an existing file is not changed.
 - With zlib-ng, all ten streams match but the file differs. The writer does not publish it with this receipt.
 
 See the [field record](../../../../re/solidworks/records/CircleBossWriter2026.md), the [coverage table](../../../Reference/Research/SolidworksWriterCoverage.md) and the [measurement requests](../../../../re/solidworks/measurements/2026/PartWriterRequests.json).
+
+## Corrections
+
+- The reader reported the Front Plane for each generated part with one circle or ellipse. It now uses the plane reference in the file.
+- The driving size came from the seam point of the circle, and rounding could change its last bit. The file now stores the authored size. The hashes of the measured parts did not change.
 
 ## Limits
 

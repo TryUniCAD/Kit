@@ -94,7 +94,9 @@ from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
     RefineFinish,
 )
 from convert.adapters.solidworks.Core.Dimensions.ChamferMode import ChamferMode
+from convert.adapters.solidworks.Core.TypedResolved.Curves.TypedArc import TypedArc
 from convert.adapters.solidworks.Core.TypedResolved.Curves.TypedCurve import TypedCurve
+from convert.adapters.solidworks.Core.TypedResolved.Sweeps.SweepLinks import SweepLinks
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineLoop import LineLoop
 from interchange.geometry.Models.Transform import Transform
 from convert.adapters.solidworks.Core.Dimensions.CountValue import CountValue
@@ -134,6 +136,8 @@ from convert.adapters.solidworks.Container.Format import (
     SERIALIZED_STRING_MARKER as SerializedStringMarker,
     dimension_scalar_value_offset as DimensionScalarValue,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Chamfers.EdgePicks import EdgePicks
+from convert.adapters.solidworks.Core.TypedResolved.Shells.CapPick import CapPick
 from convert.adapters.solidworks.Core.ProfileHeader import ProfileHeader
 from convert.adapters.solidworks.Resolved.Core import (
     ANGLE_COPY_DELTAS as AngleCopyDeltas,
@@ -1198,6 +1202,7 @@ class NativeSketch:
     rectangle_geometry_stream: str | None = None
     TypedLines: LineLoop | None = None
     TypedCurve: TypedCurve | None = None
+    TypedArc: TypedArc | None = None
     TypedFrame: Transform | None = None
     FaceOwner: int | None = None
     Relations: tuple[tuple[int, tuple[int, ...]], ...] | None = None
@@ -1274,6 +1279,8 @@ class NativeOperation(NativeOpFrame):
     creates_base_body: bool = False
     start_offset_mm: float | None = None
     second_termination_code: int | None = None
+    Picks: EdgePicks | None = None
+    Cap: CapPick | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1295,6 +1302,7 @@ class NativeFeature:
     EnteredPoints: CurvePoints | None = None
     Setting: FeatureSetting | None = None
     ConceptParents: tuple[int, ...] = ()
+    Sweep: SweepLinks | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1338,6 +1346,7 @@ class NativeModel:
     linear_display: LinearDisplay | None = None
     cut_source: CutSource | None = None
     saved_blind_body: SavedBlindBody | None = None
+    Density: FeatureSetting | None = None
 
 
 # this definition exists because focused behavior needs one stable owner

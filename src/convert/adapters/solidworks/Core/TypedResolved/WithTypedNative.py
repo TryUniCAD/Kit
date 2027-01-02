@@ -2,7 +2,10 @@ from dataclasses import replace as ReplaceValue
 
 from convert.adapters.solidworks.Container.Archive import ContainerMo
 from convert.adapters.solidworks.Container.Container import SldprtArchive
-from convert.adapters.solidworks.Container.Format import KPartitionStream
+from convert.adapters.solidworks.Container.Format import (
+    KGhostPartition,
+    KPartitionStream,
+)
 from convert.adapters.solidworks.Core.Native import NativeModel
 from convert.adapters.solidworks.Core.TypedResolved.BindEmptyMaster import (
     BindEmptyMaster,
@@ -25,6 +28,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ReadPrismFrame import (
     ReadPrismFrame,
 )
+from convert.adapters.solidworks.Core.TypedResolved.BindTypedSteps import (
+    BindTypedSteps,
+)
 from convert.adapters.solidworks.Core.TypedResolved.IndexFeatures import IndexFeatures
 from convert.adapters.solidworks.Core.TypedResolved.Lines.BindLineLoop import (
     BindLineLoop,
@@ -42,16 +48,9 @@ from convert.adapters.solidworks.Core.TypedResolved.SavedBody.ReadSavedBlindBody
 
 # unsupported typed modes must stay explicit while established public readers retain their prior behavior
 def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
-    if (
-        ContainerMo(Archive.streams) != 19000
-        or len(Model.sketches) != 1
-        or len(Model.operations) != 1
-    ):
-        return Model
     HasActive = KPartitionStream in Archive.streams
-    if not HasActive and any(
-        KCacheStation.fullmatch(Record.name) for Record in Archive.records
-    ):
+    IsSingle = len(Model.sketches) == len(Model.operations) == 1
+    if not HasTypedInput(Model, Archive, HasActive=HasActive, IsSingle=IsSingle):
         return Model
     try:
         LinkValue = ReadNativeLink(
@@ -61,6 +60,11 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         )
     except (KeyError, TypeError, ValueError):
         return Model
+    if not IsSingle:
+        try:
+            return BindTypedSteps(Model, LinkValue)
+        except (KeyError, TypeError, ValueError):
+            return Model
     try:
         Typed, Owner = BindPrismIntent(Model, LinkValue)
     except (KeyError, TypeError, ValueError):
@@ -74,6 +78,27 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         return BindSavedPrism(Typed, Owner, LinkValue, Archive, HasActive=HasActive)
     except (KeyError, TypeError, ValueError, OverflowError):
         return Model
+
+
+# only the qualified release with a sketch driven feature and no stale body cache may use typed records
+def HasTypedInput(
+    Model: NativeModel, Archive: SldprtArchive, *, HasActive: bool, IsSingle: bool
+) -> bool:
+    if (
+        ContainerMo(Archive.streams) != 19000
+        or not Model.sketches
+        or not (
+            Model.operations
+            or any(Feature.class_name == "moSweep_c" for Feature in Model.features)
+        )
+    ):
+        return False
+    if HasActive:
+        return IsSingle
+    return not any(
+        Record.name != KGhostPartition and KCacheStation.fullmatch(Record.name)
+        for Record in Archive.records
+    )
 
 
 # source geometry requires agreement between the typed sketch and the existing public owners

@@ -483,8 +483,9 @@ Reversed candidates have no new native acceptance evidence while the CAD API is 
 [Reversed reader scope](../../Changes/Solidworks/Inspection/Parts/SolidworksReverseColdBoss.md)
 [Candidate preparation and limits](../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md)
 
-The same constructor writes one circle boss on the Front Plane.
-The circle needs a fixed centre and one driving radius or diameter. The boss is forward and blind.
+The same constructor writes one circle boss.
+The circle needs a fixed centre and one driving radius or diameter. The boss is blind: forward on the Front Plane, or reversed on the Top Plane.
+Reversed circle parts have no native measurement, so they are prepared and not published.
 Use the [circle receipt](../../../re/solidworks/measurements/2026/SdkCircleNative01.json) in the same option. It covers two exact parts.
 Read a generated circle part with `include_brep=False`.
 [Circle writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedCircleWriter.md)
@@ -496,6 +497,22 @@ Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllips
 It also writes one rectangle boss on the Front Plane with a driving width and height, from the origin.
 Use the [size receipt](../../../re/solidworks/measurements/2026/SdkWidthDepthPreparationNative01.json) in the same option. It covers two exact parts.
 [Sized rectangle scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSizedRectangle.md)
+
+It also writes two separate rectangle blocks and one through-all circular cut in the first block.
+Use the [cut receipt](../../../re/solidworks/measurements/2026/TwoStockColdNative01.json) in the same option. It covers one exact part.
+[Through-all cut scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedThroughCut.md)
+
+It also writes one rectangle block with a chamfer of one or two distances on one edge.
+Use the [chamfer receipt](../../../re/solidworks/measurements/2026/ChamferDistancePairDisclosedNative01.json) in the same option. It covers two exact parts.
+[Chamfer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedChamfer.md)
+
+It also writes one round bar: a circle that sweeps along a quarter arc.
+Use the [sweep receipt](../../../re/solidworks/measurements/2026/SdkStandardSweepReceipt01.json) in the same option. It covers two exact parts.
+[Sweep scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSweep.md)
+
+It can prepare one rectangle block with an inward open shell. SOLIDWORKS has not measured one, so none is published.
+[Shell scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedShell.md)
+
 [What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
 [What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 

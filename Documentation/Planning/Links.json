@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2027-01-02",
-  "MainRevision": "68403906c4520947528b998bd7c09afed7898d0c",
+  "MainRevision": "1c93332e94d02290f7b6c4b08f0c5878b00faa2b",
   "ScopeLinks": [
     {"ScopeId":"sw:family:document:part-document","TaskId":"A12-PartWriterNative47","Boundary":"Exact requested files only. No family claim.","Stages":{"native":{"Status":"blocked"}}},
     {"ScopeId":"sw:family:sketchconics:circle","TaskId":"A12-PartWriterNative47","Boundary":"Exact requested files only. No family claim.","Stages":{"native":{"Status":"blocked"}}},
@@ -12,6 +12,10 @@
     {"ScopeId":"sw:family:chamfer:distance-distance-chamfer","TaskId":"A12-PartWriterNative47","Boundary":"Exact requested files only. No family claim.","Stages":{"native":{"Status":"blocked"}}},
     {"ScopeId":"sw:family:prismatic:shell","TaskId":"A12-PartWriterNative47","Boundary":"Exact requested files only. No family claim.","Stages":{"native":{"Status":"blocked"}}},
     {"ScopeId":"sw:family:configuration:equation","TaskId":"A12-PartWriterNative47","Boundary":"Exact requested files only. No family claim.","Stages":{"native":{"Status":"blocked"}}},
+    {"ScopeId": "sw:family:prismatic:shell", "TaskId": "A12d-SharedPartFeatures", "Boundary": "One inward shell that removes the end face of a Front-plane block", "Stages": {"write": {"Status": "checking", "Evidence": "re/solidworks/records/OpenShellWriter2026.md", "Revision": ""}}},
+    {"ScopeId": "sw:family:sweep:circular-profile-sweep", "TaskId": "A12d-SharedPartFeatures", "Boundary": "One Right-plane circle along one Front-plane quarter arc", "Stages": {"write": {"Status": "checking", "Evidence": "re/solidworks/records/SweepWriter2026.md", "Revision": ""}}},
+    {"ScopeId": "sw:family:chamfer:distance-distance-chamfer", "TaskId": "A12d-SharedPartFeatures", "Boundary": "One chamfer with one or two distances on one straight edge of a Front-plane block", "Stages": {"write": {"Status": "checking", "Evidence": "re/solidworks/records/ChamferWriter2026.md", "Revision": ""}}},
+    {"ScopeId": "sw:family:extrude:cut-extrude", "TaskId": "A12d-SharedPartFeatures", "Boundary": "One forward through-all circular cut in the Front-plane block of a two-block part", "Stages": {"write": {"Status": "checking", "Evidence": "re/solidworks/records/ThroughCutWriter2026.md", "Revision": ""}}},
     {"ScopeId":"sw:family:document:drawing-document","TaskId":"B08-DrawingInspection","Boundary":"Saved 2026 metadata inspection only.","Stages":{"semantics":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53221750391","Revision":"68403906c4520947528b998bd7c09afed7898d0c"}}},
     {"ScopeId":"sw:family:drawing:drawing-sheet","TaskId":"B08-DrawingInspection","Boundary":"Named non-format sheets only.","Stages":{"semantics":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53221750391","Revision":"68403906c4520947528b998bd7c09afed7898d0c"}}},
     {"ScopeId":"sw:family:drawing:sheet-size","TaskId":"B08-DrawingInspection","Boundary":"Saved paper dimensions in metres.","Stages":{"semantics":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53221750391","Revision":"68403906c4520947528b998bd7c09afed7898d0c"}}},

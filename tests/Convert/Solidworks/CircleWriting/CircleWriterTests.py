@@ -22,10 +22,12 @@ def TestCircleWrite() -> None:
     assert Outcome.returncode == 0, Outcome.stdout + Outcome.stderr
     Report = CastValue(dict[str, object], LoadJson(Outcome.stdout))
     Cases = CastValue(list[dict[str, object]], Report["cases"])
-    assert [CaseValue["streams"] for CaseValue in Cases] == [10, 10, 10]
+    assert [CaseValue["streams"] for CaseValue in Cases] == [10, 10, 10, 10, 10]
     assert [CaseValue["native"] == "pending" for CaseValue in Cases] == [
         False,
         False,
+        True,
+        True,
         True,
     ]
     assert len(CastValue(dict[str, str], Report["refusals"])) == 11
