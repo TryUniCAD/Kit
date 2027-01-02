@@ -166,6 +166,8 @@ On 2027-01-02, integrate [#985](https://github.com/TryUniCAD/Kit/pull/985) at `2
 On 2027-01-02, integrate [#985](https://github.com/TryUniCAD/Kit/pull/985) at `784fb2bd5879fa924bd30f44928893c7374e7342`. The [#976 conversion prerequisite](https://github.com/TryUniCAD/Kit/actions/runs/53282353813) landed at `f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4`. Import the writer selection and projections with the API. Keep registry access inside publication so the CLI can import first. Previous evidence stays bound to its revisions. No new SOLIDWORKS session or family qualification.
 Integration after [#985](https://github.com/TryUniCAD/Kit/commit/0e34081d5f5e977aa080b070a18d3f786db9dcdd) and [#1040](https://github.com/TryUniCAD/Kit/pull/1040) preserves the guarded JSON restore and dispatch boundaries. No new SOLIDWORKS session or family qualification.
 
+Candidate `a29ed1623b136691c6d7afab410cbd09189faf6f` at head `f126fcf8baefbbce2b13ebb4dcf4bcda06501f2d` failed [six measured SDK comparisons](https://github.com/TryUniCAD/Kit/actions/runs/53293401174/job/165043203697). The driver now compares matching input forms and checks that only the source path differs across forms. Queue acceptance remains open.
+
 ### B08-ColdProcess
 
 Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1040#pullrequestreview-6589673877) covered excerpts at `4b4aab7db494da144b90e785bed194b1e7fa0d47`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53289357947) passed at `53e56b29b792cbc13767d85360277bfab7985af1`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/53e56b29b792cbc13767d85360277bfab7985af1) is `53e56b29b792cbc13767d85360277bfab7985af1`.

@@ -454,3 +454,4 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1042](https://github.com/TryUniCAD/Kit/pull/1042) | docs: align automator diagram with scoped implementation evidence | Stephen316 | codex/automator-status-jan02 → main |
 | [#1043](https://github.com/TryUniCAD/Kit/pull/1043) | feat(solidworks): preview straight slot sketches and solids from explicit dimensions | fyoz | codex/sw-straight-slot-01a2d14d → codex/sw-capsule-read-01a2d14d (stack parent #1014) |
 | [#1044](https://github.com/TryUniCAD/Kit/pull/1044) | feat: assess whole-part evidence and report original gap closure | Stephen316 | codex/part-evidence-jan02 → codex/report-unattended-cycle (stack parent #974) |
+| [#1045](https://github.com/TryUniCAD/Kit/pull/1045) | feat(solidworks): round trip straight slot dimensions and editable bodies through Kit JSON | fyoz | codex/sw-slot-document-01a2d14d → codex/sw-straight-slot-01a2d14d (stack parent #1043) |

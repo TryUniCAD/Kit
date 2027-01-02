@@ -1,3 +1,4 @@
+from dataclasses import replace
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -20,9 +21,9 @@ SWEEPS = (
 
 def transfer(source, target, values, expected):
     def send(sink):
-        if isinstance(source, bytes):
+        if isinstance(source, (bytes, BytesIO)):
             return convert(
-                BytesIO(source), sink, source_format=FORMAT if target == JSON else JSON,
+                source, sink, source_format=FORMAT if target == JSON else JSON,
                 destination_format=target, allow_carrier=False, write_values=values,
             )
         return write_document(
@@ -38,7 +39,7 @@ def transfer(source, target, values, expected):
     sink = BytesIO()
     result = send(sink)
     demand(result.vendor_loadable and result.application_usable and not result.dropped, "lost transfer")
-    if target == JSON and isinstance(source, bytes) and len(result.document.bodies) == 2:
+    if target == JSON and isinstance(source, (bytes, BytesIO)) and len(result.document.bodies) == 2:
         output = BytesIO()
         reason = refused(lambda: write_document(
             result.document, output, destination_format=JSON, values=values), "reused cut proof")
@@ -48,7 +49,8 @@ def transfer(source, target, values, expected):
 
 
 def check_native(model, values, expected):
-    for source in (model, model.to_json().encode()):
+    serialized = model.to_json().encode()
+    for source in (model, serialized, BytesIO(serialized)):
         result = transfer(source, FORMAT, values, expected is not None)
         demand(result == expected, "SDK restored a different archive")
         if result is not None:
@@ -94,7 +96,11 @@ def check_family(family):
         cold = open_document(payload, source_format=FORMAT, include_brep=False, strict=True)
         converted = transfer(payload, JSON, {OPTION: values[OPTION]}, not pending)
         written = transfer(cold, JSON, {OPTION: values[OPTION]}, not pending)
-        demand(converted == written, "SDK projections disagree")
+        demand(converted == written, "SDK byte projections disagree")
+        stream = open_document(BytesIO(payload), source_format=FORMAT, include_brep=False, strict=True)
+        streamed = transfer(BytesIO(payload), JSON, {OPTION: values[OPTION]}, not pending)
+        stream_written = transfer(stream, JSON, {OPTION: values[OPTION]}, not pending)
+        demand(streamed == stream_written, "SDK stream projections disagree")
         if pending:
             demand(("zlib-ng" in pending) == ("zlib-ng" in ZLIB_RUNTIME_VERSION), "unexpected compressor")
             model = ProjectPartJson(cold, locator, epoch)
@@ -102,6 +108,10 @@ def check_family(family):
             demand(not any(word.encode() in converted for word in HIDDEN), "retained state in JSON")
             model = read_text(converted.decode())
             demand(model.source.sha256 == digest, "changed source digest")
+            other = read_text(streamed.decode())
+            demand((model.source.path, other.source.path) == ("<memory>", "<stream>"), "lost source label")
+            relabeled = replace(other, source=replace(other.source, path=model.source.path))
+            demand(relabeled.to_json() == model.to_json(), "transport changed more than the source label")
         check_native(model, values, None if pending else payload)
         results.append({"sha256": digest, "pending_compressor": pending,
                         "edits": check_edits(family, model, values)})
