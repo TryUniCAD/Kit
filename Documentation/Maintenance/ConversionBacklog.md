@@ -1142,6 +1142,18 @@ B10 remains available for other CLI work. Existing catalogue owners, PR #121 and
 - The exit requires process evidence for strict part import, archive-free JSON, independent reconstruction after source removal, exact measured output and refusal without destination changes. Capture, decoding, semantics, writing and native acceptance across the catalogue remain open.
 - [PR #940](https://github.com/TryUniCAD/Kit/pull/940) merged at [d8feb8edf3](https://github.com/TryUniCAD/Kit/commit/d8feb8edf3b923258895c010bc3280dd974adf25). The [project](https://github.com/orgs/TryUniCAD/projects/1) records the CLI task in Verification, assigned to `fyoz`. Catalogue and native qualification remain open.
 
+## B10-GeneratedPartJson
+
+Stephen316 owns this task on `codex/prove-parametric-conversion`, stacked on `codex/solidworks-part-writer-2` ([PR #975](https://github.com/TryUniCAD/Kit/pull/975)).
+Delivery: [PR #976](https://github.com/TryUniCAD/Kit/pull/976).
+Scope: SLDPRT to Kit JSON and back for the part families that Kit generates. It extends [B10-MeasuredPartJson](#b10-measuredpartjson) to more families and to all their driving dimensions.
+Dependencies: B10-MeasuredPartJson for the route and A12d-SharedPartFeatures for the writers.
+No native resource is claimed. All checks are offline.
+Done: 28 parts in seven families are rebuilt from JSON alone with identical bytes. Each driving dimension was edited and read back. One edit is equal to a measured part. The ordinary reader returns both bodies of the generated cut parts. See the [change entry](../Changes/Commands/Parts/SolidworksPartConversion.md) and the [record](../../re/solidworks/records/PartConversion2026.md).
+Exit: each family has a native measurement of a part that was edited in JSON, and unsupported input is refused.
+Open: the native measurement of 17 pending parts and of all other edited sizes. The catalogue qualification does not change.
+The live project item is not updated. This record is the only claim.
+
 ## B11-FirstUseGuides: installation and recovery guidance
 
 Codex documentation worker owns `feat/b11-documentation-usability-20261127`.
