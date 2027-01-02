@@ -2,6 +2,9 @@ from struct import pack as PackValue, pack_into as PackInto
 
 from pytest import approx as NearValue, mark as TestMark, raises as RaisesError
 
+from convert.adapters.solidworks.Container.Container import BuildSldprt, SldprtArchive
+from convert.adapters.solidworks.Container.Format import KeywordsStream
+from convert.adapters.solidworks.Core.ParseDisplay import KInformationStream
 from convert.adapters.solidworks.SheetInventory.Edges.InspectEdges import (
     InspectEdges,
     ProjectEdges,
@@ -44,6 +47,20 @@ def TestEdgeOrder() -> None:
     Final = Trailing.Block.Edges[-1]
     assert Final.Start == SpaceVector(0.013, 0.019, -0.002)
     assert Final.End == SpaceVector(0.001, 0.011, -0.008)
+
+
+# two sheets sharing a view name cannot assign a single complete vertex block to either owner
+@TestMark.parametrize("Repeated", (b"Drawing View1", b"drawing view1"))
+def TestEdgeOwners(Repeated: bytes) -> None:
+    Source = ReadDrawing("coincident")
+    Streams = SldprtArchive.from_bytes(Source).streams
+    for Stream, Count in ((KeywordsStream, 2), (KInformationStream, 1)):
+        assert Streams[Stream].count(b"Drawing View2") == Count
+        Streams[Stream] = Streams[Stream].replace(b"Drawing View2", Repeated)
+    Streams["Contents/VBLists"] = MakeSegments() + MakeEdgeName(1)
+    Payload = BuildSldprt(Streams, Template=Source)
+    with RaisesError(ValueError, match="drawing repeats a view name"):
+        _ = InspectEdges(Payload)
 
 
 # a quarter turn and a custom scale make the projected depth and segment direction observable

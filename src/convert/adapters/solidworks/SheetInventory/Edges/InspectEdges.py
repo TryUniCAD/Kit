@@ -49,11 +49,14 @@ def BindEdgeBlock(Owner: LinkedView, Block: EdgeBlock) -> ViewEdges:
 # exact names in the checked inventory bind each vertex section to a single saved model reference
 def InspectEdges(Payload: bytes) -> EdgeInventory:
     Archive, Inventory = OpenInventory(Payload)
-    Owners = {
-        ModelView.NameValue: LinkedView(Sheet.SheetId, Sheet.NameValue, ModelView)
-        for Sheet in Inventory.Sheets
-        for ModelView in Sheet.Views
-    }
+    Owners: dict[str, LinkedView] = {}
+    for Sheet in Inventory.Sheets:
+        for ModelView in Sheet.Views:
+            if ModelView.NameValue in Owners:
+                raise ValueError("drawing repeats a view name")
+            Owners[ModelView.NameValue] = LinkedView(
+                Sheet.SheetId, Sheet.NameValue, ModelView
+            )
     if not Owners:
         raise ValueError("drawing edge inspection requires a model view")
     Blocks = ReadBlocks(Archive.Require(KVertexStream), set(Owners))
