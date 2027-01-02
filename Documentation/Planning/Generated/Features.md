@@ -437,12 +437,12 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Presentation state / strict | sw:family:appearance:color | Color | Unmapped — check current claims |
 | SOLIDWORKS | Presentation state / strict | sw:family:appearance:transparency | Transparency | Unmapped — check current claims |
 | SOLIDWORKS | Presentation state / strict | sw:family:appearance:named-view | Named view | Unmapped — check current claims |
-| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:drawing-sheet | Drawing sheet | B08-DrawingInspection |
-| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-format | Sheet format | B08-DrawingReferences |
+| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:drawing-sheet | Drawing sheet | B08-SheetProperties, B08-DrawingInspection |
+| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-format | Sheet format | B08-SheetProperties, B08-DrawingReferences |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-size | Sheet size | B08-DrawingInspection |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-scale | Sheet scale | B08-DrawingInspection |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:projection-convention | Projection convention | Unmapped — check current claims |
-| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-properties | Sheet properties | Unmapped — check current claims |
+| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-properties | Sheet properties | B08-SheetProperties |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:layers | Layers | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:drawing-blocks | Drawing blocks | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:detached-drawing | Detached drawing | Unmapped — check current claims |

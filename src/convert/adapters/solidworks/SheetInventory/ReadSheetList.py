@@ -13,7 +13,7 @@ def ReadSheetList(Keywords: Element, Props: dict[str, str]) -> tuple[SavedSheet,
     if Keywords.tag != "Keywords":
         raise ValueError("drawing keyword root is missing")
     Papers = ReadPaperRows(Props["SW-All Sheet Format Data"])
-    CheckSheetNames(Props, set(Papers))
+    Positions = CheckSheetNames(Props, set(Papers))
     References = ReadViewIndex(Props["SW-Config-Model-View-Sheet-List"])
     Records: list[SavedSheet] = []
     Entries = Keywords.findall("Sheet")
@@ -25,7 +25,7 @@ def ReadSheetList(Keywords: Element, Props: dict[str, str]) -> tuple[SavedSheet,
             continue
         if KindName != "Sheet":
             raise ValueError("drawing keyword sheet has an unsupported type")
-        Records.append(ReadSavedSheet(Entry, Papers, References))
+        Records.append(ReadSavedSheet(Entry, Papers, References, Positions))
     if len({Sheet.SheetId for Sheet in Records}) != len(Records) or len(Records) != len(
         Papers
     ):
