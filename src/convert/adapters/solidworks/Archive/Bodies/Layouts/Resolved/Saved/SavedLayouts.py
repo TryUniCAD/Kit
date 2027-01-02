@@ -3,19 +3,19 @@ from types import MappingProxyType
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Curves.HelixFields import (
     KHelixFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.CurveSchemas import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Curves.CurveSchemas import (
     KCurveSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.CurveVirtuals import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Curves.CurveVirtuals import (
     KCurveVirtuals,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.DatumRefFields import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Datums.DatumRefFields import (
     KDatumRefFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.DatumSchemas import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Datums.DatumSchemas import (
     KDatumSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.DatumVirtuals import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Datums.DatumVirtuals import (
     KDatumVirtuals,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.HoleSchemas import (

@@ -19,7 +19,7 @@ def CheckPlanBudget(TmpPath: Path) -> None:
         for Source in Initial["files"]
         if Source["path"] == "Documentation/Planning/Links.json"
     )
-    assert 160000 < len(LinkSource["after"].encode()) <= 200000
+    AssertLinkSize(LinkSource["before"], LinkSource["after"])
     Initial["related_context"]["sources"] = []
     for Source in Initial["files"]:
         if isinstance(Source.get("before"), str) and isinstance(
@@ -76,3 +76,12 @@ def CheckOversized(TmpPath: Path) -> None:
     assert Context["input_complete"] is False
     assert "omitted" in LinkSource
     assert not any("verified_generated" in Source for Source in Context["files"])
+
+
+# the compact fixture must retain the complete source while exercising the budget boundary
+def AssertLinkSize(BeforeText: str, AfterText: str) -> None:
+    assert 160000 < len(AfterText.encode()) <= 200000
+    RootPath = Path(__file__).resolve().parents[3]
+    assert JsonTools.loads(BeforeText) == JsonTools.loads(
+        (RootPath / "Documentation/Planning/Links.json").read_text(encoding="utf-8")
+    )

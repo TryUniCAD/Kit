@@ -216,7 +216,7 @@ def check_state(state, expected, volume, sizes):
 def run(args):
     from ApplicationWorkers.SolidWorksAvailability import HoldMutex, IsSolidWorksRunning, OracleMutex
     from NativeAcceptance.Availability import ApiStatus
-    from NativeAcceptance.PartSession import CompareReopen, RetainedSession, SavedPart
+    from NativeAcceptance.PartSession import CompareReopen, RetainedSession, SavedPart, WindowsTicks
     from NativeAcceptance.Records import FileHash, WriteJson
     from NativeAcceptance.RunCase import RunCase
     from NativeAcceptance.VerifyBatch import HealthyControl, ReadControl, Revision
@@ -255,11 +255,16 @@ def run(args):
         if result["status"] == "unavailable":
             raise RuntimeError(result["error"])
         result, hashes = RetainedSession(work, role, source_hash, live=result)
-        entry.update(hashes, pid=result["pid"], process_start=result["process_start"], nonce=result["nonce"])
+        entry.update(hashes, pid=result["pid"], process_start=result["process_start"], process_end=result["process_end"],
+                     exit_code=result["exit_code"], nonce=result["nonce"])
         demand(result["build"] == BUILD, f"build {result['build']} is not {BUILD}")
-        identity = result["pid"], result["process_start"]
-        demand(identity not in processes and result["nonce"] not in nonces, "SOLIDWORKS session identity reused")
-        demand(not processes or result["pid"] != processes[-1][0], "SOLIDWORKS did not start a fresh process")
+        identity = result["pid"], WindowsTicks(result["process_start"]), WindowsTicks(result["process_end"])
+        demand(result["nonce"] not in nonces, "SOLIDWORKS session nonce reused")
+        demand(not processes or identity[1] > processes[-1][2], "SOLIDWORKS did not start a later process")
+        if processes:
+            demand(identity[0] != processes[0][0], "SOLIDWORKS reused the initial control process ID")
+        if name == "control-after":
+            demand(all(identity[0] != prior[0] for prior in processes), "SOLIDWORKS reused a process ID for the final control")
         processes.append(identity)
         nonces.add(result["nonce"])
         return work, result
