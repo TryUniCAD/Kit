@@ -110,7 +110,6 @@
     774,
     773,
     772,
-    771,
     939,
     938,
     937,
@@ -205,7 +204,6 @@
     971,
     972,
     974,
-    987,
     988,
     989,
     990,
@@ -254,16 +252,37 @@
     1047,
     1048,
     1049,
-    1050
+    1050,
+    1051,
+    1052,
+    1053,
+    1054,
+    1056,
+    1057,
+    1058,
+    1060,
+    1061
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:baseview:model-view",
+      "TaskId": "B08-ViewPlacements",
+      "Boundary": "Inspect paired display positions and view scales on validated drawing inventories. No placement authoring, view type inference or native claim.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B08-GeneratedPartSdk",
       "Boundary": "Generated family SDK conversion and typed writes. No new native evidence.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
         }
       }
     },
@@ -273,7 +292,9 @@
       "Boundary": "SDK refusal for unmeasured open shells. No new native evidence.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
         }
       }
     },
@@ -283,7 +304,9 @@
       "Boundary": "SDK section and path edits. No new native evidence.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
         }
       }
     },
@@ -293,7 +316,9 @@
       "Boundary": "SDK chamfer distances. No new native evidence.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
         }
       }
     },
@@ -303,7 +328,9 @@
       "Boundary": "SDK through cut and stock edits. No new native evidence.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
         }
       }
     },
@@ -313,7 +340,9 @@
       "Boundary": "SDK ellipse bosses. No new native evidence.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
         }
       }
     },
@@ -323,7 +352,9 @@
       "Boundary": "SDK circle bosses. No new native evidence.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
         }
       }
     },
@@ -333,7 +364,9 @@
       "Boundary": "SDK size edits that maintain the half-width equation. No new native evidence.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
         }
       }
     },
