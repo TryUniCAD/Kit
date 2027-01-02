@@ -10,4 +10,4 @@ Resolve the saved concept parents for the shared surface operation path and use
 the sole resolved sketch as the operation profile. Compare the decoded input
 against the native feature graph on both sides of the choice.
 
-See [saved surface parents](../../../Changes/Research/Readers/Surface/SavedSurfaceParents.md).
+See [saved surface parents](../../../../Changes/Research/Readers/Surface/SavedSurfaceParents.md).
