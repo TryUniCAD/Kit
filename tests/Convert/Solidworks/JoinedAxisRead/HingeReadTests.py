@@ -19,7 +19,7 @@ from tests.Convert.Solidworks.JoinedSolids.JoinedView import AssertProfile, Asse
 
 
 # adding a datum must preserve both independent absolute depths and the previous solid producer
-def CheckHingeStock(Document: CadDocument, Raised: KStockBounds) -> None:
+def AssertAxisStock(Document: CadDocument, Raised: KStockBounds) -> None:
     Plate, SeedBoss, _ = Document.feature_timeline
     assert Document.units is UnitSystem.KMillimeter
     assert (Plate.name, SeedBoss.name) == ("PlateBoss", "SeedBoss")
@@ -61,7 +61,7 @@ def TestHingeRead(NameValue: str, Height: float, IncludeBrep: bool) -> None:
     assert Restored == Document and Restored.to_json() == Encoded
     assert Restored.validate() == () and not Restored.brep_payloads
     CheckHinge(Restored, Authored, Payload)
-    CheckHingeStock(Restored, Raised)
+    AssertAxisStock(Restored, Raised)
     (Result,) = Restored.bodies
     if IncludeBrep:
         assert Restored.brep is not None

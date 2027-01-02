@@ -114,7 +114,6 @@
     770,
     769,
     768,
-    767,
     939,
     938,
     937,
@@ -194,7 +193,6 @@
     789,
     941,
     958,
-    957,
     954,
     952,
     948,
@@ -204,15 +202,12 @@
     942,
     963,
     967,
-    966,
     964,
     962,
     961,
     971,
     972,
     974,
-    976,
-    985,
     987,
     988,
     989,
@@ -245,13 +240,20 @@
     1027,
     1028,
     1029,
-    1030,
     1031,
     1032,
     1033,
     1034,
     1035,
-    1036
+    1036,
+    1037,
+    1038,
+    1039,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -265,12 +267,56 @@
       }
     },
     {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-ColdProcess",
+      "Boundary": "Start with a measured Kit JSON document in a clean process and require guarded reconstruction without reading the source or a layout resource. No native promotion.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-ConfigGrammar",
+      "Boundary": "Prevent file opens for the existing part layout grammar during strict readback. Keep the part writer and native qualification separate.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A12-PartObservationEvidence",
+      "Boundary": "Research runner for generated parts. No new native acceptance or SDK admission.",
+      "Stages": {
+        "native": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B10-GeneratedPartJson",
+      "Boundary": "Kit JSON round trip and dimension edits of Kit-generated part families only. No new native claim.",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/records/PartConversion2026.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:reference:reference-axis",
       "TaskId": "B08-JoinedAxisRead",
       "Boundary": "Recover the generated finite intersection axis above two joined profiles on the Front plane. Keep saved data and all native campaigns separate. No publication or catalogue qualification.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53274144641",
+          "Revision": "1677557428696a4228b22fe91c8dba2a2febe67f"
         }
       }
     },

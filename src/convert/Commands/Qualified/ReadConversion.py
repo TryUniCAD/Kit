@@ -1,9 +1,11 @@
 from json import dumps as DumpJson, loads as LoadJson
+from typing import cast as CastValue
 
 from convert.adapters.base.AdapterProtocols import CadReaderAdapter, CadWriterAdapter
 from convert.adapters.base.ContractTypes import KSourceType
 from convert.adapters.json.Adapter import JsonAdapter
 from convert.adapters.json.StreamIo import ReadText
+from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.api.ApiOpen import OpenDocument
 from convert.Commands.Qualified.ProjectPartJson import KPartLocator
@@ -22,6 +24,7 @@ def ReadConversion(
     IncludeBrep: bool = True,
     IncludeTess: bool = True,
     StrictMode: bool = True,
+    HasReceipt: bool = False,
 ) -> CadDocument:
     Payload = (
         ReadText(Source).encode("utf-8")
@@ -33,7 +36,12 @@ def ReadConversion(
             Payload if Payload is not None else Source,
             SourceFormat=Reader.info.FormatId,
             Configuration=Configuration,
-            IncludeBrep=IncludeBrep,
+            IncludeBrep=IncludeBrep
+            and not (
+                HasReceipt
+                and type(CastValue(object, Reader)) is SldprtAdapter
+                and type(Writer) is JsonAdapter
+            ),
             IncludeTess=IncludeTess,
             StrictMode=StrictMode,
         )
