@@ -36,3 +36,16 @@ class ThreePointSlot:
 
 # every standalone slot must preserve which control points the caller supplied
 KSlotDesign: TypeAlias = LineSlot | CenterArcSlot | ThreePointSlot
+
+
+# equivalent outlines can belong to distinct controls with different edit behavior
+def SlotKind(Design: KSlotDesign) -> str:
+    if isinstance(Design, LineSlot):
+        return (
+            "straight-slot"
+            if Design.AnchorMode == "start"
+            else "centerpoint-straight-slot"
+        )
+    if isinstance(Design, CenterArcSlot):
+        return "centerpoint-arc-slot"
+    return "three-point-arc-slot"

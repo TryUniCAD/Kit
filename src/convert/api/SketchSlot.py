@@ -1,6 +1,5 @@
 from convert.Commands.Qualified.SlotSketches.BuildSketchSlot import (
     BuildSketchSlot,
-    SlotKind,
 )
 from convert.Commands.Qualified.SlotSketches.Drivers.ReadSlotSketch import (
     ReadSlotSketch,
@@ -8,6 +7,7 @@ from convert.Commands.Qualified.SlotSketches.Drivers.ReadSlotSketch import (
 from convert.Commands.Qualified.SlotSketches.SlotDesigns import (
     CenterArcSlot as CenterArcSlot,
     KSlotDesign,
+    SlotKind,
     LineSlot as LineSlot,
     ThreePointSlot as ThreePointSlot,
 )
@@ -17,6 +17,10 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 # only a resolved and internally consistent boundary can be published as a standalone sketch
 def SketchSlot(Design: KSlotDesign) -> CadDocument:
+    if type(Design) not in (LineSlot, CenterArcSlot, ThreePointSlot):
+        raise ValueError(
+            "A standalone slot requires a line, center arc or three-point design"
+        )
     try:
         Result = BuildSketchSlot(Design)
         Result.assert_valid()

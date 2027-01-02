@@ -5,9 +5,9 @@ from convert.Commands.Qualified.SlotSketches.ArcProfile import ArcProfile
 from convert.Commands.Qualified.SlotSketches.Drivers.SketchDrivers import SketchDrivers
 from convert.Commands.Qualified.SlotSketches.LineProfile import LineProfile
 from convert.Commands.Qualified.SlotSketches.SlotDesigns import (
-    CenterArcSlot,
     KSlotDesign,
     LineSlot,
+    SlotKind,
 )
 from convert.Commands.Qualified.SlotSketches.SlotMeasures import SlotMeasures
 from interchange.Core.Common import FreezeMapping
@@ -20,19 +20,6 @@ from interchange.geometry.Models.Transform import Transform
 from interchange.Records.RecordConfig import Configuration
 from interchange.Records.RecordSource import CadSource
 from interchange.serialization.JsonCodec import DumpJson
-
-
-# equivalent outlines can belong to distinct controls with different edit behavior
-def SlotKind(Design: KSlotDesign) -> str:
-    if isinstance(Design, LineSlot):
-        return (
-            "straight-slot"
-            if Design.AnchorMode == "start"
-            else "centerpoint-straight-slot"
-        )
-    if isinstance(Design, CenterArcSlot):
-        return "centerpoint-arc-slot"
-    return "three-point-arc-slot"
 
 
 # a standalone sketch owns its drivers and reference history without implying an extrusion or body
