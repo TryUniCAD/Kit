@@ -7,27 +7,27 @@ def FormatReport(FormatName: str | None = None) -> list[dict[str, object]]:
     Registry = GetRegistry()
     Readers = {Adapter.info.FormatId: Adapter.info for Adapter in Registry.GetReaders()}
     Writers = {Adapter.info.FormatId: Adapter.info for Adapter in Registry.GetWriters()}
-    FormatIds = Readers.keys() | Writers.keys()
-    if FormatName is not None:
-        FormatKey = GetFormatKey(FormatName)
-        FormatIds = {
+    FormatKey = GetFormatKey(FormatName) if FormatName is not None else None
+    ReadIds, WriteIds = (
+        {
             FormatId
-            for FormatId in FormatIds
-            if FormatKey in GetFormatKeys(Readers.get(FormatId) or Writers[FormatId])
-            or (FormatId in Writers and FormatKey in GetFormatKeys(Writers[FormatId]))
+            for FormatId, InfoData in Catalogue.items()
+            if FormatKey is None or FormatKey in GetFormatKeys(InfoData)
         }
-        if not FormatIds:
-            raise ValueError(
-                f"Unknown registered format {FormatName!r}; run kit formats to list identifiers and aliases"
-            )
+        for Catalogue in (Readers, Writers)
+    )
+    if FormatName is not None and not (ReadIds or WriteIds):
+        raise ValueError(
+            f"Unknown registered format {FormatName!r}; run kit formats to list identifiers and aliases"
+        )
     return [
         {
             "format": FormatId,
             "name": (Readers.get(FormatId) or Writers[FormatId]).DisplayName,
             "extensions": (Readers.get(FormatId) or Writers[FormatId]).Extensions,
             "aliases": (Readers.get(FormatId) or Writers[FormatId]).AliasNames,
-            "read": FormatId in Readers,
-            "write": FormatId in Writers,
+            "read": FormatId in ReadIds,
+            "write": FormatId in WriteIds,
             **(
                 {
                     "write_extensions": Writers[FormatId].Extensions,
@@ -42,5 +42,5 @@ def FormatReport(FormatName: str | None = None) -> list[dict[str, object]]:
                 else {}
             ),
         }
-        for FormatId in sorted(FormatIds)
+        for FormatId in sorted(ReadIds | WriteIds)
     ]

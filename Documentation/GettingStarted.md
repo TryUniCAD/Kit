@@ -4,6 +4,7 @@
 
 Install Kit, inspect registered formats, and evaluate a conversion from a Python application.
 This guide links the shortest path from installation to result evaluation.
+For the terminal workflow, [convert and inspect a sample part](Tasks/FirstConversion.md).
 The complete API is in the [API reference](Reference/Overview/ApiReference.md).
 
 ## Before you start
@@ -16,9 +17,10 @@ Keep the original CAD file unchanged.
 Select an unused output path.
 
 The distribution is `unicad-kit`.
-The installed packages are `convert` and `interchange`.
+The public SDK packages are `convert` and `interchange`.
 For file conversion without Python, use the [command-line interface](Tasks/CommandLine.md).
-The installed executable is `kit`; `python -m convert` provides the same commands.
+The `kit` executable and `python -m KitCli` include research commands.
+Use `python -m convert` for SDK format discovery, decoding and conversion.
 
 ## Install a published release
 
@@ -47,10 +49,31 @@ uv run kit formats
 Expected result: the commands print the package version and registered reader and writer formats.
 Registration does not establish support for every feature, vendor version, or conversion direction.
 Read [format selection](Tasks/SelectFormat.md) before choosing a destination.
-Fusion decoding and some geometry paths require Python 3.14 despite the package's Python 3.11 minimum.
+Use Python 3.14 for Fusion native inspection, Fusion stream extraction and the sample geometry conversion.
 Use the [CLI prerequisites](Tasks/CommandLine.md#before-you-start) for those paths.
 
+## Try Kit JSON without a CAD file
+
+For a repository checkout, use the [installation check](Tasks/Install.md#verify-the-installation-with-kit-json).
+For an application project, save [FirstUse.py](Examples/FirstUse.py) in a new directory inside the project.
+From that directory, run `uv run python FirstUse.py`.
+Then run `uv run kit decode Width.json -o Inspection.json`.
+
+The script uses `from convert import convert` to save a Kit JSON document from memory.
+It reports the file size and the transfer modes for the configuration and parameter.
+It reopens `Width.json` with `open_document` and prints `Width 25.0 mm`.
+In `Inspection.json`, check that the `document` field contains the same length and unit.
+If a command fails, keep the files and follow [error recovery](Tasks/Troubleshoot.md).
+Use a fresh directory for each run.
+
+This example checks Kit JSON only. The parameter has no modeling history.
+Use `kit decode` for inspection. The stricter `kit convert` command requires [model history](Tasks/CommandLine.md#convert-a-file).
+The JSON transfer mode `native` describes representation in Kit JSON. It supplies no vendor acceptance evidence.
+
 ## First conversion
+
+To start with a supplied file, [convert a cuboid to Kit JSON with Python](Tasks/ConvertDocument.md#procedure).
+For a different request, use the example below to try FreeCAD output.
 
 The example requires a real file named `bracket.SLDPRT`.
 It requests FreeCAD output at `bracket.FCStd`.
@@ -59,16 +82,21 @@ This example is a request pattern, not a qualified sample or a guaranteed conver
 To inspect an unsupported source, use [development decoding](Tasks/CommandLine.md#decode-a-file-for-development).
 
 ```python
-from convert import convert as ConvertDoc
+from convert import convert
 
-# the result retains writer evidence for independent acceptance checks
-Result = ConvertDoc("bracket.SLDPRT", "bracket.FCStd", allow_carrier=False)
+# keep evidence for each write
+Result = convert(
+    "bracket.SLDPRT",
+    "bracket.FCStd",
+    allow_carrier=False,
+)
 ```
 
 Expected result: a supported request returns a `ConversionResult`.
 A rejected request raises an exception identifying the failed boundary.
 Use [error recovery](Tasks/Troubleshoot.md) before changing options or repeating a rejected request.
-The destination suffix selects the writer unless `destination_format` is supplied.
+Without `destination_format`, the SDK selects a writer that supports the document and destination.
+If several match, the SDK looks for a unique suffix match.
 Existing destinations are protected by default.
 
 ## Evaluate the result
@@ -102,6 +130,6 @@ SOLIDWORKS-to-CATIA conversion can preserve data in a carrier without producing 
 Verify native output requirements in the target application.
 The default `allow_carrier=True` does not establish native target editability.
 
-Tests run only in remote CI.
+Follow the [repository verification rules](Reference/Operations/Testing.md) for product tests.
 Vendor applications are isolated validation oracles and are not production dependencies.
 See [repository instructions](../AGENTS.md) and [known gotchas](Gotchas/README.md).
