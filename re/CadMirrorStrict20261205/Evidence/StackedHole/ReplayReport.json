@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "source_revision": "b529c74114ac0f753a9d99242b7436c39675e2a1",
+  "tool_sha256": "479ce79a62bec7db0f5fa953d46ad64bae4ddf3349104df4f70bb8ec7b84a8d0",
+  "truth_path": "re/CadCampaign20261204/FusionSeedSemantics/InputScope.json",
+  "truth_sha256": "ebb6da6036088b398d527e538ac74cdc55f9e1981f17be060e30ad8d5e2e2d29",
+  "reader_source_count": 4988,
+  "reader_source_sha256": "338e15a09aabcb62bbefb6b6b6ca7033aa85f9a4ee236b54a756de9ed3b1ed7d",
+  "central_patch_sha256": "03a2b7d9582310a970f4cf1fe80486a755155d292df557f5a6ca4d5bd8b744d0",
+  "source_state": "actual integrated public SDK and CLI",
+  "cases": [
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyBaseline.f3d",
+      "sha256": "63866b3ba016bb612483fc0dfe801d08e06fb1bdaaed732b0f8f9f43de2c339c",
+      "strict": "admitted_exposed_control",
+      "document": "MirrorBodyBaseline.DecodedDocument.json.xz",
+      "document_sha256": "d944efd6706ffa007ae828e393bc3786f264b2609c90033eb05af4ee597e2fca",
+      "repeat_exact": true,
+      "research_marker": "unqualified",
+      "writer_refusal": "Fusion writing requires a qualified authoring or native-state contract",
+      "native_body_comparisons": [
+        {
+          "bounding_box_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              40.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "edges": 12,
+          "faces": 6,
+          "vertices": 8,
+          "name": "SeedBody",
+          "solid": true,
+          "volume_mm3": 8000.0
+        },
+        {
+          "bounding_box_mm": [
+            [
+              -40.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "edges": 12,
+          "faces": 6,
+          "vertices": 8,
+          "name": "SeedBody (1)",
+          "solid": true,
+          "volume_mm3": 8000.0
+        }
+      ],
+      "native_source_report_sha256": "9eca47bdf927fe284c81dfca2742af00c851cb07bf3cecf57405a747621b2643",
+      "parameters": 6,
+      "selections": 2,
+      "feature_count": 3,
+      "dynamic_records": 20,
+      "status_records": 13,
+      "retained_history_states": [
+        14,
+        2,
+        13,
+        12
+      ],
+      "snapshot_role_records": [
+        101,
+        99,
+        34,
+        34
+      ]
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyEditSeedWidthMm.f3d",
+      "sha256": "39e7cf71addbc593a9b2bd0df8672d82fb5ca019de86e9ff12e5cebc396ad768",
+      "strict": "refused",
+      "reason": "Native Mirror strict projection retains unqualified bulk stream slack",
+      "segment_tails": [
+        0,
+        2,
+        0
+      ]
+    }
+  ],
+  "strict_admitted": 1,
+  "strict_refused": 1,
+  "unused_holdouts": 0,
+  "completed_features": 0,
+  "native_calls": 0,
+  "model_calls": 0,
+  "confidence": "exposed-control bounded implementation only; loader domains and independent unused same-family qualification remain unverified"
+}

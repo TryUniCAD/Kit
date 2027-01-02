@@ -14,6 +14,7 @@ KRepoRoot = FilePath(__file__).resolve().parents[3]
 KSourcePaths = {
     "P01": "re/automation/PrincipalReadbackEvidence.py",
     "P02": "re/automation/CircleReadbackEvidence.py",
+    "P04": "re/automation/P04FinalBodyEvidence.py",
 }
 
 
@@ -96,8 +97,9 @@ def RunPreflight(
 
 
 # an absent private report and source handoff must remain explicit nonqualification blockers
-def CheckPending(TmpPath: FilePath) -> None:
-    ManifestPath, Checksum = WriteManifest(TmpPath, MakeManifest())
+@MarkValue.parametrize("RecipeName", ["P01", "P04"])
+def CheckPending(TmpPath: FilePath, RecipeName: str) -> None:
+    ManifestPath, Checksum = WriteManifest(TmpPath, MakeManifest(RecipeName))
     Result = RunPreflight(ManifestPath, TmpPath, Checksum)
     assert Result.returncode == 2, Result.stderr
     Report = ParseJson(Result.stdout)
@@ -109,7 +111,50 @@ def CheckPending(TmpPath: FilePath) -> None:
         "waiting_private_evidence",
         "waiting_source_handoff",
     ]
+    assert Report["evidence"][0]["verifier"] == KSourcePaths[RecipeName]
     assert Report["evidence"][1]["git_sources_available"] is False
+
+
+# legacy cut manifests cannot imply observations even when both source commits are available
+def CheckCutHandoff(TmpPath: FilePath) -> None:
+    Manifest = MakeManifest("P04")
+    Entries = CastValue(list[dict[str, object]], Manifest["evidence"])
+    Entries[0] = {
+        "application": "solidworks",
+        "recipe": "P04",
+        "source_revision": Manifest["target_revision"],
+        "handoff_revision": Manifest["target_revision"],
+    }
+    ManifestPath, Checksum = WriteManifest(TmpPath, Manifest)
+    Result = RunPreflight(ManifestPath, TmpPath, Checksum)
+    assert Result.returncode == 2, Result.stderr
+    Report = ParseJson(Result.stdout)
+    assert Report["status"] == "blocked"
+    assert Report["qualified_pairs"] == 0
+    assert Report["qualification"] == "not_evaluated"
+    assert Report["evidence"][0]["status"] == "waiting_source_handoff"
+    assert Report["evidence"][0]["git_sources_available"] is True
+
+
+# missing custody must never hide invalid cut pins or ambiguous handoff records
+@MarkValue.parametrize(
+    "FieldName,BadValue",
+    [
+        ("source_revision", "short"),
+        ("verifier_sha256", "0" * 64),
+        ("input_sha256", "short"),
+        ("report_sha256", "short"),
+        ("handoff_revision", "f" * 40),
+    ],
+)
+def CheckCutPins(TmpPath: FilePath, FieldName: str, BadValue: str) -> None:
+    Manifest = MakeManifest("P04")
+    Entries = CastValue(list[dict[str, object]], Manifest["evidence"])
+    Entries[0][FieldName] = BadValue
+    ManifestPath, Checksum = WriteManifest(TmpPath, Manifest)
+    Result = RunPreflight(ManifestPath, TmpPath, Checksum)
+    assert Result.returncode == 1
+    assert not Result.stdout
 
 
 # malformed manifests cannot alter the requested split or silently change pinned contracts
@@ -215,13 +260,13 @@ def CheckSealLink(TmpPath: FilePath) -> None:
 
 
 # a copied normalized report never substitutes for the original native receipt chain
-@MarkValue.parametrize("RecipeName", ["P01", "P02"])
+@MarkValue.parametrize("RecipeName", ["P01", "P02", "P04"])
 def CheckRawProof(TmpPath: FilePath, RecipeName: str) -> None:
     Manifest = MakeManifest(RecipeName)
     Payload = EncodeJson({"schema": 1, "qualification": False}).encode()
     PrivatePath = TmpPath / "Principal"
     PrivatePath.mkdir()
-    RecordName = "receipt.json" if RecipeName == "P02" else "dispatch.json"
+    RecordName = "dispatch.json" if RecipeName == "P01" else "receipt.json"
     assert (PrivatePath / RecordName).write_bytes(Payload) == len(Payload)
     Entries = CastValue(list[dict[str, object]], Manifest["evidence"])
     Entries[0]["input_sha256"] = DigestBytes(Payload).hexdigest()
