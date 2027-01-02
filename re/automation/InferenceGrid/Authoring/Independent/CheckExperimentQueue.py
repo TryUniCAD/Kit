@@ -51,7 +51,49 @@ def worker(folder):
                                      'evidence': [{'path': str(path), 'sha256': sha256(path.read_bytes()).hexdigest()}]})
 
 
-def registry(folder, budget):
+def paired_transport(folder, scope, db, registry, validate):
+    """Supply the queue envelope on branches with only the original registry batch API."""
+    plans, sources = {}, {}
+    for path in requests(folder):
+        request = read(path)
+        key = 'experiment-' + path.stem[:24]
+        require(path.stem == request['id'] == digest({k:v for k,v in request.items() if k != 'id'})
+                and request['capture_tools'] == scope['tools'] and request['capture_authorized'] is False,
+                'invalid queue request')
+        cases = {}
+        for experiment in request['experiments']:
+            for role in ('training', 'reserved'):
+                case = experiment[role]['case']
+                require(case['recipe'] == experiment['recipe']
+                        and registry.Digest(validate(case)) == experiment[role]['case_sha256'], 'case drift')
+                cases[case['recipe'] + '-' + role] = case
+        require(len(cases) == request['planned_captures'] == 2 and key not in plans, 'expected a distinct pair')
+        plans[key], sources[key] = dict(cases=cases), path
+    require(len(plans) == 2, 'expected two independent requests')
+    batches = []
+    while rows := registry.Next(db, scope, plans, registry.Orphans(db, scope)):
+        batches.append([row[1] for row in rows])
+        registry.Capture(db, scope, rows)
+    reports = scope['output'] / 'Experiments'
+    reports.mkdir(exist_ok=True)
+    for key, plan in plans.items():
+        roles = {}
+        for role, case in plan['cases'].items():
+            receipt = scope['output'] / 'Captures' / key / (role + '.json')
+            charge = db.execute('select status, request from charge where recipe=? and role=?', (key, role)).fetchone()
+            require(charge == ('reported', registry.Digest(case)), 'paired case did not settle')
+            roles[role] = dict(outcome='reported', case_sha256=registry.Digest(validate(case)),
+                               receipt_sha256=sha256(receipt.read_bytes()).hexdigest())
+        target = reports / sources[key].name
+        result = dict(state='captured', request=sources[key].stem, capture_tools=scope['tools'], roles=roles)
+        if target.exists():
+            require(read(target) == result, 'settled receipts changed during restart')
+        else:
+            write(target, result)
+    return batches
+
+
+def registry(folder, budget, paired=False):
     """Run the real registry intake, charge ledger and receipts of one checkout. Only the native batch is replaced."""
     import RegistryQualification as R
     import CaptureTools.Catalogue.SolidWorks.RunSolidBatch as native
@@ -85,6 +127,15 @@ def registry(folder, budget):
              'revision': 'synthetic', 'tools': R.Tools(), 'preflight_held': {}}
     (folder / 'registry').mkdir(exist_ok=True)
     db, batches = R.Ledger(scope), []
+    if paired:
+        mode = 'experiment intake' if hasattr(R, 'Experiments') else 'synthetic envelope with registry ledger'
+        write(folder / 'RegistryMode.json', {'mode': mode})
+    if paired and not hasattr(R, 'Experiments'):
+        scope['budget'] = budget
+        batches = paired_transport(folder, scope, db, R, ValidateSolid)
+        print(json.dumps({'batches': batches, 'charges': db.execute('select count(*) from charge').fetchone()[0]}))
+        db.close()
+        return
     while True:
         requests, held = R.Experiments(scope), R.Orphans(db, scope)
         rows = R.NextExperiments(db, scope, requests, held)
@@ -176,7 +227,8 @@ def runs(root):
 
 def capture(root, args, budget=8):
     environment = dict(os.environ, PYTHONUTF8='1', CHECK_REGISTRY=str(args.registry_root))
-    result = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()), '--registry', str(root), str(budget)], capture_output=True, text=True,
+    result = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()), '--registry', str(root), str(budget),
+                             *(['--paired'] if args.outstanding_only else [])], capture_output=True, text=True,
                             timeout=120, env=environment)
     require(result.returncode == 0, 'registry intake failed: ' + result.stderr[-1500:])
     return json.loads(result.stdout.splitlines()[-1])
@@ -239,18 +291,23 @@ def outstanding(base, args):
     root = base / 'outstanding'
     reports = [
         dict(gap='6'*16, decision='incomplete_controls', status='request', summary='need controls',
-             finding=dict(recipe='curve-helix', status='request', missing=BOTH), capture_authorized=False),
+             finding=dict(recipe='move-body', status='request', missing=BOTH), capture_authorized=False),
         dict(gap='7'*16, decision='missing_primitive', status='draft', summary='need a builder',
              finding=dict(draft={}), capture_authorized=False),
     ]
-    config = fixture(root, args, 4, reports=reports)
+    config = fixture(root, args, 3, reports=reports)
     drain(config)
     initial = queue(root)
     require(initial['6']['state'] == 'queued' and initial['7']['state'] == 'needs_builder',
             'completed worker reports were lost or an unassigned draft was captured')
     original = initial['6']['request']
     cfg = read(config)
-    routes = cfg['experiments']['primitive_routes'] = {item['root']: 'curve-spiral' for item in initial.values()}
+    routes = cfg['experiments']['primitive_routes'] = {item['root']: 'shell' for item in initial.values()}
+    write(config, cfg)
+    drain(config)
+    require(queue(root)['7']['state'] == 'over_budget' and len(requests(root)) == 1,
+            'a single remaining charge admitted half of a training and reserved pair')
+    cfg['experiments']['capture_budget'] = 4
     write(config, cfg)
     drain(config)
     planned = queue(root)
@@ -258,18 +315,27 @@ def outstanding(base, args):
             and len(requests(root)) == 2, 'unused assignment duplicated a control request or blocked a draft')
     require(capture(root, args, 4)['charges'] == 4, 'expected exactly two training and two reserved cases')
     drain(config)
-    expected = {'6'*16: 'curve-helix', '7'*16: 'curve-spiral'}
+    expected = {'6'*16: 'move-body', '7'*16: 'shell'}
     visits = [(gap, saves) for gap, saves in runs(root) if saves is not None]
     require(len(visits) == 2 and {gap for gap, _ in visits} == set(expected), 'a return skipped or repeated a gap')
     for gap, saves in visits:
-        require(saves and all(name.startswith(expected[gap] + '-training:') for name in saves),
-                'a reserved or unrelated save reached a gap')
+        row = planned[gap[0]]
+        request = read(root / 'queue/Requests' / (row['request'] + '.json'))
+        experiment, = request['experiments']
+        returned = read(root / 'queue/Returned' / (row['root'][:24] + '.json'))
+        require(returned['gap'] == gap and returned['root'] == row['root'] and returned['request'] == request['id']
+                and returned['training_only'] is True and returned['qualification'] is False,
+                'the return did not belong to its original gap')
+        require(experiment['training']['case_sha256'] != experiment['reserved']['case_sha256'],
+                'a training case was reserved again')
+        wanted = [expected[gap] + '-training:' + item['save'] for item in experiment['training']['saves']]
+        require(saves == wanted and saves, 'partial, reserved or unrelated saves reached a gap')
     del routes[initial['6']['root']]
     write(config, cfg)
     drain(config)
     require(len(runs(root)) == 4 and capture(root, args, 4) == {'batches': [], 'charges': 4}
             and all(row['state'] == 'returned' for row in queue(root).values()), 'restart repeated a settled route')
-    routes[initial['7']['root']] = 'curve-helix'
+    routes[initial['7']['root']] = 'move-body'
     write(config, cfg)
     require(set(ExperimentQueue.returned(cfg)) == {initial['6']['root']}, 'obsolete draft assignment retained its return')
     return 'completed control and primitive requests returned only their own training cases and spent four charges once'
@@ -526,6 +592,7 @@ def returned(root, args, ok):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--outstanding-only', action='store_true', help='exercise the two completed report routes with synthetic captures')
     parser.add_argument('--registry-root', type=Path, required=True, help='clean checkout whose registry reads the queue')
     parser.add_argument('--registry-revision', required=True)
     parser.add_argument('--output', type=Path, required=True)
@@ -539,6 +606,13 @@ def main():
         passed.append(message)
         print(message, flush=True)
 
+    if args.outstanding_only:
+        ok(outstanding(base, args))
+        root = base / 'outstanding'
+        print(json.dumps(dict(registry_revision=args.registry_revision, registry=read(root / 'RegistryMode.json')['mode'],
+                              requests={row['decision']: row['request'] for row in queue(root).values()},
+                              captures='synthetic', native_acceptance='not_established'), sort_keys=True))
+        return
     with ThreadPoolExecutor(2) as pool:
         others = [pool.submit(section, base, args) for section in (switched_off, interrupted, outdated, over_budget, withdrawn, outstanding)]
         returned(base / 'main', args, ok)
@@ -555,5 +629,5 @@ if __name__ == '__main__':
         automation = Path(os.environ['CHECK_REGISTRY']) / 're/automation'
         sys.modules.pop('Records')
         sys.path[:0] = [str(p) for p in (automation, automation.parents[1] / 'src', automation / 'InferenceGrid/Authoring', automation / 'InferenceGrid/Authoring/Independent')]
-        sys.exit(registry(sys.argv[2], int(sys.argv[3])))
+        sys.exit(registry(sys.argv[2], int(sys.argv[3]), sys.argv[4:] == ['--paired']))
     main()
