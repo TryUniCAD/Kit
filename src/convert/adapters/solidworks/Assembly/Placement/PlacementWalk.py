@@ -8,18 +8,45 @@ from interchange.assembly.TransformMatrix import KIdentityMatrix
 from interchange.document.Models.DocumentModel import AssemblyData
 
 
+# reconstructed text identities must stay hashable and cannot alias another component through numeric equality
+def CheckIds(*KeysValue: object) -> None:
+    if any(type(Value) is not str or not Value for Value in KeysValue):
+        raise ValueError("assembly placement requires nonempty text ids")
+
+
+# reconstructed values such as a string spelling false must never turn into a suppressed or hidden branch
+def CheckInstance(Child: ComponentInst) -> None:
+    CheckIds(Child.id, Child.owner_definition_id, Child.definition_id)
+    if type(Child.order) is not int or Child.order < 0:
+        raise ValueError("assembly placement requires a native order")
+    if (
+        type(Child.configuration_name) is not str
+        or type(Child.configuration_id) is not str
+    ):
+        raise ValueError("assembly placement requires text configuration fields")
+    if any(
+        type(State) is not bool
+        for State in (Child.hidden, Child.suppressed, Child.flexible)
+    ):
+        raise ValueError("assembly placement requires boolean component flags")
+
+
 # model references can point at a shared assembly but every edge must belong to exactly one assembly definition
 def OwnerIndex(Assembly: AssemblyData) -> dict[str, list[ComponentInst]]:
+    CheckIds(Assembly.root_definition_id)
+    for Model in Assembly.definitions:
+        CheckIds(Model.id)
     Kinds = {Entry.id: Entry.kind for Entry in Assembly.definitions}
-    if len(Kinds) != len(Assembly.definitions) or not all(Kinds):
+    if len(Kinds) != len(Assembly.definitions):
         raise ValueError("assembly placement requires unique definition ids")
     if Kinds.get(Assembly.root_definition_id) != ComponentKind.KAssembly:
         raise ValueError("assembly placement requires an assembly root")
     Children: dict[str, list[ComponentInst]] = {}
     Known: set[str] = set()
     for Child in Assembly.instances:
+        CheckInstance(Child)
         Owner = Child.owner_definition_id
-        if not Child.id or Child.id in Known:
+        if Child.id in Known:
             raise ValueError("assembly placement requires unique instance ids")
         if (
             Kinds.get(Owner) != ComponentKind.KAssembly
