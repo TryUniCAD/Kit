@@ -2,7 +2,7 @@ import math
 from itertools import product
 
 from NativeAcceptance.SolidWorksProjection import FeatureRows, NativeRows
-from NativeAcceptance.NeutralBrep import NeutralBrep
+from NativeAcceptance.NeutralBrep import BodyPartitions, NeutralBrep
 from NativeAcceptance.NeutralSemantics import Expression, NeutralSemantics, ParameterNames, Scalar
 
 
@@ -194,20 +194,32 @@ def CompareDocument(document, native, application):
         for gap in observed.get("gaps", ["collector_coverage"]):
             Compare("native:" + str(gap), None, None)
     gaps = []
-    geometry, center = NeutralBrep(document, gaps)
+    try:
+        partitions = [document] if len(document.bodies) == 1 else BodyPartitions(document)
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        gaps.append("brep:partition:" + str(error))
+        partitions = []
+    if not partitions or len(partitions) != len(bodies):
+        Compare("per_body_geometry", None, None)
+    else:
+        for index, (part, measured) in enumerate(zip(partitions, bodies, strict=True)):
+            prefix = "" if len(bodies) == 1 else f"body:{index}:"
+            geometry, center = NeutralBrep(part, gaps)
+            body = part.bodies[0]
+            topology = body.topology
+            if prefix:
+                Compare(prefix + "volume_mm3", topology.volume, measured["volume_mm3"], True)
+            Compare(prefix + "body_topology", {"faces": topology.face_count, "edges": topology.edge_count, "vertices": topology.vertex_count},
+                    {key: measured.get(key) for key in ("faces", "edges", "vertices")})
+            Compare(prefix + "body_geometry", geometry, measured.get("geometry"))
+            for label, boundary in (("decoded", geometry), ("native", measured.get("geometry"))):
+                for field in ("vertices_mm", "edges"):
+                    items = None if boundary is None else boundary.get(field)
+                    unique = isinstance(items, list) and UnorderedEqual(items, items, unique=True)
+                    Compare(prefix + label + ":brep:" + field + ":identity", True, True if unique else None)
+            if not prefix and center is None:
+                center = body.attributes.get(application + ".body_centroid_mm")
+            Compare(prefix + "center_mm", None if center is None else list(center), measured["center_mm"])
     for gap in gaps + semantics["gaps"]:
         Compare("decoded:" + gap, None, None)
-    if len(document.bodies) == len(bodies) == 1:
-        topology = document.bodies[0].topology
-        Compare("body_topology", {"faces": topology.face_count, "edges": topology.edge_count, "vertices": topology.vertex_count}, {key: bodies[0].get(key) for key in ("faces", "edges", "vertices")})
-        Compare("body_geometry", geometry, bodies[0].get("geometry"))
-        for label, boundary in (("decoded", geometry), ("native", bodies[0].get("geometry"))):
-            for field in ("vertices_mm", "edges"):
-                items = None if boundary is None else boundary.get(field)
-                unique = isinstance(items, list) and UnorderedEqual(items, items, unique=True)
-                Compare(label + ":brep:" + field + ":identity", True, True if unique else None)
-        center = center if center is not None else document.bodies[0].attributes.get(application + ".body_centroid_mm")
-        Compare("center_mm", None if center is None else list(center), bodies[0]["center_mm"])
-    else:
-        Compare("per_body_geometry", None, None)
     return checks

@@ -12,7 +12,7 @@ Save stdout with the immutable evidence directory. Exit 0 means the supplied evi
 Exit 3 means blocked. Inspect `blockers` and the per-criterion checks. Exit 1 indicates an invalid register or command failure and 2 means invalid arguments.
 Add `--config /absolute/GapProgress.json` for current controller status. Read `whole_part` in the resulting JSON.
 The controller must have a fresh, drained single-part intake matching the final ranking, file and reader revision.
-A stopped, stale, held, multi-part or cached queue cannot qualify. Ordinary status calls keep their existing conservative behavior.
+A stopped, stale, held or cached queue cannot qualify. For multiple parts use the [part set manifest](PartSetEvidence.md). Ordinary status calls keep their existing conservative behavior.
 
 ## Independent review boundary
 
@@ -30,7 +30,7 @@ Native report references resolve from that report's directory. Other references 
 Supply a SOLIDWORKS schema 2 `NativeAcceptance/VerifyBatch.py` report with exactly the original then the generated file.
 Retain its complete evidence directory, including both healthy controls, case details, semantic comparisons, every driving edit, restoration and fresh reopen.
 The gate compares native models and edits using the existing measurement tolerances and requires distinct process and session identities.
-This first scope requires one solid body, a sketch, driving parameters and matching native inventories. Legitimate renamed or reordered representations may remain blocked.
+The comparison requires at least one supported solid body, a sketch, driving parameters and matching native inventories. Legitimate renamed or reordered representations may remain blocked.
 
 Each audit reference below identifies a JSON receipt. Its `scope` contains `revision`, `source_sha256` and `output_sha256`.
 Include `owner`, `audit`, `status` equal to `passed`, empty `failures` and a nonempty `evidence` list of pinned supporting files.

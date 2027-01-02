@@ -450,11 +450,14 @@ def whole_part(args, info, problems):
                     and not info['running'] and not info['blocked'] and not items
                     and not info.get('intake_changed_since_batch'), 'controller is stale or has unresolved work')
             now = GapProgress.GapIntake.survey(cfg['intake'])
-            require(not now['held'] and list(now['files'].values()) == [report['identity']['source_sha256']]
-                    and pins['ranking'] == report['audits']['regression']['after']['sha256']
+            batch = 'parts' in report
+            expected = set(report['parts']) if batch else {report['identity']['source_sha256']}
+            ranking = report['ranking_sha256'] if batch else report['audits']['regression']['after']['sha256']
+            require(not now['held'] and len(now['files']) == len(expected) and set(now['files'].values()) == expected
+                    and pins['ranking'] == ranking
                     and pins['reader_revision'] == args.revision
                     and now['runner']['reader']['revision'] == args.revision
-                    and not GapProgress.GapIntake.pending(cfg['intake']), 'require a matching fresh single-part intake')
+                    and not GapProgress.GapIntake.pending(cfg['intake']), 'require a matching fresh part intake')
             require(GapProgress.reported(args.config)[3] == pins, 'controller pins changed during assessment')
             report['controller'] = pins
         except ERRORS + (sqlite3.Error, GapProgress.EmptyIntake) as error:
@@ -463,9 +466,10 @@ def whole_part(args, info, problems):
     if args.config:
         info['complete'] = report['complete']
         if info['complete']:
-            info['investigations']['original_gaps_closed'] = report['audits']['regression']['comparison']['closed']
-            info['accepted_note'] = 'one pinned part only; no general capability promotion'
-            info.update(native_acceptance='verified_for_pinned_part', completion_reason='all part requirements verified',
+            comparison = report['comparison'] if batch else report['audits']['regression']['comparison']
+            info['investigations']['original_gaps_closed'] = comparison['closed']
+            info['accepted_note'] = 'only the pinned parts are accepted'
+            info.update(native_acceptance='verified_for_pinned_parts' if batch else 'verified_for_pinned_part', completion_reason='all part requirements verified',
                         wait=None, next_action=None, work_state='complete', status='complete')
         else:
             info['completion_reason'] = 'whole-part evidence blocked'
