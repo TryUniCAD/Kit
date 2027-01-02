@@ -1,0 +1,155 @@
+[
+  {
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d"
+    ],
+    "mode": "roundtrip",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli",
+    "returncode": 0,
+    "source": "PlaneFirst",
+    "stderr": "",
+    "stdout": "",
+    "tool": "InspectState.py"
+  },
+  {
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "/private/tmp/KitCadScopeCompletion20261205/src"
+    ],
+    "mode": "missing",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli",
+    "returncode": 0,
+    "source": "PlaneFirst",
+    "stderr": "",
+    "stdout": "[]\n",
+    "tool": "InspectState.py"
+  },
+  {
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "--from",
+      "fusion.f3d",
+      "-o",
+      "/private/tmp/KitPlaneGraphClosure20261205/PlaneFirstCandidateNeutral.json"
+    ],
+    "pythonpath": "/private/tmp/KitPlaneGraphClosure20261205/OwnerProposal/src:/private/tmp/KitCadScopeCompletion20261205/Cli",
+    "returncode": 1,
+    "source": "PlaneFirst",
+    "stderr": {
+      "error": "ValueError",
+      "message": "Native Fusion projection requires a sketch followed by one extrusion"
+    },
+    "stdout": "",
+    "tool": "strict candidate KitCli decode"
+  },
+  {
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d"
+    ],
+    "mode": "roundtrip",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli",
+    "returncode": 0,
+    "source": "PlaneSecond",
+    "stderr": "",
+    "stdout": "",
+    "tool": "InspectState.py"
+  },
+  {
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "/private/tmp/KitCadScopeCompletion20261205/src"
+    ],
+    "mode": "missing",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli",
+    "returncode": 0,
+    "source": "PlaneSecond",
+    "stderr": "",
+    "stdout": "[]\n",
+    "tool": "InspectState.py"
+  },
+  {
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "--from",
+      "fusion.f3d",
+      "-o",
+      "/private/tmp/KitPlaneGraphClosure20261205/PlaneSecondCandidateNeutral.json"
+    ],
+    "pythonpath": "/private/tmp/KitPlaneGraphClosure20261205/OwnerProposal/src:/private/tmp/KitCadScopeCompletion20261205/Cli",
+    "returncode": 1,
+    "source": "PlaneSecond",
+    "stderr": {
+      "error": "ValueError",
+      "message": "Native Fusion projection requires a sketch followed by one extrusion"
+    },
+    "stdout": "",
+    "tool": "strict candidate KitCli decode"
+  },
+  {
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d"
+    ],
+    "mode": "roundtrip",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli",
+    "returncode": 0,
+    "source": "PlaneReopened",
+    "stderr": "",
+    "stdout": "",
+    "tool": "InspectState.py"
+  },
+  {
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "/private/tmp/KitCadScopeCompletion20261205/src"
+    ],
+    "mode": "missing",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli",
+    "returncode": 0,
+    "source": "PlaneReopened",
+    "stderr": "",
+    "stdout": "[]\n",
+    "tool": "InspectState.py"
+  },
+  {
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "--from",
+      "fusion.f3d",
+      "-o",
+      "/private/tmp/KitPlaneGraphClosure20261205/PlaneReopenedCandidateNeutral.json"
+    ],
+    "pythonpath": "/private/tmp/KitPlaneGraphClosure20261205/OwnerProposal/src:/private/tmp/KitCadScopeCompletion20261205/Cli",
+    "returncode": 1,
+    "source": "PlaneReopened",
+    "stderr": {
+      "error": "ValueError",
+      "message": "Native Fusion projection requires a sketch followed by one extrusion"
+    },
+    "stdout": "",
+    "tool": "strict candidate KitCli decode"
+  }
+]

@@ -1,7 +1,10 @@
 from dataclasses import replace as ReplaceValue
 from typing import cast as CastValue
 
-from convert.adapters.solidworks.Core.Preparation.Readback.ExactMm import ExactMm
+from convert.adapters.solidworks.Core.Preparation.Readback.ExactMm import (
+    ExactMm,
+    SketchMm,
+)
 from interchange.Core.Common import FreezeMapping
 from interchange.geometry.Models.GeometryCurves import CircleGeometry
 from interchange.geometry.Models.Sketch import Sketch
@@ -38,7 +41,7 @@ def ReadColdCircle(
     ):
         raise ValueError("SOLIDWORKS cold circle requires its typed radial size")
     CentreX, CentreY = CastValue(tuple[tuple[object, object], ...], PointsValue)[0]
-    Length = ExactMm(Driver.attributes.get("native_value"), Driver.value.value)
+    Length = SketchMm(Driver.attributes.get("native_value"), Driver.value.value)
     return (
         ReplaceValue(
             Original,

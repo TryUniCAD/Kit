@@ -11,15 +11,12 @@ from interchange.serialization.WireTypes import KWireTypes
 
 # canonical slots across inheritance preserve storage access after historical reflection mutation
 def GetSlotNames(ClassType: type[object]) -> tuple[str, ...]:
-    SlotNames: list[str] = []
-    for BaseType in reversed(ClassType.__mro__):
-        BaseSlots = BaseType.__dict__.get("__slots__", ())
-        SlotNames.extend(
-            SlotName
-            for SlotName in BaseSlots
-            if isinstance(SlotName, str) and not SlotName.startswith("__")
-        )
-    return tuple(SlotNames)
+    return tuple(
+        SlotName
+        for BaseType in reversed(ClassType.__mro__)
+        for SlotName in BaseType.__dict__.get("__slots__", ())
+        if isinstance(SlotName, str) and not SlotName.startswith("__")
+    )
 
 
 # type registration needs stable names independent of internal model naming
@@ -30,6 +27,8 @@ def GetWireType(ClassType: type[object]) -> str:
 
 # field serialization needs predictable snake case without exposing it in source identifiers
 def FormatWireName(FieldName: str) -> str:
+    if type(FieldName) is str and FieldName.isascii() and FieldName.islower():
+        return FieldName
     NameParts: list[str] = []
     for IndexValue, Character in enumerate(FieldName):
         PriorChar = FieldName[IndexValue - 1] if IndexValue else ""
