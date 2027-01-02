@@ -153,6 +153,7 @@ Use the generated candidates from [#1009](https://github.com/TryUniCAD/Kit/pull/
 On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `ba4dc4bbb9de9fa4aedd13d8fcf5aa6343a1b72e`. Verify the original offset archive before editing depth, radius or distance. Keep the unrounded millimetre candidate for exact regeneration.
 On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `25d6614d04ca2c101fa04141f583cc6963d7f739`. Carry the corrected integration case names through the preview path. Keep the unrounded dimension and distinct owner checks.
 On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/commit/8ac39fddb517ea3bef20c29d050133ee024cc7fd). Preserve both signs and the exact native lengths across edits under the revised reader options. Prior Windows results are specific to their recorded revision. Native acceptance remains open.
+On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/commit/7e7acf2cb3dc7135f1fec51c30a90c665020d14a). Retain the complete stream damage coverage for design-only reads. Earlier archive and edit observations remain revision specific. Native acceptance remains open.
 
 ### B08-OffsetSolids
 
