@@ -2,6 +2,9 @@ from dataclasses import dataclass as DataClass, replace as ReplaceValue
 from convert.adapters.solidworks.Archive.Construction.Revolves.Neutral.ProjectRevolve import (
     ProjectRevolve,
 )
+from convert.adapters.solidworks.Core.TypedResolved.OffsetPlanes.ReadOffset import (
+    WithOffSolid,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Revolves.ReadPrincipal import (
     WithRevSolid,
 )
@@ -17,6 +20,8 @@ from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.BossSolid import PlanSolid
 from convert.Commands.Qualified.ChamferEdit import KFaceSwap
 from convert.Commands.Qualified.Conics.ReadProfile import KOriginalProfile
+from convert.Commands.Qualified.Offsets.CheckOffEdit import CheckOffEdit
+from convert.Commands.Qualified.Offsets.OffsetInput import HasOffset, OffDesign
 from convert.Commands.Qualified.PartDesign import PartDesign
 from convert.Commands.Qualified.ProjectPartJson import ProjectPartJson
 from convert.Commands.Qualified.ReadPartSizes import ReadPartSizes
@@ -40,6 +45,8 @@ class PartGeometry:
 
 # both portable encoders can identify an original archive while the complete projection guards fields outside the digest
 def PreviewDesign(Document: CadDocument) -> CadDocument:
+    if HasOffset(Document):
+        return OffDesign(CheckOffEdit(Document))
     if HasRevolve(Document):
         return RevDesign(CheckRevEdit(Document))
     Locator, Epoch, Recorded = PartOrigin(Document)
@@ -65,7 +72,9 @@ def PreviewDesign(Document: CadDocument) -> CadDocument:
 
 # the rebuilt boundary must retain the owning features and the original construction order
 def PartSolids(Design: CadDocument) -> PartGeometry:
-    if HasRevolve(Design):
+    if HasOffset(Design):
+        Result = WithOffSolid(Design, Design)
+    elif HasRevolve(Design):
         Result = WithRevSolid(Design, ProjectRevolve(Design))
     else:
         Result = PlanPartSolid(Design)

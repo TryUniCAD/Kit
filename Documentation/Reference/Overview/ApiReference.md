@@ -111,6 +111,8 @@ Native stream output also needs `values["final_destination"]`.
 
 For [generated offset-plane bosses](../../Changes/Solidworks/Inspection/Parts/Curves/PrincipalOffsetSolids.md), use `open_document` to read the signed datum and its positive D1 distance, radius and extrusion depth. The default read derives the translated cylinder. Use `include_brep=False` for the same verified history without body geometry.
 
+On these offset parts, [edit the three lengths](../../Changes/Commands/Parts/SolidworksOffsetEdits.md) in millimetres with `EditPartSizes`. Use `SetOffsetSide` from `convert.api.SetOffsetSide` to choose which side of the principal plane carries the boss. Both return editable JSON models. Use `PreviewPart` for the resulting solid. These operations do not write a part file.
+
 For [generated one-sided revolutions](../../Changes/Solidworks/Inspection/Parts/Curves/PrincipalRevolveSolids.md), `open_document` follows the signed sketch plane, construction axis and angle to recover an analytic solid. Use `include_brep=False` for the same design history without the solid. This read path does not qualify a new native write.
 
 For these generated revolutions, [pass the single D1 parameter ID and positive radians](../../Changes/Commands/Parts/SolidworksRevolveEdits.md) to `EditPartSizes` on a complete read or a previously edited projection. Save that result as editable JSON and call `PreviewPart` for separate solid geometry.

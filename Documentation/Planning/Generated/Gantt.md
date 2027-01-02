@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-OffsetPreview["B08-OffsetPreview: Edit generated SOLIDWORKS offset planes and preview the shifted circular solid"]
+  B08-OffsetSolids --> B08-OffsetPreview
   B08-OffsetSolids["B08-OffsetSolids: Read the generated offset datum and derive the translated circular boss"]
   B08-SharedOffset --> B08-OffsetSolids
   B08-SharedOffset["B08-SharedOffset: Prepare a circular boss on an offset principal plane using shared SOLIDWORKS layouts"]

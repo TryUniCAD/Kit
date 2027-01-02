@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-OffsetPreview
+
+Status is checking. [Task 365607668](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365607668) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-offset-preview-01a2d14d`. [PR #1011](https://github.com/TryUniCAD/Kit/pull/1011) opened at `a17bf246fdf4c3241bb3521db470fa69982092a6` ([delivery 365621217](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365621217)). [Offset edits](../Changes/Commands/Parts/SolidworksOffsetEdits.md#evidence) at `993d3b03a7973555aef5d553f10056741f40400e` restored the original JSON for 36 edited solids on the Windows SDK. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `ad2fa41ec41c4b3b389f3f7941600e967c386395`.
+Change the plane distance, circle radius, extrusion depth or side, verify the baseline and preview a fresh solid. Require reversible design edits, stale input refusals, shared integration cases, candidate execution and review. No native writing.
+Use the generated candidates from [#1009](https://github.com/TryUniCAD/Kit/pull/1009). No exclusive CAD resource requested. Original-save semantics, reserved requests and native qualification remain separate.
+On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `ba4dc4bbb9de9fa4aedd13d8fcf5aa6343a1b72e`. Verify the original offset archive before editing depth, radius or distance. Keep the unrounded millimetre candidate for exact regeneration.
+On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `25d6614d04ca2c101fa04141f583cc6963d7f739`. Carry the corrected integration case names through the preview path. Keep the unrounded dimension and distinct owner checks.
+On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/commit/8ac39fddb517ea3bef20c29d050133ee024cc7fd). Preserve both signs and the exact native lengths across edits under the revised reader options. Prior Windows results are specific to their recorded revision. Native acceptance remains open.
+On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/commit/7e7acf2cb3dc7135f1fec51c30a90c665020d14a). Retain the complete stream damage coverage for design-only reads. Earlier archive and edit observations remain revision specific. Native acceptance remains open.
+
 ### B08-OffsetSolids
 
 Status is checking. [Task 365594948](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365594948) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

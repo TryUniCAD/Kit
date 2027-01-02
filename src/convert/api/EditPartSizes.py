@@ -1,6 +1,9 @@
 from collections.abc import Mapping
 from math import isfinite as IsFinite
 
+from convert.Commands.Qualified.Offsets.CheckOffEdit import CheckOffEdit
+from convert.Commands.Qualified.Offsets.OffsetInput import HasOffset
+from convert.Commands.Qualified.Offsets.SetOffSizes import SetOffSizes
 from convert.Commands.Qualified.ProjectPartJson import (
     KPartEpoch,
     KPartLocator,
@@ -17,6 +20,8 @@ from interchange.document.Models.DocumentModel import CadDocument
 # a partial edit must preserve the baseline evidence and every dimension outside the requested set
 def EditPartSizes(Document: CadDocument, Changes: Mapping[str, float]) -> CadDocument:
     Document.assert_valid()
+    if HasOffset(Document):
+        return SetOffSizes(CheckOffEdit(Document), Changes)
     if HasRevolve(Document):
         return SetRevAngle(CheckRevEdit(Document), Changes)
     if not {KPartEpoch, KPartLocator, KPartSizes}.issubset(Document.metadata):

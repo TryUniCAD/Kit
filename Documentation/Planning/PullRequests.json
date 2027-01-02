@@ -6610,7 +6610,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T15:00:43Z"
+      "updatedAt": "2027-01-02T15:03:37Z"
     },
     {
       "number": 1007,
@@ -6624,7 +6624,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T15:01:41Z"
+      "updatedAt": "2027-01-02T15:05:23Z"
     },
     {
       "number": 1008,
@@ -6652,7 +6652,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T15:02:56Z"
+      "updatedAt": "2027-01-02T15:05:47Z"
     },
     {
       "number": 1010,
@@ -6660,13 +6660,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1010",
       "author": "fyoz",
       "headBranch": "codex/sw-offset-solids-01a2d14d",
-      "headSha": "25d6614d04ca2c101fa04141f583cc6963d7f739",
+      "headSha": "7e7acf2cb3dc7135f1fec51c30a90c665020d14a",
       "baseBranch": "codex/sw-shared-offset-01a2d14d",
       "baseSha": "72a5c38f4a41c070de17f1f26c4e4c076960e77a",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T01:07:50Z"
+      "updatedAt": "2027-01-02T15:06:02Z"
     },
     {
       "number": 1011,
@@ -6674,13 +6674,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1011",
       "author": "fyoz",
       "headBranch": "codex/sw-offset-preview-01a2d14d",
-      "headSha": "e2e63c83d3da071f6dcbf1e6a6f8fcc58bbc853c",
+      "headSha": "bf39566dda458aa96b01accecc4b42558e6461ae",
       "baseBranch": "codex/sw-offset-solids-01a2d14d",
-      "baseSha": "25d6614d04ca2c101fa04141f583cc6963d7f739",
+      "baseSha": "7e7acf2cb3dc7135f1fec51c30a90c665020d14a",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T01:08:24Z"
+      "updatedAt": "2027-01-02T15:05:18Z"
     },
     {
       "number": 1012,
@@ -6704,7 +6704,7 @@
       "headBranch": "codex/sw-capsule-boss-01a2d14d",
       "headSha": "4e3e1c1a5d45c6e51203b8cabe0f5e5de07e5075",
       "baseBranch": "codex/sw-offset-preview-01a2d14d",
-      "baseSha": "e2e63c83d3da071f6dcbf1e6a6f8fcc58bbc853c",
+      "baseSha": "bf39566dda458aa96b01accecc4b42558e6461ae",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7310,10 +7310,10 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T15:02:56Z"
+      "updatedAt": "2027-01-02T15:05:16Z"
     }
   ],
-  "ObservedAt": "2027-01-02T15:03:11Z",
+  "ObservedAt": "2027-01-02T15:06:24Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

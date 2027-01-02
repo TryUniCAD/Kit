@@ -264,6 +264,16 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:planes:offset-plane",
+      "TaskId": "B08-OffsetPreview",
+      "Boundary": "Offline dimension, side and preview operations for generated offset profiles only.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:offset-plane",
       "TaskId": "B08-OffsetSolids",
       "Boundary": "Strict generated offset plane and circular solid only. Vendor saves and native qualification remain separate.",
       "Stages": {
