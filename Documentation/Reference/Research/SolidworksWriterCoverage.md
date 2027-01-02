@@ -45,7 +45,7 @@ The field lists on those branches are separate from the reader lists. They were 
 | 11 | Ring boss from two circles with one centre | 2 | [yes][written] | [yes][annular-geometry] | [yes][annular-values] | [part][annular-display], some display points differ in the last bits | unresolved |
 | 12 | Simple sketch hole | 3 | [yes][holes] | [yes][holes] | unresolved | unresolved | unresolved |
 | 13 | Axis, coordinate system, point and three-point plane | 3 | [yes][datums] | [yes][datums] | [part][joined-axis], Top and Right | [part][joined-axis], finite axis on an origin plate | [pending][joined-axis], this axis only |
-| 14 | Closed loop of lines and arcs | 4 | [yes][written] | [part][annular-geometry], full circles only | [part][annular-geometry], full circles only | unresolved | unresolved |
+| 14 | Closed loop of lines and arcs | 4 | [yes][written] | [part][capsule-doc], two lines and two semicircles | [part][capsule-doc], four shared joins and two centres | unresolved | unresolved |
 | 15 | Boss that joins or cuts an existing body, other end types | 4 | [yes][extrudes] | [part][extrudes], some values were not detected when changed | [part][cut-doc], one cut and an [offline rectangular join][joined-boss] | [part][joined-solid], generated rectangular pair | unresolved |
 | 16 | Angle and arc length sizes, symmetric relation | 4 | [yes][tools] | [part][angles], angles below 180 degrees | unresolved | unresolved | unresolved |
 | 17 | Slot | 4 | [yes][tools] | [part][tools], width only | unresolved | unresolved | unresolved |
@@ -122,6 +122,7 @@ The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) t
 [shell-doc]: ../../../re/solidworks/records/OpenShellWriter2026.md
 [reverse]: ../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md
 [annular-geometry]: ../../../re/solidworks/WriterResearch/AnnularBoss/SketchGeometry.md
+[capsule-doc]: ../../Changes/Solidworks/Construction/SharedCapsuleBosses.md
 [annular-values]: ../../../re/solidworks/WriterResearch/AnnularBoss/RadialValues.md
 [annular-display]: ../../../re/solidworks/WriterResearch/AnnularBoss/RadialPresentation.md
 [plane-layout]: ../../../src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PlaneSourceFields.py

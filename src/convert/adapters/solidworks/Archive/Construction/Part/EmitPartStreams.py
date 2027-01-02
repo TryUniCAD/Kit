@@ -15,7 +15,7 @@ from convert.adapters.solidworks.Archive.Construction.Part.MakePartKeys import (
     MakePartKeys,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
-    KPartPlan,
+    KBuildPlan,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import (
     PartBuildInput,
@@ -35,7 +35,7 @@ def EmitPartStreams(
     HeadersValue: tuple[ArchiveNode, ArchiveNode, ArchiveNode],
     DefinitionValue: ModelDefGraph,
     InputValue: PartBuildInput,
-    PlanValue: KPartPlan,
+    PlanValue: KBuildPlan,
     SketchDims: tuple[KeywordDim, ...] = (),
     *,
     OffsetValue: OffsetGraph | None = None,

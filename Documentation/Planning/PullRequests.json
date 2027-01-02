@@ -6666,7 +6666,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T15:06:02Z"
+      "updatedAt": "2027-01-02T15:06:23Z"
     },
     {
       "number": 1011,
@@ -6674,13 +6674,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1011",
       "author": "fyoz",
       "headBranch": "codex/sw-offset-preview-01a2d14d",
-      "headSha": "bf39566dda458aa96b01accecc4b42558e6461ae",
+      "headSha": "53027b43b0567f74d7403657c1fa9b5e030bdad3",
       "baseBranch": "codex/sw-offset-solids-01a2d14d",
       "baseSha": "7e7acf2cb3dc7135f1fec51c30a90c665020d14a",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T15:05:18Z"
+      "updatedAt": "2027-01-02T15:07:14Z"
     },
     {
       "number": 1012,
@@ -6704,7 +6704,7 @@
       "headBranch": "codex/sw-capsule-boss-01a2d14d",
       "headSha": "4e3e1c1a5d45c6e51203b8cabe0f5e5de07e5075",
       "baseBranch": "codex/sw-offset-preview-01a2d14d",
-      "baseSha": "bf39566dda458aa96b01accecc4b42558e6461ae",
+      "baseSha": "53027b43b0567f74d7403657c1fa9b5e030bdad3",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7313,7 +7313,7 @@
       "updatedAt": "2027-01-02T15:05:16Z"
     }
   ],
-  "ObservedAt": "2027-01-02T15:06:24Z",
+  "ObservedAt": "2027-01-02T15:07:39Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

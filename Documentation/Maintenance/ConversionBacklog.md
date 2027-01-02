@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-CapsuleBoss
+
+Status is checking. [Task 365633451](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365633451) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-capsule-boss-01a2d14d`. [PR #1013](https://github.com/TryUniCAD/Kit/pull/1013) opened at `78ddbafcb052308c0cdd5770a40be522042dfbc3` ([delivery 365648835](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365648835)). [Capsule preparation](../Changes/Solidworks/Construction/SharedCapsuleBosses.md#evidence) at `c1fee3d8c4f1476529274a60eab950c6dab86229` retained the six points and D1 in all 32 Windows SDK archives. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1011](https://github.com/TryUniCAD/Kit/pull/1011) at `8171d33bd53c86af3f4230e17189f61db1f44837`.
+Build a closed two-line and two-arc sketch with shared endpoints and a blind depth from neutral design, refuse inconsistent graphs, verify against disclosed evidence and pass shared checks. No generic slot or native acceptance.
+Use only the [disclosed capsule rules](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/CapsuleExtrusionSynthesis2026.md) and shared writer. No held-out payloads or CAD resource. Existing owner assignments, native lifecycle and production publication remain separate.
+Reconstruct the two arc intervals from the six stored points before emission. Choose direction from the longer span so a short translated centre line can retain its original tangent joins.
+On 2027-01-02, integrate [#1011](https://github.com/TryUniCAD/Kit/pull/1011) at `c57ac7575b54cf69e3a02791805df9997da8c67e`. Check the authored and reconstructed tangent intervals in metres on the integrated part path. Keep the two arcs and four joins independently addressable.
+On 2027-01-02, integrate [#1011](https://github.com/TryUniCAD/Kit/pull/1011) at `e2e63c83d3da071f6dcbf1e6a6f8fcc58bbc853c`. Use the revised shared integration case names without changing the reconstructed profile or geometry.
+On 2027-01-02, integrate [#1011](https://github.com/TryUniCAD/Kit/commit/53027b43b0567f74d7403657c1fa9b5e030bdad3). Retain the joined axis and cut evidence and the four shared joins of a mixed capsule. Prior Windows observations are specific to their recorded revision. Native acceptance remains open.
+
 ### B08-OffsetPreview
 
 Status is checking. [Task 365607668](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365607668) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
