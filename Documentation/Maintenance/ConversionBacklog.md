@@ -201,8 +201,8 @@ Use the [raised stock ownership](https://github.com/TryUniCAD/Kit/blob/2a5df64b8
 
 ### B08-ViewEdges
 
-Status is active. [Task 366064988](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366064988) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-saved-view-edges-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1038](https://github.com/TryUniCAD/Kit/pull/1038) at `05c9e2875107a56d8145a06622dcd6385994ab9e` for development and its acceptance for integration.
+Status is checking. [Task 366064988](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366064988) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-saved-view-edges-01a2d14d`. [PR #1039](https://github.com/TryUniCAD/Kit/pull/1039) opened at `4ade8a7a6217f45b655a0408c1fae6729c7671e2` ([delivery 366069769](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366069769)). Work on 2027-01-02 depends on [#1038](https://github.com/TryUniCAD/Kit/pull/1038) at `05c9e2875107a56d8145a06622dcd6385994ab9e` for development and its acceptance for integration.
 Inspect the complete named vertex buffer segments for the disclosed drawing profile. Require matching unique view identities, finite complete blocks and distinct endpoints. Retain model coordinates independent of display order. Project a sole view using its stored transform. Compare published counts, leading points, scale and unsupported controls on both runtimes and require shared integration. No new layout, rendering, drawing conversion or catalogue acceptance.
 Use the [published vertex buffer observations](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/re/solidworks/records/RecentOracleRuns.md#recovered-model-edges) and [pinned inventory](../../re/solidworks/SheetInventory/README.md). No discovery, reserved data or native resource. Keep #1027, #1028 and #121 front-view construction separate.
 

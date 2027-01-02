@@ -155,10 +155,10 @@ def TestEdgeEnds(Invalid: tuple[float, float, float]) -> None:
 )
 def TestModelLabel(Model: str) -> None:
     Source, _ = OrientDrawing(MakeTurn())
-    Name = MakeEdgeName(1).replace(
+    LabelBytes = MakeEdgeName(1).replace(
         "poly5a-1".encode("utf-16le"), Model.encode("utf-16le")
     )
-    Payload = AddEdgeBlocks(Source, MakeSegments() + Name)
+    Payload = AddEdgeBlocks(Source, MakeSegments() + LabelBytes)
     with RaisesError(ValueError):
         _ = InspectEdges(Payload)
     with RaisesError(ValueError):

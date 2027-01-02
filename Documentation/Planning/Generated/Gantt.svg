@@ -85,7 +85,7 @@
 <text x="16" y="1192">A12d-SharedPartFeatures · Write more measured features from the reader field de</text>
 <text x="610" y="1192" fill="#615c54">checking · no date asserted</text>
 <text x="16" y="1226">B08-ViewEdges · Inspect named model edge blocks and project a sole saved drawin</text>
-<rect x="880.0" y="1214" width="270.0" height="20" rx="2" fill="#82652c"><title>active: 2027-01-02 to 2027-01-02</title></rect>
+<rect x="880.0" y="1214" width="270.0" height="20" rx="2" fill="#82652c"><title>checking: 2027-01-02 to 2027-01-02</title></rect>
 <text x="16" y="1260">B08-ViewOrientation · Inspect a single saved drawing view transform and project</text>
 <rect x="880.0" y="1248" width="270.0" height="20" rx="2" fill="#82652c"><title>checking: 2027-01-02 to 2027-01-02</title></rect>
 <text x="16" y="1294">B08-ViewPlacements · Inspect saved position pairs and scales with single-view o</text>

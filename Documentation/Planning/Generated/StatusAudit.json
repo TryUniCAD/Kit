@@ -252,7 +252,8 @@
     1035,
     1036,
     1037,
-    1038
+    1038,
+    1039
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -261,7 +262,7 @@
       "Boundary": "Inspect named saved segments and project a single placed frame. No visibility inference or native acceptance.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
