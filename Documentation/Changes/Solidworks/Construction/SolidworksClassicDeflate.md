@@ -80,3 +80,15 @@ After [moving adapter selection](https://github.com/TryUniCAD/Kit/pull/987) into
 | HeldOutEdited | `d670154e2eca290eba02440d24b28ac1ca11f0ef390aa01c7668909fba930bfd` |
 
 All 19 digests match existing measured outputs. These offline publications do not add new licensed observations or qualify an entire feature family.
+
+## Compression and first writes
+
+The [ordinary writer import rule](../../../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md) covers the classic encoder as well. Loading it inside the first call to `PackStream` would read Python code during an in-memory write. The compression module now loads the encoder with the other writer dependencies. The [family driver](../../../../re/tooling/sw2026/CheckPartSdk.py) rejects file opens and directory reads during archive preparation, including the first call. For both compressor selections it compares direct and typed JSON exports separately for raw bytes and streams. [Source labels](../../../Gotchas/Conversion/Solidworks/Readers/Measurement/MeasuredSdkInputLabels.md) must be the only difference between the two input forms. Earlier publication receipts remain bound to their original revisions.
+
+## Matched SDK exports
+
+On 2027-01-02, [SDK `27cd4f2bcefe24c9a515d66c3f6e7c55f41d2e34`](https://github.com/TryUniCAD/Kit/commit/27cd4f2bcefe24c9a515d66c3f6e7c55f41d2e34) processed the 13 classic files from `00821bc174b1009f2a318956dd53241210d44901` on Windows with Python 3.13.0 and 3.14.6. For each file, convert raw bytes and an anonymous binary stream independently to Kit JSON. Compare each result with the typed write following a strict design-only read of the same input form. Reopen each JSON document and write the part to a new stream at its recorded final destination.
+
+All 52 direct exports matched the paired typed exports byte for byte. All 52 restored native files reproduced their input SHA-256. For every pair, `source.path` preserved `<memory>` or `<stream>` as appropriate, and all other JSON fields matched. The prerequisite [SDK `15ac4ec442bd4a44ba27d9f56ea6ccd55537b7ad`](https://github.com/TryUniCAD/Kit/commit/15ac4ec442bd4a44ba27d9f56ea6ccd55537b7ad) produced the same 26 successful transfers with the stock host compressor on Windows Python 3.13.0. These measurements cover the 13 previously measured inputs. They provide no new SOLIDWORKS observations.
+
+The family driver initializes [document validation and text codecs](../../../Gotchas/Conversion/Runtime/PreparationAuditImports.md) before the first in-memory write. It generates no warm-up archive. Opening a file or reading a directory during preparation still fails the check. The revised driver awaits candidate execution.

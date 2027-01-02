@@ -40,3 +40,22 @@ Separate calls to `plan` with the selected IDs covered every requested ID and co
 | Group07 | 11 | 21 | 34 | `281a7d82e9210b773038e49e59b214751428ec9d6d36cc8c45405a9e9c85e3b6` |
 
 The controller has separate bindings for the updated worker, its inputs, both packets and each plan. No batch ran. A healthy licensed seat, paired controls and a separate acceptance decision remain outstanding.
+
+## Preparation after 976
+
+Windows SDK 42aca68ed6ec5a1f794f07102df18c8a65b34962 on accepted #976 (f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4) regenerated all 47 archives from 30 designs. The 19 stock zlib and 28 zlib-ng packet manifests matched 3c8349c903987a9661df5bd717ccc87553ce9725 byte for byte, including each file digest. No SOLIDWORKS session, new measurement or native qualification.
+
+The first [staging attempt](../../../Gotchas/Git/DetachedPreparationHistory.md) stopped before running the worker. A clean detached checkout used the same runner and request list as the previous batch. The planning groups above retain their earlier revision bindings.
+
+| Windows runtime | Files | Packet SHA-256 |
+| --- | ---: | --- |
+| Python 3.13.0 with zlib 1.3.1 | 19 | `cf6ba938d87b41e451e93f0bd3a698599f0f1c4ed6d9bb4878ec3ff7b9c10772` |
+| Python 3.14.6 with zlib-ng | 28 | `3dcfa719170f598fe850c85f0d62b9d90b26ae11a195ffc786df32668835432b` |
+
+## Accepted offline delivery
+
+[Scoped approval](https://github.com/TryUniCAD/Kit/pull/985#pullrequestreview-6589570954) covered excerpts at `784fb2bd5879fa924bd30f44928893c7374e7342`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53286337695) passed at `0e34081d5f5e977aa080b070a18d3f786db9dcdd`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/0e34081d5f5e977aa080b070a18d3f786db9dcdd) is `0e34081d5f5e977aa080b070a18d3f786db9dcdd`.
+
+The retained observation worker and packet selection passed 25 Linux cases, including the saved-pair and session planning checks. Windows SDK 42aca68ed6ec5a1f794f07102df18c8a65b34962 reproduced both manifests and all 47 file hashes. No new SOLIDWORKS session, native qualification or catalogue completion.
+
+Linux call records for this scope (25 passed) · [TestReport-2](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18460837666) · [TestReport-3](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461805710) · [TestReport-5](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461087009) · [TestReport-6](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461341216) · [TestReport-13](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18460404096) · [TestReport-15](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461028945) · [TestReport-17](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461292683) · [TestReport-19](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461167843) · [TestReport-20](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461311543) · [TestReport-22](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18460952262) · [TestReport-25](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18460389389) · [TestReport-28](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461601291) · [TestReport-29](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461301766) · [TestReport-31](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18460193966) · [TestReport-32](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18460882523) · [TestReport-34](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461561736) · [TestReport-36](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461865074) · [TestReport-38](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461705991) · [TestReport-42](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18460593862) · [TestReport-45](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461191921) · [TestReport-48](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18459954436) · [TestReport-50](https://github.com/TryUniCAD/Kit/actions/runs/53286337695/artifacts/18461625601)
