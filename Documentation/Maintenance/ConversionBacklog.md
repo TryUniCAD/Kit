@@ -144,6 +144,15 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-DrawingReferences
+
+Status is checking. [Task 365805162](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365805162) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-drawing-references-01a2d14d`. [PR #1019](https://github.com/TryUniCAD/Kit/pull/1019) opened at `97da98d3604702b4301938a40f011d9e75bef095` ([delivery 365812613](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365812613)). Work on 2027-01-02 builds on [#1002](https://github.com/TryUniCAD/Kit/pull/1002) at `68403906c4520947528b998bd7c09afed7898d0c`.
+Compare the native drawing directory with sheet and view ownership, retain explicit external format references, and reject inconsistent links. Exercise multi-sheet and multi-view controls, including malformed inputs, with integration coverage and shared candidate execution. Do not follow saved paths or infer positions, view scales or native qualification.
+Use the [saved drawing inventory](../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md) with its disclosed controls and the existing header directory reader. Keep #121 single-sheet layout research and construction independent. No reserved data or native resource.
+
+[Offline inspection](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md#evidence) at `5daa38dafef2db5975abb448950b6022fb716590` matched 21 views to the external directory across 12 drawings and retained three format paths. Shared candidate verification remains open.
+
 ### B08-DrawingInspection
 
 Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1002#pullrequestreview-6586912608) covered excerpts at `017a8353c20347ca31ec1e077961a3cb54a46bc2`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53221750391) passed at `68403906c4520947528b998bd7c09afed7898d0c`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/68403906c4520947528b998bd7c09afed7898d0c) is `68403906c4520947528b998bd7c09afed7898d0c`.
