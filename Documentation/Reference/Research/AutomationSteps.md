@@ -3280,3 +3280,9 @@ The exit requires restart evidence with holds and exposure accounting intact.
 [Angle rail](../../Changes/Research/Working/PrimitiveSolidCaptures.md) adds
 signed blind extrusion to the generated sketch collector. Only independently
 measurable sections qualify. Owner approval is still required for capture.
+
+## Experiment route changes
+
+[Builder assignment custody](../../Changes/Research/Working/Offline/Experiments/PrimitiveRouteCustody.md)
+keeps unrelated control requests stable when the owner edits a draft route.
+Two-route process evidence remains pending.

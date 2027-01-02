@@ -44,8 +44,10 @@ def worker(folder):
     with (folder / 'runs.txt').open('a', encoding='utf-8') as log:
         log.write(json.dumps([decision['gap'], [row['id'] for row in read(given)['roster']] if given else None]) + '\n')
     path = Path(os.environ['GAP_RESULT']).with_name('Decision.json')
-    write(path, read(folder / 'Reports.json')[decision['gap']])
-    write(os.environ['GAP_RESULT'], {'job': job, 'outcome': 'completed' if given else 'waiting_evidence', 'reason': 'stand-in decision',
+    decision_report = read(folder / 'Reports.json')[decision['gap']]
+    write(path, decision_report)
+    completed = given or decision_report['status'] in ('draft', 'request')
+    write(os.environ['GAP_RESULT'], {'job': job, 'outcome': 'completed' if completed else 'waiting_evidence', 'reason': 'stand-in decision',
                                      'evidence': [{'path': str(path), 'sha256': sha256(path.read_bytes()).hexdigest()}]})
 
 
@@ -139,6 +141,15 @@ def fixture(root, args, budget=8, revision='a' * 40, reports=REPORTS, **changes)
     if budget is not None:
         config['experiments'] = dict({'enabled': True, 'queue': str(root / 'queue'), 'capture_budget': budget, 'reserved': str(root / 'Reserved.json'),
                                       'registry': {'root': str(args.registry_root), 'revision': args.registry_revision, 'output': str(root / 'registry')}}, **changes)
+    if any(row['decision'] != 'design_decision' for row in reports):
+        selection = read(root / 'Selection.json')
+        command = config['workers'].pop('design_decision')
+        for decision, result in zip(selection['decisions'], reports, strict=True):
+            decision['decision'] = result['decision']
+            if result['decision'] == 'incomplete_controls':
+                decision['recipe'] = result['finding']['recipe']
+            config['workers'][result['decision']] = command
+        write(root / 'Selection.json', selection)
     write(root / 'Gap.json', config)
     return root / 'Gap.json'
 
@@ -222,6 +233,46 @@ def over_budget(base, args):
     drain(root / 'Gap.json')
     require(queue(root)['1']['state'] == 'over_budget' and not requests(root), 'the budget was passed')
     return 'over budget: ' + queue(root)['1']['reason']
+
+
+def outstanding(base, args):
+    root = base / 'outstanding'
+    reports = [
+        dict(gap='6'*16, decision='incomplete_controls', status='request', summary='need controls',
+             finding=dict(recipe='curve-helix', status='request', missing=BOTH), capture_authorized=False),
+        dict(gap='7'*16, decision='missing_primitive', status='draft', summary='need a builder',
+             finding=dict(draft={}), capture_authorized=False),
+    ]
+    config = fixture(root, args, 4, reports=reports)
+    drain(config)
+    initial = queue(root)
+    require(initial['6']['state'] == 'queued' and initial['7']['state'] == 'needs_builder',
+            'completed worker reports were lost or an unassigned draft was captured')
+    original = initial['6']['request']
+    cfg = read(config)
+    routes = cfg['experiments']['primitive_routes'] = {item['root']: 'curve-spiral' for item in initial.values()}
+    write(config, cfg)
+    drain(config)
+    planned = queue(root)
+    require(planned['6']['request'] == original and planned['7']['state'] == 'queued'
+            and len(requests(root)) == 2, 'unused assignment duplicated a control request or blocked a draft')
+    require(capture(root, args, 4)['charges'] == 4, 'expected exactly two training and two reserved cases')
+    drain(config)
+    expected = {'6'*16: 'curve-helix', '7'*16: 'curve-spiral'}
+    visits = [(gap, saves) for gap, saves in runs(root) if saves is not None]
+    require(len(visits) == 2 and {gap for gap, _ in visits} == set(expected), 'a return skipped or repeated a gap')
+    for gap, saves in visits:
+        require(saves and all(name.startswith(expected[gap] + '-training:') for name in saves),
+                'a reserved or unrelated save reached a gap')
+    del routes[initial['6']['root']]
+    write(config, cfg)
+    drain(config)
+    require(len(runs(root)) == 4 and capture(root, args, 4) == {'batches': [], 'charges': 4}
+            and all(row['state'] == 'returned' for row in queue(root).values()), 'restart repeated a settled route')
+    routes[initial['7']['root']] = 'curve-helix'
+    write(config, cfg)
+    require(set(ExperimentQueue.returned(cfg)) == {initial['6']['root']}, 'obsolete draft assignment retained its return')
+    return 'completed control and primitive requests returned only their own training cases and spent four charges once'
 
 
 def withdrawn(base, args):
@@ -489,7 +540,7 @@ def main():
         print(message, flush=True)
 
     with ThreadPoolExecutor(2) as pool:
-        others = [pool.submit(section, base, args) for section in (switched_off, interrupted, outdated, over_budget, withdrawn)]
+        others = [pool.submit(section, base, args) for section in (switched_off, interrupted, outdated, over_budget, withdrawn, outstanding)]
         returned(base / 'main', args, ok)
         for section in others:
             ok(section.result())
