@@ -12,7 +12,7 @@ from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumDocument import Capability
 
-# measured projections and edits must share the locator key used by the independent JSON reader
+# measured projections and edits must share the locator key used by the independent json reader
 KPartLocator = KLocatorField
 
 # a different save event would invalidate the source digest even with identical geometry
