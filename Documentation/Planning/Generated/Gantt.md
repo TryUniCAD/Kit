@@ -87,6 +87,8 @@ flowchart LR
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
   SW-RepairFailsafes["SW-RepairFailsafes: Repair admission and deferral reporting"]
   A08 --> SW-RepairFailsafes
+  B08-ViewPlacements["B08-ViewPlacements: Inspect saved position pairs and scales with single-view ownership"]
+  B08-DrawingReferences --> B08-ViewPlacements
   B08-GeneratedPartSdk["B08-GeneratedPartSdk: Convert and write generated SOLIDWORKS part families in the Python SDK"]
   B10-GeneratedPartJson --> B08-GeneratedPartSdk
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]

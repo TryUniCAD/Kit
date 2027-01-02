@@ -81,7 +81,7 @@ def candidate(originals, finding, profile, folder, model, effort):
     return {"status": "candidate", "sources": sources}
 
 
-def process(root, catalogue, report_hash, profile, directory, base, stop, *, store=None, guard=None):
+def process(root, catalogue, report_hash, profile, directory, base, stop, *, store=None, guard=None, waiting=None):
     validate_profile(profile)
     directory = CheckComponents(directory)
     directory.mkdir(mode=0o700, exist_ok=True)
@@ -93,21 +93,27 @@ def process(root, catalogue, report_hash, profile, directory, base, stop, *, sto
         if guard is not None:
             guard()
         return run_locked(root, catalogue, report_hash, profile, directory, base, stop,
-                          catalogue.parent / "Store" if store is None else store)
+                          catalogue.parent / "Store" if store is None else store, guard, waiting)
     finally:
         os.close(descriptor)
 
 
-def reserve_profile(directory, scope, request, value, maximum, stop):
-    while True:
-        try:
-            descriptor = lock(directory / "Repair.lock")
-            break
-        except Busy:
-            if stop():
-                raise InterruptedError("repair paused before cumulative reservation")
-            sleep(0.25)
+def reserve_profile(directory, scope, request, value, maximum, stop, check_revision=None, waiting=None):
+    announced = False
+    descriptor = None
     try:
+        while descriptor is None:
+            try:
+                descriptor = lock(directory / "Repair.lock")
+            except Busy:
+                if waiting is not None and not announced:
+                    announced = True
+                    waiting(True)
+                if stop():
+                    raise InterruptedError("repair paused before cumulative reservation")
+                sleep(0.25)
+        if check_revision is not None:
+            check_revision()
         if stop():
             raise InterruptedError("repair paused before cumulative reservation")
         calls = sum(1 for _ in scope.rglob("Request.json"))
@@ -118,7 +124,10 @@ def reserve_profile(directory, scope, request, value, maximum, stop):
         write_private(request, value)
         return calls + 1
     finally:
-        os.close(descriptor)
+        if descriptor is not None:
+            os.close(descriptor)
+        if announced:
+            waiting(False)
 
 
 def qualification_image(root, base, setting, scope):
@@ -139,7 +148,7 @@ def qualification_image(root, base, setting, scope):
     return image, None
 
 
-def run_locked(root, catalogue, report_hash, profile, directory, base, stop, store):
+def run_locked(root, catalogue, report_hash, profile, directory, base, stop, store, check_revision=None, waiting=None):
     report = parse_metadata(pinned_file(catalogue, report_hash))
     if report.get("samples"):
         from CatalogueReplay import decoder_identity
@@ -262,7 +271,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                 reserved = reserve_profile(directory, scope, request,
                     {"base": base, "rule": key, "catalogue_sha256": report_hash,
                      "max_calls": profile["max_calls"], "model": model, "effort": effort,
-                     "routing_reason": basis, "finding": finding, "host_disclosure_schema": 1}, profile["max_calls"], stop)
+                     "routing_reason": basis, "finding": finding, "host_disclosure_schema": 1}, profile["max_calls"], stop, check_revision, waiting)
                 if reserved is None:
                     return "call_budget_exhausted"
                 calls = reserved
