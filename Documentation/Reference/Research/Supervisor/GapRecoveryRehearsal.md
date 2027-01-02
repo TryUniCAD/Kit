@@ -38,3 +38,5 @@ python -IB re/automation/InferenceGrid/Authoring/Independent/GapRecoveryRehearsa
 ```
 
 Exit 0 reports `config_only_verified` and creates `Inventory.json` with the original paths, restored names and hashes. This status does not mean rollout preflight passed. Exit 2 reports a blocker. An interrupted or failed write can leave an incomplete private directory; inspect and remove it manually before retrying with a fresh name. The files retain their original bytes and can still contain live paths. Do not execute them from the rehearsal directory. This is an offline configuration recovery check, not a deployment, rollback, restored ledger, native acceptance or proof of recovery for unlisted dependencies. Use the [rollout preflight](GapRolloutPreflight.md) separately before any deployment decision.
+
+To stage both components against a common retained checkpoint, use [paired recovery](../../../Changes/Research/Supervisor/Rollout/PairedRecovery.md).
