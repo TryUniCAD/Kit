@@ -1,5 +1,6 @@
 from convert.adapters.solidworks.SheetInventory.Edges.EdgeBlock import EdgeBlock
 from convert.adapters.solidworks.SheetInventory.Edges.ReadEdgeName import (
+    KLabelHeader,
     KViewMarker,
     ReadEdgeName,
 )
@@ -16,7 +17,7 @@ def ReadBlocks(DataValue: bytes, Expected: set[str]) -> tuple[EdgeBlock, ...]:
         if NameValue not in Remaining:
             raise ValueError("drawing edge label names a repeated or unknown view")
         Remaining.remove(NameValue)
-        CountOffset, Edges = ReadSegments(DataValue, Lower, NameOffset)
+        CountOffset, Edges = ReadSegments(DataValue, Lower, NameOffset - KLabelHeader)
         Blocks.append(EdgeBlock(NameValue, ModelName, NameOffset, CountOffset, Edges))
         Lower = Upper
     if Remaining or not Blocks:

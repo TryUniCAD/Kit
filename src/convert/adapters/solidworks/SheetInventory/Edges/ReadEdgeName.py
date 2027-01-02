@@ -1,34 +1,44 @@
+from convert.adapters.solidworks.Archive.Strings.ReadString import ReadString
+from convert.adapters.solidworks.Archive.Strings.StringField import (
+    KTextByte,
+    KTextWideMark,
+    KTextWord,
+    KTextWordMark,
+    KWideEncoding,
+    KWideUnitBytes,
+)
+
 # the native label separates a printable model name from its numbered drawing view
-KViewMarker = "@Drawing View".encode("utf-16le")
+KViewMarker = "@Drawing View".encode(KWideEncoding)
+
+# the archived wide string marker anchors the model name before the short unit count
+KLabelPrefix = KTextByte.pack(KTextWordMark) + KTextWord.pack(KTextWideMark)
+
+# the observed vertex labels have one length byte between the marker and the first model character
+KLabelHeader = len(KLabelPrefix) + KTextByte.size
 
 
-# the published label spans consecutive printable characters in little endian wide text
-def IsLabelChar(DataValue: bytes, Offset: int) -> bool:
-    return (
-        Offset + 2 <= len(DataValue)
-        and 32 <= DataValue[Offset] <= 126
-        and DataValue[Offset + 1] == 0
-    )
-
-
-# both boundaries exclude the complete label from the neighbouring vertex sections
+# a non ascii prefix or suffix must never turn a different counted label into a matching substring
 def ReadEdgeName(
     DataValue: bytes, Lower: int, Marker: int
 ) -> tuple[str, str, int, int]:
-    Start = Marker
-    while Start >= Lower + 2 and IsLabelChar(DataValue, Start - 2):
-        Start -= 2
-        if DataValue[Start] == ord("@"):
-            raise ValueError("drawing edge label has multiple separators")
-    ModelName = DataValue[Start:Marker].decode("utf-16le")
-    if not ModelName.strip():
-        raise ValueError("drawing edge label requires a model name")
-    Digits = Marker + len(KViewMarker)
-    Upper = Digits
-    while IsLabelChar(DataValue, Upper):
-        if not ord("0") <= DataValue[Upper] <= ord("9"):
-            raise ValueError("drawing edge label requires an exact numbered view")
-        Upper += 2
-    if Upper == Digits:
-        raise ValueError("drawing edge label has no view number")
-    return DataValue[Marker + 2 : Upper].decode("utf-16le"), ModelName, Start, Upper
+    Earliest = max(Lower, Marker - KLabelHeader - KWideUnitBytes * (KTextWordMark - 1))
+    Header = DataValue.rfind(KLabelPrefix, Earliest, Marker)
+    Start = Header + KLabelHeader
+    if Header < Lower or Start >= Marker or DataValue[Start - 1] == KTextWordMark:
+        raise ValueError("drawing edge label requires a short wide string")
+    FieldValue, Upper = ReadString(DataValue, Header)
+    Label = FieldValue.TextValue
+    ModelName, Delimiter, ViewName = Label.partition("@")
+    if (
+        not FieldValue.IsUnicode
+        or not Label.isascii()
+        or not Label.isprintable()
+        or not ModelName.strip()
+        or not Delimiter
+        or Start + len(ModelName) * KWideUnitBytes != Marker
+        or not ViewName.removeprefix("Drawing View").isdecimal()
+        or DataValue[Upper : Upper + KWideUnitBytes] != bytes(KWideUnitBytes)
+    ):
+        raise ValueError("drawing edge label requires a complete numbered view")
+    return ViewName, ModelName, Start, Upper
