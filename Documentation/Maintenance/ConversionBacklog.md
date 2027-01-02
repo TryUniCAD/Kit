@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-SlotDocument
+
+Status is active. [Task 366145859](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366145859) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-slot-document-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1043](https://github.com/TryUniCAD/Kit/pull/1043) at `b69292957c79b33d6da7610283a754aef7fdce0c`.
+#1043 b69292957c79b33d6da7610283a754aef7fdce0c provides the six-member authored sketch and solid. #1014 supplies the analytic BREP. Integration follows both. Separate from #1015 generated capsule edits and #121 native research. No native resource.
+Represent both length conventions, five numeric sketch dimensions and D1, construction members, support, history and body in a Kit document. Restore JSON, validate regeneration, edit and undo with or without the analytic BREP. Reject stale or foreign data. No saved slot record interpretation, SLDPRT publication, new native session or catalogue acceptance.
+
 ### B08-StraightSlot
 
 Status is checking. [Task 366116896](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366116896) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

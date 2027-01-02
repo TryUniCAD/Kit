@@ -5,6 +5,7 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-SlotDocument :B08-SlotDocument, 2027-01-02, 2027-01-02
   B08-StraightSlot :B08-StraightSlot, 2027-01-02, 2027-01-02
   B08-CapsuleRead :B08-CapsuleRead, 2027-01-01, 2027-01-02
   B08-CapsuleBoss :B08-CapsuleBoss, 2027-01-01, 2027-01-02
