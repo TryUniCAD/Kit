@@ -740,7 +740,8 @@ def primitive(gate, records, decision, args, api):
         if proposed is None:
             return finding, 'unresolved', 'no retained recipe and no documented insert call names this record; it needs a named native feature to build'
         if proposed['programs_that_call_it']:
-            finding['existing_calls'] = {'member': proposed['member'], 'programs': proposed['programs_that_call_it']}
+            finding['existing_calls'] = {key: proposed[key] for key in ('owner', 'member', 'documented_id')}
+            finding['existing_calls']['programs'] = proposed['programs_that_call_it']
             return finding, 'unresolved', (f"{', '.join(Path(p).name for p in proposed['programs_that_call_it'])} already build(s) this native feature, "
                                            'but no retained save shows which recipe authors this record; it needs a retained save of that recipe')
         finding['draft'] = proposed

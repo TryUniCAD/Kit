@@ -80,6 +80,14 @@ def route(chosen, root):
 
 
 
+def route_matches(request, chosen):
+    if 'primitive_route' not in request:
+        return True
+    assigned = route(chosen, request['root'])
+    return assigned == request['primitive_route'] or (
+        'insert_candidate' in request and assigned == request['insert_candidate']['recipe'])
+
+
 def records(folder):
     """Every published record of one queue folder. A record is content addressed, so an edited one is refused."""
     found = {}
@@ -116,7 +124,7 @@ def returned(cfg):
                     'experiment request changed')
             require(request['capture_tools'] == tools and path.name == request['root'][:24] + '.json',
                     'different tools or return location')
-            if 'primitive_route' in request and request['primitive_route'] != route(chosen, request['root']):
+            if not route_matches(request, chosen):
                 continue
             if any(row['recipe'] in excluded or NAMES.search(row['recipe']) for row in request['experiments']):
                 continue
@@ -270,6 +278,39 @@ def root_of(identity):
 
 # ---- explanations and design
 
+@lru_cache(maxsize=8)
+def insert_index(root, revision):
+    # Use the registry's committed descriptors even when the worker checkout is older.
+    result = subprocess.run(['git', '-C', root, 'show', revision + ':' + TOOLS +
+                             '/Catalogue/Recipes/FeatureInsertRecipes.json'], capture_output=True)
+    if result.returncode:
+        return {}
+    source = json.loads(result.stdout)
+    require(source['schema_version'] == 1, 'unknown insert catalogue version')
+    index = {}
+    for entry in source['recipes']:
+        index.setdefault(entry['type'], []).append(entry)
+    return index
+
+
+def insert_candidate(report, registry, selected):
+    finding = report['finding']
+    call = finding.get('existing_calls') or finding.get('draft') or {}
+    if report.get('owner') != selected.get('owner') or selected['gap'] != report['gap']:
+        return None
+    kind = (selected.get('owner') or {}).get('native_type')
+    if report.get('refused') or not kind or not call.get('owner') or not call.get('member') or call.get('documented_id') is None:
+        return None
+    entries = insert_index(registry['root'], registry['revision']).get(kind, [])
+    if len(entries) != 1:
+        return None
+    entry = entries[0]
+    if any(entry[key] != call[key] for key in ('owner', 'member')) or not entry['controls']:
+        return None
+    return dict(recipe=entry['id'], type=kind, owner=entry['owner'], member=entry['member'],
+                definition=entry['definition'], documented_id=call['documented_id'])
+
+
 def targets(report, row, assigned):
     require(report['gap'] == row['gap'] and report['decision'] == row['decision'],
             'decision report belongs to another gap or worker')
@@ -337,10 +378,8 @@ def explanations(report):
     return [f"integer at {selector['offset']} bytes from the {selector['anchor']}"]
 
 
-def selection_history(paths, pins):
+def selection_history(selection):
     """Use the exact exposure inventory and outstanding batches of this ranked selection."""
-    raw = pinned(paths['selection'], pins['selection'])
-    selection = json.loads(raw)
     history = selection.get('exposure')
     if not isinstance(history, dict) or history.get('status') != 'complete':
         return set(), (history.get('reason') if isinstance(history, dict) else None) or 'complete exposure history required'
@@ -370,12 +409,12 @@ def request_controls(request):
             yield experiment[role]
 
 
-def compiled(chosen, recipes, excluded_tokens, prior):
+def compiled(chosen, recipes, excluded_tokens, prior, candidate):
     """Compile the candidate cases with the exact tools of the registry that would capture them."""
     registry = chosen['registry']
     result = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()), '--root', registry['root'], '--revision', registry['revision'],
                              '--registry-output', registry['output'], '--recipes', *recipes],
-                            input=json.dumps(dict(tokens=sorted(excluded_tokens),
+                            input=json.dumps(dict(tokens=sorted(excluded_tokens), candidate=candidate,
                                 cases=[case for case in prior if case['recipe'] in recipes])),
                             env=dict(os.environ, PYTHONUTF8='1'), capture_output=True, text=True, encoding='utf-8', timeout=300)
     if result.returncode:
@@ -392,7 +431,7 @@ def design(chosen, report, open_, basis, excluded_tokens, prior, unsettled):
     require(not held, f"{', '.join(held)} is reserved")
     if (basis['root'], basis['report_sha256'], basis.get('primitive_route')) in unsettled:
         return None
-    cases = compiled(chosen, [c['recipe'] for c in lacking], excluded_tokens, prior)
+    cases = compiled(chosen, [c['recipe'] for c in lacking], excluded_tokens, prior, basis.get('insert_candidate'))
     experiments, reasons = [], {}
     for control in lacking:
         recipe, case = control['recipe'], cases[control['recipe']]
@@ -415,7 +454,7 @@ def design(chosen, report, open_, basis, excluded_tokens, prior, unsettled):
     return dict(body, id=digest(body))
 
 
-def cases_of(recipe, planned, excluded_tokens, prior):
+def cases_of(recipe, planned, excluded_tokens, prior, candidate=None):
     """Return the training and reserved case of one recipe, compiled and checked, in the registry checkout."""
     from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
@@ -426,6 +465,11 @@ def cases_of(recipe, planned, excluded_tokens, prior):
         full = ValidateSolid(case)
         program = full.get('options', {}).get('program')
         require(program, 'the registry compiles no recipe program for it')
+        if candidate:
+            operation = program['operation']
+            require(recipe == candidate['recipe'] and operation.get('kind') == 'feature_insert'
+                    and all(operation.get(k) == candidate[k] for k in ('owner', 'member', 'type', 'definition')),
+                    'the compiled insert does not match the typed primitive')
         target = program['operation'].get('feature_name') or 'RecipeFeature'
         saves = [{'save': name, 'use': 'repeat', 'change': None} for name in ('baseline-a', 'baseline-b')]
         for edit in program['edits']:
@@ -552,7 +596,7 @@ def collect(cfg):
         if request['root'] in back and json.loads(pinned(*back[request['root']]))['request'] == name:
             outcomes[name] = 'returned', 'the verified training saves are part of the gap record'
             continue
-        if ('primitive_route' in request and request['primitive_route'] != route(chosen, request['root'])) or any(request[k] != v for k, v in pins.items()):
+        if not route_matches(request, chosen) or any(request[k] != v for k, v in pins.items()):
             continue
         if not path.is_file():
             outcomes[name] = 'queued', 'the registry has not reported on this request'
@@ -592,7 +636,8 @@ def advance(config_path, report, outcomes, checkpoint=None):
     except (FileNotFoundError, json.JSONDecodeError):
         previous = {}
     pins = pins_of(chosen)
-    exposure, hold = selection_history(paths, source_pins)
+    selection = json.loads(pinned(paths['selection'], source_pins['selection']))
+    exposure, hold = selection_history(selection)
     requests, waiting = records(queue / 'Requests'), {row['id']: row for row in report['blocked'] if row['state'] == 'waiting_evidence'}
     waiting.update({entry['id']: entry for entry in report.get('experiment_reports', [])})
     keep, rows, fresh = set(), [], []
@@ -616,7 +661,7 @@ def advance(config_path, report, outcomes, checkpoint=None):
             continue
         if entry is None:
             # The attempt has not finished, so nothing says that its evidence changed.
-            keep.update(name for name in own if ('primitive_route' not in requests[name] or requests[name]['primitive_route'] == route(chosen, root))
+            keep.update(name for name in own if route_matches(requests[name], chosen)
                         and all(requests[name][k] == v for k, v in pins.items()))
             continue
         path = next((e for e in entry.get('evidence', ()) if Path(e['path']).name == 'Decision.json'), None)
@@ -630,7 +675,12 @@ def advance(config_path, report, outcomes, checkpoint=None):
                 try:
                     decision = json.loads(pinned(path['path'], path['sha256']))
                     if not decision['finding'].get('controls') and decision['status'] != 'resolved':
-                        basis['primitive_route'] = route(chosen, root)
+                        assigned = route(chosen, root)
+                        candidate = insert_candidate(decision, chosen['registry'], selection['decisions'][item['rank']])
+                        if candidate and assigned in (None, candidate['recipe']):
+                            basis['insert_candidate'] = row['insert_candidate'] = candidate
+                            assigned = None
+                        basis['primitive_route'] = assigned
                 except (KeyError, TypeError, AttributeError, ValueError, FileNotFoundError) as error:
                     rows.append(dict(row, state='refused', reason='invalid primitive evidence: ' + str(error)[:600]))
                     continue
@@ -683,7 +733,7 @@ def advance(config_path, report, outcomes, checkpoint=None):
             continue
         try:
             decision = json.loads(pinned(evidence['path'], evidence['sha256']))
-            plan = targets(decision, row, basis.get('primitive_route'))
+            plan = targets(decision, row, basis.get('primitive_route') or basis.get('insert_candidate', {}).get('recipe'))
             if plan is None:
                 continue
             issuance = dict(basis, selection_sha256=source_pins['selection'])
@@ -750,7 +800,7 @@ def main():
     for recipe in args.recipes:
         plan = args.registry_output / 'Plans' / (recipe + '.json')
         try:
-            result[recipe] = cases_of(recipe, json.loads(content(plan)) if plan.is_file() else {}, history['tokens'], history['cases'])
+            result[recipe] = cases_of(recipe, json.loads(content(plan)) if plan.is_file() else {}, history['tokens'], history['cases'], history.get('candidate'))
         except ValueError as error:
             result[recipe] = {'error': str(error)}
     print(json.dumps(result, sort_keys=True))
