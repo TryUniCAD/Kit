@@ -31,6 +31,8 @@ def ReadHinge(Document: CadDocument) -> tuple[str, str, str, float, float]:
         if (
             not IsColdRead(Document)
             or type(Label) is not str
+            or not Label.strip()
+            or "\x00" in Label
             or type(Payload) is not bytes
             or HashBytes(Payload).hexdigest() != Document.source.sha256
             or Document.assembly is not None
