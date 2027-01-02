@@ -69,3 +69,5 @@ split ownership, a busy desktop and an interrupted request. No SOLIDWORKS
 process ran. Default template contents, COM selection identity, sketch
 orientation, geometric readback and native acceptance remain unverified.
 This helper supports a single blind solid boss only.
+
+See [frozen implementation and verifier pins](FrozenDirectionVerifier.md) before preparing a cohort.

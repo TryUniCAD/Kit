@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[2])]
 
 from CaseEvidence import CompareNative, Observe
-from OperationFields import VerifiedObservations
+from VerifierObservations import VerifiedObservations
 from Records import digest
 from VerifyRules import OBSERVATION_VERSION
 
