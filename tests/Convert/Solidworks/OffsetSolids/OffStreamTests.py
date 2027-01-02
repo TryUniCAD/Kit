@@ -67,7 +67,7 @@ def TestOffStreams(Change: str, Quick: bool) -> None:
 
 
 # rebuilding a consistent stream set must still reject a sketch and its boss sharing the same native name
-def TestOffsetOwners() -> None:
+def TestOffOwners() -> None:
     Source, Epoch, _ = ReadOffsetCase("Front")
     PlanValue, Datum = PlanOffPart(Source)
     Recipe = MakePartRecipe(PlanValue, Epoch)

@@ -151,6 +151,7 @@ Branch `codex/sw-offset-preview-01a2d14d`. [PR #1011](https://github.com/TryUniC
 Change the plane distance, circle radius, extrusion depth or side, verify the baseline and preview a fresh solid. Require reversible design edits, stale input refusals, shared integration cases, candidate execution and review. No native writing.
 Use the generated candidates from [#1009](https://github.com/TryUniCAD/Kit/pull/1009). No exclusive CAD resource requested. Original-save semantics, reserved requests and native qualification remain separate.
 On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `ba4dc4bbb9de9fa4aedd13d8fcf5aa6343a1b72e`. Verify the original offset archive before editing depth, radius or distance. Keep the unrounded millimetre candidate for exact regeneration.
+On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `25d6614d04ca2c101fa04141f583cc6963d7f739`. Carry the corrected integration case names through the preview path. Keep the unrounded dimension and distinct owner checks.
 
 ### B08-OffsetSolids
 
