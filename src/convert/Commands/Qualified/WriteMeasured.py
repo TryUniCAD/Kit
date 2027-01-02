@@ -5,8 +5,8 @@ from convert.adapters.json.Adapter import JsonAdapter
 from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import IsColdRead
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.Commands.Qualified.MeasureTarget import MeasureTarget
-from convert.Commands.Qualified.ProjectMeasured import ProjectMeasured
 from convert.Commands.Qualified.ProjectPartJson import KPartLocator
+from convert.Commands.Qualified.PublishPart import PublishPart
 from interchange.document.Models.DocumentModel import CadDocument
 
 
@@ -15,18 +15,14 @@ def WriteMeasured(
     Document: CadDocument,
     Target: KTargetType,
     DestFormat: str | None,
-    Options: WriteOptions,
+    WriteOpts: WriteOptions,
 ) -> WriteResult | None:
-    from convert.api.ApiContext import GetRegistry
-
-    Writer = MeasureTarget(Target, DestFormat, Options)
+    Writer = MeasureTarget(Target, DestFormat, WriteOpts)
     if Writer is None:
         return None
     IsExport = type(Writer) is JsonAdapter and IsColdRead(Document)
     IsRestore = type(Writer) is SldprtWriter and KPartLocator in Document.metadata
     if not (IsExport or IsRestore):
         return None
-    Projected = ProjectMeasured(Document, Target, Writer, Options)
-    return GetRegistry().WriteDocument(
-        Projected, Target, FormatId=Writer.info.FormatId, WriteOpts=Options
-    )
+    _, Result = PublishPart(Document, Target, Writer, WriteOpts)
+    return Result

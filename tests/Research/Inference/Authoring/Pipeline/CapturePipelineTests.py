@@ -6,6 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from hashlib import sha256 as HashBytes
 from json import loads as DecodeJson
 from pathlib import Path as FilePath
 
@@ -42,7 +43,7 @@ def CheckDecode(TmpPath: FilePath) -> None:
     assert SampleValue["native_acceptance"] == "not_established"
     assert SampleValue["unresolved"]
     VerifyDigest(TmpPath, SampleValue)
-    assert DecodeResult["output_artifacts"] == {}
+    VerifyPartial(StorePath, DecodeResult["output_artifacts"], SampleValue)
     _ = RunPipeline(
         KSourceRoot / "re/automation/Controller.py",
         "--store",
@@ -58,6 +59,31 @@ def CheckDecode(TmpPath: FilePath) -> None:
         assert (
             RepeatedJobs[Identity]["attempts"] == JobsValue[Identity]["attempts"] == 1
         )
+
+
+# unresolved documents must remain available only in the pinned research envelope
+def VerifyPartial(
+    StorePath: FilePath,
+    Artifacts: dict[str, dict[str, object]],
+    Sample: dict[str, object],
+) -> None:
+    assert set(Artifacts) == {"research.partial-neutral.0"}
+    Receipt = Artifacts["research.partial-neutral.0"]
+    Payload = ReadAccepted(StorePath, str(Receipt["sha256"]))
+    assert len(Payload) == Receipt["size_bytes"]
+    assert HashBytes(Payload).hexdigest() == Receipt["sha256"]
+    Partial = DecodeJson(Payload)
+    assert Partial["schema"] == 1
+    assert Partial["artifact_kind"] == "research.partial-neutral"
+    assert Partial["status"] == Sample["status"]
+    assert Partial["source_sha256"] == Sample["source_sha256"]
+    assert Partial["neutral_sha256"] == Sample["neutral_sha256"]
+    assert (
+        HashBytes(Partial["neutral_json"].encode()).hexdigest()
+        == Sample["neutral_sha256"]
+    )
+    assert Partial["portable_complete"] is False
+    assert Partial["native_acceptance"] == "not_established"
 
 
 # accepted transport cannot conceal a native archive changed after its recorded member hash

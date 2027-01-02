@@ -27,8 +27,14 @@ def exercise(work, helpers):
     record(work / "Runners.json", registry)
     config = read(host.ConfigFile)
     record(host.ConfigFile, {**config, "reserved_memory_mib": 1048576})
+    rendezvous = work / "StageOverlap"
+    rendezvous.mkdir()
     jobs = [FixtureJob(pool + ":" + str(index), kind, max_attempts=1,
-                      lease_seconds=120, timeout_seconds=180, options={"hold_seconds": 12})
+                      lease_seconds=120, timeout_seconds=180, options={
+                          "overlap_directory": str(rendezvous.resolve()),
+                          "overlap_stage": pool,
+                          "overlap_peer": index,
+                      })
             for kind, pool in kinds.items() for index in range(4)]
     other_jobs = [FixtureJob("delayed:0", "fixture.delayed", max_attempts=2, retry_base_seconds=60,
                             options={"retry_once": True}),

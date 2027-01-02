@@ -39,6 +39,7 @@ def MainEntry():
     )
     assert set(Registry["runners"]) == {
         "inference.fields",
+        "inference.native-layout",
         "inference.paired-gap",
         "inference.rescan",
     }

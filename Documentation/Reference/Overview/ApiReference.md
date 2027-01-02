@@ -109,6 +109,12 @@ keep validation enabled and supply the envelope in `values["solidworks_native_me
 Native stream output also needs `values["final_destination"]`.
 `convert` always constructs writer options with validation enabled.
 
+For [generated SOLIDWORKS parts](../../Changes/Commands/Parts/SolidworksGeneratedPartSdk.md), pass `solidworks_native_measurement` in the writer mapping.
+Measured part export uses a strict design-only read. To export a typed document, open the part with `include_brep=False`.
+Use an empty seekable text or binary stream at position zero for measured JSON output. On input, repeated or conflicting fields cannot replace the original part metadata.
+Use `EditPartSizes` from `convert.api.EditPartSizes` to change independent drivers of the portable projection.
+Native output requires exact evidence for the requested result even after a valid edit.
+
 ## Results
 
 `ConversionResult` contains `document`, `output`, `source_format`, and `destination_format`.

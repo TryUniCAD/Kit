@@ -35,9 +35,13 @@ def CheckWorkerArgs(TmpPath: FilePath, WorkerArgs: tuple[str, ...]) -> None:
     SourceRoot = FilePath(__file__).resolve().parents[3]
     ScriptPath = Checkout / "re/automation/EncoderRoundTrip/Programme.py"
     ScriptPath.parent.mkdir()
-    _ = ScriptPath.write_bytes(
-        (SourceRoot / "re/automation/EncoderRoundTrip/Programme.py").read_bytes()
-    )
+    for SourceName in (
+        "re/automation/EncoderRoundTrip/Programme.py",
+        "re/automation/RuntimeMetadata.py",
+        "pyproject.toml",
+        "uv.lock",
+    ):
+        _ = (Checkout / SourceName).write_bytes((SourceRoot / SourceName).read_bytes())
     _ = ScriptPath.with_name("Command.py").write_bytes(
         FilePath(__file__)
         .with_name("WorkerArgsSink.py")
