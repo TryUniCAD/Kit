@@ -9,7 +9,7 @@ from tests.Convert.Solidworks.HingePlane.OpenHinge import OpenHinge
 
 
 # ordered corners distinguish the selected right plane from the mirrored orientation on the same axis
-def CheckHingeView(Document: CadDocument, Result: HingeView, Angle: float) -> None:
+def AssertHingeView(Document: CadDocument, Result: HingeView, Angle: float) -> None:
     _, Upper, Right = Document.support_planes
     Hinge = Document.feature_timeline[-1]
     assert Result.SourceDigest == Document.source.sha256
@@ -86,7 +86,7 @@ def TestHingePlane(
     Original = Document.to_json()
     Angle = HalfTurn / 4.0
     Result = HingePlane(Document, Angle)
-    CheckHingeView(Document, Result, Angle)
+    AssertHingeView(Document, Result, Angle)
     assert Result.BordersMm == tuple(Length / 0.001 for Length in BordersM)
     Point = Result.CenterMm
     assert (Point.x, Point.y, Point.z) == NearValue(Center, abs=5e-14)
@@ -100,7 +100,7 @@ def TestHingeAngles(IncludeBrep: bool) -> None:
     Document = OpenHinge(Height, IncludeBrep)
     for Angle in (HalfTurn / 10.0, 2.0 * HalfTurn / 5.0):
         Result = HingePlane(Document, Angle)
-        CheckHingeView(Document, Result, Angle)
+        AssertHingeView(Document, Result, Angle)
         assert Result.BordersMm == NearValue(
             (0.105 * Height, -1.105 * Height, 1.155 * Height, -0.055 * Height),
             abs=1e-14,
