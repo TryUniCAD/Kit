@@ -3229,3 +3229,9 @@ Guided-pattern owner selection reports same-name typed candidates on ambiguity; 
 ## SW-AUTO-PIPELINE capture readback
 
 The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749) under the existing registry guard and pinned reader. [Capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) covers boundary cuts, sweep cuts, reference curves and partial ellipses. Exit requires fresh controlled captures and independent verification on unseen inputs. The project remains In Progress.
+
+## SW-AUTO-PIPELINE whole-part status
+
+Codex owns the [single-part completion report](../../Changes/Research/Working/Status/WholePartEvidence.md) on `codex/part-evidence-jan02` above [#974](https://github.com/TryUniCAD/Kit/pull/974).
+The status process checks the native batch, original replay and independent audits. The simulated command and controller checks passed.
+The exit for a real part requires the complete independently reviewed evidence at the pinned revision. Native acceptance remains open.

@@ -1,0 +1,237 @@
+# SPDX-License-Identifier: MIT
+"""Reconcile independently pinned whole-part evidence without starting an oracle."""
+from hashlib import sha256
+import json
+import math
+from pathlib import Path
+import re
+
+from GapRanking import Compare
+from NativeAcceptance.CompareDocument import SemanticEqual
+from NativeAcceptance.VerifyBatch import CheckMeasurement, DesktopLoadClean, HealthyControl, SameValues
+
+CONTROL = 'db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357'
+AUDITS = {
+    'C1': 'donor_free', 'C2': 'clean_runtime', 'C3': 'lossless_transfer',
+    'C9': 'complete_implementation', 'C10': 'blind_generalization', 'C11': 'field_provenance',
+    'regression': 'original_replay_and_regression',
+}
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def unique(pairs):
+    result = dict(pairs)
+    require(len(pairs) == len(result), 'duplicate evidence key')
+    return result
+
+
+def finite(text):
+    number = float(text)
+    require(math.isfinite(number), 'nonfinite measurement')
+    return number
+
+
+def decode(raw):
+    return json.loads(raw, object_pairs_hook=unique, parse_float=finite, parse_constant=lambda value: require(False, value))
+
+
+def digest(value):
+    return isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) is not None
+
+
+class Evidence:
+    def __init__(self, path):
+        self.home = path.resolve(strict=True).parent
+        self.files = {}
+        self.sessions = []
+        self.build = None
+
+    def read(self, ref, parent=None, binary=False):
+        name, pin = ref['path'], ref['sha256']
+        require(isinstance(name, str) and digest(pin) and not Path(name).anchor, 'invalid evidence reference')
+        path = ((parent or self.home) / name).resolve(strict=True)
+        require(path.is_relative_to(self.home) and path.is_file(), 'evidence outside bundle')
+        raw = path.read_bytes()
+        require(raw and sha256(raw).hexdigest() == pin, 'empty or changed evidence: ' + name)
+        key = path.relative_to(self.home).as_posix()
+        require(self.files.setdefault(key, pin) == pin, 'conflicting file pins')
+        return pin if binary else decode(raw)
+
+    def verify_files(self):
+        for name, pin in self.files.items():
+            self.read(dict(path=name, sha256=pin), binary=True)
+
+    def measure(self, ref, expected, parent):
+        item = self.read(ref, parent)
+        require(item['source_sha256'] == expected and item['application'] == 'solidworks'
+                and item['load_errors'] == [] and type(item['documents_after']) is int and DesktopLoadClean(item)
+                and CheckMeasurement(item), 'invalid native measurement')
+        require(type(item['pid']) is int and item['pid'] > 1 and isinstance(item['nonce'], str)
+                and item['nonce'] and isinstance(item['build'], str) and item['build'].strip()
+                and self.build in (None, item['build']), 'invalid process or application build')
+        self.build = item['build']
+        require(all(item['pid'] != s['pid'] and item['nonce'] != s['nonce'] for s in self.sessions),
+                'reused native process or session')
+        self.sessions.append({k: item[k] for k in ('pid', 'nonce', 'source_sha256')})
+        return item
+
+    def batch(self, ref, original, output, revision):
+        report = self.read(ref)
+        parent = (self.home / ref['path']).resolve().parent
+        require(report['schema'] == 2 and report['scope'] == 'native_source_reader_verification'
+                and report['application'] == 'solidworks' and report['source_revision'] == revision
+                and report['semantic_gaps'] == [] and 'error' not in report
+                and all(report[key] is True for key in ('controls_healthy', 'sources_unchanged', 'live_batch_verified')),
+                'stale or unverified SOLIDWORKS batch')
+        passed(report)
+        before = self.measure(report['controls']['before'], CONTROL, parent)
+        require(HealthyControl(before), 'unhealthy opening control')
+        require([row['source_sha256'] for row in report['cases']] == [original, output],
+                'expected exactly the original and generated part in order')
+        results = []
+        for row in report['cases']:
+            passed(row)
+            detail = self.read(row['evidence'], parent)
+            require(all(detail[key] == value for key, value in row.items() if key != 'evidence')
+                    and detail['semantic_gap_count'] == 0 and not detail.get('reason')
+                    and self.read(detail['semantic_gaps'], parent) == [], 'case summary differs or has gaps')
+            passed(detail)
+            observed = self.measure(detail['measurement'], row['source_sha256'], parent)
+            rebuilt = observed['rebuilt']
+            require(rebuilt['semantics']['gaps'] == [] and detail['edits'], 'missing edit or unresolved semantics')
+            require(rebuilt['sketches'] and rebuilt['semantics']['schema'] == 1
+                    and all(rebuilt['semantics'][k] for k in ('features', 'sketches', 'parameters')),
+                    'incomplete semantic inventory')
+            driving = {p['name'] for p in rebuilt['semantics']['parameters'] if p['role'] == 'driving'}
+            expected = [p['name'] for p in rebuilt['parameters'] if p['driving'] is True and p['name'] in driving]
+            require(expected == [edit['parameter'] for edit in detail['edits']], 'incomplete driving edit roster')
+            for record, state in zip([detail, *detail['edits']], [rebuilt, *(r['measured'] for r in observed['edits'])], strict=True):
+                checks = self.read(record['checks'], parent)
+                required = {'body_count', 'volume_mm3', 'feature_tree', 'parameter_names', 'body_geometry',
+                            'center_mm', 'semantic_features_inventory', 'semantic_sketches_inventory',
+                            'semantic_parameters_inventory'}
+                require(required <= {c['field'] for c in checks} and all(
+                    c['status'] == 'passed' and c['expected'] is not None and SemanticEqual(c['expected'], c['actual'])
+                    for c in checks), 'missing or failed semantic checks')
+                by_field = {c['field']: c['actual'] for c in checks}
+                bodies = state['bodies']
+                require(len(bodies) == 1 and by_field['body_count'] == len(bodies)
+                        and SameValues(by_field['volume_mm3'], bodies[0]['volume_mm3'])
+                        and SameValues(by_field['center_mm'], bodies[0]['center_mm'])
+                        and bodies[0]['geometry'] and SemanticEqual(by_field['body_geometry'], bodies[0]['geometry'])
+                        and by_field['parameter_names'] == sorted(p['name'] for p in state['parameters']),
+                        'checks do not describe the measured part')
+            edits = []
+            for edit, raw in zip(detail['edits'], observed['edits'], strict=True):
+                passed(edit)
+                require(edit['restored'] is True and edit['geometry_changed'] is True
+                        and edit['parameter'] == raw['parameter'] and digest(edit['saved_sha256'])
+                        and edit['saved_sha256'] != row['source_sha256']
+                        and all(any(p['name'] == raw['parameter'] and p['unit'] == raw['unit']
+                                    and SameValues(p['value'], raw[key]) for p in state['parameters'])
+                                for state, key in ((rebuilt, 'original_value'), (raw['measured'], 'edited_value')))
+                        and not SameValues(raw['original_value'], raw['edited_value'])
+                        and SameValues(raw['restored'], rebuilt)
+                        and not SameValues(raw['measured']['bodies'], rebuilt['bodies']), 'invalid driving edit')
+                fresh = self.measure(edit['reopened'], edit['saved_sha256'], parent)
+                require(SameValues(raw['measured'], fresh['rebuilt']), 'saved edit failed fresh reopen')
+                edits.append({key: raw[key] for key in ('parameter', 'original_value', 'edited_value', 'unit', 'measured')})
+            results.append(dict(rebuilt=rebuilt, edits=edits))
+        after = self.measure(report['controls']['after'], CONTROL, parent)
+        require(HealthyControl(after) and SameValues(before['rebuilt'], after['rebuilt']), 'closing control changed')
+        require(SameValues(*results), 'original and output differ in geometry, history, parameters or edits')
+        return results
+
+
+def passed(row):
+    require(row['status'] == row['measurement_status'] == 'passed' and row['full_semantics_verified'] is True,
+            'native assessment incomplete')
+
+
+def audit(bundle, ref, key, identity):
+    receipt = bundle.read(ref)
+    require(receipt['scope'] == identity and receipt['audit'] == AUDITS[key] and receipt['status'] == 'passed'
+            and receipt['failures'] == [] and isinstance(receipt['owner'], str) and receipt['owner'].strip()
+            and isinstance(receipt['evidence'], list) and receipt['evidence'], 'missing or mismatched independent audit')
+    for item in receipt['evidence']:
+        bundle.read(item, binary=True)
+    if key == 'C3':
+        require(receipt['dropped'] == [] and receipt['missing'] == [] and receipt['unresolved'] == []
+                and {'features', 'sketches', 'parameters', 'constraints', 'planes', 'origin', 'bodies', 'geometry'}
+                <= receipt['capabilities'].keys() and all(v == 'passed' for v in receipt['capabilities'].values()),
+                'incomplete capability transfer')
+    if key == 'C2':
+        require(receipt['clean_output_sha256'] == identity['output_sha256'], 'clean conversion output differs')
+    if key == 'C10':
+        blind, training = receipt['blind'], receipt['training']
+        require(isinstance(blind, list) and blind and isinstance(training, list) and training
+                and all(map(digest, blind + training)) and set(blind).isdisjoint(training)
+                and receipt['unvalidated_rules'] == [], 'missing or exposed blind cases')
+    if key == 'C11':
+        require(receipt['unmapped_fields'] == [] and isinstance(receipt['findings'], list) and receipt['findings']
+                and all(name.startswith('re/') and '..' not in Path(name).parts for name in receipt['findings']),
+                'missing field provenance')
+    if key == 'regression':
+        before, after = (bundle.read(receipt[k]) for k in ('before', 'after'))
+        source = identity['source_sha256']
+        require(after['reader_revision'] == identity['revision'] and set(after['parts']) == {source}
+                and not after['ranked'] and digest(after['rule_sha256'])
+                and after['parts'][source]['strict'] is True
+                and all(r['parts'][source]['roster'] and r['parts'][source]['coverage'] for r in (before, after))
+                and set(before['parts'][source]['gaps']) == {row['gap'] for row in before['ranked']}
+                and all(r['parts'][source]['split'] not in ('holdout', 'quarantine') for r in (before, after)),
+                'original replay requires the same unrestricted source and a strict final read')
+        comparison = Compare(before, after)
+        row = comparison['parts'][source]
+        require(row['closed'] and not any(row[k] for k in ('remaining', 'added', 'moved', 'refused'))
+                and receipt['regressions'] == [], 'original gap or regression outstanding')
+        return dict(receipt, comparison=comparison)
+    return receipt
+
+
+ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError, OverflowError)
+
+
+def assess(path, owner_pin, revision):
+    checks = {key: 'unverified' for key in [*(f'C{i}' for i in range(1, 12)), 'regression']}
+    failures, records = {}, {}
+    result = dict(complete=False, owner_sha256=owner_pin, checks=checks, blockers=failures, audits=records,
+                  scope='one SOLIDWORKS part', vendor_loadable=False, application_usable=False)
+    try:
+        bundle = Evidence(path)
+        result.update(files=bundle.files, sessions=bundle.sessions)
+        manifest = bundle.read(dict(path=path.name, sha256=owner_pin))
+        require(manifest['schema'] == 'kit.whole-part.v1' and re.fullmatch('[0-9a-f]{40}', revision)
+                and manifest['revision'] == revision, 'wrong schema or revision')
+        require(isinstance(manifest['options'], dict) and isinstance(manifest['reviewer'], str)
+                and manifest['reviewer'].strip(), 'missing conversion options or reviewer')
+        result.update(options=manifest['options'], reviewer=manifest['reviewer'], native=manifest['native'])
+        require(all(Path(manifest[k]['path']).suffix.lower() == '.sldprt' for k in ('original', 'output')),
+                'expected SOLIDWORKS part files')
+        original, output = (bundle.read(manifest[k], binary=True) for k in ('original', 'output'))
+        require(original != output and CONTROL not in (original, output), 'control or original reused as output')
+        identity = dict(revision=revision, source_sha256=original, output_sha256=output)
+        result['identity'] = identity
+        require(manifest['vendor_loadable'] is True and manifest['application_usable'] is True, 'missing measured attestation')
+        require(set(manifest['audits']) <= AUDITS.keys(), 'unknown audit')
+        for key in AUDITS:
+            try:
+                records[key] = audit(bundle, manifest['audits'][key], key, identity)
+                checks[key] = 'passed'
+            except ERRORS as error:
+                failures[key] = str(error)
+        observations = bundle.batch(manifest['native'], original, output, revision)
+        result.update(measurements=observations, build=bundle.build, tolerances=dict(relative=1e-9, absolute=1e-6,
+                      basis='NativeAcceptance.CompareDocument.SameValues, mm and cubic mm'))
+        for key in ('C4', 'C5', 'C6', 'C7', 'C8'):
+            checks[key] = 'passed'
+        bundle.verify_files()
+        result['controls'] = [bundle.sessions[0], bundle.sessions[-1]]
+        result.update(complete=not failures, vendor_loadable=True, application_usable=True)
+    except ERRORS as error:
+        failures['bundle'] = str(error)
+    return result

@@ -1259,6 +1259,42 @@
       "delivery": "local branch; Windows host not deployed",
       "acceptance_check": "CheckDecisions.py; capture and native acceptance remain open",
       "next_action": "configure the four worker keys on the Windows host; send control requests to the native owner"
+    },
+    {
+      "id": "cap-whole-part",
+      "owner": "Codex",
+      "scope": "SW-AUTO-PIPELINE whole-part decision and report",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/WholePartEvidence.py",
+        "re/automation/InferenceGrid/Authoring/Independent/PipelineStatus.py",
+        "re/automation/InferenceGrid/Authoring/Independent/CheckWholePartEvidence.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/WholePartEvidence.py",
+          "name": "assess"
+        }
+      ],
+      "callers": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/PipelineStatus.py",
+          "scope": "whole_part",
+          "call": "assess"
+        }
+      ],
+      "state": "live_in_tree",
+      "inputs": "owner-pinned part manifest, expected revision and optional current single-part controller",
+      "outputs": "C1-C11 verdict, original replay, measurements, audits, evidence hashes and blockers",
+      "exit_codes": "0 verified part, 3 blocked, 1 invalid register, 2 invalid options",
+      "revision_checks": "source, output, batch, ranking, reader revision, controls, saved edits and independent audit pins",
+      "evidence": "PipelineStatus.py --whole-part with --json",
+      "resume": "Recheck retained files without dispatching workers.",
+      "dependencies": [
+        "cap-status"
+      ],
+      "delivery": "codex/part-evidence-jan02 on #974",
+      "acceptance_check": "CheckWholePartEvidence.py",
+      "next_action": "Obtain an independent whole-part evidence bundle for a real candidate."
     }
   ]
 }
