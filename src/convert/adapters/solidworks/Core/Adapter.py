@@ -211,9 +211,7 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     ColdRectangle,
     KCacheStation,
 )
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.ConicSolid import (
-    ConicSolid,
-)
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.BossSolid import BossSolid
 from convert.adapters.solidworks.Core.TypedResolved.Curves.ArcSketch import ArcSketch
 from convert.adapters.solidworks.Core.TypedResolved.Curves.CurveSketch import (
     CurveSketch,
@@ -456,7 +454,7 @@ def ReadNativePart(
     ParamValues, PlaneValues, SketchValues, UnresolvedTargets = PartSketchData(Model)
     SelectValues = Selections(Model)
     TimeValues = Timeline(Model, SelectValues)
-    Payloads, PayloadDiags, ColdBrep, NeedsConic = PartBrepData(
+    Payloads, PayloadDiags, ColdBrep, NeedsSolid = PartBrepData(
         Archive, Model, Settings, SketchValues
     )
     BrepValue, LocalOwner, LocalDiag, ActivePart = SelectPartBrep(
@@ -600,8 +598,8 @@ def ReadNativePart(
         units=UnitSystem.MILLIMETER,
     )
     DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
-    if NeedsConic:
-        DocValue = ConicSolid(DocValue, Archive, Settings.strict)
+    if NeedsSolid:
+        DocValue = BossSolid(DocValue, Archive, Settings.strict)
     return FinishPartRead(DocValue, Archive, Label, DataValue)
 
 
@@ -677,12 +675,21 @@ def PartBrepData(
         ColdBrep = ColdPrism(Model, KPartBodyId)
         if ColdBrep is None:
             ColdBrep = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
-        MayDerive = (
-            ColdBrep is None
-            and len(Model.operations) == 1
-            and len(Model.sketches) == 1
-            and Model.sketches[0].TypedCurve is not None
-        )
+        if ColdBrep is None and len(Model.sketches) == 1:
+            (Profile,) = Model.sketches
+            MayDerive = (
+                len(Model.operations) == 1
+                and (
+                    Profile.TypedCurve is not None
+                    or any(Outline.kind == "rectangle" for Outline in Profile.profiles)
+                )
+            ) or (
+                len(Model.operations) == 2
+                and any(
+                    Operation.kind == "chamfer" and Operation.Picks is not None
+                    for Operation in Model.operations
+                )
+            )
     Payloads, Diagnostics = BrepPayloads(
         Archive, Settings, AllowAbsent=ColdBrep is not None or MayDerive
     )

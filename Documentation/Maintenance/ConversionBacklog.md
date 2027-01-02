@@ -144,6 +144,18 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-GeneratedBlockSolids
+
+Status is checking. [Task 365436201](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365436201) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-block-solids-01a2d14d`. [PR #994](https://github.com/TryUniCAD/Kit/pull/994) opened at `8dca0966cf81fcb6ae69faad23d81533133f4ee4` ([delivery 365442284](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365442284)). [Four strict readbacks](../Changes/Solidworks/Inspection/Model/SolidworksGeneratedBlockSolids.md#evidence) reproduced the measured archives on Windows at `bfadb98415abe4376391a333832291626acee1fb`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#993](https://github.com/TryUniCAD/Kit/pull/993) at `f4f66be9c21bcf79d29ba8b736d18340c592f52f`.
+Match every generated stream and derive the correct solid, measures and body ownership on plain and equation-sized blocks and one-edge distance chamfers. Cover strict and design-only reads, replay, altered files, exact writes, review, CI and candidate execution.
+Integrate geometric construction from [#240](https://github.com/TryUniCAD/Kit/pull/240) with the shared archive reader on [#811](https://github.com/TryUniCAD/Kit/pull/811), [#975](https://github.com/TryUniCAD/Kit/pull/975) and [#976](https://github.com/TryUniCAD/Kit/pull/976). Keep [#258](https://github.com/TryUniCAD/Kit/pull/258) independent. Their writer and saved-file scopes remain separate.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+On 2027-01-02, integrate [#993](https://github.com/TryUniCAD/Kit/pull/993) at `3487c4bc5b5e96cb4e581247c4b200a58467b4a5`. Use the conic proof and the current encoder choices for generated sized and single-edge chamfered blocks. The body counts still require the stock and cut evidence.
+On 2027-01-02, integrate [#993](https://github.com/TryUniCAD/Kit/commit/78b92369df45b95e78b077f86cbfafb2e1ad7f4f). Keep joined stock and exact coordinate recovery alongside the generated block reader. The original measured blocks and their guards are unchanged. Earlier Windows results remain bound to the measured revision.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/2fd26c2760a3c6de150e1771d5186e61fe2a98b5) after the [chamfer note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53302296880/job/165070636147). The product and integration source are unchanged.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/160a73e00d7e89f7488d7dda6993e3d313eab097) after the [archive note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53303210605/job/165073499530). The product and integration source are unchanged.
+
 ### B08-GeneratedConicSolids
 
 Status is checking. [Task 365422811](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365422811) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

@@ -85,6 +85,10 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-GeneratedBlockSolids["B08-GeneratedBlockSolids: Read generated dimensioned and chamfered SOLIDWORKS blocks as solids"]
+  B08-GeneratedConicSolids --> B08-GeneratedBlockSolids
+  B08-DepthEquationEdit --> B08-GeneratedBlockSolids
+  B08-ChamferDistanceEdit --> B08-GeneratedBlockSolids
   B08-GeneratedConicSolids["B08-GeneratedConicSolids: Read exact generated SOLIDWORKS circle and full ellipse bosses as solids"]
   B08-GeneratedPartSdk --> B08-GeneratedConicSolids
   B08-ConicProfileEdit --> B08-GeneratedConicSolids

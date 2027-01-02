@@ -37,4 +37,4 @@ See the [field record](../../../../re/solidworks/records/ChamferWriter2026.md).
 - An offline readback is not native acceptance.
 - A distance with an angle is not supported. It has no exact measured part on this branch.
 - More than one edge, a block with relations or sketch sizes, and a rewrite of a chamfer part after a read are not supported.
-- Read a generated part with `include_brep=False`. See [the gotcha](../../../Gotchas/Solidworks/Archive/GeneratedCirclesNeedDesignOnlyReads.md).
+- The [strict reader](../Inspection/Model/SolidworksGeneratedBlockSolids.md) derives the solid when all generated streams match. Use `include_brep=False` for the design alone. See [the gotcha](../../../Gotchas/Solidworks/Archive/GeneratedCirclesNeedDesignOnlyReads.md).

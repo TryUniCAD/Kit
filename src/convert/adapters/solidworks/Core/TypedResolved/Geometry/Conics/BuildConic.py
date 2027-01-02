@@ -1,23 +1,13 @@
-from dataclasses import replace as ReplaceValue
-
 from convert.Geometry.Extrude.Circular.CircularExtrude import BuildCircular
 from convert.Geometry.Revolve.SweepVector import OffsetVector
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
-from convert.adapters.solidworks.Container.Container import (
-    SldprtArchive,
-    SldprtFormatError,
-)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.BuildEllipShell import (
     BuildEllipShell,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.EllipMeasures import (
     EllipMeasures,
 )
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.ProveConic import (
-    ProveConic,
-)
 from interchange.brep.Topology.BrepModel import BrepModel
-from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Features.FeatureExtrude import ExtrudeFeature
 from interchange.geometry.Models.GeometryConics import EllipseGeometry
@@ -76,28 +66,3 @@ def BuildConic(Design: CadDocument) -> tuple[BrepModel, TopologyCounts, SpaceVec
         Centre = SpaceVector(Geometry.center.x, Geometry.center.y, Depth / 2)
         return Model, EllipMeasures(Geometry, Depth, Model), Centre
     raise ValueError("Unsupported generated conic profile")
-
-
-# failed regeneration must preserve the missing payload refusal on strict reads and omit speculative geometry on partial reads
-def ConicSolid(
-    Document: CadDocument, Archive: SldprtArchive, Strict: bool
-) -> CadDocument:
-    try:
-        (BodyValue,) = Document.bodies
-        Model, Summary, Centre = BuildConic(ProveConic(Document, Archive))
-        if Model.validate(frozenset((BodyValue.id,))):
-            raise ValueError("Invalid generated conic body")
-    except (IndexError, KeyError, ArithmeticError, TypeError, ValueError) as ErrorInfo:
-        if Strict:
-            raise SldprtFormatError(
-                "SLDPRT contains no readable Parasolid payload"
-            ) from ErrorInfo
-        return Document
-    Attributes = FreezeMapping(
-        {
-            **BodyValue.attributes,
-            "solidworks.body_centroid_mm": (Centre.x, Centre.y, Centre.z),
-        }
-    )
-    Bound = ReplaceValue(BodyValue, topology=Summary, attributes=Attributes)
-    return ReplaceValue(Document, bodies=(Bound,), brep=Model)
