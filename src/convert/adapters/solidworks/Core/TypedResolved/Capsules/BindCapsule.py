@@ -29,7 +29,7 @@ def BindCapsule(
     Model: NativeModel, Archive: SldprtArchive, Settings: ReadOptions
 ) -> tuple[NativeModel, CapsuleOwner | None]:
     if (
-        Settings.extract_raw_brep
+        (Settings.include_brep and Settings.extract_raw_brep)
         or Model.active_configuration_id != 0
         or len(Model.operations) != 1
         or Model.operations[0].kind != "join"
