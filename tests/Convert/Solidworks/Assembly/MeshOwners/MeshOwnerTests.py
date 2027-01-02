@@ -147,18 +147,21 @@ def TestMeshOwners(Direct: bool, Order: str) -> None:
         assert CadDocument.from_json(Result.to_json()) == Result
 
 
-# exact names containing a slash must separate the records even when competing aliases invalidate the second mesh
+# exact names containing a separator must split the records even when competing aliases invalidate the second mesh
 @TestMark.parametrize("Contrast", ("unique", "same", "conflict", "alias"))
 @TestMark.parametrize("Historical", (False, True))
-def TestMeshSlash(Contrast: str, Historical: bool) -> None:
+@TestMark.parametrize("Local", ("A/B", "A@B"))
+def TestMeshSlash(Contrast: str, Historical: bool, Local: str) -> None:
     Source, Baseline = ReadCamSource()
     Original = Baseline.assembly
     assert Original is not None
     First, Second = Baseline.meshes
-    Payload, Changed = MakeSlashPair(Source, Second, Contrast, Historical)
+    Payload, Changed = MakeSlashPair(Source, Second, Contrast, Historical, Local)
     Target = MeshOwner(Original, Second)
     Missing = (
-        Original.definition(Target).name if Contrast in ("conflict", "alias") else ""
+        Original.definition(Target).name
+        if Contrast in ("conflict", "alias") or ("@" in Local and Historical)
+        else ""
     )
     Updated = ReplaceValue(
         Second,
@@ -167,6 +170,13 @@ def TestMeshSlash(Contrast: str, Historical: bool) -> None:
     Expected = (First,) if Missing else (First, Updated)
     for Include in (True, False):
         Result = ReadPair(Payload, Include, Missing)
+        Options = ReadOptions(
+            include_brep=False,
+            include_tessellation=Include,
+            values={"resolve_components": False},
+        )
+        Deferred = SldprtAdapter().read(Payload, Options)
+        _ = AssertCamRead(Deferred, Original, Expected, Include, True)
         Assembly = AssertCamRead(Result, Original, Expected, Include, False)
         assert Assembly.mates == Original.mates
         assert Assembly.mate_entities == Original.mate_entities
@@ -176,15 +186,19 @@ def TestMeshSlash(Contrast: str, Historical: bool) -> None:
         Actual = f"{Added[0].name}@{Assembly.definition(RootId).name}"
         assert (Changed != Actual) is Historical
         if Contrast == "alias":
-            assert Added[1].name == "a/b-1-1" and Added[1].definition_id != Target
+            assert (
+                Added[1].name == f"{Local.lower()}-1-1"
+                and Added[1].definition_id != Target
+            )
         assert CadDocument.from_json(Result.to_json()) == Result
 
 
 # standalone display consumers have no assembly tree against which to expand nonstandard labels
-def TestBareDisplay() -> None:
+@TestMark.parametrize("Local", ("A/B", "A@B"))
+def TestBareDisplay(Local: str) -> None:
     Source, Baseline = ReadCamSource()
     First, Second = Baseline.meshes
-    Payload, Changed = MakeSlashPair(Source, Second, "unique")
+    Payload, Changed = MakeSlashPair(Source, Second, "unique", True, Local)
     Display = SldprtArchive.from_bytes(Payload).streams[KDisplayListsStream]
     Plain = DecodeDisplay(Display)
     assert Plain == DecodeDisplay(Display, Expanded=frozenset())

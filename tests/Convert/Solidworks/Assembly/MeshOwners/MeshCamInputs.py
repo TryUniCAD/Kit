@@ -113,7 +113,11 @@ def MakeMeshPair(
 
 # a separator in the second label exposes any triangles assigned to the preceding record by mistake
 def MakeSlashPair(
-    Payload: bytes, Second: MeshValue, Contrast: str, Historical: bool = False
+    Payload: bytes,
+    Second: MeshValue,
+    Contrast: str,
+    Historical: bool = False,
+    Local: str = "A/B",
 ) -> tuple[bytes, str]:
     Streams = SldprtArchive.from_bytes(Payload).streams
     TreeValue = XmlRoot(Streams[KComponentTreeStream])
@@ -127,18 +131,18 @@ def MakeSlashPair(
     (Target,) = (Entry for Entry in Children if Entry.get("swModelRef") == TargetId)
     (Other,) = (Entry for Entry in Children if Entry.get("swModelRef") != TargetId)
     Length = len(str(Second.attributes["occurrence_path"]).encode("utf-16le")) // 2
-    Caption = "R" * (Length - len("A/B-1@"))
+    Caption = "R" * (Length - len(f"{Local}-1@"))
     assert Caption
     Owner.set("swName", Caption)
     Sibling = Target if Contrast == "same" else Other
-    AddTwinsMut(TreeValue, Owner, (Target, Sibling), "A/B", "1")
+    AddTwinsMut(TreeValue, Owner, (Target, Sibling), Local, "1")
     Latest = Elements(Owner, "swReference")[-1]
     if Contrast == "unique":
         Owner.remove(Latest)
     elif Contrast == "alias":
-        Latest.set("swName", "a/b-1")
+        Latest.set("swName", f"{Local.lower()}-1")
     DisplayName = "X" * len(Caption) if Historical else Caption
-    Changed = f"A/B-1@{DisplayName}"
+    Changed = f"{Local}-1@{DisplayName}"
     Streams[KComponentTreeStream] = EncodeNativeXml(TreeValue)
     PatchLabelMut(Streams, Second, Changed)
     return BuildSldprt(Streams, Template=Payload), Changed

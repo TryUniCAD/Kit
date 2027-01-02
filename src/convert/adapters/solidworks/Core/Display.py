@@ -96,8 +96,28 @@ def DisplayNames(Value: str) -> tuple[str, ...]:
     return tuple(Names)
 
 
+# a renamed parent may follow an instance containing at signs so a boundary need not imply a known owner
+def HasDisplayRoot(Value: str, Instances: frozenset[str] | None) -> bool:
+    if Value.count("@") < 2:
+        return False
+    for Index, Symbol in enumerate(Value):
+        if Symbol != "@" or not Value[Index + 1 :].strip():
+            continue
+        Local = Value[:Index].strip().casefold()
+        if Instances is not None:
+            if Local in Instances:
+                return True
+            continue
+        Prefix, _, Number = Local.rpartition("-")
+        if Prefix and Number.isascii() and Number.isdecimal():
+            return True
+    return False
+
+
 # even an ambiguous expanded label starts a new record before its triangles can reach another component
-def IsDisplayLabel(Value: str, Expanded: frozenset[str] | None) -> bool:
+def IsDisplayLabel(
+    Value: str, Expanded: frozenset[str] | None, Instances: frozenset[str] | None
+) -> bool:
     if IsComponentPath(Value):
         return True
     return (
@@ -107,13 +127,17 @@ def IsDisplayLabel(Value: str, Expanded: frozenset[str] | None) -> bool:
         and (
             (Expanded is not None and Value.casefold() in Expanded)
             or bool(DisplayNames(Value))
+            or HasDisplayRoot(Value, Instances)
         )
     )
 
 
 # display records must preserve component boundaries when a local name includes a path separator
 def DecodeDisplay(
-    DataValue: bytes, *, Expanded: frozenset[str] | None = None
+    DataValue: bytes,
+    *,
+    Expanded: frozenset[str] | None = None,
+    Instances: frozenset[str] | None = None,
 ) -> tuple[NativeDisplay, ...]:
     Faces = DecodeFaces(DataValue)
     Strings = Serialized(DataValue)
@@ -121,13 +145,13 @@ def DecodeDisplay(
     for Index, StringData in enumerate(Strings):
         Offset = StringData[0]
         Value = StringData[1]
-        if not IsDisplayLabel(Value, Expanded):
+        if not IsDisplayLabel(Value, Expanded, Instances):
             continue
         NextComponent = next(
             (
                 OtherData[0]
                 for OtherData in Strings[Index + 1 :]
-                if IsDisplayLabel(OtherData[1], Expanded)
+                if IsDisplayLabel(OtherData[1], Expanded, Instances)
             ),
             len(DataValue),
         )
