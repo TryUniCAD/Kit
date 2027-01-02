@@ -29,8 +29,9 @@ from tests.Convert.Solidworks.OffsetSolids.AlterOffMut import AlterOffMut
 from tests.Convert.Solidworks.SharedOffset.ReadOffsetCase import ReadOffsetCase
 
 
-# a reordered feature stream must invalidate the offset design even when raw extraction cannot load any bodies
-def AssertOffOrder(Control: bytes, Changed: bytes) -> None:
+# a damaged feature stream must invalidate the offset design even when raw extraction cannot load any bodies
+def AssertOffDamage(Control: bytes, Changed: bytes) -> None:
+    assert Changed != Control
     DesignOnly = ReadOptions(include_brep=False, extract_raw_brep=True)
     Reader = SldprtAdapter()
     Design = Reader.read(Control, DesignOnly)
@@ -63,9 +64,7 @@ def TestOffStreams(Change: str, Quick: bool) -> None:
     else:
         Streams[KResolvedFeaturesStream] = AlterOffMut(Prepared, Change)
     Changed = BuildSldprt(Streams, Template=Payload)
-    assert Changed != Control
-    if Change == "order":
-        AssertOffOrder(Control, Changed)
+    AssertOffDamage(Control, Changed)
     for Geometry in (False, True):
         with ExpectError(SldprtFormatError):
             _ = OpenDocument(
