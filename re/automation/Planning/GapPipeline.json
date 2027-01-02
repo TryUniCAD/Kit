@@ -1280,10 +1280,16 @@
           "path": "re/automation/InferenceGrid/Authoring/Independent/PipelineStatus.py",
           "scope": "whole_part",
           "call": "assess"
+        },
+        {
+          "path": "re/automation/InferenceGrid/Authoring/SuperviseResearch.py",
+          "scope": "AssessDrain",
+          "literal": "PipelineStatus.py",
+          "launch": "run"
         }
       ],
       "state": "live_in_tree",
-      "inputs": "owner-pinned part manifest, expected revision and optional current single-part controller",
+      "inputs": "owner-pinned part or part-set manifest, expected revision and current controller on automatic drain",
       "outputs": "C1-C11 verdict, original replay, measurements, audits, evidence hashes and blockers",
       "exit_codes": "0 verified part, 3 blocked, 1 invalid register, 2 invalid options",
       "revision_checks": "source, output, batch, ranking, reader revision, controls, saved edits and independent audit pins",
@@ -1292,7 +1298,7 @@
       "dependencies": [
         "cap-status"
       ],
-      "delivery": "codex/part-evidence-jan02 on #974",
+      "delivery": "codex/assess-queue-drain after #1053 and #1044",
       "acceptance_check": "CheckWholePartEvidence.py",
       "next_action": "Obtain an independent whole-part evidence bundle for a real candidate."
     }

@@ -3268,3 +3268,6 @@ once across the accepted queue. Replayed repairs alone remain unverified.
 
 AUTO-08 (Codex, after #1052) adds [authorized effort selection](../../Changes/Research/Working/Offline/AutomaticRepairEffort.md).
 Provider escalation remains unverified.
+
+AUTO-10 (Codex, after #1053) links [queue drain assessment](../../Changes/Research/Working/Status/QueueDrainAssessment.md)
+to the trusted supervisor. A real pinned acceptance bundle is still required.
