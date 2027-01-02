@@ -52,3 +52,13 @@ Revision `1afd20988c229c4866a162af1cd384ff21f7667d` generated six archives on Wi
 | HeldOutEdited | `d670154e2eca290eba02440d24b28ac1ca11f0ef390aa01c7668909fba930bfd` |
 
 [Skew and Step](../../../../re/solidworks/measurements/2026/SdkDefaultPartZlibNgNative01.json) came from independent polygon models. The [depth pairs](../../../../re/solidworks/measurements/2026/EncoderRoundTrip) used the reconstruction requests and edited the resulting portable parameters. The six files reproduce existing evidence. There was no new SOLIDWORKS session, feature qualification, assembly writing or expansion of the measured domain. [Shared coverage](../../../../tests/Convert/Solidworks/PlainWriting/ColdQuick) requires the restored digests even when host compression differs. The merge candidate runs that suite.
+
+## Encoder startup
+
+The [ordinary writer import boundary](../../../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md) covers quick compression too. Both explicit encoders now load with the SDK so that selecting quick compression never requires a first-use module import while preparing an archive. The default compressor and rejection of conflicting settings are unchanged.
+
+## Paired SDK transfers
+
+At ceffbdaf826bb0329eb46e1fa107709fe3d54a5a, Windows 11 with Python 3.13.0 and 3.14.6 reproduced Skew, Step and both reconstruction and edit pairs using quick compression. All 24 archives restored from bytes and anonymous streams matched the original six digests. All 24 direct JSON exports matched the typed writes. Across transports only source.path differed. Uses existing measurements. No new SOLIDWORKS session, independent holdout or feature qualification. Queue execution pending.
+
+The six inputs are the [previously measured archives](#windows-sdk-publication-on-2027-01-01). The source hashes and measurement receipts were checked before transfer. The two hosts used zlib 1.3.1 and 1.3.1.zlib-ng. Each form used a strict design-only read and restored the archive at its original logical destination.
