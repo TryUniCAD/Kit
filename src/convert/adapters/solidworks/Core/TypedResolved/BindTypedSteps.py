@@ -3,6 +3,7 @@ from dataclasses import replace as ReplaceValue
 
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Core.Native import (
+    KRefSupportSource,
     NativeModel,
     NativeOperation,
     NativeSketch,
@@ -20,6 +21,9 @@ from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
 from convert.adapters.solidworks.Core.TypedResolved.ReadDensity import ReadDensity
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
 from convert.adapters.solidworks.Core.TypedResolved.Shells.BindShell import BindShell
+from convert.adapters.solidworks.Core.TypedResolved.StockBodies.ReadStockScope import (
+    ReadStockScope,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Sweeps.BindSweeps import BindSweeps
 
 
@@ -43,8 +47,10 @@ def BindTypedSteps(Model: NativeModel, LinkValue: NativeLink) -> NativeModel:
         for Operation in Model.operations
     )
     Model = BindSweeps(Model, NodesValue, LinkValue)
+    Bound = ReplaceValue(Model, operations=Operations)
     return ReplaceValue(
-        Model,
+        Bound,
+        StockBodies=ReadStockScope(Bound, LinkValue, NodesValue),
         Density=ReadDensity(LinkValue),
         operations=tuple(
             (
@@ -69,7 +75,12 @@ def BindSupport(
     PlaneId = NativeRecord(Reference.FieldsValue.get("ff0")).get("f00")
     if type(PlaneId) is not int or PlaneId not in PlaneIds:
         raise ValueError("the typed profile has no matching public support plane")
-    Placed = ReplaceValue(SketchValue, support_plane_id=PlaneId)
+    Placed = ReplaceValue(
+        SketchValue,
+        support_plane_id=PlaneId,
+        support_source=KRefSupportSource,
+        unframed_support_plane_id=None,
+    )
     if Placed.constraints or Placed.dimensions:
         return Placed
     return BindLineLoop(Placed, Profile, LinkValue) or Placed
