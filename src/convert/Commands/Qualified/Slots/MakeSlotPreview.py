@@ -1,0 +1,75 @@
+from math import isfinite as IsFinite, pi as HalfTurn
+
+from convert.Commands.Qualified.Slots.BuildSlotSketch import BuildSlotSketch
+from convert.Commands.Qualified.Slots.SlotPoints import SlotPoints
+from convert.Commands.Qualified.Slots.SlotPreview import SlotPreview
+from convert.Commands.Qualified.Slots.StraightSlot import StraightSlot
+from convert.Geometry.Extrude.Trimmed.TrimOrder import JoinTolerance
+from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.CheckCapsule import (
+    CheckCapsule,
+)
+from convert.adapters.solidworks.Archive.Construction.Styles.ReadStyleNum import (
+    ReadStyleNum,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Capsules.CapsuleBody import (
+    CapsuleBody,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Capsules.CapsuleRim import (
+    CapsuleRim,
+)
+from interchange.geometry.Models.GeometryCurves import ArcGeometry
+from interchange.geometry.Models.Transform import Transform
+from interchange.geometry.Models.VectorPlane import PlaneVector
+
+
+# the declared length mode selects the independent driver before any arc centres are placed
+def SlotLengths(Design: StraightSlot, Width: float) -> tuple[float, float]:
+    Length = ReadStyleNum(Design.Length, "slot length", 0.0)
+    if type(Design.LengthMode) is not str or Design.LengthMode not in (
+        "centers",
+        "overall",
+    ):
+        raise ValueError("Slot length must specify centers or overall")
+    if Design.LengthMode == "centers":
+        Spacing, Overall = Length, Length + Width
+    else:
+        Spacing, Overall = Length - Width, Length
+    if Spacing <= 0.0 or not IsFinite(Overall) or Overall <= max(Spacing, Width):
+        raise ValueError(
+            "The overall length must exceed the slot width and center spacing"
+        )
+    return Spacing, Overall
+
+
+# solid construction requires representable tangent joins and a distinct top face at the requested depth
+def MakeSlotPreview(Design: StraightSlot) -> SlotPreview:
+    Width = ReadStyleNum(Design.Width, "slot width", 0.0)
+    Depth = ReadStyleNum(Design.Depth, "slot depth", 0.0)
+    Heading = ReadStyleNum(Design.Heading, "slot heading")
+    if abs(Heading) > HalfTurn:
+        raise ValueError("Slot heading must be between minus pi and pi radians")
+    Spacing, Overall = SlotLengths(Design, Width)
+    Radius = Width / 2
+    Start = Heading - HalfTurn / 2
+    Points = SlotPoints(Design.StartCenter, Spacing, Heading, Radius)
+    RimValues = CapsuleRim(Points, Radius, Start)
+    Right, LeftArc = RimValues[1].Geometry, RimValues[3].Geometry
+    if not isinstance(Right, ArcGeometry) or not isinstance(LeftArc, ArcGeometry):
+        raise ValueError("A straight slot requires two arc caps")
+    if min(Radius, Spacing, Depth) <= JoinTolerance(RimValues):
+        raise ValueError("The slot is too small to resolve distinct edges")
+    CheckCapsule(Points, Right, LeftArc, 1.0)
+    Model, Topology, Centroid = CapsuleBody(
+        "slot/body", Transform(), Points, Depth, Radius, Start
+    )
+    return SlotPreview(
+        Design,
+        BuildSlotSketch(Points, Radius, Start),
+        Model,
+        Topology,
+        Centroid,
+        Spacing,
+        Overall,
+        Radius,
+        PlaneVector(*Points[5]),
+    )
