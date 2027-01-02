@@ -153,6 +153,7 @@ Integrate geometric construction from [#238](https://github.com/TryUniCAD/Kit/pu
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#994](https://github.com/TryUniCAD/Kit/pull/994) at `ed288491c6e10a2db7c66b1a9b7a63db076441e3`. Keep the shared path and section references aligned with the sweep ghost records. The unmeasured sweep inputs remain pending.
 On 2027-01-02, integrate [#994](https://github.com/TryUniCAD/Kit/commit/1a589661be498eeb7aa2a4fd55354a9f92e3e004). Retain the same encoder across the complete stream set, including both nested sweep records. Preserve joined stock dispatch, the exact coordinate search and the existing archive restore checks. No change to measured inputs or native scope.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/fee4727aae92318550612e5331fc490ed3817cd6) after the [archive note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53303210605/job/165073499530). The product and integration source are unchanged.
 
 ### B08-GeneratedBlockSolids
 
@@ -164,6 +165,7 @@ No native session reserved. Prior native measurements apply only to their exact 
 On 2027-01-02, integrate [#993](https://github.com/TryUniCAD/Kit/pull/993) at `3487c4bc5b5e96cb4e581247c4b200a58467b4a5`. Use the conic proof and the current encoder choices for generated sized and single-edge chamfered blocks. The body counts still require the stock and cut evidence.
 On 2027-01-02, integrate [#993](https://github.com/TryUniCAD/Kit/commit/78b92369df45b95e78b077f86cbfafb2e1ad7f4f). Keep joined stock and exact coordinate recovery alongside the generated block reader. The original measured blocks and their guards are unchanged. Earlier Windows results remain bound to the measured revision.
 Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/2fd26c2760a3c6de150e1771d5186e61fe2a98b5) after the [chamfer note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53302296880/job/165070636147). The product and integration source are unchanged.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/160a73e00d7e89f7488d7dda6993e3d313eab097) after the [archive note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53303210605/job/165073499530). The product and integration source are unchanged.
 
 ### B08-GeneratedConicSolids
 

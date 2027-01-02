@@ -251,7 +251,7 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#773](https://github.com/TryUniCAD/Kit/pull/773) | feat(research): inference tests and research records (part 1 of 5) | Stephen316 | codex/owner-evidence-part-1 → t3/research-stack-union (stack parent #600) |
 | [#772](https://github.com/TryUniCAD/Kit/pull/772) | feat(research): SOLIDWORKS capture programs in C# (part 7 of 8) | Stephen316 | codex/research-stack-part-7 → codex/research-stack-part-6 (stack parent #771) |
 | [#771](https://github.com/TryUniCAD/Kit/pull/771) | feat(research): saved-edit evidence and remaining recipe drafts (part 6 of 8) | Stephen316 | codex/research-stack-part-6 → codex/research-stack-part-5 (stack parent #770) |
-| [#770](https://github.com/TryUniCAD/Kit/pull/770) | feat(research): recipe drafts and operations tools (part 5 of 8) | Stephen316 | codex/research-stack-part-5 → codex/research-stack-part-4 (stack parent #769) |
+| [#770](https://github.com/TryUniCAD/Kit/pull/770) | feat(research): recipe drafts and operations tools (part 5 of 8) | Stephen316 | codex/research-stack-part-5 → main |
 | [#769](https://github.com/TryUniCAD/Kit/pull/769) | feat(research): inference grid, capture and round-trip tools (part 4 of 8) | Stephen316 | codex/research-stack-part-4 → main |
 | [#768](https://github.com/TryUniCAD/Kit/pull/768) | feat(research): research gotchas and acceptance evidence (part 3 of 8) | Stephen316 | codex/research-stack-part-3 → main |
 | [#767](https://github.com/TryUniCAD/Kit/pull/767) | feat(research): research change records and acceptance evidence (part 2 of 8) | Stephen316 | codex/research-stack-part-2 → main |
