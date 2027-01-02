@@ -4,6 +4,9 @@ from convert.adapters.solidworks.Archive.Construction.Chamfers.ChmfPlan import C
 from convert.adapters.solidworks.Archive.Construction.Part.Equations.SizedPlan import (
     SizedPlan,
 )
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.BlindPlan import (
+    BlindPlan,
+)
 from convert.adapters.solidworks.Archive.Construction.Shells.OpenShellPlan import (
     OpenShellPlan,
 )
@@ -21,7 +24,10 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.BuildBlock import (
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.BuildConic import (
     BuildConic,
 )
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.ProveBoss import ProveBoss
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.ProveBoss import (
+    KBossPlan,
+    ProveBoss,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ShellSolid import (
     ShellSolid,
 )
@@ -42,20 +48,7 @@ def BossSolid(
 ) -> CadDocument:
     try:
         Design, PlanValue = ProveBoss(Document, Archive)
-        if isinstance(PlanValue, TwoStockPlan):
-            return StockSolids(Document, PlanValue)
-        (BodyValue,) = Document.bodies
-        MassValue = None
-        if isinstance(PlanValue, SweepIntent):
-            Model, Summary, Centre, MassValue = SweepSolid(PlanValue, BodyValue.id)
-        elif isinstance(PlanValue, (SizedPlan, ChmfPlan)):
-            Model, Summary, Centre = BuildBlock(PlanValue, BodyValue.id)
-        elif isinstance(PlanValue, OpenShellPlan):
-            Model, Summary, Centre = ShellSolid(PlanValue, BodyValue.id)
-        else:
-            Model, Summary, Centre = BuildConic(Design)
-        if Model.validate(frozenset((BodyValue.id,))):
-            raise ValueError("Invalid generated boss body")
+        return PlanSolid(Document, Design, PlanValue)
     except (IndexError, KeyError, ArithmeticError, TypeError, ValueError) as ErrorInfo:
         if Strict:
             if any(
@@ -69,6 +62,26 @@ def BossSolid(
                 "SLDPRT contains no readable Parasolid payload"
             ) from ErrorInfo
         return Document
+
+
+# only a validated plan can supply geometry for a generated source or an isolated design preview
+def PlanSolid(
+    Document: CadDocument, Design: CadDocument, PlanValue: KBossPlan | BlindPlan
+) -> CadDocument:
+    if isinstance(PlanValue, TwoStockPlan):
+        return StockSolids(Document, PlanValue)
+    (BodyValue,) = Document.bodies
+    MassValue = None
+    if isinstance(PlanValue, SweepIntent):
+        Model, Summary, Centre, MassValue = SweepSolid(PlanValue, BodyValue.id)
+    elif isinstance(PlanValue, (BlindPlan, SizedPlan, ChmfPlan)):
+        Model, Summary, Centre = BuildBlock(PlanValue, BodyValue.id)
+    elif isinstance(PlanValue, OpenShellPlan):
+        Model, Summary, Centre = ShellSolid(PlanValue, BodyValue.id)
+    else:
+        Model, Summary, Centre = BuildConic(Design)
+    if Model.validate(frozenset((BodyValue.id,))):
+        raise ValueError("Invalid generated boss body")
     Attributes = FreezeMapping(
         {
             **BodyValue.attributes,

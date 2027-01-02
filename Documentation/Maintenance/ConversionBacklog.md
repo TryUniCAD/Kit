@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-PartEditGeometry
+
+Status is checking. [Task 365486653](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365486653) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-part-edit-geometry-01a2d14d`. [PR #999](https://github.com/TryUniCAD/Kit/pull/999) opened at `cf9821aee65eb567b1ec5133921549d4406c475a` ([delivery 365492509](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365492509)). [94 dimension previews](../Changes/Commands/Parts/SolidworksPartEditPreviews.md#evidence) matched the planned volumes within 7e-16 relative on Windows at `f1f20475d3ab4b88a226f92382f18df6609d475e`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#998](https://github.com/TryUniCAD/Kit/pull/998) at `3b775e2336a3a42465dc6ed4d82700fdd3436b22`.
+Validate the original projection and return only rebuilt geometry and body summaries for independent edits. Exercise generated designs, stale inputs and unchanged publication gates.
+Return geometry and body summaries from typed plans after source regeneration. No native resource, new writer or measurement claim.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+On 2027-01-02, integrate [#998](https://github.com/TryUniCAD/Kit/pull/998) at `90deade9151bbd3912dab766817c749f248718ab`. Preview and publication share the verified source projection. Only publication regenerates the canonical edited archive and requires a matching measurement.
+On 2027-01-02, integrate [#998](https://github.com/TryUniCAD/Kit/commit/343af1dbde0e05649dc02552219cf6aad055e1b4). Preserve the editable source projection and the exact geometry comparison across the shell and two-stock reads. Windows preview observations remain limited to their recorded revision. Native acceptance remains open.
+[Collection at 2d020e37](https://github.com/TryUniCAD/Kit/actions/runs/53304549987/job/165077756616) found two modules named `ProfileTests.py`. Use `PreviewProfileTests.py` for the SOLIDWORKS preview cases. Both suites retain their original cases and assertions.
+
 ### B08-GeneratedShellSolid
 
 Status is checking. [Task 365475496](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365475496) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

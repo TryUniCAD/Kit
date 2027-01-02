@@ -8,6 +8,9 @@ from convert.adapters.solidworks.Archive.Construction.Chamfers.ChmfPlan import (
 from convert.adapters.solidworks.Archive.Construction.Part.Equations.SizedPlan import (
     SizedPlan,
 )
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.BlindPlan import (
+    BlindPlan,
+)
 from convert.adapters.solidworks.Core.Partition.PartMass import ReadPartMass
 from interchange.brep.Topology.BrepModel import BrepModel
 from interchange.geometry.Models.GeometryCurves import LineGeometry
@@ -76,9 +79,9 @@ def ChmfClip(
 
 # cyclic axes keep the clipped section right handed and preserve the signed lower edge station
 def BlockSection(
-    PlanValue: ChmfPlan | SizedPlan,
+    PlanValue: BlindPlan | ChmfPlan | SizedPlan,
 ) -> tuple[Transform, tuple[LineGeometry, ...], float]:
-    if isinstance(PlanValue, SizedPlan):
+    if isinstance(PlanValue, (BlindPlan, SizedPlan)):
         Vertices = tuple(
             (First * 1000.0, Second * 1000.0)
             for First, Second in PlanValue.VerticesValue
@@ -107,11 +110,13 @@ def BlockSection(
 
 # independent moments of the linked planar shell must agree with the volume of the swept section
 def BuildBlock(
-    PlanValue: ChmfPlan | SizedPlan, BodyId: str
+    PlanValue: BlindPlan | ChmfPlan | SizedPlan, BodyId: str
 ) -> tuple[BrepModel, TopologyCounts, SpaceVector]:
     FrameValue, Profile, Depth = BlockSection(PlanValue)
+    Reverse = isinstance(PlanValue, BlindPlan) and PlanValue.IsReversed
+    Lower, Upper = (-Depth, 0.0) if Reverse else (0.0, Depth)
     Model, Volume, AreaValue, Bounds = BuildPrism(
-        BodyId, FrameValue, Profile, 0.0, Depth
+        BodyId, FrameValue, Profile, Lower, Upper
     )
     Proof = ReadPartMass(Model, Bounds)
     if Proof is None or not IsClose(Proof.Volume, Volume, rel_tol=1e-10):
