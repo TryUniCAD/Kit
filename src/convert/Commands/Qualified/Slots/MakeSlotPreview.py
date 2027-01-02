@@ -1,4 +1,5 @@
-from math import isfinite as IsFinite, pi as HalfTurn
+from itertools import combinations as PointPairs
+from math import dist as Distance, isfinite as IsFinite, pi as HalfTurn
 
 from convert.Commands.Qualified.Slots.BuildSlotSketch import BuildSlotSketch
 from convert.Commands.Qualified.Slots.SlotPoints import SlotPoints
@@ -62,6 +63,11 @@ def MakeSlotPreview(Design: StraightSlot) -> SlotPreview:
     Model, Topology, Centroid = CapsuleBody(
         "slot/body", Transform(), Points, Depth, Radius, Start
     )
+    Tolerance = max(EdgeValue.tolerance for EdgeValue in Model.edges)
+    if min(Radius, Spacing, Depth) <= Tolerance or any(
+        Distance(First, Second) <= Tolerance for First, Second in PointPairs(Points, 2)
+    ):
+        raise ValueError("Slot joins must remain distinct at the solid edge tolerance")
     return SlotPreview(
         Design,
         BuildSlotSketch(Points, Radius, Start),

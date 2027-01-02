@@ -36,6 +36,8 @@ The [catalogue geometry](https://github.com/TryUniCAD/Kit/blob/d22adeeec57ec18f1
 
 The [integration cases](../../../../../../tests/Convert/Solidworks/StraightSlots) exercise sketch joins, construction membership, topology, driver edits, exact undo and invalid inputs through the shared queue.
 
+[Spatial edge tolerance](../../../../../Gotchas/Conversion/Solidworks/Readers/Sketch/SlotEdgePrecision.md) can exceed the nominal planar tolerance. The additional refusal checks cover translated joins and extreme depths.
+
 ## Limits
 
 The [saved slot reader](../../../Archive/Sketches/SavedSketchPatternRecords.md) has separate evidence. [Cap order](../../../../../Gotchas/Solidworks/Archive/Sketches/SlotCapOrder.md) cannot determine axis direction. The preview makes no claim about the saved axis point, length flag, identifiers, native constraints, dimension references or slot manager. It does not publish an SLDPRT or establish native edit and reopen support.

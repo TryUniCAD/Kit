@@ -148,6 +148,10 @@ def TestBadSlot() -> None:
     for Invalid in (
         ReplaceValue(Design, LengthMode=CastValue(Literal["overall"], "automatic")),
         ReplaceValue(Design, Length=0.0),
+        StraightSlot(
+            PlaneVector(0.125, 0.0), 0.02, 1.0000000000000002e-8, "centers", 0.0, 1.0
+        ),
+        StraightSlot(PlaneVector(0.0, 0.0), 10.0, 1.0, "centers", 0.0, 2.0**50),
         ReplaceValue(Design, LengthMode="overall", Length=10.0),
         ReplaceValue(Design, LengthMode="overall", Length=9.0),
         ReplaceValue(Design, Width=True),
