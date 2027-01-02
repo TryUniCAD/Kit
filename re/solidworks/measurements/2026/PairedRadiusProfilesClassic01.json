@@ -1,0 +1,688 @@
+{
+  "revision": "11e725a4bcc08070c9dae34905d32251fb0acfcc",
+  "runtime": "3.13.0",
+  "mode": "offline generated profile streams",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "Radii0OuterFirst",
+      "inputs": [
+        0,
+        0,
+        0.03,
+        0.012,
+        false
+      ],
+      "roots": 18,
+      "profile": "Ring0",
+      "center_constraints": 1,
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.03,
+          "y": 0
+        },
+        {
+          "x": 0.012,
+          "y": 0
+        }
+      ],
+      "values": [
+        {
+          "name": "Outside",
+          "radius": 0.03,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "Bore",
+          "radius": 0.012,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "visual_id": 10,
+          "leader": 0,
+          "text": {
+            "x": 0.0375,
+            "y": 0.015,
+            "z": 0
+          },
+          "length": 0.03,
+          "cached": 0.03
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "visual_id": 11,
+          "leader": 1,
+          "text": {
+            "x": -0.018000000000000002,
+            "y": -0.0072,
+            "z": 0
+          },
+          "length": 0.012,
+          "cached": 0.012
+        }
+      ],
+      "completed": true,
+      "missing": [],
+      "start": 87,
+      "boundary": 87,
+      "streams": {
+        "Header": "df13c6e93cbf48150a4386a7370cf47dba2f4adb7782b56c64835b889298b8ef",
+        "Manager": "d8b33ed62515b5e55e139623b38dd31bc102c34177e115f89370c3a7e468b588",
+        "Config": "43c6c19c658865ccadab71ea4b4c76d81b5ed09f4e025b33ea96d80f4046662f",
+        "Resolved": "d9fd69ffaada22073628085a417a5ac53f040bc03d61b5b91a612118e4e97d6c"
+      }
+    },
+    {
+      "name": "Radii0InnerFirst",
+      "inputs": [
+        0,
+        0,
+        0.03,
+        0.012,
+        true
+      ],
+      "roots": 18,
+      "profile": "Ring0",
+      "center_constraints": 1,
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.03,
+          "y": 0
+        },
+        {
+          "x": 0.012,
+          "y": 0
+        }
+      ],
+      "values": [
+        {
+          "name": "Outside",
+          "radius": 0.03,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "Bore",
+          "radius": 0.012,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 1,
+          "sketch": true,
+          "visual_id": 10,
+          "leader": 1,
+          "text": {
+            "x": -0.018000000000000002,
+            "y": -0.0072,
+            "z": 0
+          },
+          "length": 0.012,
+          "cached": 0.012
+        },
+        {
+          "slot": 0,
+          "sketch": true,
+          "visual_id": 11,
+          "leader": 0,
+          "text": {
+            "x": 0.0375,
+            "y": 0.015,
+            "z": 0
+          },
+          "length": 0.03,
+          "cached": 0.03
+        }
+      ],
+      "completed": true,
+      "missing": [],
+      "start": 87,
+      "boundary": 87,
+      "streams": {
+        "Header": "df13c6e93cbf48150a4386a7370cf47dba2f4adb7782b56c64835b889298b8ef",
+        "Manager": "d8b33ed62515b5e55e139623b38dd31bc102c34177e115f89370c3a7e468b588",
+        "Config": "43c6c19c658865ccadab71ea4b4c76d81b5ed09f4e025b33ea96d80f4046662f",
+        "Resolved": "47959c0e9b8c1bd5c008b1c2ce870d0d3742fc6d69e6ecac08c61b35c38d575e"
+      }
+    },
+    {
+      "name": "Radii1OuterFirst",
+      "inputs": [
+        0.011,
+        -0.014,
+        0.016,
+        0.005,
+        false
+      ],
+      "roots": 18,
+      "profile": "Ring1",
+      "center_constraints": 1,
+      "points": [
+        {
+          "x": 0.011,
+          "y": -0.014
+        },
+        {
+          "x": 0.027,
+          "y": -0.014
+        },
+        {
+          "x": 0.016,
+          "y": -0.014
+        }
+      ],
+      "values": [
+        {
+          "name": "Outside",
+          "radius": 0.016,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "Bore",
+          "radius": 0.005,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "visual_id": 10,
+          "leader": 0,
+          "text": {
+            "x": 0.031,
+            "y": -0.006,
+            "z": 0
+          },
+          "length": 0.016,
+          "cached": 0.016
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "visual_id": 11,
+          "leader": 1,
+          "text": {
+            "x": 0.0034999999999999996,
+            "y": -0.017,
+            "z": 0
+          },
+          "length": 0.005,
+          "cached": 0.005
+        }
+      ],
+      "completed": true,
+      "missing": [],
+      "start": 87,
+      "boundary": 87,
+      "streams": {
+        "Header": "8d16345794fbf5347860e949ff89e8dbcd3c44db7e1cc6f096cf0ac93b43da87",
+        "Manager": "94b94436d53e80dc7c010319a52bd9136feb2bf4a5e05706beb9638b51d0c3e6",
+        "Config": "0cd0d39fdca3e66f9de963a50dff3ef58f5745340982cef0c25eaed127cc6542",
+        "Resolved": "18f8b602a9ec6d1cf147ec69db644e8b34078deae3702c549c32560107ed0600"
+      }
+    },
+    {
+      "name": "Radii1InnerFirst",
+      "inputs": [
+        0.011,
+        -0.014,
+        0.016,
+        0.005,
+        true
+      ],
+      "roots": 18,
+      "profile": "Ring1",
+      "center_constraints": 1,
+      "points": [
+        {
+          "x": 0.011,
+          "y": -0.014
+        },
+        {
+          "x": 0.027,
+          "y": -0.014
+        },
+        {
+          "x": 0.016,
+          "y": -0.014
+        }
+      ],
+      "values": [
+        {
+          "name": "Outside",
+          "radius": 0.016,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "Bore",
+          "radius": 0.005,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 1,
+          "sketch": true,
+          "visual_id": 10,
+          "leader": 1,
+          "text": {
+            "x": 0.0034999999999999996,
+            "y": -0.017,
+            "z": 0
+          },
+          "length": 0.005,
+          "cached": 0.005
+        },
+        {
+          "slot": 0,
+          "sketch": true,
+          "visual_id": 11,
+          "leader": 0,
+          "text": {
+            "x": 0.031,
+            "y": -0.006,
+            "z": 0
+          },
+          "length": 0.016,
+          "cached": 0.016
+        }
+      ],
+      "completed": true,
+      "missing": [],
+      "start": 87,
+      "boundary": 87,
+      "streams": {
+        "Header": "8d16345794fbf5347860e949ff89e8dbcd3c44db7e1cc6f096cf0ac93b43da87",
+        "Manager": "94b94436d53e80dc7c010319a52bd9136feb2bf4a5e05706beb9638b51d0c3e6",
+        "Config": "0cd0d39fdca3e66f9de963a50dff3ef58f5745340982cef0c25eaed127cc6542",
+        "Resolved": "817a358f305dd20830dfa83d5d80a44ca7d62d25c31bcdef4e9c0762e2630e95"
+      }
+    },
+    {
+      "name": "Radii2OuterFirst",
+      "inputs": [
+        -0.034,
+        0.029,
+        0.035,
+        0.01,
+        false
+      ],
+      "roots": 18,
+      "profile": "Ring2",
+      "center_constraints": 1,
+      "points": [
+        {
+          "x": -0.034,
+          "y": 0.029
+        },
+        {
+          "x": 0.0010000000000000009,
+          "y": 0.029
+        },
+        {
+          "x": -0.024,
+          "y": 0.029
+        }
+      ],
+      "values": [
+        {
+          "name": "Outside",
+          "radius": 0.035,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "Bore",
+          "radius": 0.01,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "visual_id": 10,
+          "leader": 0,
+          "text": {
+            "x": 0.009750000000000002,
+            "y": 0.0465,
+            "z": 0
+          },
+          "length": 0.035,
+          "cached": 0.035
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "visual_id": 11,
+          "leader": 1,
+          "text": {
+            "x": -0.049,
+            "y": 0.023,
+            "z": 0
+          },
+          "length": 0.01,
+          "cached": 0.01
+        }
+      ],
+      "completed": true,
+      "missing": [],
+      "start": 87,
+      "boundary": 87,
+      "streams": {
+        "Header": "1ff533f70e6b7c92344da5c6d9dd272a86e29b0a453897a713602a4b2c0c824a",
+        "Manager": "4b64ad603d6a50a45495ef134ffd75f6b55c95ef0520ce278566295b621d0826",
+        "Config": "a40c171552fa9b41681eda31794f4a619d04971f42cdd10cba772874d23ec239",
+        "Resolved": "5b36fab8bc1dadb0f52e13fb76274b83c87918a6131d905d93066f8add8c7e45"
+      }
+    },
+    {
+      "name": "Radii2InnerFirst",
+      "inputs": [
+        -0.034,
+        0.029,
+        0.035,
+        0.01,
+        true
+      ],
+      "roots": 18,
+      "profile": "Ring2",
+      "center_constraints": 1,
+      "points": [
+        {
+          "x": -0.034,
+          "y": 0.029
+        },
+        {
+          "x": 0.0010000000000000009,
+          "y": 0.029
+        },
+        {
+          "x": -0.024,
+          "y": 0.029
+        }
+      ],
+      "values": [
+        {
+          "name": "Outside",
+          "radius": 0.035,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "Bore",
+          "radius": 0.01,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 1,
+          "sketch": true,
+          "visual_id": 10,
+          "leader": 1,
+          "text": {
+            "x": -0.049,
+            "y": 0.023,
+            "z": 0
+          },
+          "length": 0.01,
+          "cached": 0.01
+        },
+        {
+          "slot": 0,
+          "sketch": true,
+          "visual_id": 11,
+          "leader": 0,
+          "text": {
+            "x": 0.009750000000000002,
+            "y": 0.0465,
+            "z": 0
+          },
+          "length": 0.035,
+          "cached": 0.035
+        }
+      ],
+      "completed": true,
+      "missing": [],
+      "start": 87,
+      "boundary": 87,
+      "streams": {
+        "Header": "1ff533f70e6b7c92344da5c6d9dd272a86e29b0a453897a713602a4b2c0c824a",
+        "Manager": "4b64ad603d6a50a45495ef134ffd75f6b55c95ef0520ce278566295b621d0826",
+        "Config": "a40c171552fa9b41681eda31794f4a619d04971f42cdd10cba772874d23ec239",
+        "Resolved": "86b3b7d69952f65312a111c08a0258f4f2f7246863b41bb6adc4df2f86502093"
+      }
+    },
+    {
+      "name": "Radii3OuterFirst",
+      "inputs": [
+        -0.022,
+        -0.019,
+        0.009,
+        0.006,
+        false
+      ],
+      "roots": 18,
+      "profile": "Ring3",
+      "center_constraints": 1,
+      "points": [
+        {
+          "x": -0.022,
+          "y": -0.019
+        },
+        {
+          "x": -0.013,
+          "y": -0.019
+        },
+        {
+          "x": -0.016,
+          "y": -0.019
+        }
+      ],
+      "values": [
+        {
+          "name": "Outside",
+          "radius": 0.009,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "Bore",
+          "radius": 0.006,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "visual_id": 10,
+          "leader": 0,
+          "text": {
+            "x": -0.01075,
+            "y": -0.014499999999999999,
+            "z": 0
+          },
+          "length": 0.009,
+          "cached": 0.009
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "visual_id": 11,
+          "leader": 1,
+          "text": {
+            "x": -0.031,
+            "y": -0.0226,
+            "z": 0
+          },
+          "length": 0.006,
+          "cached": 0.006
+        }
+      ],
+      "completed": true,
+      "missing": [],
+      "start": 87,
+      "boundary": 87,
+      "streams": {
+        "Header": "d9909cecdbfc75ce0afb1e05478297a20702e087ba2c900ff0845aba8ec62b16",
+        "Manager": "f90d311e11e74b15960cd7a317863e2b0f83b8a9e29a2e2189e4180213c11f9c",
+        "Config": "eeeeb7095ca477ececba59cdbdbbaef821567074e35030bc3e085504c24af398",
+        "Resolved": "1c54ce3ab80bb76d2062568e4357538d7edfa3361f2d74592b21ea6a8a5c233f"
+      }
+    },
+    {
+      "name": "Radii3InnerFirst",
+      "inputs": [
+        -0.022,
+        -0.019,
+        0.009,
+        0.006,
+        true
+      ],
+      "roots": 18,
+      "profile": "Ring3",
+      "center_constraints": 1,
+      "points": [
+        {
+          "x": -0.022,
+          "y": -0.019
+        },
+        {
+          "x": -0.013,
+          "y": -0.019
+        },
+        {
+          "x": -0.016,
+          "y": -0.019
+        }
+      ],
+      "values": [
+        {
+          "name": "Outside",
+          "radius": 0.009,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "Bore",
+          "radius": 0.006,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 1,
+          "sketch": true,
+          "visual_id": 10,
+          "leader": 1,
+          "text": {
+            "x": -0.031,
+            "y": -0.0226,
+            "z": 0
+          },
+          "length": 0.006,
+          "cached": 0.006
+        },
+        {
+          "slot": 0,
+          "sketch": true,
+          "visual_id": 11,
+          "leader": 0,
+          "text": {
+            "x": -0.01075,
+            "y": -0.014499999999999999,
+            "z": 0
+          },
+          "length": 0.009,
+          "cached": 0.009
+        }
+      ],
+      "completed": true,
+      "missing": [],
+      "start": 87,
+      "boundary": 87,
+      "streams": {
+        "Header": "d9909cecdbfc75ce0afb1e05478297a20702e087ba2c900ff0845aba8ec62b16",
+        "Manager": "f90d311e11e74b15960cd7a317863e2b0f83b8a9e29a2e2189e4180213c11f9c",
+        "Config": "eeeeb7095ca477ececba59cdbdbbaef821567074e35030bc3e085504c24af398",
+        "Resolved": "01644cb3f70cdc084641b498530260668bf34eb434a25ea1f2851359237261a8"
+      }
+    }
+  ]
+}
