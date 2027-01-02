@@ -154,6 +154,7 @@ No native session reserved. Prior native measurements apply only to their exact 
 On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/pull/999) at `24fcdf78d6e0eceda1b2fb07832e87b285072153`. Use only the two disclosed principal-plane revolutions with the shared layout tables. Publication stays with #244 and the reserved cases remain untouched.
 Require exact agreement between the destination stem and the authored revolution name before preparing either principal support.
 On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/commit/2d020e3763717b06faad845e370929551937fb26). Retain the two disclosed principal-plane preparations, including the authored self name and explicit three-coordinate placement. Earlier results apply only to their recorded revisions. Native acceptance remains open.
+On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/commit/b5e96b15d19943c5e1975730713bebcd61865a1f). Include the renamed preview suite. [Reviewer compatibility](https://github.com/TryUniCAD/Kit/actions/runs/53304718119/job/165078275844) exhausted the input budget at `e76ce1ce39376ec44a07b7e3002641d9325eef44`. Move the older tail of the task array into the existing supplemental input in the same order. Retain all fields, schedules, limits and checks.
 
 ### B08-PartEditGeometry
 
@@ -164,6 +165,7 @@ Return geometry and body summaries from typed plans after source regeneration. N
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#998](https://github.com/TryUniCAD/Kit/pull/998) at `90deade9151bbd3912dab766817c749f248718ab`. Preview and publication share the verified source projection. Only publication regenerates the canonical edited archive and requires a matching measurement.
 On 2027-01-02, integrate [#998](https://github.com/TryUniCAD/Kit/commit/343af1dbde0e05649dc02552219cf6aad055e1b4). Preserve the editable source projection and the exact geometry comparison across the shell and two-stock reads. Windows preview observations remain limited to their recorded revision. Native acceptance remains open.
+[Collection at 2d020e37](https://github.com/TryUniCAD/Kit/actions/runs/53304549987/job/165077756616) found two modules named `ProfileTests.py`. Use `PreviewProfileTests.py` for the SOLIDWORKS preview cases. Both suites retain their original cases and assertions.
 
 ### B08-GeneratedShellSolid
 
