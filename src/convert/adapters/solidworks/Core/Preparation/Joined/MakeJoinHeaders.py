@@ -21,16 +21,29 @@ from convert.adapters.solidworks.Core.Preparation.Joined.JoinGraph import JoinGr
 def MakeJoinHeaders(
     Graph: JoinGraph, Recipe: PartBuildInput
 ) -> tuple[ArchiveNode, ArchiveNode, ArchiveNode]:
+    Headers = MakePartHeaders(Graph.SystemValue, Recipe, Graph.Allocator)
+    BindJoinLogsMut(Graph, Recipe, Headers)
+    return Headers
+
+
+# the same headers used to resolve the plane wrappers must also name the two bosses and every later feature
+def BindJoinLogsMut(
+    Graph: JoinGraph,
+    Recipe: PartBuildInput,
+    Headers: tuple[ArchiveNode, ArchiveNode, ArchiveNode],
+    *Following: ArchiveNode,
+) -> None:
     System = Graph.SystemValue
-    Features = tuple(BossValue.FeatureValue for BossValue in Graph.BossValues)
-    if len(set(Features)) != 2 or any(
+    Features = (
+        tuple(BossValue.FeatureValue for BossValue in Graph.BossValues) + Following
+    )
+    if len(set(Features)) != len(Features) or any(
         Owner.FieldsValue.get("owner") is not System.RootValue
         or Graph.Allocator.Allocations.get((Owner, "f08"))
         != FieldInt(Owner.FieldsValue, "f08")
         for Owner in Features
     ):
         raise ValueError("joined headers require both allocated extrusion owners")
-    Headers = MakePartHeaders(System, Recipe, Graph.Allocator)
     for Header in Headers[:2]:
         Events = RequireNode(Header.FieldsValue["f20"], "suObList")
         Original = Events.FieldsValue.get("items")
@@ -41,4 +54,3 @@ def MakeJoinHeaders(
             First,
             *(MakeRootLog(Owner, Recipe.HeaderValue) for Owner in Features),
         )
-    return Headers
