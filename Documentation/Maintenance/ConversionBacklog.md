@@ -201,12 +201,12 @@ Use the [raised stock ownership](https://github.com/TryUniCAD/Kit/blob/2a5df64b8
 
 ### B08-ViewPlacements
 
-Status is active. [Task 366024604](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366024604) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-view-placements-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1019](https://github.com/TryUniCAD/Kit/pull/1019) at `35161155c67c413517117b371234fea93d06a098`.
-Inspect paired display centres and view scales in saved configuration index order, retaining distinct sheet and view identities. Reject missing, conflicting or ambiguous pairs. Compare published authoring coordinates, both read runtimes and shared integration cases. No drawing edits, orientation inference, native acceptance or catalogue qualification.
+Status is checking. [Task 366024604](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366024604) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-view-placements-01a2d14d`. [PR #1037](https://github.com/TryUniCAD/Kit/pull/1037) opened at `e201914087cd8c2055f333c04f1b15e5fb050ae2` ([delivery 366043815](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366043815)). Work on 2027-01-02 depends on [#1019](https://github.com/TryUniCAD/Kit/pull/1019) at `35161155c67c413517117b371234fea93d06a098`.
+Inspect display pairs in stream order. Retain the separate sheet inventory and identify an owner only for one view and one position. Keep multi-view associations open pending independent identity evidence. Reject missing, conflicting or ambiguous pairs. Compare published authoring coordinates, both read runtimes and shared integration cases. No drawing edits, orientation inference, native acceptance or catalogue qualification.
 Use the [published display pairs](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/Documentation/Changes/Solidworks/SolidworksDrawingReader.md) and [pinned inventory](../../re/solidworks/SheetInventory/README.md). No discovery, reserved data or native resource. Keep #1027, #1028 and #121 front-view construction separate.
 
-[View evidence](../Changes/Solidworks/Inspection/Drawings/SolidworksViewPlacements.md#evidence) Windows SDK 87315d9b774a42df86f11c7cf9c1237a66d06224 read 12 #108 drawings on Python 3.13.0 and 3.14.6. All 21 positions matched the published coordinates by sheet and view on both runtimes, including the coincident pair. The scale3 view retained scale 3 on a scale 2 sheet. All 12 inventories matched #1019 and both exports agreed. Shared queue execution pending. No new SOLIDWORKS session, publication or native qualification.
+[View evidence](../Changes/Solidworks/Inspection/Drawings/SolidworksViewPlacements.md#evidence) Windows SDK 4ad214c2075e91fea1498d2dde63824a95f99583 read 12 original #108 drawings on Python 3.13.0 and 3.14.6. All 21 centres matched the published coordinates per drawing, counting repeats. Six single-view drawings returned the sole owner. The other six retained all 15 positions without assigning owners. The scale3 view kept scale 3 on a scale 2 sheet. Both exports agreed and all inventories matched #1019. Shared queue execution pending. No new SOLIDWORKS session, publication or native qualification.
 
 ### B08-DrawingReferences
 

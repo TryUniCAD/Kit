@@ -28,7 +28,7 @@ def MakeViewPair(CenterX: float, CenterY: float, Scale: float) -> bytes:
     return bytes(Record)
 
 
-# reordering just the model list separates the saved view owners from keyword and numeric order
+# reordering just the model index leaves the keyword sheets and the display records unchanged
 def PlaceDrawing(CaseName: str, Display: bytes, Order: tuple[int, ...] = ()) -> bytes:
     Payload = ReadDrawing(CaseName)
     Streams = SldprtArchive.from_bytes(Payload).streams

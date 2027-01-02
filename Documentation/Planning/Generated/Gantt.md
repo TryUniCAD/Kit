@@ -87,7 +87,7 @@ flowchart LR
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
-  B08-ViewPlacements["B08-ViewPlacements: Inspect paired saved drawing view positions and scales in model index order"]
+  B08-ViewPlacements["B08-ViewPlacements: Inspect saved position pairs and scales with single-view ownership"]
   B08-DrawingReferences --> B08-ViewPlacements
   B08-JoinedAxisRead["B08-JoinedAxisRead: Recover the generated finite axis and its support planes on joined stock"]
   B08-JoinedAxis --> B08-JoinedAxisRead

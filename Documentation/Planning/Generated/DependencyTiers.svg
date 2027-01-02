@@ -122,9 +122,9 @@
 <text x="16" y="1252">A12d-SharedPartFeatures · Write more measured features from the reader fiel…</text>
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="1045.6" y="1241" width="54.2" height="22" rx="2" fill="#9b773f"><title>A12d-SharedPartFeatures: Measured parts are reproduced exactly, a new size reads back, and unsupported input is refused</title></rect>
-<text x="16" y="1288">B08-ViewPlacements · Inspect paired saved drawing view positions and scales…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
-<rect x="734.4" y="1277" width="54.2" height="22" rx="2" fill="#9b773f"><title>B08-ViewPlacements: Inspect paired display centres and view scales in saved configuration index order, retaining distinct sheet and view identities. Reject missing, conflicting or ambiguous pairs. Compare published authoring coordinates, both read runtimes and shared integration cases. No drawing edits, orientation inference, native acceptance or catalogue qualification.</title></rect>
+<text x="16" y="1288">B08-ViewPlacements · Inspect saved position pairs and scales with single-vi…</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
+<rect x="734.4" y="1277" width="54.2" height="22" rx="2" fill="#9b773f"><title>B08-ViewPlacements: Inspect display pairs in stream order. Retain the separate sheet inventory and identify an owner only for one view and one position. Keep multi-view associations open pending independent identity evidence. Reject missing, conflicting or ambiguous pairs. Compare published authoring coordinates, both read runtimes and shared integration cases. No drawing edits, orientation inference, native acceptance or catalogue qualification.</title></rect>
 <text x="16" y="1324">B08-JoinedAxisRead · Recover the generated finite axis and its support plan…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="734.4" y="1313" width="54.2" height="22" rx="2" fill="#9b773f"><title>B08-JoinedAxisRead: Recover both principal selections by native identity, the finite endpoints and dependent history without changing the solid owner. Reproduce the ordered streams for the exact generated graph before exposing editable data. Check full, design and inconsistent inputs through the shared suite. Exclude patterns, saved sources, publication and native acceptance.</title></rect>

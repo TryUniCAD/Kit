@@ -1,19 +1,19 @@
 # Inspect saved SOLIDWORKS drawing view positions
 
-Read the placement of each indexed view in the supported 2026 drawings without opening a linked part.
+Read the stored pairs of view centres and scales in the supported 2026 drawings without opening a linked part.
 
 ```python
 from pathlib import Path
 from convert.adapters.solidworks.SheetInventory.Placement.InspectViews import InspectViews
 
 report = InspectViews(Path("drawing.SLDDRW").read_bytes())
-for entry in report.Views:
-    position = entry.Position
-    print(entry.Owner.SheetName, entry.Owner.View.NameValue,
-          position.CenterX, position.CenterY, position.Scale)
+if report.SoleOwner is not None:
+    print(report.SoleOwner.SheetName, report.SoleOwner.View.NameValue)
+for position in report.Positions:
+    print(position.Offset, position.CenterX, position.CenterY, position.Scale)
 ```
 
-`Inventory` retains the [sheet inventory](SolidworksSheetInventory.md) including sheet scales. Each `Owner` carries a sheet ID, sheet name and the original model view. Entries follow the saved configuration index. [Two sheets can share a view centre](../../../../../Documentation/Gotchas/Conversion/Solidworks/Readers/Drawings/RepeatedViewCentres.md).
+`Inventory` retains the [sheet inventory](SolidworksSheetInventory.md) including sheet scales. `Positions` follows the display stream. Only a sole view and a sole position produce a `SoleOwner` with sheet ID, name and model view. Otherwise this field is `None`. Never pair the positions with sheets or the model index by order. [Two sheets can share a view centre](../../../../../Documentation/Gotchas/Conversion/Solidworks/Readers/Drawings/RepeatedViewCentres.md).
 
 | Position | Meaning |
 | --- | --- |
@@ -29,6 +29,6 @@ Missing, extra, overlapping or unmatched positions raise `ValueError`. A missing
 
 ## Evidence
 
-Windows SDK 87315d9b774a42df86f11c7cf9c1237a66d06224 read 12 #108 drawings on Python 3.13.0 and 3.14.6. All 21 positions matched the published coordinates by sheet and view on both runtimes, including the coincident pair. The scale3 view retained scale 3 on a scale 2 sheet. All 12 inventories matched #1019 and both exports agreed. Shared queue execution pending. No new SOLIDWORKS session, publication or native qualification.
+Windows SDK 4ad214c2075e91fea1498d2dde63824a95f99583 read 12 original #108 drawings on Python 3.13.0 and 3.14.6. All 21 centres matched the published coordinates per drawing, counting repeats. Six single-view drawings returned the sole owner. The other six retained all 15 positions without assigning owners. The scale3 view kept scale 3 on a scale 2 sheet. Both exports agreed and all inventories matched #1019. Shared queue execution pending. No new SOLIDWORKS session, publication or native qualification.
 
-Compare the [3.13 observations](../../../../../re/solidworks/SheetInventory/WindowsViewPositionsClassic.json) and [3.14 observations](../../../../../re/solidworks/SheetInventory/WindowsViewPositionsModern.json) against the [published placements](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/tests/convert/solidworks/drawing/SolidworksDrawingTests.py#L190-L236), [orientation controls](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/re/tooling/harness/AuthorOrient.vbs) and [scale control](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/re/tooling/harness/AuthorScale.vbs). The [corpus record](../../../../../re/solidworks/SheetInventory/README.md#saved-display-pairs) documents input hashes and comparison limits. The [integration cases](../../../../../tests/Convert/Solidworks/Drawing/Placement/ViewPairTests.py) exercise order, equal centres, bounds, disagreement, missing data and extra records through drawing archives.
+Compare the [3.13 observations](../../../../../re/solidworks/SheetInventory/WindowsViewPositionsClassic.json) and [3.14 observations](../../../../../re/solidworks/SheetInventory/WindowsViewPositionsModern.json) against the [published placements](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/tests/convert/solidworks/drawing/SolidworksDrawingTests.py#L190-L236), [orientation controls](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/re/tooling/harness/AuthorOrient.vbs) and [scale control](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/re/tooling/harness/AuthorScale.vbs). The [corpus record](../../../../../re/solidworks/SheetInventory/README.md#saved-display-pairs) documents input hashes and comparison limits. The [integration cases](../../../../../tests/Convert/Solidworks/Drawing/Placement/ViewPairTests.py) exercise swapped complete records, independent index order, equal centres, bounds, disagreement, missing data and extra records through drawing archives.
