@@ -83,6 +83,7 @@ def IsDisplayLabel(Value: str, Expanded: frozenset[str] | None) -> bool:
         return True
     return (
         ("/" in Value or Value.count("@") > 1)
+        and Expanded is not None
         and Value.casefold() in Expanded
         and "^" not in Value
         and not IsCadPath(Value)

@@ -4,7 +4,12 @@ from pytest import mark as TestMark, raises as ExpectError
 
 from convert import open_document as OpenDocument
 from convert.adapters.base.ReadOptions import ReadOptions
-from convert.adapters.solidworks.Container.Container import SldprtFormatError
+from convert.adapters.solidworks.Container.Container import (
+    SldprtArchive,
+    SldprtFormatError,
+)
+from convert.adapters.solidworks.Container.Format import KDisplayListsStream
+from convert.adapters.solidworks.Core.Display import DecodeDisplay
 from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
 from interchange import (
     CadDocument,
@@ -171,3 +176,17 @@ def TestMeshSlash(Contrast: str) -> None:
         if Contrast == "alias":
             assert Added[1].name == "a/b-1-1" and Added[1].definition_id != Target
         assert CadDocument.from_json(Result.to_json()) == Result
+
+
+# standalone display consumers have no assembly tree against which to expand nonstandard labels
+def TestUnboundDisplay() -> None:
+    Source, Baseline = ReadCamSource()
+    First, Second = Baseline.meshes
+    Payload, Changed = MakeSlashPair(Source, Second, "unique")
+    Display = SldprtArchive.from_bytes(Payload).streams[KDisplayListsStream]
+    Plain = DecodeDisplay(Display)
+    assert Plain == DecodeDisplay(Display, Expanded=frozenset())
+    assert Plain[0].occurrence_path == First.attributes["occurrence_path"]
+    assert all(Record.occurrence_path != Changed for Record in Plain)
+    Bound = DecodeDisplay(Display, Expanded=frozenset((Changed.casefold(),)))
+    assert Bound[-1].occurrence_path == Changed
