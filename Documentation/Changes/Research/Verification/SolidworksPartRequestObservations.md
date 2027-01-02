@@ -60,3 +60,9 @@ including saved edits and failed observations. Verify process exit,
 measurements, restoration and the independent reopening of each saved
 edit. Review the exact evidence for each file before qualification.
 No session has run with this preparation.
+
+## Delivery
+
+[PR #980](https://github.com/TryUniCAD/Kit/pull/980) at `3c76ded02aafd6880123aba78d255e7fb8d572f7` delivered this record.
+The [accepted queue candidate](https://github.com/TryUniCAD/Kit/actions/runs/53231307403) landed as [`30689962a87e804d6711ce49355c6bb71d547fde`](https://github.com/TryUniCAD/Kit/commit/30689962a87e804d6711ce49355c6bb71d547fde).
+The main and tested tree is `929cf6c580d9f67d47f0a5e98b4445ba9ade95ef`. No native measurement followed from this delivery. All 47 observations still require a valid license and healthy controls.
