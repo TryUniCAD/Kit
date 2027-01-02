@@ -153,6 +153,7 @@ $Dir = "re/automation/InferenceGrid/RecipeDiscovery"
 python -B "$Dir/RunPrimitive.py" --draft "$Dir/UnequalAngle.json" --build 33.0.0 --output C:\Capture\Review
 ```
 
+For a simple polygon or single circle the plan includes independent offline geometry predictions. Other supported compositions require native readback.
 Review the emitted source and plan. Keep the printed digest with the owner approval.
 Only an authorized native owner may repeat the command with a fresh external output directory,
 `--approved-plan` and `--owner-host`. The latter file contains absolute `executable` and `interop_assembly` paths

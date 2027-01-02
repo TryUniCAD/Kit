@@ -20,3 +20,7 @@ It uses typed observations and independently frozen measurements. It does not ne
 The native launcher includes the [shared collector dependencies](../../../Gotchas/Research/Authoring/NativeCollectorDependencies.md).
 Open geometry, changing topology, arbitrary prose and unsupported native operations stay outside this path.
 Native execution and measurement remain unverified.
+
+At `8d720b0dba` the compiler produced plan `b1e45d3b175a0129166501002e07666b51581a0329869cdb24b4bac2a803c884` for the unequal angle with six generated line calls.
+The independent contour calculation matched segment lengths, centroid, region count and areas of 640 and 396 square millimetres on two fresh input combinations.
+These are offline predictions. No application was launched.
