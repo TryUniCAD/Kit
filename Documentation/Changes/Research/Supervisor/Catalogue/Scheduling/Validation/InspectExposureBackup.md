@@ -6,6 +6,8 @@ The command rejects companion files, changed source bytes, mismatched pins, inva
 
 The JSON receipt marks eligibility, recovery and freshness as `not_assessed`. A matching old backup cannot prove that later exposures are absent. Reconcile later history before validation or recovery. This command does not restore the store or establish native acceptance.
 
+Use the [directional comparison](CompareExposureBackups.md) to check a second pinned checkpoint for missing or reassigned rows.
+
 ## Verification
 
 A synthetic process smoke exercised a WAL-mode backup, each incorrect fingerprint, each companion-file suffix, a source mutation during inspection and unchanged source bytes. No live or held-out inputs and no CAD runtime were used.
