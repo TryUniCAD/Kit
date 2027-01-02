@@ -25,6 +25,13 @@ KPartSizes = "solidworks.original_sizes"
 # exact regeneration proves each support plane so a guessed reader source becomes explicit here
 def ProjectPartJson(Document: CadDocument, Locator: str, Epoch: int) -> CadDocument:
     Plain = ColdReadInput(Document, PureWindowsPath(Locator).stem)
+    return PartProjection(Document, Plain, Locator, Epoch)
+
+
+# generated profiles share a verified support marker and the original driver values across edit families
+def PartProjection(
+    Document: CadDocument, Plain: CadDocument, Locator: str, Epoch: int
+) -> CadDocument:
     if any(
         Profile.attributes.get("support_plane_source") is None
         or Profile.attributes.get("unframed_support_plane_native_id") is not None

@@ -1,0 +1,461 @@
+{
+  "platform": "Windows",
+  "python": "3.13.0",
+  "source": "aeab9475fce19215f2136f982428b2c01f96873e",
+  "zlib": "1.3.1",
+  "native_reference": "re/solidworks/measurements/2026/SdkPrincipalRevolveMacNative01.json",
+  "native_reference_sha256": "3dcfbcbdde51d4987ead88fb6fbfc61a26632edadbbc45092c65ed260444473f",
+  "new_native_session": false,
+  "new_heldout_credit": false,
+  "scope": "SDK edit of disclosed designs. Quick compares geometry only. Original classic files match the earlier inputs. No edited archive published.",
+  "records": [
+    {
+      "angle_edited": 2.251474735072685,
+      "angle_original": 1.3089969389957472,
+      "edited": {
+        "area_mm2": 4698.207726951051,
+        "centroid_mm": [
+          -15.367069011117028,
+          4.790000000000001,
+          -12.669715927586935
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 19987.285942039063
+      },
+      "edited_sha256": "70878d66118e184b43abb1eeee4aeced00ccf3c0ed7eb9083c37bceb6f24f901",
+      "encoder": "solidworks_classic_deflate",
+      "initial_geometry": false,
+      "original_sha256": "dfbefdfc55e8b2354f277a2bfa0192874fb40792f75124596250c11bc26812a7",
+      "plane": "Right",
+      "restored": {
+        "area_mm2": 3107.832994738984,
+        "centroid_mm": [
+          -12.023675507571356,
+          4.790000000000001,
+          -21.009558996276354
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 11620.515082580852
+      },
+      "reverse": false,
+      "target_degrees": 129,
+      "undo_identical": true,
+      "matches_prior_input": true,
+      "edited_digest_on_disk_matches": true,
+      "original_digest_on_disk_matches": true,
+      "difference": {
+        "open": {
+          "volume_relative": 0.0,
+          "area_relative": 1.4632296898072437e-16,
+          "max_centroid_mm": 3.552713678800501e-15
+        },
+        "edited": {
+          "volume_relative": 0.0,
+          "area_relative": 1.9358333105529877e-16,
+          "max_centroid_mm": 1.7763568394002505e-15
+        },
+        "reopen": {
+          "volume_relative": 0.0,
+          "area_relative": 1.9358333105529877e-16,
+          "max_centroid_mm": 1.7763568394002505e-15
+        }
+      }
+    },
+    {
+      "angle_edited": 2.251474735072685,
+      "angle_original": 1.3089969389957472,
+      "edited": {
+        "area_mm2": 4698.207726951051,
+        "centroid_mm": [
+          -15.367069011117028,
+          4.790000000000001,
+          -12.669715927586935
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 19987.285942039063
+      },
+      "edited_sha256": "70878d66118e184b43abb1eeee4aeced00ccf3c0ed7eb9083c37bceb6f24f901",
+      "encoder": "solidworks_classic_deflate",
+      "initial_geometry": true,
+      "original_sha256": "dfbefdfc55e8b2354f277a2bfa0192874fb40792f75124596250c11bc26812a7",
+      "plane": "Right",
+      "restored": {
+        "area_mm2": 3107.832994738984,
+        "centroid_mm": [
+          -12.023675507571356,
+          4.790000000000001,
+          -21.009558996276354
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 11620.515082580852
+      },
+      "reverse": false,
+      "target_degrees": 129,
+      "undo_identical": true,
+      "matches_prior_input": true,
+      "edited_digest_on_disk_matches": true,
+      "original_digest_on_disk_matches": true,
+      "difference": {
+        "open": {
+          "volume_relative": 0.0,
+          "area_relative": 1.4632296898072437e-16,
+          "max_centroid_mm": 3.552713678800501e-15
+        },
+        "edited": {
+          "volume_relative": 0.0,
+          "area_relative": 1.9358333105529877e-16,
+          "max_centroid_mm": 1.7763568394002505e-15
+        },
+        "reopen": {
+          "volume_relative": 0.0,
+          "area_relative": 1.9358333105529877e-16,
+          "max_centroid_mm": 1.7763568394002505e-15
+        }
+      }
+    },
+    {
+      "angle_edited": 2.251474735072685,
+      "angle_original": 1.3089969389957472,
+      "edited": {
+        "area_mm2": 4698.207726951051,
+        "centroid_mm": [
+          -15.367069011117028,
+          4.790000000000001,
+          -12.669715927586935
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 19987.285942039063
+      },
+      "edited_sha256": "2466ba0622eb1878d4261ae9f0d2e7b49d01fc0e90dc8474148193340244c962",
+      "encoder": "solidworks_quick_deflate",
+      "initial_geometry": false,
+      "original_sha256": "03b13e3d642509b99f3a35426a67be1617171edee8886b02796b7f01f54ea863",
+      "plane": "Right",
+      "restored": {
+        "area_mm2": 3107.832994738984,
+        "centroid_mm": [
+          -12.023675507571356,
+          4.790000000000001,
+          -21.009558996276354
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 11620.515082580852
+      },
+      "reverse": false,
+      "target_degrees": 129,
+      "undo_identical": true,
+      "matches_prior_input": false,
+      "edited_digest_on_disk_matches": true,
+      "original_digest_on_disk_matches": true,
+      "difference": {
+        "open": {
+          "volume_relative": 0.0,
+          "area_relative": 1.4632296898072437e-16,
+          "max_centroid_mm": 3.552713678800501e-15
+        },
+        "edited": {
+          "volume_relative": 0.0,
+          "area_relative": 1.9358333105529877e-16,
+          "max_centroid_mm": 1.7763568394002505e-15
+        },
+        "reopen": {
+          "volume_relative": 0.0,
+          "area_relative": 1.9358333105529877e-16,
+          "max_centroid_mm": 1.7763568394002505e-15
+        }
+      }
+    },
+    {
+      "angle_edited": 2.251474735072685,
+      "angle_original": 1.3089969389957472,
+      "edited": {
+        "area_mm2": 4698.207726951051,
+        "centroid_mm": [
+          -15.367069011117028,
+          4.790000000000001,
+          -12.669715927586935
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 19987.285942039063
+      },
+      "edited_sha256": "2466ba0622eb1878d4261ae9f0d2e7b49d01fc0e90dc8474148193340244c962",
+      "encoder": "solidworks_quick_deflate",
+      "initial_geometry": true,
+      "original_sha256": "03b13e3d642509b99f3a35426a67be1617171edee8886b02796b7f01f54ea863",
+      "plane": "Right",
+      "restored": {
+        "area_mm2": 3107.832994738984,
+        "centroid_mm": [
+          -12.023675507571356,
+          4.790000000000001,
+          -21.009558996276354
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 11620.515082580852
+      },
+      "reverse": false,
+      "target_degrees": 129,
+      "undo_identical": true,
+      "matches_prior_input": false,
+      "edited_digest_on_disk_matches": true,
+      "original_digest_on_disk_matches": true,
+      "difference": {
+        "open": {
+          "volume_relative": 0.0,
+          "area_relative": 1.4632296898072437e-16,
+          "max_centroid_mm": 3.552713678800501e-15
+        },
+        "edited": {
+          "volume_relative": 0.0,
+          "area_relative": 1.9358333105529877e-16,
+          "max_centroid_mm": 1.7763568394002505e-15
+        },
+        "reopen": {
+          "volume_relative": 0.0,
+          "area_relative": 1.9358333105529877e-16,
+          "max_centroid_mm": 1.7763568394002505e-15
+        }
+      }
+    },
+    {
+      "angle_edited": 4.590215932745087,
+      "angle_original": 2.949606435870417,
+      "edited": {
+        "area_mm2": 13260.194733791703,
+        "centroid_mm": [
+          -12.390472836628106,
+          7.279630292756101,
+          2.294999999999998
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 69725.0538078173
+      },
+      "edited_sha256": "16c3d131448a56af36a10c1b793f844f46500ba09ec706f76656507e96efa456",
+      "encoder": "solidworks_classic_deflate",
+      "initial_geometry": false,
+      "original_sha256": "08c42819d33e9796c3090e06daa82025a483796161e37546911d78e715d4f864",
+      "plane": "Top",
+      "restored": {
+        "area_mm2": 8900.666117151322,
+        "centroid_mm": [
+          -4.023207567788546,
+          20.010504499521115,
+          2.294999999999998
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 44804.31214266587
+      },
+      "reverse": true,
+      "target_degrees": 263,
+      "undo_identical": true,
+      "matches_prior_input": true,
+      "edited_digest_on_disk_matches": true,
+      "original_digest_on_disk_matches": true,
+      "difference": {
+        "open": {
+          "volume_relative": 6.495765488835379e-16,
+          "area_relative": 2.04365536197422e-16,
+          "max_centroid_mm": 7.105427357601002e-15
+        },
+        "edited": {
+          "volume_relative": 2.0870425239794296e-16,
+          "area_relative": 1.3717667350015784e-16,
+          "max_centroid_mm": 4.440892098500626e-15
+        },
+        "reopen": {
+          "volume_relative": 2.0870425239794296e-16,
+          "area_relative": 1.3717667350015784e-16,
+          "max_centroid_mm": 4.440892098500626e-15
+        }
+      }
+    },
+    {
+      "angle_edited": 4.590215932745087,
+      "angle_original": 2.949606435870417,
+      "edited": {
+        "area_mm2": 13260.194733791703,
+        "centroid_mm": [
+          -12.390472836628106,
+          7.279630292756101,
+          2.294999999999998
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 69725.0538078173
+      },
+      "edited_sha256": "16c3d131448a56af36a10c1b793f844f46500ba09ec706f76656507e96efa456",
+      "encoder": "solidworks_classic_deflate",
+      "initial_geometry": true,
+      "original_sha256": "08c42819d33e9796c3090e06daa82025a483796161e37546911d78e715d4f864",
+      "plane": "Top",
+      "restored": {
+        "area_mm2": 8900.666117151322,
+        "centroid_mm": [
+          -4.023207567788546,
+          20.010504499521115,
+          2.294999999999998
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 44804.31214266587
+      },
+      "reverse": true,
+      "target_degrees": 263,
+      "undo_identical": true,
+      "matches_prior_input": true,
+      "edited_digest_on_disk_matches": true,
+      "original_digest_on_disk_matches": true,
+      "difference": {
+        "open": {
+          "volume_relative": 6.495765488835379e-16,
+          "area_relative": 2.04365536197422e-16,
+          "max_centroid_mm": 7.105427357601002e-15
+        },
+        "edited": {
+          "volume_relative": 2.0870425239794296e-16,
+          "area_relative": 1.3717667350015784e-16,
+          "max_centroid_mm": 4.440892098500626e-15
+        },
+        "reopen": {
+          "volume_relative": 2.0870425239794296e-16,
+          "area_relative": 1.3717667350015784e-16,
+          "max_centroid_mm": 4.440892098500626e-15
+        }
+      }
+    },
+    {
+      "angle_edited": 4.590215932745087,
+      "angle_original": 2.949606435870417,
+      "edited": {
+        "area_mm2": 13260.194733791703,
+        "centroid_mm": [
+          -12.390472836628106,
+          7.279630292756101,
+          2.294999999999998
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 69725.0538078173
+      },
+      "edited_sha256": "239c78edbe064c792e5706e7da0441fd4d0698932a1830b4bc037b113f882899",
+      "encoder": "solidworks_quick_deflate",
+      "initial_geometry": false,
+      "original_sha256": "b92eb1162c774b1add46eff428fd0f911f797f2460495eead9f17436ed9fdb07",
+      "plane": "Top",
+      "restored": {
+        "area_mm2": 8900.666117151322,
+        "centroid_mm": [
+          -4.023207567788546,
+          20.010504499521115,
+          2.294999999999998
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 44804.31214266587
+      },
+      "reverse": true,
+      "target_degrees": 263,
+      "undo_identical": true,
+      "matches_prior_input": false,
+      "edited_digest_on_disk_matches": true,
+      "original_digest_on_disk_matches": true,
+      "difference": {
+        "open": {
+          "volume_relative": 6.495765488835379e-16,
+          "area_relative": 2.04365536197422e-16,
+          "max_centroid_mm": 7.105427357601002e-15
+        },
+        "edited": {
+          "volume_relative": 2.0870425239794296e-16,
+          "area_relative": 1.3717667350015784e-16,
+          "max_centroid_mm": 4.440892098500626e-15
+        },
+        "reopen": {
+          "volume_relative": 2.0870425239794296e-16,
+          "area_relative": 1.3717667350015784e-16,
+          "max_centroid_mm": 4.440892098500626e-15
+        }
+      }
+    },
+    {
+      "angle_edited": 4.590215932745087,
+      "angle_original": 2.949606435870417,
+      "edited": {
+        "area_mm2": 13260.194733791703,
+        "centroid_mm": [
+          -12.390472836628106,
+          7.279630292756101,
+          2.294999999999998
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 69725.0538078173
+      },
+      "edited_sha256": "239c78edbe064c792e5706e7da0441fd4d0698932a1830b4bc037b113f882899",
+      "encoder": "solidworks_quick_deflate",
+      "initial_geometry": true,
+      "original_sha256": "b92eb1162c774b1add46eff428fd0f911f797f2460495eead9f17436ed9fdb07",
+      "plane": "Top",
+      "restored": {
+        "area_mm2": 8900.666117151322,
+        "centroid_mm": [
+          -4.023207567788546,
+          20.010504499521115,
+          2.294999999999998
+        ],
+        "edges": 12,
+        "faces": 6,
+        "vertices": 8,
+        "volume_mm3": 44804.31214266587
+      },
+      "reverse": true,
+      "target_degrees": 263,
+      "undo_identical": true,
+      "matches_prior_input": false,
+      "edited_digest_on_disk_matches": true,
+      "original_digest_on_disk_matches": true,
+      "difference": {
+        "open": {
+          "volume_relative": 6.495765488835379e-16,
+          "area_relative": 2.04365536197422e-16,
+          "max_centroid_mm": 7.105427357601002e-15
+        },
+        "edited": {
+          "volume_relative": 2.0870425239794296e-16,
+          "area_relative": 1.3717667350015784e-16,
+          "max_centroid_mm": 4.440892098500626e-15
+        },
+        "reopen": {
+          "volume_relative": 2.0870425239794296e-16,
+          "area_relative": 1.3717667350015784e-16,
+          "max_centroid_mm": 4.440892098500626e-15
+        }
+      }
+    }
+  ]
+}

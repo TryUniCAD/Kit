@@ -20,8 +20,11 @@ def RebuildPart(
         Epoch,
         WriteOptions(values={**Packing, "final_destination": Locator}),
     )
-    Payload = Candidate.BytesValue
-    Label = Document.source.path
+    return ReadRebuiltPart(Candidate.BytesValue, Document.source.path)
+
+
+# a regenerated archive must reproduce the original typed design without relying on the input projection
+def ReadRebuiltPart(Payload: bytes, Label: str) -> CadDocument:
     return ReadNativePart(
         SldprtAdapter(),
         SldprtArchive.from_bytes(Payload, Label),

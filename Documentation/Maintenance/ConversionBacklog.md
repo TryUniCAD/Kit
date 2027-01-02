@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-RevolvePreview
+
+Status is checking. [Task 365564637](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365564637) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-revolve-preview-01a2d14d`. [PR #1007](https://github.com/TryUniCAD/Kit/pull/1007) opened at `1b77cdd5abec95039a6a2f4de64c095b206ccb22` ([delivery 365571137](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365571137)). [Revolution angle edits](../Changes/Commands/Parts/SolidworksRevolveEdits.md#evidence) at `aeab9475fce19215f2136f982428b2c01f96873e` restored each original projection exactly across eight SDK edits. Both edited volumes agreed with existing observations to within 2.1 × 10⁻¹⁶ relative error. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `ede6aff149438b6cb51b1a15a3a6a119930f9f0d`.
+Rebuild the two disclosed principal revolutions after a driving angle edit from validated Kit JSON. Compare with historical edit observations and reject invalid angles and stale source documents in shared CI. No native publication.
+Use the two disclosed historical edits from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Do not open the 60 reserved saves. No CAD host reserved. Leave publication, the independent original-reader campaign and the thin and alternate end modes separate.
+On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `0002597bd2845a07cd54065aeff09cdba387e275`. Authenticate the original directed axis and projection before each angular edit. Preserve the two disclosed revolution cases and the existing publication boundary.
+On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `0469c363b7b8b5a1067f1210614a1e8fd24b9da4`. Authenticate the full generated design before an angle edit, including the directed axis and every stream name.
+On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/commit/bd0e3f3204502caf778c86ec1e556d5ddd235492). Keep the angle preview on the revised design-only reader with the signed datum and exact ordered stream checks. Earlier results apply only to their recorded revisions. Native acceptance remains open.
+On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/commit/fa632deca3699ed81e0cd8869b524acdf895b46e). Retain the corrected part option handling and both signed directions of the angle preview. The earlier Windows exports remain revision specific. Native acceptance remains open.
+
 ### B08-RevolveSolids
 
 Status is checking. [Task 365546332](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365546332) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

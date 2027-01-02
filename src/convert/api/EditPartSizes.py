@@ -7,6 +7,8 @@ from convert.Commands.Qualified.ProjectPartJson import (
     KPartSizes,
 )
 from convert.Commands.Qualified.ReadPartSizes import ReadPartSizes
+from convert.Commands.Qualified.Revolutions.CheckRevEdit import CheckRevEdit
+from convert.Commands.Qualified.Revolutions.RevolveInput import HasRevolve, SetRevAngle
 from convert.Commands.Qualified.SetPartSizes import SetPartSizes
 from interchange.document.Behavior.DocumentIo import ToJson
 from interchange.document.Models.DocumentModel import CadDocument
@@ -15,6 +17,8 @@ from interchange.document.Models.DocumentModel import CadDocument
 # a partial edit must preserve the baseline evidence and every dimension outside the requested set
 def EditPartSizes(Document: CadDocument, Changes: Mapping[str, float]) -> CadDocument:
     Document.assert_valid()
+    if HasRevolve(Document):
+        return SetRevAngle(CheckRevEdit(Document), Changes)
     if not {KPartEpoch, KPartLocator, KPartSizes}.issubset(Document.metadata):
         raise ValueError("Editing requires a generated SOLIDWORKS part projection")
     Current = ReadPartSizes(Document)
