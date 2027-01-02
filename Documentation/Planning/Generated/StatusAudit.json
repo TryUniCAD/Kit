@@ -249,7 +249,8 @@
     1029,
     1030,
     1031,
-    1032
+    1032,
+    1033
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -258,7 +259,7 @@
       "Boundary": "Preserve the shared centre and the complete circle loops when changing the radius drivers on proven generated parts.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -268,7 +269,7 @@
       "Boundary": "Edit paired lengths atomically and preview just the generated annular profile and blind boss. No saved selection or native claim.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
