@@ -78,6 +78,8 @@ flowchart LR
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-ViewEdges["B08-ViewEdges: Inspect named model edge blocks and project a sole saved drawing view"]
+  B08-ViewOrientation --> B08-ViewEdges
   B08-ViewOrientation["B08-ViewOrientation: Inspect a single saved drawing view transform and project model points"]
   B08-ViewPlacements --> B08-ViewOrientation
   B08-ViewPlacements["B08-ViewPlacements: Inspect saved position pairs and scales with single-view ownership"]

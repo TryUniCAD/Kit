@@ -199,6 +199,13 @@ Generate an internal SOLIDWORKS part candidate with two independent forward blin
 Use the [raised stock ownership](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternRaisedSeed2026.md) and [translated placements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternPlacedStock2026.md). Keep #243 pattern work and A12d measurements independent. No reserved data or native resource.
 [Preparation and limits](../Changes/Solidworks/Construction/StandaloneJoinedBoss.md) · Windows SDK 64fc911338b1dd0e623a5a709b1aa135b27bcfe8 generated and reread 16 archives for four joined pairs and four taller designs on Python 3.13.0 and 3.14.6. Identical decoded streams across runtimes. Both translated controls reproduce all five historical graph streams using their original metre-valued drivers. Both physical header owners, 21 roots, retired plate and active result retained. Tightening the consumed atom flag and class kept all 16 archive hashes from 97b1182c092b539db7bb8520293fc876d3fde050. Shared candidate results are recorded above. No new SOLIDWORKS session, public writing or native qualification.
 
+### B08-ViewEdges
+
+Status is active. [Task 366064988](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366064988) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-saved-view-edges-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1038](https://github.com/TryUniCAD/Kit/pull/1038) at `05c9e2875107a56d8145a06622dcd6385994ab9e` for development and its acceptance for integration.
+Inspect the complete named vertex buffer segments for the disclosed drawing profile. Require matching unique view identities, finite complete blocks and distinct endpoints. Retain model coordinates independent of display order. Project a sole view using its stored transform. Compare published counts, leading points, scale and unsupported controls on both runtimes and require shared integration. No new layout, rendering, drawing conversion or catalogue acceptance.
+Use the [published vertex buffer observations](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/re/solidworks/records/RecentOracleRuns.md#recovered-model-edges) and [pinned inventory](../../re/solidworks/SheetInventory/README.md). No discovery, reserved data or native resource. Keep #1027, #1028 and #121 front-view construction separate.
+
 ### B08-ViewOrientation
 
 Status is checking. [Task 366055263](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366055263) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

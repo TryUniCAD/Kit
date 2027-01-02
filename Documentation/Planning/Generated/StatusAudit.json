@@ -257,6 +257,16 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:baseview:model-view",
+      "TaskId": "B08-ViewEdges",
+      "Boundary": "Inspect named saved segments and project a single placed frame. No visibility inference or native acceptance.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:baseview:model-view",
       "TaskId": "B08-ViewOrientation",
       "Boundary": "Inspect only a unique centre-matched definition transform for one positioned model view. No construction, named orientation recovery or independent qualification.",
       "Stages": {
