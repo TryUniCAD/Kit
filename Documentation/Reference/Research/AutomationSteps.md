@@ -3274,3 +3274,9 @@ to the trusted supervisor. A real pinned acceptance bundle is still required.
 
 AUTO-11 (Codex, after #1056) adds [source isolation](../../Changes/Research/Working/Offline/IsolatedIntakeSources.md).
 The exit requires restart evidence with holds and exposure accounting intact.
+
+## Solid capture from examples
+
+[Angle rail](../../Changes/Research/Working/PrimitiveSolidCaptures.md) adds
+signed blind extrusion to the generated sketch collector. Only independently
+measurable sections qualify. Owner approval is still required for capture.

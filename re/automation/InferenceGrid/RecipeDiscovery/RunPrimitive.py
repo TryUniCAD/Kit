@@ -81,6 +81,12 @@ def verify(plan, output):
                     check.Equal(save[field], value, key + ".save." + field)
             elif row["open_status"] not in ({"errors": 0, "warnings": 0}, {"errors": 0, "warnings": 2}):
                 raise ValueError("unexpected reopen status")
+            if "signed_extent" in plan["program"]:
+                body = row["solid"]
+                check.Near(body["volume_mm3"], expected["volume_mm3"], key + ".volume", "volume_mm3")
+                check.Vector(body["body_center_mm"], expected["body_center_mm"], key + ".body_center")
+                depth = abs(2 * plan["geometry"]["measurements"][index]["body_center_mm"][2])
+                check.Near(body["depth_mm"], depth, key + ".depth")
             m = row["measurement"]
             for field, value in (("fully_defined", True), ("support_name", "Front Plane"),
                                  ("support_type", 4), ("region_count", expected["regions"])):
