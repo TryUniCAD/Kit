@@ -146,8 +146,8 @@ def TestAxisGrowth(IncludeBrep: bool) -> None:
     Reloaded = CadDocument.from_json(Edited.to_json())
     assert Reloaded.brep is None and Reloaded.metadata == Baseline.metadata
     AssertAxisEdit(Source, Reloaded, 0.020, 0.028)
-    AssertProfile(Reloaded.sketches[0], (*Outer, 20.0))
-    AssertProfile(Reloaded.sketches[1], (*Inner, 28.0))
+    AssertProfile(Reloaded.sketches[0], (Outer[0], Outer[1], Outer[2], Outer[3], 20.0))
+    AssertProfile(Reloaded.sketches[1], (Inner[0], Inner[1], Inner[2], Inner[3], 28.0))
     Preview = CadDocument.from_json(PreviewJoined(Reloaded).to_json())
     AssertAxisEdit(Source, Preview, 0.020, 0.028)
     AssertAxisSolid(Preview)

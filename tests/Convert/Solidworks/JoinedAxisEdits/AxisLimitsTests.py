@@ -24,7 +24,10 @@ from tests.Convert.Solidworks.JoinedAxisRead.HingeBreakTests import BreakHinge
 
 # the edit guards need the actual retained archive and independently recovered owner identities
 def OpenAxisPart(IncludeBrep: bool, Height: float = KAxisSeed[4]) -> CadDocument:
-    Model = MakeAxisDoc("AxisLimits", Raised=(*KAxisSeed[:4], Height))
+    Model = MakeAxisDoc(
+        "AxisLimits",
+        Raised=(KAxisSeed[0], KAxisSeed[1], KAxisSeed[2], KAxisSeed[3], Height),
+    )
     return OpenDocument(
         HingeBytes(Model), source_format=KPartFormatId, include_brep=IncludeBrep
     )
