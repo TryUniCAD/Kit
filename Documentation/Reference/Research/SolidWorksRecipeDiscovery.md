@@ -137,3 +137,27 @@ python -B $Compiler --catalogue $Catalogue --revision $Revision --scope $Scope -
 Readback requires matching configurations, healthy controls, saved archives, edit and restore measurements and independent reopen evidence.
 The verifier checks the original manifest against the recompiled program.
 The [scope and verification record](../../Changes/Research/Recipes/DraftFrameCaptures.md) lists the remaining limits.
+
+## Generate a new planar primitive
+
+Use [RunPrimitive.py](../../../re/automation/InferenceGrid/RecipeDiscovery/RunPrimitive.py) for a shape without a registered recipe.
+The [unequal angle draft](../../../re/automation/InferenceGrid/RecipeDiscovery/UnequalAngle.json) contains four aligned examples and two independent design points.
+All dimensions use millimetres. Each example must vary a named control independently of the others somewhere in the roster.
+Keep entity order and constructor parameter names stable across examples.
+Supply separate section area, centre, region count and segment lengths for each probe.
+The compiler resolves coordinate-only constructors against the pinned sketch manager inventory.
+It learns zero, signed direct, half, double, sum and difference expressions. It refuses unmatched or ambiguous columns.
+
+```powershell
+$Dir = "re/automation/InferenceGrid/RecipeDiscovery"
+python -B "$Dir/RunPrimitive.py" --draft "$Dir/UnequalAngle.json" --build 33.0.0 --output C:\Capture\Review
+```
+
+Review the emitted source and plan. Keep the printed digest with the owner approval.
+Only an authorized native owner may repeat the command with a fresh external output directory,
+`--approved-plan` and `--owner-host`. The latter file contains absolute `executable` and `interop_assembly` paths
+and the owner pins `executable_sha256`, `interop_sha256` and `constants_sha256`.
+Use the correct build for the selected installation.
+The owner regenerates the source, captures and saves each sketch, reopens it, then rebuilds it in a third process.
+Read `Readback.json` with the original measurements and session records.
+A passing probe does not qualify a production writer or register the builder automatically.

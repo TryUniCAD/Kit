@@ -24,7 +24,7 @@ from Records import canonical, digest
 
 
 # existing Windows job ownership and timeouts bound the trusted collector and native descendants
-def RunPlanePhase(Manifest, Output, Host, Phase, CandidateSourcePin):
+def RunPlanePhase(Manifest, Output, Host, Phase, CandidateSourcePin, *, primitive=False):
     from WindowsProcess import WindowsProcess
 
     Root = Path(__file__).resolve().parents[5]
@@ -53,6 +53,8 @@ def RunPlanePhase(Manifest, Output, Host, Phase, CandidateSourcePin):
         "-Phase",
         Phase,
     ]
+    if primitive:
+        Command.append("-Primitive")
     with (
         (Output / (Phase + ".log")).open("xb") as Log,
         (Output / (Phase + ".stderr.log")).open("xb") as Errors,
