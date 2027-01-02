@@ -115,15 +115,20 @@ def load_reader(root):
 
         if siblings is not None:
             encoded = document.to_json(indent=None).encode("utf-8")
-            original = encoded
+            del document
+            paths = {}
             for path, logical in labels.items():
                 for ascii_only in (True, False):
                     physical = json.dumps(str(path), ensure_ascii=ascii_only)[1:-1].encode()
                     canonical = json.dumps(logical, ensure_ascii=ascii_only)[1:-1].encode()
-                    encoded = encoded.replace(physical, canonical)
-            if json.dumps(str(folder))[1:-1].encode() in encoded:
+                    paths[physical] = canonical
+            if paths:
+                pattern = b"|".join(re.escape(path) for path in sorted(paths, key=len, reverse=True))
+                encoded = re.sub(pattern, lambda match: paths[match[0]], encoded)
+            if any(json.dumps(str(folder), ensure_ascii=mode)[1:-1].encode() in encoded for mode in (False, True)):
                 raise ValueError("temporary dependency location escaped assembly read")
             document = CadDocument.from_json(encoded.decode("utf-8"))
+            del encoded
 
             def qualify(value, *, linked=False):
                 if linked:
@@ -158,7 +163,6 @@ def load_reader(root):
                 }))
 
             document = qualify(document)
-            del original, encoded
         document = replace(
             document,
             metadata=FreezeMapping({**document.metadata, "kit.research_read_status": "unqualified"}),
@@ -170,6 +174,7 @@ def load_reader(root):
             return json.dumps(value.to_dict(), sort_keys=True, ensure_ascii=False,
                               allow_nan=False, separators=(",", ":")).encode("utf-8")
         encoded = serialize(document)
+        del document
         limit = 256 if siblings is not None else 64
         if len(encoded) > limit * 1024 * 1024:
             raise ValueError(f"neutral artifact exceeds {limit} MiB")
