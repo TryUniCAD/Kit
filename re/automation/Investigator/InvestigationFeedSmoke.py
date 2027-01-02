@@ -199,5 +199,8 @@ if __name__ == "__main__":
         scope_publication(Path(sys.argv[2]).resolve(), "--pause" in sys.argv[3:])
     elif sys.argv[1] == "--scope-publication-proof":
         check_scope_publication(Path(sys.argv[2]).resolve())
-    else:
+    elif "--guard-fixture" in sys.argv[2:]:
         exercise(Path(sys.argv[1]).resolve())
+    else:
+        from Investigator.GuardSmoke import run_guard_fixture
+        run_guard_fixture(Path(sys.argv[1]), Path(__file__).name)

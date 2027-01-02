@@ -20,15 +20,19 @@ def ReadMember(Cursor: SketchArchive) -> tuple[int, int, int, int, int, int]:
 
 
 # a point proxy must keep the native reference that accompanies its coordinates
-def ReadPointMut(Cursor: SketchArchive) -> KPointRow:
+def ReadPointMut(Cursor: SketchArchive, *, Dimension: int = 2) -> KPointRow:
     (Subtype,) = Cursor.ReadInts("<H")
     RequireArch(Subtype in (0, 1), True, "supported sketch point subtype")
     _, Identity, _, _, RelationTally, External = ReadMember(Cursor)
     if External:
         Cursor.PointReferences[Identity] = Cursor.SketchReferences[External]
     (Flags,) = Cursor.ReadInts("<H")
-    RequireArch(bool(Flags & 0x10), True, "2D sketch point")
-    Coords = Cursor.ReadPoint(2)
+    RequireArch(
+        Dimension in (2, 3) and bool(Flags & 0x10) == (Dimension == 2),
+        True,
+        "sketch point dimension",
+    )
+    Coords = Cursor.ReadPoint(Dimension)
     _ = Cursor.ReadInts("<2H")
     if not Flags & 0x20:
         _ = Cursor.ReadObject(None, "sgLineHandle")
@@ -36,8 +40,8 @@ def ReadPointMut(Cursor: SketchArchive) -> KPointRow:
     _ = Cursor.ReadInts("<H")
     if not Flags & 0x20:
         _ = Cursor.ReadInts("<i")
-        _ = Cursor.ReadPoint(2)
-        _ = Cursor.ReadPoint(2)
+        _ = Cursor.ReadPoint(Dimension)
+        _ = Cursor.ReadPoint(Dimension)
     RequireArch(Cursor.ReadInts("<H"), (0,), "absent point jet")
     _ = Cursor.ReadInts("<H")
     return Identity, RelationTally, Coords
@@ -52,8 +56,11 @@ def ReadPointSlot(Cursor: SketchArchive) -> int:
 
 
 # connectivity must follow saved point slots independently of serialized line order
-def ReadLineItem(Cursor: SketchArchive, PointCount: int) -> KLineRow:
-    RequireArch(Cursor.ReadInts("<H"), (0,), "supported inline line mode")
+def ReadLineItem(
+    Cursor: SketchArchive, PointCount: int, *, Modes: tuple[int, ...] = (0,)
+) -> KLineRow:
+    (ModeValue,) = Cursor.ReadInts("<H")
+    RequireArch(ModeValue in Modes, True, "supported inline line mode")
     Index, Identity, Flags, FlagsTwo, _, External = ReadMember(Cursor)
     RequireArch(External, 0, "absent inline line proxy")
     FirstPoint = ReadPointSlot(Cursor)

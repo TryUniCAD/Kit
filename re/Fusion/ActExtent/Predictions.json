@@ -1,0 +1,33 @@
+{
+  "task": "B08-FusionActExtent",
+  "source_revision": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+  "scope": "Prospective comparison on a reserved subset of existing exports. No production holdouts or new captures.",
+  "guard": "One ACT component name. Preserve ordered record keys, schema, header widths, frame widths and all other saved field widths.",
+  "typed_delta": "twice the change in the counted name's UTF-16 code units",
+  "physical_end": "max(previous physical bulk length, previous typed end + typed_delta)",
+  "residual": "max(0, previous residual - typed_delta)",
+  "owner": "Report owner refusals separately, even on a structural match. Never assign the residual to the last record.",
+  "reserved": {
+    "TwoSidedDraft": {
+      "baseline": "baseline",
+      "after": ["edit_first", "edit_second", "edit_draft_first", "edit_draft_second", "restored"],
+      "typed_delta_bytes": 0,
+      "physical_delta_bytes": 0,
+      "residual_bytes": 0
+    },
+    "Subassembly": {
+      "baseline": "S0_inserted",
+      "after": ["S1_saved"],
+      "typed_delta_bytes": 2,
+      "physical_delta_bytes": 2,
+      "residual_bytes": 0
+    }
+  },
+  "alternatives": [
+    "Fixed physical capacity on every save",
+    "Truncation at the typed end on every save",
+    "Twice the name loss without previous residual or a floor",
+    "The residual repeats the previous bulk suffix",
+    "Revision map changes require a residual"
+  ]
+}

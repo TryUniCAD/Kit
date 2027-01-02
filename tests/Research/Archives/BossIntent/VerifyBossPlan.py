@@ -12,8 +12,9 @@ def VerifyPlan(Evidence: dict[str, object], Prepared: bytes) -> None:
     assert Evidence["source_operation"] == "join"
     assert Evidence["source_projected_operation"] == "create"
     NativeOwners = Evidence["original_native_features_outside_projection"]
-    assert (
-        isinstance(NativeOwners, list) and len(CastValue(list[str], NativeOwners)) == 25
+    assert isinstance(NativeOwners, list)
+    assert sorted(CastValue(list[str], NativeOwners)) == sorted(
+        f"sldprt:feature:{Owner}" for Owner in range(1, 27) if Owner not in (19, 20)
     )
     Logical = CastValue(dict[str, object], Evidence["logical"])
     assert isinstance(Logical, dict)

@@ -1,0 +1,60 @@
+{
+  "observed_at": "2026-12-05T15:17:00.050751+00:00",
+  "project": "PVT_kwDOFJcHKs4BtfoK",
+  "items": [
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhOqNm4",
+      "scope": {
+        "text": "CadCampaignCompletion20261205"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "agent": {
+        "text": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgL_oMk",
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    },
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhMcif8",
+      "scope": {
+        "text": "fusion:api:adsk.fusion.MoveFeature"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "agent": {
+        "text": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgL40Zw",
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    }
+  ],
+  "source_script_sha256": "f957bda53f7f006b2ab7b29b0236484df974ef5913fe979c0ecff19c33e6b1c7",
+  "max_jobs": 1,
+  "feature_done_updates": 0,
+  "stephen_item_updates": 0
+}

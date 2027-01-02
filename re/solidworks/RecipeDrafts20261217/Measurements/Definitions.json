@@ -104525,5 +104525,52 @@
         "status": "unverified"
       }
     ]
+  },
+  "case_ids": {
+    "family:viewderived:aligned-section-view": [
+      "aligned-section-view-example-1",
+      "aligned-section-view-example-2",
+      "aligned-section-view-example-3"
+    ],
+    "family:viewderived:alternate-position-view": [
+      "alternate-position-view-example-1",
+      "alternate-position-view-example-2",
+      "alternate-position-view-example-3"
+    ],
+    "family:viewderived:auxiliary-view": [
+      "auxiliary-view-example-1",
+      "auxiliary-view-example-2",
+      "auxiliary-view-example-3"
+    ],
+    "family:viewderived:break-view": [
+      "break-view-example-1",
+      "break-view-example-2",
+      "break-view-example-3"
+    ],
+    "family:viewderived:broken-out-section": [
+      "broken-out-section-example-1",
+      "broken-out-section-example-2",
+      "broken-out-section-example-3"
+    ],
+    "family:viewderived:crop-view": [
+      "crop-view-example-1",
+      "crop-view-example-2",
+      "crop-view-example-3"
+    ],
+    "family:viewderived:detail-view": [
+      "detail-view-example-1",
+      "detail-view-example-2",
+      "detail-view-example-3"
+    ],
+    "family:viewderived:projected-view": [
+      "projected-view-example-1",
+      "projected-view-example-2",
+      "projected-view-example-3"
+    ],
+    "family:viewderived:section-view": [
+      "section-view-example-1",
+      "section-view-example-2",
+      "section-view-example-3"
+    ]
   }
 }

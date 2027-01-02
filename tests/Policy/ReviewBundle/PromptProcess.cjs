@@ -53,5 +53,9 @@ module.exports = function (root, scripts, prepared) {
   const first = render("first independent PR");
   const second = render("second independent PR");
   assert.deepEqual(first, second);
+  assert.match(
+    first.prefix.split("Trusted repository policy reference data follows:")[0],
+    /Merge authority is outside code review/,
+  );
   assert.ok(first.prefix.includes("Policy: AGENTS.md\nAGENTS.md\n"));
 };

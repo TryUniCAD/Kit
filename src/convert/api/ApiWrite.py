@@ -9,6 +9,7 @@ from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WriteResult import WriteResult
 from convert.api.ApiContext import KConvertEngine
 from convert.api.ApiValues import BuildWriteVals
+from convert.Commands.Qualified.WriteMeasured import WriteMeasured
 
 
 # public writes enforce portable self containment before registry staging begins
@@ -29,6 +30,10 @@ def WriteDocument(
         validate=ValidateData,
         values=BuildWriteVals(InputValues, AllowCarrier),
     )
+    if InputValues is not None:
+        Measured = WriteMeasured(DocumentData, TargetData, DestFormat, WriteOpts)
+        if Measured is not None:
+            return Measured
     return KConvertEngine.write(
         DocumentData,
         TargetData,

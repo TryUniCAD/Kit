@@ -21,6 +21,10 @@ Source receipts from earlier revisions do not match the changed files. Prepare a
 These checks ran on Windows at `9ac5cf9ab8efe8bd2809f0abfa822452050ad2e0`:
 
 - `RunReference.py prepare` followed by `RunReference.ps1 -CompileOnly` verified the source pins and compiled all 113 C# sources.
+
+These checks ran on Windows at `6257f6d9d1348aa718e3c294f8a9d1ba2e7bfb92`:
+
+- `RunReference.py prepare` followed by `RunReference.ps1 -CompileOnly` verified the source pins and compiled all 36 C# sources.
 - Nineteen checks passed against real `PING.EXE` and `sleep.exe` processes that used the compiled collector.
 - The correct process was accepted, including one started through a short path and one held before its loader ran. The last process had a null `MainModule`.
 - A wrong image, creation time and session were refused by `Verify` and gave `identity_failed` in `ObserveWindows`.

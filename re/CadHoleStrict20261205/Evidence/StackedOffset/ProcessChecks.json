@@ -1,0 +1,28 @@
+{
+  "source_revision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+  "parent_revision": "4c43eaad7fc2a0b95c4b19d195939d7d8e4a85d7",
+  "parent_sdk_source": "025b52c24603be9544045dbbc5471d398163e7c2",
+  "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/KitHoleStrict20261205/src:/private/tmp/KitHoleStrict20261205/Cli /private/tmp/KitCadCampaign20261204-1144/.venv/bin/python -m pytest -q -p no:cacheprovider --basetemp=/private/tmp/KitHoleStackTests20261205 tests/Convert/Integration/Fusion/HoleStrict tests/Convert/Api/HoleIntentTests.py tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py",
+  "exit_code": 0,
+  "stdout": "82 passed in 29.66s",
+  "passed": 82,
+  "seconds": 29.66,
+  "boundaries": [
+    "whole framed archive",
+    "public SDK",
+    "JSON reconstruction",
+    "CLI subprocess",
+    "strict baseline",
+    "two original ACT refusals",
+    "partial intent compatibility"
+  ],
+  "path_policy": {
+    "command": "python -m tools.Policy.CheckPaths",
+    "exit_code": 0,
+    "stdout": "path policy passed in full tree mode for 23782 paths"
+  },
+  "python_pin_count": 4923,
+  "native_calls": 0,
+  "completed_features": 0,
+  "unused_holdouts": 0
+}

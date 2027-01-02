@@ -1,10 +1,7 @@
-# Windows planning generation needs UTF-8
+# Planning generation on Windows requires UTF-8 input
 
-The planning builder reads source pages with Python's default text encoding.
-On this Windows Python 3.14 environment, that default decoded UTF-8 text as a legacy code page.
-Generated arrows and other non-ASCII text became incorrect even though generation completed.
+The planning builder reads source pages with Python's default text encoding. On a Windows Python 3.14 installation using a legacy code page, generation completed but misread UTF-8 arrows and punctuation. A later check under UTF-8 reported stale views.
 
-Run the existing builder with `python -X utf8 re/automation/Planning/Build.py`.
-Use the same option with `--check`.
-Regenerate task-owned output and inspect its diff before publication.
-This workaround changes no historical receipt or native artifact.
+Run `python -X utf8 re/automation/Planning/Build.py` and repeat the command with `--check`. Alternatively, set `PYTHONUTF8=1` for both commands. Keep hashed source files in canonical LF form and compare the generated manifest's source hashes against the committed bytes.
+
+Inspect the diff for the task's generated output before publication. Regeneration leaves historical receipts and native artifacts unchanged. A passing check does not establish that the source records are current.

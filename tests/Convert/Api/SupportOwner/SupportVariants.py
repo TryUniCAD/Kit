@@ -70,6 +70,19 @@ def ForgedSketches(Document: CadDocument, Original: bytes) -> Iterator[CadDocume
             if FieldName != "solidworks_source_bytes"
         },
     )
+    (ConfigValue,) = Document.configurations
+    yield ReplaceValue(
+        Document,
+        configurations=(
+            ReplaceValue(
+                ConfigValue,
+                attributes={
+                    **ConfigValue.attributes,
+                    "custom_properties": {"forged": "yes"},
+                },
+            ),
+        ),
+    )
     BadBytes = UnknownArchive(Original, Document)
     BadSha = HashBytes(BadBytes).hexdigest()
     yield ReplaceValue(

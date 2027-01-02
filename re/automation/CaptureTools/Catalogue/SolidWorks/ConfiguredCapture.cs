@@ -31,6 +31,12 @@ public sealed partial class SolidWorksCapture
     {
         var value=Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(path));
         Check(value != null, "Invalid configured authoring fields");
+        CheckConfiguration(HasAddedControl(value)?WithoutAddedControl(value):value);
+        return value;
+    }
+
+    static Dictionary<string, object> CheckConfiguration(Dictionary<string, object> value)
+    {
         if (value.ContainsKey("document_kind")) { CheckDocumentConfiguration(value); return value; }
         Check(value.Count == 3 && value.ContainsKey("recipe")
             && value.ContainsKey("parameters") && value.ContainsKey("options"), "Invalid configured authoring fields");

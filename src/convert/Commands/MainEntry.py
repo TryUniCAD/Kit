@@ -9,8 +9,19 @@ from convert.adapters.freecad.Errors.AdapterError import FreeCadAdapterA
 from convert.adapters.registry.RegistryErrors import RegistryError
 from convert.Commands.BuildParser import BuildParser
 from convert.Commands.CliOptions import CliOptions
+from convert.Commands.ConvertFile import KOutputHint, KWriterHint
 from convert.Commands.ReadVersion import ReadVersion
 from convert.Commands.RunCommand import RunCommand
+
+
+# only cli recovery notes belong in public diagnostics because adapters can attach private context
+def FormatError(Error: Exception) -> str:
+    Notes = getattr(Error, "__notes__", ())
+    if KOutputHint in Notes:
+        return f"{KOutputHint} ({Error})"
+    if KWriterHint in Notes:
+        return f"{Error}. {KWriterHint}"
+    return str(Error)
 
 
 # command failures need stable exit codes and machine readable diagnostics for shell callers
@@ -49,7 +60,7 @@ def MainEntry(ResearchRunner: Callable[[CliOptions], NoReturn] | None = None) ->
     ) as Error:
         Details: dict[str, object] = {
             "error": type(Error).__name__,
-            "message": str(Error),
+            "message": FormatError(Error),
         }
         if isinstance(Error, UsabilityError):
             Details["details"] = Error.ToMapping()

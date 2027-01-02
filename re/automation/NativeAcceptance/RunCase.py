@@ -9,12 +9,14 @@ from NativeAcceptance.ProcessState import IsAlive
 from NativeAcceptance.Records import Endpoint, FileHash, LockEndpoint, ReadJson, WriteJson
 
 
-def RunCase(application, work, source, role, availability, configuration=None, *, sample_seed=None):
+def RunCase(application, work, source, role, availability, configuration=None, *, sample_seed=None, part_evidence=False):
     nonce = secrets.token_hex(24)
     request = {"nonce": nonce, "source": source.name, "source_sha256": FileHash(source), "role": role, "configuration": configuration, "deadline": time.time() + 420}
     if application == "solidworks":
         if sample_seed is not None:
             request["sample_seed"] = sample_seed
+        if part_evidence:
+            request["part_evidence"] = True
         WriteJson(work / "request.json", request)
         subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("SolidWorksMeasure.py")), str(work)], capture_output=True, timeout=450, check=False)
         if not (work / "response.json").is_file():

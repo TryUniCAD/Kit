@@ -24,7 +24,7 @@ def main():
     parser.add_argument('--cases',type=Path,required=True)
     parser.add_argument('--host',type=Path,required=True)
     parser.add_argument('--seconds',type=int,default=1800)
-    parser.add_argument('--offline-workers',type=int,default=18)
+    parser.add_argument('--offline-workers',type=int,default=64,help='offline worker ceiling (default: maximum 64, subject to resource admission)')
     args=parser.parse_args()
     root=args.root.resolve(strict=True)
     directory=args.directory.resolve()

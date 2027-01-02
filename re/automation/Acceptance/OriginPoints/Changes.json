@@ -1,0 +1,103 @@
+{
+  "counts": {
+    "parts": 58,
+    "points": 4,
+    "x": 4,
+    "conflicts": 3,
+    "y": 2,
+    "consistent_existing": 8
+  },
+  "changes": [
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:sketch:53:native:24057",
+      5,
+      24057,
+      1524873177
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:53:dimension:D4",
+      "sgPntPntHorDist",
+      2
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT",
+      "sldprt:sketch:35:native:14967",
+      5,
+      14967,
+      1591761689
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT",
+      "sldprt:constraint:35:dimension:D2",
+      "sgPntPntHorDist",
+      2
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT",
+      "sldprt:constraint:35:dimension:D6",
+      "conflicting_handles",
+      [
+        "native:8131:3",
+        "native:8131:8"
+      ]
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PLATO DEL COMPRESOR.SLDPRT",
+      "sldprt:sketch:87:native:66790",
+      5,
+      66790,
+      1524873177
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PLATO DEL COMPRESOR.SLDPRT",
+      "sldprt:constraint:87:dimension:D1",
+      "sgPntPntHorDist",
+      2
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PLATO DEL COMPRESOR.SLDPRT",
+      "sldprt:constraint:87:dimension:D2",
+      "sgPntPntVertDist",
+      2
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TURBINA.SLDPRT",
+      "sldprt:sketch:91:native:76249",
+      5,
+      76249,
+      1524873177
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TURBINA.SLDPRT",
+      "sldprt:constraint:91:dimension:D1",
+      "sgPntPntHorDist",
+      2
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TURBINA.SLDPRT",
+      "sldprt:constraint:91:dimension:D2",
+      "sgPntPntVertDist",
+      2
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TURBINA.SLDPRT",
+      "sldprt:constraint:91:dimension:D9",
+      "conflicting_handles",
+      [
+        "native:845a:20",
+        "native:8504:4"
+      ]
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TURBINA.SLDPRT",
+      "sldprt:constraint:91:dimension:D15",
+      "conflicting_handles",
+      [
+        "native:845a:20",
+        "native:8504:6"
+      ]
+    ]
+  ]
+}

@@ -96,7 +96,7 @@ def is_sketch_reference(value, path, sketches, steps):
     )
 
 
-def reader_evidence(document, *, limit=200000, native_evidence=None):
+def reader_evidence(document, *, limit=200000, radial_source=None, native_evidence=None):
     if type(limit) is not int or not 1 <= limit <= 20000000:
         raise ValueError("reader evidence limit must be between 1 and 20000000 entries")
     sketch_rows, steps = root_sketch_rows(document)
@@ -231,7 +231,12 @@ def reader_evidence(document, *, limit=200000, native_evidence=None):
         if is_sketch_reference(value, path, sketches, steps):
             record["status"] = "typed_unverified"
             recognized.add(id(missing))
-    recognized.update(resolved_radial_operands(document, sketch_rows, steps, unresolved))
+    radial = {}
+    recognized.update(resolved_radial_operands(document, sketch_rows, steps, unresolved, radial_source, radial))
+    if radial:
+        for field in fields:
+            if field["path"] in radial:
+                field.update(status="typed_unverified", radial_operand=radial[field["path"]])
     unresolved = [issue for issue in unresolved if id(issue) not in recognized]
     native = None
     if native_evidence is not None:
@@ -265,7 +270,7 @@ def reader_evidence(document, *, limit=200000, native_evidence=None):
             }
         )
     return {
-        "native_source_evidence": native,
+        **({"native_source_evidence": native} if native_evidence is not None else {}),
         "records": records,
         "fields": fields,
         "unresolved": unresolved,
@@ -336,7 +341,7 @@ def provenance_span(row, role, owner):
     return {}
 
 
-def validated_radial(sketch, constraint, parameters, owners):
+def validated_radial(sketch, constraint, parameters, owners, radial_source, token):
     sketch_id = sketch.get("id")
     owner_match = re.fullmatch(r"sldprt:sketch:([0-9]+)", sketch_id) if isinstance(sketch_id, str) else None
     if not owner_match:
@@ -354,7 +359,7 @@ def validated_radial(sketch, constraint, parameters, owners):
         or constraint.get("kind") != "diameter"
         or constraint.get("suppressed") is not False
         or constraint.get("driving") is not True
-        or tuple_rows(attributes.get("native_references")) != ["native:8136:0"]
+        or tuple_rows(attributes.get("native_references")) != [token]
         or len(ref) != 1
         or row_value(ref[0], "$type") != "ConstraintReference"
         or row_value(ref[0], "point") != ""
@@ -376,9 +381,9 @@ def validated_radial(sketch, constraint, parameters, owners):
         or parameter_attrs.get("dimension_kind") != "diameter"
         or len(operands) != 1
         or type(row_value(operands[0], "entity_index")) is not int
-        or operands[0]["entity_index"] != 0
+        or not 0 <= operands[0]["entity_index"] < 65535
         or type(row_value(operands[0], "kind_code")) is not int
-        or operands[0]["kind_code"] != 0x8136
+        or not 0x8000 <= operands[0]["kind_code"] < 0xffff
         or type(row_value(operands[0], "offset")) is not int
         or not constraint_span
         or not parameter_span
@@ -388,6 +393,11 @@ def validated_radial(sketch, constraint, parameters, owners):
         or value.get("unit") != "mm"
         or not near(value.get("value"), attributes.get("native_value"))
     ):
+        return False
+    operand = operands[0]
+    if token != f"native:{operand['kind_code']:04x}:{operand['entity_index']}":
+        return False
+    if radial_source is None and token != "native:8136:0":
         return False
     native_value = parameter_attrs.get("native_value")
     if type(native_value) not in (int, float) or native_value <= 0 or not near(value.get("value"), native_value * 1000):
@@ -404,26 +414,32 @@ def validated_radial(sketch, constraint, parameters, owners):
     indexed = [
         entity for entity in circles
         if type(row_value(row_value(entity, "attributes"), "object_index")) is int
-        and entity["attributes"]["object_index"] == 1
+        and entity["attributes"]["object_index"] == operand["entity_index"] + 1
     ]
     if len(indexed) != 1 or len(matching_diameters) != 1 or indexed[0] is not matching_diameters[0]:
         return False
     entity = indexed[0]
     entity_span = provenance_span(entity, "sketch-native-marker", owner)
-    return (
+    if not (
         entity.get("id") == row_value(ref[0], "entity_id")
         and bool(entity_span)
         and entity["id"] == sketch_id + ":native:" + str(entity_span["offset"])
         and entity_span["stream"] == parameter_span["stream"]
-    )
+    ):
+        return False
+    if radial_source is not None and not radial_source(parameter_span, parameter, operand):
+        return False
+    return dict(parameter=parameter_id, entity=entity["id"], stream=parameter_span["stream"],
+                scalar_offset=parameter_span["offset"], operand_offset=operand["offset"],
+                entity_index=operand["entity_index"], native_token=token, diameter_mm=value["value"])
 
 
-def resolved_radial_operands(document, sketches, steps, issues):
+def resolved_radial_operands(document, sketches, steps, issues, radial_source, radial):
     if not sketches or row_value(document.get("source"), "format_id") != "solidworks.sldprt":
         return set()
     candidates = [
         (issue, RADIAL_PATH.fullmatch(issue["path"])) for issue in issues
-        if issue.get("reason") == "uninterpreted_native_code" and issue.get("value") == "native:8136:0"
+        if issue.get("reason") == "uninterpreted_native_code" and (radial_source is not None or issue.get("value") == "native:8136:0")
     ]
     if not candidates:
         return set()
@@ -440,6 +456,9 @@ def resolved_radial_operands(document, sketches, steps, issues):
         if not isinstance(identity, str) or len(sketch_ids[identity]) != 1:
             continue
         constraint = map_row(tuple_rows(sketch.get("constraints"))[constraint_index])
-        if validated_radial(sketch, constraint, parameters, owners):
+        proof = validated_radial(sketch, constraint, parameters, owners, radial_source, issue["value"])
+        if proof:
+            if radial_source is not None:
+                radial[issue["path"]] = proof
             result.add(id(issue))
     return result
