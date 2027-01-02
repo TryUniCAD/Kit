@@ -17,8 +17,8 @@ private root or enable long-path support on the host.
 
 The Windows launcher accepts both file objects and integer descriptors, as
 well as the existing null-output and shared-output cases. Gap status writes
-retry Windows sharing or lock violations for at most 2.25 seconds, then fail
-with the destination named. Other permission errors fail immediately. Retained
+retry Windows access, sharing or lock errors for at most 2.25 seconds, then fail
+with the destination named. Other errors fail immediately. Retained
 selection rejects feature errors, feature warnings, and save warnings.
 
 ## Verification

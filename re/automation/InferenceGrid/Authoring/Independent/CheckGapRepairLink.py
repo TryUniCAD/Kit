@@ -2,17 +2,20 @@
 """Check the gap-to-registry handoff in isolated processes, with a local fake only."""
 import json
 import argparse
+from hashlib import sha1
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import time
 
 from GapProgress import AUTOMATION, atomic, hash_file, job_directory, read, reported
+from GapRepairLink import Intake
 from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
-from RepairTickets import Publish
-from TypedStops import PINNED
+from RepairTickets import Publish, Read
+from TypedStops import PINNED, reservations
 
 HERE = Path(__file__).resolve().parent
 SELF = Path(__file__).resolve()
@@ -71,12 +74,24 @@ def fixture(home, pinned):
     return repo, source, registry, settings, PINNED, pin
 
 
-def progress(home, revision, pin, source, *, decision='repair_tool', split='training', stop=False, rule=False, worker_mode='reader', reason='fixture reader stop'):
+def progress(home, revision, pin, source, *, decision='repair_tool', split='training', stop=False, rule=False, worker_mode='reader', reason='fixture reader stop', intake=None):
     home.mkdir(exist_ok=True)
     ranked = dict(gap=GAP, stage='part_read', reason=reason, owner=None, blocked=1, designs=1, files=1,
                   sources={pin: {}}, usable_sources=[pin])
     ranking = home / 'ranking.json'
     selection = home / 'selection.json'
+    inputs = dict(ranking=str(ranking), selection=str(selection))
+    if intake:
+        folder, state = home / 'parts', home / 'intake'
+        folder.mkdir()
+        ranking, selection = (state / 'Batches' / 'fixture' / name for name in ('Ranking.json', 'Selection.json'))
+        copies = [state / place / 'Parts' / (pin + '.SLDPRT') for place in ('.', 'Reads-fixture')]
+        for copy in copies:
+            copy.parent.mkdir(parents=True)
+            shutil.copyfile(source, copy)
+        source = copies[1]
+        listing(home, {intake: pin})
+        inputs = dict(intake=dict(folder=str(folder), state=str(state), revision='fixture', reader=dict(root=str(home), revision=revision)))
     header = dict(schema_version=1, capture_authorized=False)
     Publish(ranking, dict(header, reader_revision=revision, ranked=[ranked], parts={pin: {'paths': [str(source)], 'split': split}}))
     Publish(selection, dict(header, ranking_sha256=hash_file(ranking), experiments={},
@@ -85,12 +100,16 @@ def progress(home, revision, pin, source, *, decision='repair_tool', split='trai
     workers = {'investigate_reader': [*PYTHON, str(SELF), '--worker', worker_mode]} if decision == 'investigate_reader' else {}
     # The replay must run first to create an independently finished offline rule attempt.
     rules = {'stage:part_read': [*PYTHON, str(SELF), '--worker', 'rule']} if rule else {}
-    Publish(config, dict(store=str(home / 'store'), ranking=str(ranking), selection=str(selection),
+    Publish(config, dict(store=str(home / 'store'), **inputs,
                          stop_marker=str(home / 'stop.json'), workers=workers, rule_workers=rules))
     if stop:
         (home / 'stop.json').touch()
     run(progress_argv(config, 'status'))
     return config, reported(config)[2][0]['id']
+
+
+def listing(home, files):
+    Publish(home / 'intake' / 'Current.json', dict(batch='fixture', key='fixture', files=files, held={}))
 
 
 def progress_argv(config, command):
@@ -131,7 +150,11 @@ def worker(mode):
         gap.update(gap_status='open', reproduced_on=ranked['usable_sources'], likely_cause={
             'status': 'hypothesis' if mode == 'reader' else 'none', 'statement': 'Synthetic reader cause',
             'evidence': ['recorded stop']},
-            groups=[{'example': {'stop': {'reader_frame': {'origin': 'reader'}}}}])
+            groups=[dict(source_sha256=ranked['usable_sources'], example=dict(
+                sha256=ranked['usable_sources'][0], stop=dict(
+                    reader_frame=dict(origin='reader', module='src/convert/Reader.py', line=25),
+                    position=dict(stream='Contents/CMgr', record_start=100, stream_offset=120),
+                    private='never export')))])
         atomic(report, dict(schema_version=1, capture_authorized=False, reader_edited=False,
                             reader_revision=ranking['reader_revision'], gaps=[gap]))
     atomic(path, dict(job=job, outcome='completed', reason='synthetic offline report',
@@ -218,6 +241,105 @@ def proposal(output, binding, archive):
                attempt=1, reader_sha=candidate, reader_changed=True, owner_commit=binding['owner_commit'],
                measurements=1, passed=1, reader_evidence=str(evidence_path))
     return row, evidence_path, evidence
+
+
+def redirect(path, target, folder):
+    """Link a folder or a part to another place. Windows allows part links only with a privilege."""
+    if folder and sys.platform == 'win32':
+        import _winapi
+        _winapi.CreateJunction(str(target), str(path))
+        return True
+    try:
+        path.symlink_to(target, target_is_directory=folder)
+        return True
+    except OSError as error:
+        if getattr(error, 'winerror', None) != 1314:
+            raise
+        return False
+
+
+def pinned_intake(home, revision, pin, source, repo, settings):
+    config, job = progress(home / 'pinned', revision, pin, source, intake='Operator/private-part.SLDPRT')
+    root = home / 'pinned'
+    export = link_argv(settings, repo, config, job, 'export')
+    names = home / 'names.json'
+    Publish(names, ['parabola-focus-7'])
+    export[-2:-2] = ['--reserved', str(names)]
+    shared, ranked = (root / 'intake' / place / 'Parts' / (pin + '.SLDPRT') for place in ('.', 'Reads-fixture'))
+    accepted = {'Operator/private-part.SLDPRT': pin}
+    for name in ('canary.SLDPRT', 'P05/plate.SLDPRT', 'V8/plate.SLDPRT', 'boss-revolve.SLDPRT', 'parabola-focus-7.SLDPRT', 'holdout/plate.SLDPRT', 'quarantine/plate.SLDPRT'):
+        listing(root, {**accepted, name: pin})
+        run(export, 'reserved source')
+    listing(root, {'Operator/private-part.SLDPRT': '0' * 64})
+    run(export, 'intake no longer lists this source')
+    listing(root, accepted)
+    for path, refusal in ((ranked, 'source hash changed'), (shared, 'differ from the intake hash')):
+        raw = path.read_bytes()
+        path.write_bytes(raw + b' ')
+        run(export, refusal)
+        path.write_bytes(raw)
+    kept = home / 'elsewhere'
+    linked = []
+    for place, folder in ((ranked.parent, True), (ranked, False), (shared, False)):
+        place.rename(kept)
+        if redirect(place, kept, folder):
+            linked.append('folder' if folder else 'part')
+            run(export, 'canonical path' if place == shared else 'redirected')
+            place.rmdir() if folder and sys.platform == 'win32' else place.unlink()
+        kept.rename(place)
+
+    held = sorted(reservations()['hashes'])[0]
+    synthetic = home / 'synthetic.SLDPRT'
+    synthetic.write_bytes(b'not a part')
+    reserved_config, reserved_job = progress(home / 'by-hash', revision, held, synthetic, intake='plate.SLDPRT')
+    run(link_argv(settings, repo, reserved_config, reserved_job, 'export'), 'reserved source')
+    intake = Intake(read(config)['intake'], 'fixture')
+    reserved = dict(reservations(), names=[])
+    intake.prove(ranked, pin, reserved)
+    raw = shared.read_bytes()
+    intake.gate.named = {sha1(b'blob %d\0' % len(raw) + raw).hexdigest()}
+    for path, refusal in ((ranked, 'same bytes'), (shared, 'not a part copy')):
+        try:
+            intake.prove(path, pin, reserved)
+        except ValueError as error:
+            require(refusal in str(error), str(error))
+        else:
+            raise ValueError('intake proof accepted: ' + refusal)
+
+    registry = Path(read(settings)['output'])
+    receipt = registry / 'Captures' / RECIPE / 'structure.json'
+    classes = registry / 'Repairs' / 'Classes.json'
+    recorded, ordinary = read(receipt), Read(classes, {})
+    target = root / 'store' / 'gap-repairs' / job[:24]
+    changes = [('reserved source', lambda: listing(root, {**accepted, 'canary.SLDPRT': pin}), lambda: listing(root, accepted)),
+               ('reserved list changed', lambda: Publish(names, ['parabola-focus-7', 'private-part']), lambda: Publish(names, ['parabola-focus-7'])),
+               ('registry evidence changed', lambda: Publish(receipt, dict(recorded, note='late')), lambda: Publish(receipt, recorded)),
+               ('held by its owner', lambda: Publish(classes, dict(ordinary, owner_holds={RECIPE: {}})), lambda: Publish(classes, ordinary))]
+    for number, (refusal, change, restore) in enumerate(changes):
+        check = home / f'late-{number}'
+        late = [*export[:-2], '--checkpoint-dir', str(check), *export[-2:]]
+        with subprocess.Popen(late, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as process:
+            until = time.monotonic() + 45
+            while not (check / 'ticket').exists() and process.poll() is None and time.monotonic() < until:
+                time.sleep(.05)
+            change()
+            (check / 'ticket.continue').touch()
+            _, err = process.communicate(timeout=45)
+        require(process.returncode != 0 and refusal in err and not target.exists(), err or 'a change during the export was missed: ' + refusal)
+        restore()
+    binding = json.loads(run(export))
+    for refusal, change, restore in (changes[0], ('reserved source', *changes[1][1:]), ('reserved source', lambda: Publish(names, [RECIPE]), changes[1][2]), changes[3]):
+        change()
+        run(export, refusal)
+        restore()
+    require(json.loads(run(export)) == binding, 'an ended reservation changed the ticket')
+    output = Path(binding['output'])
+    texts = [p.read_text(encoding='utf-8') for p in output.rglob('*.json')]
+    require(not any('private-part' in text or 'Reads-fixture' in text for text in texts), 'a ticket names the intake part or its copy')
+    natives = [p for p in output.rglob('*') if p.suffix.lower() == '.sldprt']
+    require(len(natives) == 1 and natives[0].is_relative_to(output / 'Batches') and not output.is_relative_to(repo), 'an intake copy entered the ticket')
+    require(json.loads(run([*export[:-2], 'collect', job]))['status'] == 'repair_pending', 'the ticket of an intake source was not collected')
+    return linked
 
 
 def main(home, pinned):
@@ -337,6 +459,9 @@ def main(home, pinned):
         run(link_argv(settings, repo, config, bad, 'export'), phrase)
         return config, bad
 
+    linked = pinned_intake(home, revision, pin, source, repo, settings)
+    print('passed: pinned intake source accepted; reserved name, reserved hash, reserved bytes, unlisted and changed sources refused; changes during an export or after it refused; '
+          f'redirected by {linked}', flush=True)
     for name, checkout in (('moved', '/another/checkout/'), ('drive', 'D:\\another\\')):
         moved, moved_job = progress(home / name, revision, pin, checkout + source.relative_to(repo).as_posix())
         run(link_argv(settings, repo, moved, moved_job, 'export'))
@@ -360,11 +485,99 @@ def main(home, pinned):
     investigation, report_job = refused('unfinished', 'finished report', decision='investigate_reader')
     run(progress_argv(investigation, 'wake'))
     investig = json.loads(run(link_argv(settings, repo, investigation, report_job, 'export')))
-    require(read(Path(investig['output']) / 'Repairs' / RECIPE / 'Ticket.json')['message'] == 'Synthetic reader cause',
+    ticket = read(Path(investig['output']) / 'Repairs' / RECIPE / 'Ticket.json')
+    details = ticket['gap']['investigation']
+    require(details['stage'] == 'part_read' and details['reproduced_on'] == [pin]
+            and details['examples'] == [dict(sha256=pin, module='src/convert/Reader.py', line=25,
+                                            stream='Contents/CMgr', record_start=100, stream_offset=120)],
+            'ticket missing the frozen source or carrying unexpected reader details')
+    require(ticket['message'] == 'Synthetic reader cause',
             'finished investigation did not export its reader cause')
     require(git(pinned, 'rev-parse', 'HEAD') == revision and not git(pinned, 'status', '--porcelain'),
             'original pin was modified')
     print('passed: source recorded in another checkout, reserved, untracked, held, every copied archive pin, and finished reader investigation; original pin unchanged')
+
+
+def synthetic_export(home):
+    repo = home / 'repo'
+    repo.mkdir()
+    git(repo, 'init', '--quiet')
+    source = repo / 'sample.SLDPRT'
+    source.write_bytes(b'synthetic archive payload')
+    git(repo, 'add', source.name)
+    git(repo, '-c', 'user.name=Smoke Fixture', '-c', 'user.email=smoke@example.invalid',
+        'commit', '--quiet', '--no-gpg-sign', '-m', 'add synthetic source')
+    revision = git(repo, 'rev-parse', 'HEAD')
+    pin = hash_file(source)
+    registry = home / 'registry'
+    archive = registry / 'Batches' / source.name
+    archive.parent.mkdir(parents=True)
+    shutil.copyfile(source, archive)
+    case = {'recipe': RECIPE}
+    Publish(registry / 'Summary.json', {'state': 'drained', 'revision': revision})
+    plan = registry / 'Plans' / (RECIPE + '.json')
+    Publish(plan, {'recipe': RECIPE, 'cases': {'structure': case}})
+    receipt = registry / 'Captures' / RECIPE / 'structure.json'
+    recorded = {'case': ValidateSolid(case), 'capture_tools': git(repo, 'rev-parse', 'HEAD^{tree}'),
+                'archives': [{'path': str(archive), 'file': source.name, 'sha256': pin}]}
+    Publish(receipt, recorded)
+    classes = registry / 'Repairs' / 'Classes.json'
+    settings = home / 'registry.json'
+    Publish(settings, {'output': str(registry), 'reader': str(repo), 'reader_revision': revision})
+    corpus = home / 'corpus.json'
+    Publish(corpus, {'assets': []})
+    names = home / 'names.json'
+    Publish(names, [])
+
+    def exercise(label, change, refusal=None, *, rule=False):
+        cfg, job = progress(home / label, revision, pin, source, rule=rule)
+        store = cfg.parent / 'store'
+        folder = job_directory(store / 'gap-attempts', job, create=True)
+        target = store / 'gap-repairs' / job[:24]
+        binding_path = folder / 'repair-ticket.json'
+        check = cfg.parent / 'check'
+        command = [*PYTHON, str(SELF), '--synthetic-link', str(corpus), '--reserved', str(names),
+                   *link_argv(settings, repo, cfg, job, 'export')[3:]]
+        paused = [*command[:-2], '--checkpoint-dir', str(check), *command[-2:]]
+        with subprocess.Popen(paused, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as process:
+            try:
+                marker = check / 'ticket'
+                until = time.monotonic() + 30
+                while not marker.exists() and process.poll() is None and time.monotonic() < until:
+                    time.sleep(.05)
+                require(marker.exists(), 'ticket staging did not finish')
+                require(not target.exists() and not binding_path.exists(), 'ticket published during staging')
+                run(progress_argv(cfg, 'status'), timeout=5)
+                require(process.poll() is None, 'export exited before its checkpoint was released')
+                run(command, 'lock', timeout=5)
+                change(cfg)
+                (check / 'ticket.continue').touch()
+                stdout, stderr = process.communicate(timeout=30)
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                    process.communicate(timeout=10)
+        require(not target.with_name('.' + target.name).exists(), 'staged directory leaked')
+        if refusal:
+            require(process.returncode != 0 and refusal in stderr and not target.exists() and not binding_path.exists(),
+                    stderr or 'expected refusal without publication: ' + refusal)
+        else:
+            require(process.returncode == 0 and json.loads(stdout) == read(binding_path), stderr or 'missing binding')
+            require(json.loads(run(command)) == read(binding_path)
+                    and hash_file(target / 'Batches' / source.name) == pin, 'repeat export or copy differed')
+
+    exercise('unchanged', lambda cfg: None)
+    exercise('snapshot', lambda cfg: Publish(cfg, dict(read(cfg), timeout_seconds=301)), 'gap snapshot changed')
+    exercise('stop', lambda cfg: (cfg.parent / 'stop.json').touch(), 'stop marker')
+    exercise('replay', lambda cfg: run(progress_argv(cfg, 'wake'), timeout=15), 'already closed', rule=True)
+    exercise('receipt', lambda cfg: Publish(receipt, dict(recorded, note='changed')), 'registry evidence changed')
+    Publish(receipt, recorded)
+    exercise('archive', lambda cfg: archive.write_bytes(b'changed archive payload'), 'registry source hash changed')
+    shutil.copyfile(source, archive)
+    exercise('owner-hold', lambda cfg: Publish(classes, {'owner_holds': {RECIPE: {}}}), 'held by its owner')
+    Publish(classes, {})
+    exercise('reservation', lambda cfg: Publish(names, [RECIPE]), 'reserved list changed')
+    print('passed: concurrent ledger status, same-job exclusion, publication and repeat, and seven late refusals')
 
 
 if __name__ == '__main__':
@@ -372,6 +585,16 @@ if __name__ == '__main__':
         worker(sys.argv[2])
     elif sys.argv[1:2] == ['--agent']:
         fake_agent(Path(sys.argv[2]))
+    elif sys.argv[1:2] == ['--synthetic-link']:
+        import TypedStops
+        from GapRepairLink import main as link
+
+        TypedStops.MANIFEST = Path(sys.argv[2])
+        del sys.argv[1:3]
+        sys.exit(link())
+    elif sys.argv[1:] == ['--synthetic-export']:
+        with TemporaryDirectory(prefix='grl-') as temporary:
+            synthetic_export(Path(temporary).resolve())
     else:
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument('--reader-root', type=Path, required=True)

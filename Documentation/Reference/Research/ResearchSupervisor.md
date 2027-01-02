@@ -848,3 +848,7 @@ qualification. See [recovery evidence](../../Changes/Research/ProjectionRecovery
 See the [combined sketch and plane replay](../../Changes/Solidworks/Inspection/Parts/References/CombinedRead.md) for the pinned part comparison and remaining limits.
 
 Use the [legacy part prefix probe](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/LegacyPartPrefix.md) to check generation-14000 configuration names separately from the supervised document output.
+
+The [training return wake signal](../../Changes/Research/Working/Offline/Experiments/TrainingReturnWake.md) also watches the current request and training receipts. The full custody check still runs before reuse.
+
+For a stopped installation, the [gap rollout preflight](Supervisor/GapRolloutPreflight.md) inspects deployment and rollback evidence without changing state.

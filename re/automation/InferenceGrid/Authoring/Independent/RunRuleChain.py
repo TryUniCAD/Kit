@@ -85,6 +85,7 @@ def save_prepared(store, raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--record', required=True, type=Path)
+    parser.add_argument('--record-sha256', help='require these exact input bytes before opening the store')
     parser.add_argument('--evaluations', required=True, type=Path)
     parser.add_argument('--store', required=True, type=Path)
     parser.add_argument('--before', type=Path)
@@ -97,6 +98,9 @@ def main():
         raise ValueError('both rankings must be supplied together')
     original = args.record.resolve()
     original_raw = original.read_bytes()
+    original_hash = hashlib.sha256(original_raw).hexdigest()
+    if args.record_sha256 is not None and args.record_sha256 != original_hash:
+        raise ValueError('input record SHA-256 differs')
     evidence_dir = args.evaluations.resolve(strict=True)
     args.store.mkdir(parents=True, exist_ok=True)
     raw = prepare(original_raw, evidence_dir, args.reader_root) if args.prepare else original_raw
@@ -177,7 +181,7 @@ def main():
             pause('lookup')
         finally:
             store.db.close()
-        print(json.dumps({'input_knowledge_sha256': hashlib.sha256(original_raw).hexdigest(), 'knowledge_sha256': identity, 'verdict': exchange, 'lookup': lookup}, sort_keys=True))
+        print(json.dumps({'input_knowledge_sha256': original_hash, 'knowledge_sha256': identity, 'verdict': exchange, 'lookup': lookup}, sort_keys=True))
         if exchange['verdict'] == 'validated' and lookup['status'] != 'validated':
             return 3
         return {'validated': 0, 'contradicted': 2, 'held': 3}[exchange['verdict']]

@@ -566,6 +566,12 @@ Use a fresh native run for changed writer bytes or when there are no correspondi
 
 See the [offline replay change](../Changes/Research/Readers/Catalogue/CatalogueOfflineReplay.md).
 
+## Diagnose an original paired reader gap
+
+Use the [original gap diagnostic](../Changes/Research/Working/Offline/OriginalGapDiagnostic.md)
+to compare frozen baseline and candidate body-record evidence for both original saves.
+The standalone command reports diagnostic evidence with `acceptance: false`.
+
 ## Request Codex repairs for saved SOLIDWORKS cases
 
 ### Keep native capture ahead of repairs

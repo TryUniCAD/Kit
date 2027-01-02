@@ -46,7 +46,7 @@ def atomic(path, obj):
                 os.replace(name, path)
                 break
             except OSError as error:
-                if getattr(error, 'winerror', None) not in (32, 33) or attempt == 9:
+                if getattr(error, 'winerror', None) not in (5, 32, 33) or attempt == 9:
                     raise
                 time.sleep(.05 * (attempt + 1))
     finally:

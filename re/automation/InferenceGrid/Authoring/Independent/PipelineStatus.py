@@ -261,6 +261,32 @@ def collect(config, store, supervisor, exposure):
     return info
 
 
+def model_calls(store):
+    from GapCostReport import snapshot
+    if not store:
+        return dict(status='unknown', reason='no controller store')
+    root = Path(store).resolve(strict=True)
+    if not (root / 'GapRepairBudget.json').is_file():
+        return dict(status='unknown', reason='no reservation ledger')
+    report = snapshot(root, {})
+    rows = report['reservations']
+    settled = sum(row['calls'] for row in rows if 'hold' not in row)
+    held = sum(row['conservative_calls'] for row in rows if 'hold' in row)
+    return dict(status=report['status'], ledger_settled_calls=sum(row['calls'] or 0 for row in rows),
+                ledger_reserved_calls=sum(row['reserved'] for row in rows if row['calls'] is None),
+                reconciled_calls=settled, conservative_held_calls=held,
+                unresolved_reservations=sum('hold' in row for row in rows),
+                unmatched_logs=len(report['unmatched_logs']), budget_sha256=report['budget_sha256'],
+                actual_usd=None, scope='whole controller store')
+
+
+def hold_groups(rows):
+    from collections import Counter
+    counts = Counter((str(row.get('decision', 'unknown')), str(row.get('reason') or 'unknown')) for row in rows)
+    return [dict(decision=decision, reason=reason, count=count)
+            for (decision, reason), count in counts.most_common()]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     source = parser.add_mutually_exclusive_group()
@@ -270,6 +296,7 @@ def main():
     parser.add_argument('--exposure', type=Path, help='optional independent gate or freeze report')
     parser.add_argument('--register', type=Path, default=REGISTER)
     parser.add_argument('--limit', type=int, default=12, help='maximum blocked entries shown in text')
+    parser.add_argument('--model-calls', action='store_true', help='reconcile reservations against local usage records and logs')
     parser.add_argument('--json', action='store_true', help='print full machine-readable report')
     args = parser.parse_args()
     if args.limit < 0:
@@ -283,6 +310,12 @@ def main():
                     'queue_by_stage': 'unknown', 'blocked': [], 'next_action': 'unknown', 'discovery': 'unknown',
                     'accepted_capabilities': 0, 'exposure': 'unknown', 'supervisor': {'state': 'unknown'},
                     'native_acceptance': 'not_established'}
+        info['hold_groups'] = hold_groups(info.get('blocked', []))
+        if args.model_calls:
+            try:
+                info['model_calls'] = model_calls(info.get('store'))
+            except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError, RecursionError) as error:
+                info['model_calls'] = dict(status='unknown', reason=type(error).__name__)
         result = {'register': {'path': str(args.register), 'items': len(register['items']), 'errors': problems}, 'pipeline': info}
         if args.json:
             print(json.dumps(result, indent=2, ensure_ascii=False))
@@ -298,6 +331,10 @@ def main():
             print('Discovery:', json.dumps(info.get('discovery', 'unknown')), '| accepted capabilities:', info['accepted_capabilities'])
             print('Exposure:', json.dumps(info.get('exposure', 'unknown'), ensure_ascii=False))
             print('Supervisor:', json.dumps(info.get('supervisor', {'state': 'unknown'}), ensure_ascii=False))
+            if args.model_calls:
+                print('Model calls:', json.dumps(info['model_calls']))
+            for group in info['hold_groups'][:args.limit]:
+                print('Hold group:', group['count'], group['decision'], json.dumps(group['reason'], ensure_ascii=False))
             blocked = info.get('blocked', [])
             print(f'Blocked: {len(blocked)} (showing {min(len(blocked), args.limit)})')
             for row in blocked[:args.limit]:

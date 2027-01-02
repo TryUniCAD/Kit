@@ -40,6 +40,8 @@ python -B re/automation/InferenceGrid/Authoring/Independent/CheckRuleReplay.py -
 
 Exit `0` is applied, `2` contradicted, `1` refused.
 
+For reuse by another research caller, see [shared read rule application](Rules/SharedReadRuleApplication.md).
+
 ## Evidence
 
 On `Baseline`, `HeldDepth` and `Inclined` the midplane rule agreed with the reader
@@ -51,3 +53,5 @@ another container version, SIGKILL, a withdrawn rule and a withdrawal during pub
 
 This is disclosed evidence, not blind. It proves neither a repaired gap nor a
 decoder promoted into `src`, and no native acceptance.
+
+For automatic application to strict working reads, see [reviewed working rules](Offline/ReviewedWorkingRules.md).

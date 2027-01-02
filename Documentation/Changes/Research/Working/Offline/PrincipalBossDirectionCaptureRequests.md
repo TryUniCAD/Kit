@@ -30,6 +30,9 @@ python -B re/automation/InferenceGrid/Authoring/Independent/DirectionCaptureRequ
 The split pins the hash of `DirectionCaptureRequests.py`. Changing that file means
 freezing and committing a new set before any part is made.
 
+Use the [offline direction comparison](../../DirectionComparison/PrincipalBossDirectionComparisonProof.md)
+to compare both saves of each case after binding.
+
 ## Verification
 
 `CheckDirectionCaptureRequests.py` passed 75 checks on Linux and macOS with

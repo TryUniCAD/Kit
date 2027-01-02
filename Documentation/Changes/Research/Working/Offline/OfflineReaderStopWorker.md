@@ -52,3 +52,6 @@ gaps without `--intake`.
 
 It has not run on unseen parts. A cause is a hypothesis, and
 nothing here establishes native acceptance.
+
+See [Delete Face input tracing](FaceOwners/DeleteFaceReferenceTrace.md) for typed selection and fallback events.
+See [copied reference tracing](CopiedReferences/CopiedReferenceTrace.md) for copied runs in the pinned reader's timeline.
