@@ -20,6 +20,8 @@ The body carries its volume, surface area and bounds in `topology` and its centr
 
 ## Evidence
 
+The [pocket binding review](https://github.com/TryUniCAD/Kit/pull/1017#discussion_r5122996196) identified a second option check inside the binder. Only requests that include BREP and extract raw data skip binding. The design-only mode still proves stream order when the caller sets both options inconsistently. The existing read and mutation cases exercise this combination through the SDK.
+
 [Windows SDK readbacks](../../../../../../re/solidworks/measurements/2026/GeneratedPocketSolids01.json) at `d7d403652906601d466349571b20e3cfb14ff4ce` cover the three disclosed shapes and one depth edit for each.
 The classic and quick archives matched all twelve [construction digests](../../../../../../re/solidworks/measurements/2026/SharedPocketBosses01.json).
 All 24 returned JSON documents were loaded again. Each pair of read modes agreed on the recorded profiles, constraints, feature dependencies and drivers.

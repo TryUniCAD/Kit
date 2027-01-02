@@ -153,6 +153,7 @@ Use the [verified generated pocket reader](../Changes/Solidworks/Inspection/Part
 
 [Offline edits](../Changes/Commands/Parts/SolidworksPocketEdits.md#evidence) at `0789e37ec509888a02aedfbd213fe8e5febd2731` and `df1625189037ec05d2fa717ac3343b654baf2f7d` cover 44 paired-mode edits plus three combined changes with default Windows compression. All restored the original JSON. No native attempts.
 On 2027-01-02, integrate [#1017](https://github.com/TryUniCAD/Kit/commit/4fc113db68dd0a9d36f7efb5f5e69c42fae1a5f2). Keep stock depth, pocket depth and radius ownership distinct after the design-only read repair. Prior SDK observations apply only to the recorded revisions. Native acceptance remains open.
+On 2027-01-02, integrate [#1017](https://github.com/TryUniCAD/Kit/commit/3fa5ee9e66b72288d7c176db2d3f811bf711b14c). Check the stock and cut edits with the direct pocket binder guard for design-only reads. Prior offline receipts retain their original revisions. No native qualification.
 
 ### B08-PocketSolids
 
@@ -161,7 +162,7 @@ Branch `codex/sw-pocket-solids-01a2d14d`. [PR #1017](https://github.com/TryUniCA
 Read the two profiles and both depth owners. Prove the complete generated stream set, build the lower-face circular pocket with its analytic floor and check the remaining solid and measures. Require strict refusals and shared candidate checks. No generic boolean or native acceptance.
 Use the [shared pocket archive rules](../Changes/Solidworks/Construction/SharedBlindPockets.md) and their disclosed designs. No reserved data or native resource. The campaign, original source selection and measured publication remain separate.
 [Windows SDK evidence](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedPocketSolids.md#evidence) at `d7d403652906601d466349571b20e3cfb14ff4ce` covers twelve generated parts and 24 JSON readbacks across both modes. Volumes and areas matched calculated values. Native verification remains open.
-On 2027-01-02, integrate [#1016](https://github.com/TryUniCAD/Kit/commit/6569e7b0c95f377438820e084ac4937eca2aedef). Retain the joined stock evidence alongside blind circular pocket geometry. Require strict design verification with BREP excluded even when the caller sets the raw extraction option. Earlier readbacks apply only to their recorded revision. Native acceptance remains open.
+On 2027-01-02, integrate [#1016](https://github.com/TryUniCAD/Kit/commit/6569e7b0c95f377438820e084ac4937eca2aedef). Retain the joined stock evidence alongside blind circular pocket geometry. Require strict design verification with BREP excluded even when the caller sets the raw extraction option. Earlier readbacks apply only to their recorded revision. Native acceptance remains open. On [review](https://github.com/TryUniCAD/Kit/pull/1017#discussion_r5122996196), align the internal binder with the dispatch rule so excluding BREP always preserves pocket verification.
 
 ### B08-SharedPocket
 
