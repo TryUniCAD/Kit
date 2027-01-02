@@ -80,6 +80,8 @@ The [nested mate reader](../../Changes/Solidworks/Inspection/Assemblies/NestedMa
 uses the linked assembly revision. An explicit configuration must match the
 saved root. On partial reads, inspect `sldasm.nested_mates_missing` and
 `sldasm.nested_mates_unmapped` before using the parent mate list.
+An [ambiguous child occurrence](../../Changes/Solidworks/Inspection/Assemblies/NestedMatePaths.md) omits that child's complete mate set from a partial read. The diagnostic can also include `sldasm.component_decode_failed` when the child loads as a linked document.
+A strict read still rejects the collision.
 
 ## Options by operation
 

@@ -188,7 +188,9 @@ Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedIn
 Status is active. [Task 365813973](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365813973) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
 Branch `codex/sw-nested-mate-paths-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1001](https://github.com/TryUniCAD/Kit/pull/1001) at `34ee9fc80b237a0bf35d7e9902976deee84c1e30`.
 Keep an ambiguous nested mate occurrence from aborting a partial import after definition and item mapping. Preserve strict refusal, valid parent mates, groups and payloads, and identify the failed child. Exercise the SDK, deferred loading, JSON, shared CI and the queue. No new interpretation of unmatched labels, reference decoding or assembly writing.
-Use the [pinned nested assembly sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md) and the existing occurrence mapper. Keep #236, #242 and #261 independent. No reserved data or native resource.
+Use the [pinned nested assembly sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md) and the existing occurrence mapper. Keep #236, #242 and #261 independent. No new reserved data or native resource. The disclosed #1001 pair remains regression-only.
+
+[Path resolution](../Changes/Solidworks/Inspection/Assemblies/NestedMatePaths.md#evidence) at `0c2f73c68444db74387fb53709a351fc70498e97` is ready for shared verification of partial and strict imports. Assembly writing and native verification remain outside this child.
 
 ### B08-NestedMateSources
 
