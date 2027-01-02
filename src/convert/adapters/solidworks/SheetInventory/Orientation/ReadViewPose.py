@@ -7,6 +7,7 @@ from convert.adapters.solidworks.Container.PlaneBasis import (
     MatrixAxes,
 )
 from convert.adapters.solidworks.SheetInventory.Orientation.ViewRotation import (
+    KUnitTolerance,
     IsUnitVector,
     IsViewRotation,
 )
@@ -61,6 +62,11 @@ def ReadViewPose(
         )
         if not IsViewRotation(Matrix):
             return None
+    if any(
+        abs(Normal - Matrix[Index][2]) >= KUnitTolerance
+        for Index, Normal in enumerate(Direction)
+    ):
+        return None
     for Index, Shift in enumerate(Translation):
         Rotated = sum(Matrix[Column][Index] * Center[Column] for Column in range(3))
         if not abs(Shift + Rotated) < KCenterTolerance:
