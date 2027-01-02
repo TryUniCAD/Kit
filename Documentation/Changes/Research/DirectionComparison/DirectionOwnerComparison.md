@@ -64,3 +64,7 @@ archive and observer outputs. It exercised agreement, repeated use,
 a conflicting worker, disagreement and retry, process interruption and
 retry, a stop before reservation, release of that stop and history drift.
 Only the owner report contained the twelve rows. No native case ran.
+
+## Preparing private evaluation rows
+
+The owner can now [reconcile a completed report](DirectionEvaluationCustody.md) against the ledger without running the observer again.

@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tarfile
 
-from ReviewedRuleRoster import freeze
+from ReviewedRead import roster as reviewed_roster
 from RuleContract import HEX, evaluation, load, record, require, rule_hashes, sha, verdict
 from RunRuleChain import HERE, ROOT
 
@@ -33,6 +33,7 @@ def blind_record(path, identity, directory):
     return rule
 
 
+# a validated submission still needs an exact match in the current reviewed roster
 def submit(args, report):
     source = args.record.resolve(strict=True)
     directory = args.evaluations.resolve(strict=True)
@@ -65,7 +66,8 @@ def submit(args, report):
             'blind lookup did not validate the exact candidate')
 
     report['stage'] = 'roster'
-    roster = freeze(store / 'Knowledge', rule['reader_root'], rule['reader_revision'])
+    roster = reviewed_roster(dict(reviewed_rules=store / 'Knowledge', root=rule['reader_root'],
+                                  revision=rule['reader_revision']))
     report['reviewed_roster_sha256'] = roster['sha256']
     entry = next((entry for entry in roster['rules'] if entry['knowledge_sha256'] == identity
                   and entry['rule_id'] == rule['rule_id'] and entry['family'] == rule['family']), None)

@@ -826,3 +826,5 @@ reader and Python checker. Inspect SweepCompatibility.jsonl in the repair
 scratch directory for channel evidence. A failed comparison blocks the
 repair. A pass still requires the regular retained replay and native
 qualification. See [recovery evidence](../../Changes/Research/ProjectionRecovery/RecoveryEvidence.md).
+
+For a stopped installation, the [gap rollout preflight](Supervisor/GapRolloutPreflight.md) inspects deployment and rollback evidence without changing state.

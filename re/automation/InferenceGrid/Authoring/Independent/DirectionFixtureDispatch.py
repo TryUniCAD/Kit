@@ -213,25 +213,58 @@ def ReopenSeal(output, plan_hash, author):
     return dict(receipt_sha256=digest, owner=owner, status='measured', reason=None)
 
 
+# Only the two charged files and the launcher's paired pre-mutex logs can precede a busy refusal.
+def BusyFiles(output, admission, pin):
+    Capture.checked_path(output)
+    names = {path.name for path in output.iterdir()}
+    charged = {REQUEST, ADMISSION}
+    logs = {PHASES[0] + suffix for suffix in ('.log', '.stderr.log')}
+    if names not in (charged, charged | logs):
+        return {}
+    files = {}
+    for name in sorted(names):
+        path = output / name
+        Owned.CheckFile(path)
+        files[name] = Owned.Pin(path)
+    if files[REQUEST] != admission['request_sha256'] or files[ADMISSION] != pin:
+        return {}
+    return files
+
+
+# Keep the charge until every verified file is privately archived and the output is vacant.
+def ArchiveBusy(output, archive, files):
+    archive.mkdir(mode=0o700)
+    for name, digest in files.items():
+        source = output / name
+        target = archive / name
+        Owned.CheckFile(source)
+        require(Owned.Pin(source) == digest, 'direction output changed before archival')
+        source.rename(target)
+        Owned.CheckFile(target)
+        require(Owned.Pin(target) == digest, 'direction output changed during archival')
+    require(not any(output.iterdir()), 'unexpected direction output during archival')
+
+
 def RefusedBeforeLaunch(db, error, profile, output, claims, admission):
     from CaptureTools.Catalogue.SolidWorks.SolidRecovery import ORACLE_BUSY, SolidRecovery
     if not isinstance(error, SolidRecovery) or error.status != ORACLE_BUSY:
         return
     pin = sha(Owned.Record(admission))
-    if (split_claim(profile).exists() or (output / 'Parts').exists()
-            or (output / (PHASES[0] + '-owner.json')).exists()
-            or (output / (PHASES[0] + '-native.json')).exists()):
+    files = BusyFiles(output, admission, pin)
+    if not files or split_claim(profile).exists():
         return
+    ledger = Ledger(claims)
+    target = claims / ('BusyDirection-' + pin + '.sqlite3')
+    require(not target.exists() and not target.is_symlink(), 'existing busy audit')
     with db:
         db.execute('BEGIN IMMEDIATE')
         require(db.execute('SELECT admission,report FROM fixture').fetchall() == [(pin, None)]
                 and db.execute('SELECT * FROM phases').fetchall() == [(PHASES[0], 'charged', None)],
                 'cannot release an uncertain direction reservation')
+        ArchiveBusy(output, target.with_suffix(''), files)
+        require(not split_claim(profile).exists(), 'direction claim appeared during archival')
         db.execute("UPDATE phases SET status='busy_before_launch'")
     db.close()
-    ledger = Ledger(claims)
-    target = claims / ('BusyDirection-' + pin + '.sqlite3')
-    require(not target.exists(), 'existing busy audit')
     ledger.rename(target)
 
 

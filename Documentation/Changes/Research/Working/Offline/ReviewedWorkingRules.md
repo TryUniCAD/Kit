@@ -5,7 +5,7 @@ to the absolute directory containing the existing `Knowledge.sqlite3`. Omit the
 setting for the original reader. Manifest-only runs refuse the setting.
 
 The [roster](ReviewedRuleRoster.md) checks each candidate with the blind evidence
-policy. The working reader runs the [same binding](../SharedReadRuleApplication.md)
+policy. The working reader runs the [same binding](../Rules/SharedReadRuleApplication.md)
 as replay against matching parts. Unknown source conditions, ambiguous owners,
 overlapping targets and conflicting fields prevent publication of a strict result
 for that part. A fallback remains partial. Only absent fields can change. Added
@@ -23,6 +23,13 @@ binding from a discovered pattern. It does not update the SDK, prove closure,
 authorize writing or establish native acceptance.
 
 ## Verification
+
+A separate Windows process at 2db9739503 exercised a nonempty roster
+using synthetic source observations and a synthetic document. The gate
+admitted one direction rule. The working read added the vector (1, 0, 0)
+and published the terminal index. Suspending the rule invalidated that
+roster and blocked a second publication. A fresh read applied zero rules.
+This checks withdrawal behavior without claiming a real blind evaluation.
 
 A Windows process read the tracked P03 baseline with reader `1a79a30326` and
 resumed both the default and empty-store configurations. All four strict results

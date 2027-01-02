@@ -12,10 +12,12 @@ from contextlib import contextmanager
 from time import monotonic
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 from threading import Thread, Timer
 from uuid import uuid4
 
 from CodecPromotion.Contract import matches
+from CodecPromotion.MeasuredPart import read_committed_envelope, stage_envelope
 
 
 @contextmanager
@@ -51,14 +53,23 @@ def source_image(tree, reference, image, deadline):
 
 def observe(tree, sample, contract, case, image, reference):
     deadline = monotonic() + 120
-    with source_image(tree, reference, image, deadline) as staged:
-        return observe_image(sample, contract, case, staged, deadline)
+    with TemporaryDirectory() as directory:
+        envelope = Path(directory) / "NativeMeasurement.json"
+        inputs = None
+        if "native_measurement" in case:
+            measurement = case["native_measurement"]
+            root = Path(__file__).resolve().parents[3]
+            data = read_committed_envelope(root, measurement)
+            inputs = stage_envelope(measurement, data, envelope, "/native-measurement.json")
+        with source_image(tree, reference, image, deadline) as staged:
+            return observe_image(sample, contract, case, staged, deadline, envelope, inputs)
 
 
-def observe_image(sample, contract, case, image, deadline):
+def observe_image(sample, contract, case, image, deadline, envelope, inputs):
     name = "kit-codec-" + uuid4().hex
     probe = Path(__file__).with_name("Probe.py").resolve()
     source = "/input" + sample.suffix
+    measurement_mount = ["--volume", f"{envelope}:{inputs['envelope']}:ro"] if inputs else []
     argv = [
         "docker", "run", "--rm", "--pull=never", "--name", name, "--network=none",
         "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
@@ -67,8 +78,10 @@ def observe_image(sample, contract, case, image, deadline):
         "--env", "PYTHONDONTWRITEBYTECODE=1", "--env", "PYTHONPATH=/kit/src:/kit/Cli", "--env", "KIT_CODEC_CANDIDATE_ROOT=/kit",
         "--env", "KIT_CODEC_REFERENCE=/reference",
         "--volume", f"{sample}:{source}:ro",
+        *measurement_mount,
         "--volume", f"{probe}:/probe.py:ro", "--entrypoint", "python", image,
         "/probe.py", source, contract["mode"], contract["target_suffix"], json.dumps(list(case["expect"])), contract.get("writer_stage", "public"),
+        json.dumps(inputs),
     ]
     with subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
         diagnostic = bytearray()

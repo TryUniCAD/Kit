@@ -14,6 +14,11 @@ from Records import digest
 
 
 def Verify(profile, prepared, source_row, store_path, model_pin, cycle_pin):
+    proof, _ = VerifiedControls(profile, prepared, source_row, store_path, model_pin, cycle_pin)
+    return proof
+
+
+def VerifiedControls(profile, prepared, source_row, store_path, model_pin, cycle_pin):
     directory = Path(profile["directory"]).absolute()
     Require(directory.resolve(strict=True) == directory, "redirected blind owner directory")
     recovered = Discover(profile,prepared["snapshot"],source_row)
@@ -41,12 +46,12 @@ def Verify(profile, prepared, source_row, store_path, model_pin, cycle_pin):
     models = [m for m in verified["models"] if any(
         all(m[k] == prior[k] for k in ("shape","field","scalar_name","build")) for prior in model["models"])]
     Require(models and models == cycle["models"], "qualified model differs from frozen training proof")
-    sources = sorted({token.removeprefix("archive:") for role in ("training", "validation")
-                      for case in verified[role] for token in case["tokens"] if token.startswith("archive:")})
+    tokens = {token for role in ("training", "validation") for case in verified[role] for token in case["tokens"]}
+    sources = sorted(token.removeprefix("archive:") for token in tokens if token.startswith("archive:"))
     return dict(version=1, freeze=prepared["freeze"], revision=prepared["revision"], build=prepared["build"],
                 snapshot=prepared["snapshot"], model_sha256=model_pin, cycle_sha256=cycle_pin,
                 reports=reports, learning_sha256=digest(learning), control_sources=sources,
-                models=models, publication="provisional", native_acceptance="not_established")
+                models=models, publication="provisional", native_acceptance="not_established"), tokens
 
 
 def Qualify(profile, prepared, source_row, store_path, model_pin, cycle_pin):
@@ -65,9 +70,9 @@ def ReadQualified(profile, prepared, source_row, store_path, model_pin, cycle_pi
         "working source build differs from controls or lacks attestation")
     path = Path(profile["directory"]).absolute() / "BlindQualified.json"
     proof = Read(path,proof_pin)
-    Require(proof == Verify(profile,prepared,source_row,store_path,model_pin,cycle_pin),
-            "provisional proof no longer verifies")
+    expected, tokens = VerifiedControls(profile,prepared,source_row,store_path,model_pin,cycle_pin)
+    Require(proof == expected, "provisional proof no longer verifies")
     Require(not set(targets).intersection(proof["control_sources"]), "working source overlaps controls")
     return dict(status="provisional", freeze=prepared["freeze"], proof_sha256=proof_pin,
-                targets=Projections(targets,proof["models"]), publication="provisional",
+                targets=Projections(targets,proof["models"],tokens), publication="provisional",
                 native_acceptance="not_established")
