@@ -195,6 +195,13 @@ Branch `codex/sw-planning-inputs-01a2d14d`. [PR #1012](https://github.com/TryUni
 Split the ordered planning records into tracked inputs. Retain every task, link, schedule, status and evidence field, validate the combined graph, protect schedule exports and pass the existing reconstruction and queue checks.
 Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md) for all subsequent SOLIDWORKS work. No CAD resource requested or catalogue status changed.
 
+### B08-AssemblyPlacement
+
+Status is active. [Task 365862420](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365862420) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-assembly-placement-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) at `9bf5c1dbb704f0d1277fe64cf373f8c86999154a`.
+Provide an opt-in SDK query over a decoded assembly for the local and root-space rigid placements of each expanded instance by ID chain. Preserve definition, configuration and source occurrence identity, reject ambiguous or invalid ownership and nonrigid transforms. Require repeated placements, noncommuting rotations, translations, JSON and shared candidate coverage. No reference loading, solver, saved geometry rewriting or native qualification.
+Use the [expanded occurrence chains](../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md) and the [disclosed placement comparisons](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/SdkNestedColdReadback2026.md). Keep #236, #242 and #261 independent. No reserved data or native resource.
+
 ### B08-NestedMatePaths
 
 Status is checking. [Task 365813973](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365813973) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

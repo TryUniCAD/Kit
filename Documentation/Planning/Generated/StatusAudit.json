@@ -240,9 +240,31 @@
     1016,
     1017,
     1018,
-    1020
+    1021,
+    1022,
+    1023
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:assembly:component-transform",
+      "TaskId": "B08-AssemblyPlacement",
+      "Boundary": "Compose decoded rigid placements in root space with translation in millimetres. No flexible resolution, native qualification or writing.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-AssemblyPlacement",
+      "Boundary": "Address repeated components using verified expanded instance identities.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:assembly:subassembly",
       "TaskId": "B08-NestedMatePaths",
