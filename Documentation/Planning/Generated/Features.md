@@ -4,7 +4,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 
 | Format | Family / wave | Scope ID | Feature | Linked tasks |
 | --- | --- | --- | --- | --- |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | B08-ColdProcess, B08-ConfigGrammar, A12-PartObservationEvidence, B10-GeneratedPartJson, A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | B08-DrawingReferences, B08-DrawingInspection |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | B04-SW2026-SOURCE-DISPLAY |
@@ -29,7 +29,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | History and execution state / foundation | sw:family:state:parent-child-dependencies | Parent child dependencies | Unmapped — check current claims |
 | SOLIDWORKS | History and execution state / foundation | sw:family:state:feature-folders | Feature folders | Unmapped — check current claims |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-plane | Reference plane | CadCampaign20261204 |
-| SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-axis | Reference axis | CadCampaign20261204 |
+| SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-axis | Reference axis | B08-JoinedAxisRead, B08-JoinedAxis, CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-point | Reference point | CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:coordinate-system | Coordinate system | CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:center-of-mass-reference | Center of mass reference | CadCampaign20261204 |
@@ -135,7 +135,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-block-instance | Sketch block instance | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-text | Sketch text | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-picture | Sketch picture | Unmapped — check current claims |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | B08-JoinedEdits, B08-JoinedSolids, B08-JoinedBoss, A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | A12-PartWriterNative47, A12d-SharedPartFeatures, CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:thin-extrude | Thin extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:surface-extrude | Surface extrude | Unmapped — check current claims |

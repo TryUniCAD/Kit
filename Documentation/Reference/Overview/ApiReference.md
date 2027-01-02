@@ -60,6 +60,12 @@ Reader strictness and writer usability policy are independent.
 The public API translates `allow_carrier` into writer values.
 `WriteOptions` does not have an `allow_carrier` constructor field.
 
+For a [generated rectangular join](../../Changes/Commands/Parts/SolidworksJoinedEdits.md),
+use `ProjectJoined`, `EditJoinedPart`, `PreviewJoined` and `RestoreJoined` from
+`convert.api.EditJoinedPart`. Pass absolute depths by parameter ID and optional
+four-coordinate bounds by sketch ID, in millimetres. This edits the portable
+design and previews its solid. It does not publish an edited part.
+
 For [measured SOLIDWORKS part interchange](../../Changes/Solidworks/Construction/MeasuredPartSdk.md), pass the exact envelope in `write_values["solidworks_native_measurement"]`.
 The SDK uses strict reads for this route. Specify `destination_format` for streams.
 The export result contains the portable model. The return result contains the regenerated native readback.
@@ -84,13 +90,13 @@ uses the linked assembly revision. An explicit configuration must match the
 saved root. On partial reads, inspect `sldasm.nested_mates_missing` and
 `sldasm.nested_mates_unmapped` before using the parent mate list.
 An [ambiguous child occurrence](../../Changes/Solidworks/Inspection/Assemblies/NestedMatePaths.md) omits that child's complete mate set from a partial read. The diagnostic can also include `sldasm.component_decode_failed` when the child loads as a linked document.
+A strict read still rejects the collision.
 
 Use [WorldPlacements](../../Changes/Solidworks/Inspection/Assemblies/AssemblyWorldPlacements.md)
 to obtain each rigid occurrence's local and root-space transforms in millimetres.
 Index by the entire instance path. The query includes suppressed occurrences,
 retains the selected configuration and rejects flexible or inconsistent paths.
 Check the returned path flags and the original document diagnostics before using geometry.
-A strict read still rejects the collision.
 
 ## Options by operation
 
