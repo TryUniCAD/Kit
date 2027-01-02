@@ -431,8 +431,8 @@ def ReadAction(
     return ReadNativePart(Instance, Archive, DataValue, Label, Settings)
 
 
-# a design-only read must verify generated features even when a caller also requests raw body extraction
-def NativePartInputs(
+# a design read without bodies must verify generated features even when a caller also requests raw body extraction
+def PartReadInputs(
     Archive: SldprtArchive, Settings: ReadOptions, ModelValue: NativeModel | None
 ) -> tuple[NativeModel, ReadOptions]:
     if not Settings.include_brep and Settings.extract_raw_brep:
@@ -455,7 +455,7 @@ def ReadNativePart(
     *,
     ModelValue: NativeModel | None = None,
 ) -> CadDoc:
-    Model, Settings = NativePartInputs(Archive, Settings, ModelValue)
+    Model, Settings = PartReadInputs(Archive, Settings, ModelValue)
     ConfigValues = Configurations(Model, Settings.configuration)
     OriginValue = CadSource(
         format_id=KFormatId,
