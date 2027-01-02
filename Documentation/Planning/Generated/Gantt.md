@@ -87,6 +87,8 @@ flowchart LR
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-NestedMatePaths["B08-NestedMatePaths: Isolate ambiguous SOLIDWORKS mate occurrence paths during nested imports"]
+  B08-NestedMateSources --> B08-NestedMatePaths
   A12-PartWriterNative47["A12-PartWriterNative47: Native measurements for 47 SOLIDWORKS writer outputs"]
   A03 --> A12-PartWriterNative47
   B08-DrawingInspection["B08-DrawingInspection: Inspect saved SOLIDWORKS drawing sheets and view references"]
