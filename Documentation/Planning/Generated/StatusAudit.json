@@ -257,6 +257,26 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A12-QuickDeflate",
+      "Boundary": "Explicit quick compression of measured polygons. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A12-QuickDeflate",
+      "Boundary": "Explicit quick compression of measured polygons. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
       "TaskId": "A12-ClassicDeflate",
       "Boundary": "Optional deterministic compression of generated part archives. No new native evidence.",
       "Stages": {

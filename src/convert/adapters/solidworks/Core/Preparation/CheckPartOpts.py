@@ -1,6 +1,9 @@
 from typing import cast as CastValue
 from convert.adapters.base.WriteOptions import WriteOptions
-from convert.adapters.solidworks.Container.Classic.PartCompression import KClassicOption
+from convert.adapters.solidworks.Container.Classic.PartCompression import (
+    KClassicOption,
+    KQuickOption,
+)
 from convert.adapters.solidworks.Container.Format import KPartFormatId, KPartSuffix
 from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
     KPartMeasureOpt,
@@ -43,6 +46,7 @@ def CheckPartOpts(OptionsValue: WriteOptions | None) -> WriteOptions:
         "allow_non_native",
         "portable",
         KClassicOption,
+        KQuickOption,
         KPartMeasureOpt,
     }
     if set(SettingsValue.values) - AllowedNames:
@@ -53,4 +57,8 @@ def CheckPartOpts(OptionsValue: WriteOptions | None) -> WriteOptions:
             and type(FieldValue) is not bool
         ):
             raise TypeError("write policy options must be boolean: " + NameValue)
+    if SettingsValue.values.get(KClassicOption) and SettingsValue.values.get(
+        KQuickOption
+    ):
+        raise ValueError("Select only one SOLIDWORKS compression mode")
     return SettingsValue

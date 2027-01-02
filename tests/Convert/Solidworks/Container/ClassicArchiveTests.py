@@ -1,6 +1,9 @@
 from zlib import ZLIB_RUNTIME_VERSION as DeflateRuntime, crc32 as Checksum
 
-from convert.adapters.solidworks.Container.Classic.PartCompression import KClassicMode
+from convert.adapters.solidworks.Container.Classic.PartCompression import (
+    KClassicMode,
+    KQuickMode,
+)
 from convert.adapters.solidworks.Container.Container import BuildSldprt, SldprtArchive
 from convert.Geometry.Parasolid import DecodePartData, EncodePartData
 
@@ -39,3 +42,31 @@ def TestPartPacking() -> None:
     if "zlib-ng" not in DeflateRuntime:
         assert Encoded == Original
         assert Wrapped == EncodePartData(Streams["Contents/Large"])
+
+
+# a token can land exactly at the last full lookahead before a dictionary slide in either stream layer
+def TestQuickPack() -> None:
+    Sequence = b"x" * 257 + b"a" * 70000
+    Geometry = b"PS\x00\x00" + Sequence[4:]
+    Streams = {
+        "Header2": b"short header",
+        "Contents/Empty": b"",
+        "Contents/Short": Sequence[:261],
+        "Contents/Exact": Sequence[:262],
+        "Contents/Slide": Sequence,
+        "Contents/Long": bytes(range(256)) * 1200,
+    }
+    Original = BuildSldprt(Streams, FormatVersion=4)
+    Wrapped = EncodePartData(Geometry)
+    Previous = KQuickMode.set(True)
+    try:
+        Encoded = BuildSldprt(Streams, FormatVersion=4)
+        Partition = EncodePartData(Geometry)
+    finally:
+        KQuickMode.reset(Previous)
+    assert SldprtArchive.from_bytes(Encoded).streams == Streams
+    assert DecodePartData(Partition)[0].data == Geometry
+    assert BuildSldprt(Streams, FormatVersion=4) == Original
+    if "zlib-ng" in DeflateRuntime:
+        assert Encoded == Original
+        assert Partition == Wrapped

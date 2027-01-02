@@ -1165,6 +1165,17 @@ Done: the [ellipse boss](../../../re/solidworks/records/EllipseBossWriter2026.md
 Open: the native measurement of 47 generated files. The [batch](../../../re/solidworks/records/PartWriterNativeBatch2026.md) is ready and was not run.
 The live project item is not updated. This record is the only claim.
 
+### A12-QuickDeflate
+
+Status is checking. [Task 365348433](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365348433) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-quick-deflate-01a2d14d`. [PR #989](https://github.com/TryUniCAD/Kit/pull/989) opened at `668b6999b462bbdf5ad05a83bb7c7f77bd8f8eb2` ([delivery 365360199](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365360199)). [Six archives](../../Changes/Solidworks/Construction/SolidworksQuickDeflate.md#windows-sdk-publication-on-2027-01-01) matched on stock zlib at `1afd20988c229c4866a162af1cd384ff21f7667d`. The shared candidate is pending. Work on 2027-01-01 builds on [#988](https://github.com/TryUniCAD/Kit/pull/988) at `4fa95a092d21077a32d675aa0d1177c7d1a96bc3`.
+On 2027-01-02, integrate #988 at `687e2b9812659c4c170547ee05ff35cc3a9e11c0` and keep both encoder options across canonical dimension checks. The expanded depth scenarios await candidate execution.
+The [Linux report](https://github.com/TryUniCAD/Kit/actions/runs/53166087987/artifacts/18412641318) records a held-out source refusal with zlib 1.3.2. The equivalent Windows edit produced the existing measured digests on [the previous candidate](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/artifacts/18411114190).
+Provide an explicit level-one zlib-ng encoder for the SDK and CLI. Match measured Skew, Step and both depth-edit pairs with explicit quick compression, preserve host defaults and receipt refusals. Verify in the shared candidate with CI and review.
+No exclusive CAD resource requested. No new receipt or feature acceptance.
+On 2027-01-02, integrate [#988](https://github.com/TryUniCAD/Kit/pull/988) at `01b83c232118e3b7ffd3e0ec713f9c5714f00755`. The split planning inputs replace the original oversized review fixture. Keep the unmeasured refusal and measured depth writes on the same stream.
+On 2027-01-02, integrate [#988](https://github.com/TryUniCAD/Kit/commit/54e62ba7ec09f259ae53bb23cd0edfc99cfe61d0) and load both encoders before the first in-memory preparation. [Windows SDK `ceffbdaf826bb0329eb46e1fa107709fe3d54a5a`](../../Changes/Solidworks/Construction/SolidworksQuickDeflate.md#paired-sdk-transfers) restored all six states through both input forms on Python 3.13.0 and 3.14.6. All 24 archives matched the original hashes. Shared candidate and native acceptance remain open.
+
 ### A12-ClassicDeflate
 
 Status is checking. [Task 365304772](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365304772) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

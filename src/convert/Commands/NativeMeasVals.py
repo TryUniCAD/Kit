@@ -4,7 +4,10 @@ from pathlib import Path as FilePath
 from convert.adapters.Fusion.Measurement.FusionMeasOpt import KFusionMeasOpt
 from convert.adapters.Fusion.Bridge.WriterInfo import KWriterInfo as KFusionInfo
 from convert.adapters.solidworks.Container.Format import KPartFormatId
-from convert.adapters.solidworks.Container.Classic.PartCompression import KClassicOption
+from convert.adapters.solidworks.Container.Classic.PartCompression import (
+    KClassicOption,
+    KQuickOption,
+)
 from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasMap import ReadMeasMap
 from convert.Commands.Qualified.ReadPartFields import ReadPartFields
 
@@ -47,7 +50,8 @@ def NativeMeasVals(
     )
     if FormatId == KPartFormatId:
         Settings = ReadMeasMap(Envelope)
-        if KClassicOption in Settings:
-            Values[KClassicOption] = Settings.pop(KClassicOption)
+        for Option in (KClassicOption, KQuickOption):
+            if Option in Settings:
+                Values[Option] = Settings.pop(Option)
     Values[ReceiptKey] = Envelope
     return Values
