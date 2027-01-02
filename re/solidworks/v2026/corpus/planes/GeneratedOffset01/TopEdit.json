@@ -1,0 +1,434 @@
+{
+  "$type": "CadDocument",
+  "assembly": null,
+  "bodies": {
+    "$tuple": [
+      {
+        "$type": "Body",
+        "attributes": {},
+        "final_feature_id": "boss",
+        "id": "body",
+        "material_id": null,
+        "name": "PlaneBoss",
+        "provenance": null,
+        "topology": {
+          "$type": "TopologySummary",
+          "bounding_box": null,
+          "edge_count": 0,
+          "face_count": 0,
+          "shell_count": 0,
+          "solid_count": 0,
+          "surface_area": null,
+          "valid": null,
+          "vertex_count": 0,
+          "volume": null
+        }
+      }
+    ]
+  },
+  "brep": null,
+  "brep_payloads": {
+    "$tuple": []
+  },
+  "capabilities": {
+    "$frozenset": []
+  },
+  "configurations": {
+    "$tuple": [
+      {
+        "$type": "Configuration",
+        "active": true,
+        "attributes": {},
+        "id": "default",
+        "name": "Default",
+        "overrides": {
+          "$tuple": []
+        },
+        "parent_id": null,
+        "suppressed_feature_ids": {
+          "$tuple": []
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "$tuple": []
+  },
+  "feature_timeline": {
+    "$tuple": [
+      {
+        "$type": "FeatureStep",
+        "attributes": {},
+        "configuration_states": {
+          "$tuple": []
+        },
+        "definition": {
+          "$type": "ReferencePlaneFeature",
+          "offset": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": -14.71
+          },
+          "reference_plane_id": "base",
+          "support_plane_id": "carrier"
+        },
+        "id": "datum",
+        "input_feature_ids": {
+          "$tuple": []
+        },
+        "kind": {
+          "$enum": "FeatureKind",
+          "value": "reference"
+        },
+        "name": "OffsetPlane",
+        "operation": null,
+        "order": 0,
+        "output_body_ids": {
+          "$tuple": []
+        },
+        "parameter_ids": {
+          "$tuple": [
+            "offset-distance"
+          ]
+        },
+        "provenance": null,
+        "selection_ids": {
+          "$tuple": []
+        },
+        "sketch_id": null,
+        "suppressed": false
+      },
+      {
+        "$type": "FeatureStep",
+        "attributes": {},
+        "configuration_states": {
+          "$tuple": []
+        },
+        "definition": {
+          "$type": "ExtrusionFeature",
+          "direction": null,
+          "draft_angle": null,
+          "end_condition": {
+            "$enum": "ExtrusionEndCondition",
+            "value": "blind"
+          },
+          "length": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "mm",
+            "value": 4.19
+          },
+          "offset": null,
+          "reversed": false,
+          "second_draft_angle": null,
+          "second_end_condition": null,
+          "second_length": null,
+          "second_offset": null,
+          "second_up_to_reference": "",
+          "symmetric": false,
+          "up_to_reference": ""
+        },
+        "id": "boss",
+        "input_feature_ids": {
+          "$tuple": [
+            "datum"
+          ]
+        },
+        "kind": {
+          "$enum": "FeatureKind",
+          "value": "extrusion"
+        },
+        "name": "PlaneBoss",
+        "operation": {
+          "$enum": "BooleanOperation",
+          "value": "create"
+        },
+        "order": 1,
+        "output_body_ids": {
+          "$tuple": []
+        },
+        "parameter_ids": {
+          "$tuple": [
+            "depth-length"
+          ]
+        },
+        "provenance": null,
+        "selection_ids": {
+          "$tuple": []
+        },
+        "sketch_id": "sketch",
+        "suppressed": false
+      }
+    ]
+  },
+  "materials": {
+    "$tuple": []
+  },
+  "meshes": {
+    "$tuple": []
+  },
+  "metadata": {
+    "name": "TopReverseOffset"
+  },
+  "parameters": {
+    "$tuple": [
+      {
+        "$type": "Parameter",
+        "attributes": {},
+        "expression": null,
+        "id": "offset-distance",
+        "name": "D1",
+        "owner_id": "datum",
+        "provenance": null,
+        "role": {
+          "$enum": "ParameterRole",
+          "value": "driving"
+        },
+        "value": {
+          "$type": "ParameterValue",
+          "kind": {
+            "$enum": "ValueKind",
+            "value": "length"
+          },
+          "unit": "mm",
+          "value": 14.71
+        }
+      },
+      {
+        "$type": "Parameter",
+        "attributes": {},
+        "expression": null,
+        "id": "radial-length",
+        "name": "D1",
+        "owner_id": "sketch",
+        "provenance": null,
+        "role": {
+          "$enum": "ParameterRole",
+          "value": "driving"
+        },
+        "value": {
+          "$type": "ParameterValue",
+          "kind": {
+            "$enum": "ValueKind",
+            "value": "length"
+          },
+          "unit": "mm",
+          "value": 11.27
+        }
+      },
+      {
+        "$type": "Parameter",
+        "attributes": {},
+        "expression": null,
+        "id": "depth-length",
+        "name": "D1",
+        "owner_id": "boss",
+        "provenance": null,
+        "role": {
+          "$enum": "ParameterRole",
+          "value": "driving"
+        },
+        "value": {
+          "$type": "ParameterValue",
+          "kind": {
+            "$enum": "ValueKind",
+            "value": "length"
+          },
+          "unit": "mm",
+          "value": 4.19
+        }
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "selections": {
+    "$tuple": []
+  },
+  "sketches": {
+    "$tuple": [
+      {
+        "$type": "Sketch",
+        "attributes": {},
+        "closed_profile_entity_ids": {
+          "$tuple": [
+            {
+              "$tuple": [
+                "circle"
+              ]
+            }
+          ]
+        },
+        "constraints": {
+          "$tuple": [
+            {
+              "$type": "SketchConstraint",
+              "attributes": {},
+              "driving": true,
+              "id": "radius-constraint",
+              "kind": "radius",
+              "parameter_id": "radial-length",
+              "provenance": null,
+              "references": {
+                "$tuple": [
+                  {
+                    "$type": "ConstraintReference",
+                    "entity_id": "circle",
+                    "point": ""
+                  }
+                ]
+              },
+              "suppressed": false
+            },
+            {
+              "$type": "SketchConstraint",
+              "attributes": {},
+              "driving": true,
+              "id": "centre-fix",
+              "kind": "fixed",
+              "parameter_id": null,
+              "provenance": null,
+              "references": {
+                "$tuple": [
+                  {
+                    "$type": "ConstraintReference",
+                    "entity_id": "circle",
+                    "point": "center"
+                  }
+                ]
+              },
+              "suppressed": false
+            }
+          ]
+        },
+        "entities": {
+          "$tuple": [
+            {
+              "$type": "SketchEntity",
+              "attributes": {},
+              "construction": false,
+              "fixed": false,
+              "geometry": {
+                "$type": "CircleGeometry",
+                "center": {
+                  "$type": "Vector2",
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "radius": 11.27
+              },
+              "id": "circle",
+              "kind": {
+                "$enum": "GeometryKind",
+                "value": "circle"
+              },
+              "provenance": null
+            }
+          ]
+        },
+        "id": "sketch",
+        "name": "PlaneSketch",
+        "parameter_ids": {
+          "$tuple": [
+            "radial-length"
+          ]
+        },
+        "provenance": null,
+        "support_plane_id": "carrier",
+        "suppressed": false
+      }
+    ]
+  },
+  "source": {
+    "$type": "CadSource",
+    "application_version": "",
+    "attributes": {},
+    "container_version": "",
+    "format_id": "kit.neutral",
+    "path": "<authored design>",
+    "sha256": "911b791251daee738c372039d2ba0304817b2eb6fbf472e200947313cc7d96eb"
+  },
+  "support_planes": {
+    "$tuple": [
+      {
+        "$type": "SupportPlane",
+        "attributes": {},
+        "id": "base",
+        "name": "Top Plane",
+        "offset_parameter_id": null,
+        "provenance": null,
+        "support_selection_id": null,
+        "transform": {
+          "$type": "Transform",
+          "origin": {
+            "$type": "Vector3",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "x_axis": {
+            "$type": "Vector3",
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "y_axis": {
+            "$type": "Vector3",
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "z_axis": {
+            "$type": "Vector3",
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      },
+      {
+        "$type": "SupportPlane",
+        "attributes": {},
+        "id": "carrier",
+        "name": "OffsetPlane",
+        "offset_parameter_id": "offset-distance",
+        "provenance": null,
+        "support_selection_id": null,
+        "transform": {
+          "$type": "Transform",
+          "origin": {
+            "$type": "Vector3",
+            "x": -0.0,
+            "y": -14.71,
+            "z": -0.0
+          },
+          "x_axis": {
+            "$type": "Vector3",
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "y_axis": {
+            "$type": "Vector3",
+            "x": 0,
+            "y": 0,
+            "z": -1
+          },
+          "z_axis": {
+            "$type": "Vector3",
+            "x": 0,
+            "y": 1,
+            "z": 0
+          }
+        }
+      }
+    ]
+  },
+  "units": "mm"
+}

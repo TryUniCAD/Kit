@@ -6618,13 +6618,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1007",
       "author": "fyoz",
       "headBranch": "codex/sw-revolve-preview-01a2d14d",
-      "headSha": "b34183ef7b2c77efce757fe4a177e6c7580f0136",
+      "headSha": "421c7b8e5dc48217591de0d4cabf611d6538c049",
       "baseBranch": "codex/sw-revolve-solids-01a2d14d",
       "baseSha": "fa632deca3699ed81e0cd8869b524acdf895b46e",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T15:00:57Z"
+      "updatedAt": "2027-01-02T15:01:41Z"
     },
     {
       "number": 1008,
@@ -6648,7 +6648,7 @@
       "headBranch": "codex/sw-shared-offset-01a2d14d",
       "headSha": "2d75bf7c54b992408e59db4dfffb92dead11ee13",
       "baseBranch": "codex/sw-revolve-preview-01a2d14d",
-      "baseSha": "b34183ef7b2c77efce757fe4a177e6c7580f0136",
+      "baseSha": "421c7b8e5dc48217591de0d4cabf611d6538c049",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7282,7 +7282,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T14:57:05Z"
+      "updatedAt": "2027-01-02T15:00:51Z"
     },
     {
       "number": 1056,
@@ -7299,7 +7299,7 @@
       "updatedAt": "2027-01-02T14:59:46Z"
     }
   ],
-  "ObservedAt": "2027-01-02T15:01:01Z",
+  "ObservedAt": "2027-01-02T15:02:08Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

@@ -24,6 +24,13 @@ KRevolveTypes = (
     "moRevolution_c",
 )
 
+# sketch display references stay together so both handle kinds use the same admission path
+KSketchLinks = (
+    "moSkDimHandleRadial_c",
+    "moSkDimHandleValG2_c",
+    "moSketchExtRef_w",
+)
+
 # feature and reference objects are kept apart from sketch objects so each roster stays reviewable
 KWrittenFeatures = (
     "Chamfer_c",
@@ -36,6 +43,7 @@ KWrittenFeatures = (
     "moEndFaceSurfIdRep_c",
     "moExtObject_c",
     "moFaceRef_c",
+    "moFaceRefPlnData_c",
     "moFR_c",
     "moFilletSurfIdRep_c",
     "moFromSktEntSurfIdRep_c",
@@ -49,9 +57,7 @@ KWrittenFeatures = (
     "moPointBackedUpData_c",
     *KRevolveTypes,
     "moShell_c",
-    "moSkDimHandleRadial_c",
-    "moSkDimHandleValG2_c",
-    "moSketchExtRef_w",
+    *KSketchLinks,
     "moSweep_c",
     "moWireContact_c",
 )

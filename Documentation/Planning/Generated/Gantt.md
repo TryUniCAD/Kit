@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-SharedOffset["B08-SharedOffset: Prepare a circular boss on an offset principal plane using shared SOLIDWORKS layouts"]
+  B08-RevolvePreview --> B08-SharedOffset
   B08-RevolvePreview["B08-RevolvePreview: Preview an edited angle on generated principal revolutions"]
   B08-RevolveSolids --> B08-RevolvePreview
   B08-RevolveSolids["B08-RevolveSolids: Recover principal revolution solids from generated SOLIDWORKS archives"]

@@ -55,12 +55,24 @@ def RequireDisplay(
             RuntimeClass("moMateDistanceDim_c", 1),
             RuntimeClass("moExtrusion_c", 1),
             RuntimeClass("moRevolution_c", 1),
+            RuntimeClass("moRefPlane_c", 1),
             RuntimeClass("moICE_c", 1),
         )
         or FieldInt(OwnerValue.FieldsValue, "f2b0") != 19000
     ):
         raise ValueError("display reuse requires a verified current dimension owner")
+    CheckDimKind(OwnerValue, HandleValue, TextKind)
+    CheckViewArgs(DesignIntent, SelectedLeader)
+    return OwnerValue
+
+
+# a plane distance and a revolution angle require different native owners and text kinds
+def CheckDimKind(
+    OwnerValue: ArchiveNode, HandleValue: ArchiveNode, TextKind: int
+) -> None:
     Dimension = ArchiveNode.RequireNode(HandleValue.FieldsValue.get("ff0"))
+    if OwnerValue.ClassValue == RuntimeClass("moRefPlane_c", 1):
+        _ = RequireNode(OwnerValue.FieldsValue.get("f6f8"), "moFaceRefPlnData_c")
     IsAngular = Dimension.ClassValue == RuntimeClass("AngleDim_c", 1)
     if Dimension.ClassValue not in (
         RuntimeClass("ParallelPlaneDistanceDim_c", 1),
@@ -86,5 +98,3 @@ def RequireDisplay(
         raise ValueError(
             "display text kind disagrees with its verified native factory and dimension owner"
         )
-    CheckViewArgs(DesignIntent, SelectedLeader)
-    return OwnerValue

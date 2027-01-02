@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-SharedOffset
+
+Status is checking. [Task 365576092](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365576092) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-shared-offset-01a2d14d`. [PR #1009](https://github.com/TryUniCAD/Kit/pull/1009) opened at `6d183e86ded8099337886c186bc7c646f0f49b2a` ([delivery 365591531](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365591531)). [Shared offset planes](../Changes/Solidworks/Construction/SharedOffsetPlanes.md#evidence) at `2144cc22496eca2bce3ed2c3e3e9298369b01820` reproduced 18 archive digests across two Windows SDK runs. Native validation and shared candidate execution are pending. Work on 2027-01-01 builds on [#1007](https://github.com/TryUniCAD/Kit/pull/1007) at `c72425d7744b63176739a370eaf96c327fbcd88a`.
+Build the linked plane, dimension, profile and forward boss from authored input on Front, reversed Top and Right. Verify generated identifiers, support transforms and independent edits through shared integration cases. No original save decoding or publication.
+Use the disclosed source rules and designs from [#121](https://github.com/TryUniCAD/Kit/pull/121) at `2a5df64b86454ac01518b71bb97e57ca0205ef96`. Keep both reserved requests closed. No CAD host reserved. Original-save capture and qualification remain with CadCampaign20261204. This change only prepares independent generated inputs.
+On 2027-01-02, integrate [#1007](https://github.com/TryUniCAD/Kit/pull/1007) at `bcd1275bac7c73d58072320dc8e17bcb2769188d`. Keep the plane sign and support ownership distinct from boss direction. The newly generated offset archive hashes have no matching native measurements.
+On 2027-01-02, integrate [#1007](https://github.com/TryUniCAD/Kit/pull/1007) at `41386b686a4812319a79f3b12956225920b15cea`. Keep the signed translation and original parent plane independent of the exact destination and body checks on the shared part path.
+On 2027-01-02, integrate [#1007](https://github.com/TryUniCAD/Kit/commit/b34183ef7b2c77efce757fe4a177e6c7580f0136). Keep the plane reference, explicit display placement and offset driver paired on the updated principal revolution stack. Retain the prior Windows evidence at the recorded revision. Native acceptance remains open.
+On 2027-01-02, integrate [#1007](https://github.com/TryUniCAD/Kit/commit/421c7b8e5dc48217591de0d4cabf611d6538c049). Use the corrected part option handling without changing offset preparation or the authored radial placements. Earlier Windows exports remain revision specific. Native acceptance remains open.
+
 ### B08-RevolvePreview
 
 Status is checking. [Task 365564637](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365564637) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

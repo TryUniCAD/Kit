@@ -262,6 +262,16 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:planes:offset-plane",
+      "TaskId": "B08-SharedOffset",
+      "Boundary": "Generated principal offsets carrying one radius-driven boss only. Excludes the original-reader campaign and qualification.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:revolve:boss-base-revolve",
       "TaskId": "B08-RevolvePreview",
       "Boundary": "One driving angle in generated one-sided revolutions on Right and Top. Offline geometry only.",

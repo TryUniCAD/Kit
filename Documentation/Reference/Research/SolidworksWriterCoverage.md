@@ -42,7 +42,7 @@ The field lists on those branches are separate from the reader lists. They were 
 | 8 | Reversed circle boss on the Top Plane | 1 | [yes][written] | [yes][circle-record] | [yes][circle-record] | [yes][circle-record] | [pending][circle-doc], two parts prepared |
 | 9 | Open shell | 1 | [yes][written] | [yes][shell-doc] | [yes][shell-doc] | [yes][shell-doc] | [pending][shell-doc], five parts prepared |
 | 10 | Ring boss from two circles with one centre | 2 | [yes][written] | [yes][annular-geometry] | [yes][annular-values] | [part][annular-display], some display points differ in the last bits | unresolved |
-| 11 | Offset plane | 3 | [yes][plane-layout] | [yes][plane-doc] | unresolved | [part][plane-doc], frame only | unresolved |
+| 11 | Offset plane | 2 | [yes][plane-layout] | [yes][offset-intent] | [yes][offset-ids] | [part][offset-doc], signed frame and centred circle | [pending][offset-report] |
 | 12 | Simple sketch hole | 3 | [yes][holes] | [yes][holes] | unresolved | unresolved | unresolved |
 | 13 | Axis, coordinate system, point and three-point plane | 3 | [yes][datums] | [yes][datums] | [part][joined-axis], Top and Right | [part][joined-axis], finite axis on an origin plate | [pending][joined-axis], this axis only |
 | 14 | Closed loop of lines and arcs | 4 | [yes][written] | [part][annular-geometry], full circles only | [part][annular-geometry], full circles only | unresolved | unresolved |
@@ -65,6 +65,8 @@ The linked reader pages give the exact limits.
 All the saves that the reader used are training evidence.
 
 Ranks 2 to 6 hold only for the exact parts in their receipts. Other sizes need their own measurement.
+
+Rank 11 reuses the saved plane layout with separate constructor checks. The [bound datum reader][plane-doc] covers a different source. The [three prior designs](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/AggregateOffsetDatumDelivery2026.md) have [native evidence](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/measurements/2026/ReferencePlaneBlindMethod01.json) for their own files. The 18 new candidates have different digests and remain outside the existing native batch.
 
 ## Features left out
 
@@ -89,7 +91,7 @@ A new feature then needs rules for its values. It does not need a second copy of
 7. A receipt from SOLIDWORKS releases only the exact file that was measured.
 
 Steps 1 to 3, 6 and 7 are general. Steps 4 and 5 still need work for each feature.
-129 record classes with a `_c` name are in the reader tables and not in the writer tables.
+128 reader layouts with a `_c` name remain outside explicit writer registration.
 
 Ranks 2 to 6 were made this way. The writer took the value rules from open pull requests and the field rows from the reader.
 The results equal the measured files, so the separate field lists of those pull requests are not needed.
@@ -122,7 +124,11 @@ The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) t
 [annular-geometry]: ../../../re/solidworks/WriterResearch/AnnularBoss/SketchGeometry.md
 [annular-values]: ../../../re/solidworks/WriterResearch/AnnularBoss/RadialValues.md
 [annular-display]: ../../../re/solidworks/WriterResearch/AnnularBoss/RadialPresentation.md
-[plane-layout]: ../../../src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/ResolvedSchemas.py
+[plane-layout]: ../../../src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PlaneSourceFields.py
+[offset-intent]: ../../../src/convert/adapters/solidworks/Core/Preparation/OffsetPlane/ReadOffIntent.py
+[offset-ids]: ../../Changes/Solidworks/Construction/SharedOffsetPlanes.md#identifiers
+[offset-doc]: ../../Changes/Solidworks/Construction/SharedOffsetPlanes.md
+[offset-report]: ../../../re/solidworks/measurements/2026/SharedOffsetPlanes01.json
 [plane-doc]: ../../Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md
 [tools]: ../../Changes/Solidworks/Archive/Features/SavedFeatureTools.md
 [holes]: ../../Changes/Solidworks/Archive/Features/SavedHoleRecords.md

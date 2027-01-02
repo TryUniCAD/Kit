@@ -5,6 +5,12 @@ from convert.adapters.solidworks.Archive.Config.ConfigGraph import ConfigGraph
 from convert.adapters.solidworks.Archive.Construction.Metadata.KeywordDim import (
     KeywordDim,
 )
+from convert.adapters.solidworks.Archive.Construction.OffsetPlane.OffsetGraph import (
+    OffsetGraph,
+)
+from convert.adapters.solidworks.Archive.Construction.OffsetPlane.OrderOffStreams import (
+    OrderOffStreams,
+)
 from convert.adapters.solidworks.Archive.Construction.Part.MakePartKeys import (
     MakePartKeys,
 )
@@ -31,12 +37,27 @@ def EmitPartStreams(
     InputValue: PartBuildInput,
     PlanValue: KPartPlan,
     SketchDims: tuple[KeywordDim, ...] = (),
+    *,
+    OffsetValue: OffsetGraph | None = None,
 ) -> tuple[dict[str, bytes], ConfigGraph, ResolvedGraph]:
-    return EmitPartArchive(
+    Keywords = MakePartKeys(
+        SystemValue,
+        FeatureValues,
+        InputValue,
+        PlanValue,
+        SketchDims,
+        OffsetValue=OffsetValue,
+    )
+    Streams, Config, Resolved = EmitPartArchive(
         SystemValue,
         FeatureValues,
         HeadersValue,
         DefinitionValue,
         InputValue,
-        MakePartKeys(SystemValue, FeatureValues, InputValue, PlanValue, SketchDims),
+        Keywords,
+    )
+    return (
+        OrderOffStreams(Streams) if OffsetValue is not None else Streams,
+        Config,
+        Resolved,
     )
