@@ -136,7 +136,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-text | Sketch text | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-picture | Sketch picture | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | B08-CapsuleDepth, B08-CapsuleRead, B08-CapsuleBoss, B08-PrismSurface, A12-QuickDeflate, B08-JoinedEdits, B08-JoinedSolids, B08-JoinedBoss, A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127 |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | B08-SharedPocket, B08-PartEditGeometry, B08-GeneratedCutSolids, B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures, CadCampaign20261204 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | B08-PocketSolids, B08-SharedPocket, B08-PartEditGeometry, B08-GeneratedCutSolids, B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures, CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:thin-extrude | Thin extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:surface-extrude | Surface extrude | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:two-direction-extrude | Two direction extrude | CadCampaign20261204 |

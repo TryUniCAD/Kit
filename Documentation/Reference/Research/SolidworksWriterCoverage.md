@@ -46,7 +46,7 @@ The field lists on those branches are separate from the reader lists. They were 
 | 12 | Simple sketch hole | 3 | [yes][holes] | [yes][holes] | unresolved | unresolved | unresolved |
 | 13 | Axis, coordinate system, point and three-point plane | 3 | [yes][datums] | [yes][datums] | [part][joined-axis], Top and Right | [part][joined-axis], finite axis on an origin plate | [pending][joined-axis], this axis only |
 | 14 | Closed loop of lines and arcs | 4 | [yes][written] | [part][capsule-doc], two lines and two semicircles | [part][capsule-doc], four shared joins and two centres | [part][capsule-solid], analytic capsule only | unresolved |
-| 15 | Boss that joins or cuts an existing body, other end types | 4 | [yes][extrudes] | [part][extrudes], some values were not detected when changed, [blind pocket depths][pocket-doc] | [part][cut-doc], one cut, an [offline rectangular join][joined-boss] and [single-stock blind pockets][pocket-doc] | [part][joined-solid], generated rectangular pair | unresolved |
+| 15 | Boss that joins or cuts an existing body, other end types | 4 | [yes][extrudes] | [part][extrudes], some values were not detected when changed, [blind pocket depths][pocket-doc] | [part][cut-doc], one cut, an [offline rectangular join][joined-boss] and [single-stock blind pockets][pocket-doc] | [part][joined-solid], generated rectangular pair and [one blind circular pocket in rectangular stock][pocket-solids] | unresolved |
 | 16 | Angle and arc length sizes, symmetric relation | 4 | [yes][tools] | [part][angles], angles below 180 degrees | unresolved | unresolved | unresolved |
 | 17 | Slot | 4 | [yes][tools] | [part][tools], width only | unresolved | unresolved | unresolved |
 | 18 | Mirror body, split, and sweep twist | 4 | [yes][choices] | [part][choices], choices and twist only | unresolved | unresolved | unresolved |
@@ -113,6 +113,7 @@ The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) t
 [ellipse-receipt]: ../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json
 [width-doc]: ../../../re/solidworks/records/SizedRectangleWriter2026.md
 [width-receipt]: ../../../re/solidworks/measurements/2026/SdkWidthDepthPreparationNative01.json
+[pocket-solids]: ../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedPocketSolids.md
 [pocket-doc]: ../../Changes/Solidworks/Construction/SharedBlindPockets.md
 [cut-doc]: ../../../re/solidworks/records/ThroughCutWriter2026.md
 [cut-receipt]: ../../../re/solidworks/measurements/2026/TwoStockColdNative01.json

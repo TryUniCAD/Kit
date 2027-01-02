@@ -1,0 +1,2030 @@
+{
+  "epoch": 1794700000,
+  "files": [
+    {
+      "bytes": 8735,
+      "compression": "classic",
+      "design": "SdkPocketA-Original",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.018000000000000002,
+              "mm": 18.0,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0056,
+              "mm": 5.6,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.004200000000000001,
+              "mm": 4.2,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "radius"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "4b44bdb90c31610a39955de0a1bd9153b3029589aad4b90ed220b263cdcd20f4",
+          "size": 120661,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 6129.780518424864,
+          "centroid": [
+            -0.060177752156683015,
+            0.04513331411751226,
+            9.103806622470278
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.018000000000000002,
+              "mm": 18.0,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0056,
+              "mm": 5.6,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.004200000000000001,
+              "mm": 4.2,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "radius"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "1c46143a6cecae7fbb971662c0c58a1ce4aeac98a203d1d1ef8d30305dcfd6f0",
+          "size": 161970,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 27504.214548410382
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketA.SLDPRT",
+      "path": "classic/Original/SdkPocketA.SLDPRT",
+      "sha256": "ddc591a9482d51dfdc5c869a5c428e5d0e18c4ecd953ce323c6078a93871a85b",
+      "source": "29169f9b640dd767880d6463aa0d92b7a9c1de050c3a4808f6d9dffc418e2066"
+    },
+    {
+      "bytes": 10005,
+      "compression": "quick",
+      "design": "SdkPocketA-Original",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.018000000000000002,
+              "mm": 18.0,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0056,
+              "mm": 5.6,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.004200000000000001,
+              "mm": 4.2,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "radius"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "b5b511626f2b048ce761744d3b24baf294c1f03936df570d095e7dd99d872808",
+          "size": 122353,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 6129.780518424864,
+          "centroid": [
+            -0.060177752156683015,
+            0.04513331411751226,
+            9.103806622470278
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.018000000000000002,
+              "mm": 18.0,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0056,
+              "mm": 5.6,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.004200000000000001,
+              "mm": 4.2,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "radius"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "a51bc45440998e4246ab724fe7584caa8d795ae5c33215945642a320a2bdfa2c",
+          "size": 163662,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 27504.214548410382
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketA.SLDPRT",
+      "path": "quick/Original/SdkPocketA.SLDPRT",
+      "sha256": "c7b0adfa24f7a63de6e9e055aef8d6afa53adb2a00fff6f5a3436149e1778e30",
+      "source": "29169f9b640dd767880d6463aa0d92b7a9c1de050c3a4808f6d9dffc418e2066"
+    },
+    {
+      "bytes": 8730,
+      "compression": "classic",
+      "design": "SdkPocketA-Depth",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.018000000000000002,
+              "mm": 18.0,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0056,
+              "mm": 5.6,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "radius"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "6c7d2338f59fc2c4282d10577be6fe5cf545b0079c324802b6abadc7ba392246",
+          "size": 120639,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 6221.263696497399,
+          "centroid": [
+            -0.09834656993995083,
+            0.07375992745496313,
+            9.137685197915932
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.018000000000000002,
+              "mm": 18.0,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0056,
+              "mm": 5.6,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "radius"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "095f5c09324aabce5fbf5038e72802e0766aed9cedbdb91037111ba6e4394987",
+          "size": 161947,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 27248.061649807285
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketA.SLDPRT",
+      "path": "classic/Depth/SdkPocketA.SLDPRT",
+      "sha256": "82163c8f52b999a29065a1074540fb04c10e038fd95e3adc128be53f04d10186",
+      "source": "148e845605bc5d0aa982c35e3443c74073d82759bf071d94057b907015c2db46"
+    },
+    {
+      "bytes": 9999,
+      "compression": "quick",
+      "design": "SdkPocketA-Depth",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.018000000000000002,
+              "mm": 18.0,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0056,
+              "mm": 5.6,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "radius"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "4e26ab98373edbbf94d37ce66b5630d65b15123e8332867d63b1764b848d7b38",
+          "size": 122331,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 6221.263696497399,
+          "centroid": [
+            -0.09834656993995083,
+            0.07375992745496313,
+            9.137685197915932
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.018000000000000002,
+              "mm": 18.0,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0056,
+              "mm": 5.6,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "radius"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "d8575b66a043531252a2a3c448d03361b13c1870c4a14150a27e5e90aa5f0f21",
+          "size": 163639,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 27248.061649807285
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketA.SLDPRT",
+      "path": "quick/Depth/SdkPocketA.SLDPRT",
+      "sha256": "fa9897196eaabdba64a42b06f123902fafade1ee9e34d619037f3f72ca90c0c8",
+      "source": "148e845605bc5d0aa982c35e3443c74073d82759bf071d94057b907015c2db46"
+    },
+    {
+      "bytes": 8785,
+      "compression": "classic",
+      "design": "SdkPocketWideBeta-Original",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0117,
+              "mm": 11.7,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0023,
+              "mm": 2.3,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "diameter"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "e29680270e4b1953b2aa34fae449805d0777819523c85ede873a7ad53afd8892",
+          "size": 120806,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 6636.054509102144,
+          "centroid": [
+            0.024175154535722047,
+            -0.00483503090714441,
+            5.866231889473984
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0117,
+              "mm": 11.7,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0023,
+              "mm": 2.3,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "diameter"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "98201e3ba49c62e039d573eeb49309c94840de3e382874cdafaa26e08113c483",
+          "size": 162115,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 24186.015334526357
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketWideBeta.SLDPRT",
+      "path": "classic/Original/SdkPocketWideBeta.SLDPRT",
+      "sha256": "25394f005bed8e712fb2412127029115f2d4ace3dbc0b08e052ed8f422ba685c",
+      "source": "da86dfea23818c556a4b557d6f98316fff59a4fe66bf3522ef8239c39089f3f9"
+    },
+    {
+      "bytes": 10088,
+      "compression": "quick",
+      "design": "SdkPocketWideBeta-Original",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0117,
+              "mm": 11.7,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0023,
+              "mm": 2.3,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "diameter"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "ac5744db930c6478fbbf0bebafa4fe8ac31ffafb962e2597057985e9291cc50e",
+          "size": 122542,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 6636.054509102144,
+          "centroid": [
+            0.024175154535722047,
+            -0.00483503090714441,
+            5.866231889473984
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0117,
+              "mm": 11.7,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0023,
+              "mm": 2.3,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "diameter"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "ab15e7900f47da9006688927e5a066d41efd216dcf49494b1c9a96e0503935ca",
+          "size": 163851,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 24186.015334526357
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketWideBeta.SLDPRT",
+      "path": "quick/Original/SdkPocketWideBeta.SLDPRT",
+      "sha256": "5f66f79c5bc1eb04837bb7dba8deb4e99acef5a8ad52cd9b4cdada34a7ad7a32",
+      "source": "da86dfea23818c556a4b557d6f98316fff59a4fe66bf3522ef8239c39089f3f9"
+    },
+    {
+      "bytes": 8786,
+      "compression": "classic",
+      "design": "SdkPocketWideBeta-Depth",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0117,
+              "mm": 11.7,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0053,
+              "mm": 5.3,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "diameter"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "862017dbe2ae7821abe4dbea02a9afae35b0d00e68b53d734d02697918b02f1e",
+          "size": 120806,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 6700.142999235376,
+          "centroid": [
+            0.05596004730743719,
+            -0.011192009461487438,
+            5.875581735911971
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0117,
+              "mm": 11.7,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0053,
+              "mm": 5.3,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "diameter"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "d4dffdbe63d7f5a0c4278021a2ace20dc315000547eaa6e2fcad9870181985e4",
+          "size": 162115,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 24077.064901299862
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketWideBeta.SLDPRT",
+      "path": "classic/Depth/SdkPocketWideBeta.SLDPRT",
+      "sha256": "2cbd433325225535f8c217e24964a3ce66240b1b30f74d83a8307cab4764d60a",
+      "source": "5b21c4e6359c1ec9678ebf348084e252587d7d21b003bc5afef1f93348fc292b"
+    },
+    {
+      "bytes": 10088,
+      "compression": "quick",
+      "design": "SdkPocketWideBeta-Depth",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0117,
+              "mm": 11.7,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0053,
+              "mm": 5.3,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "diameter"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "aad656fc28a1d3faff26619039fa35a8f086b95a53e77f3c6829458fd150894e",
+          "size": 122542,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 6700.142999235376,
+          "centroid": [
+            0.05596004730743719,
+            -0.011192009461487438,
+            5.875581735911971
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0117,
+              "mm": 11.7,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:25:D1",
+              "m": 0.0068,
+              "mm": 6.8,
+              "name": "D1",
+              "owner": "sldprt:feature:25"
+            },
+            {
+              "id": "sldprt:parameter:27:D1",
+              "m": 0.0053,
+              "mm": 5.3,
+              "name": "D1",
+              "owner": "sldprt:feature:27"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:27",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [
+                "fixed",
+                "diameter"
+              ],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "73575a2f5b7535a5e531fcc24bcd58865f9fc53b6f6c3f5297828c7972e061ec",
+          "size": 163851,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 24077.064901299862
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketWideBeta.SLDPRT",
+      "path": "quick/Depth/SdkPocketWideBeta.SLDPRT",
+      "sha256": "c7f7032fa32f451fbc019913725db529c254b9eb2bb8c802b7969182bd855016",
+      "source": "5b21c4e6359c1ec9678ebf348084e252587d7d21b003bc5afef1f93348fc292b"
+    },
+    {
+      "bytes": 8441,
+      "compression": "classic",
+      "design": "SdkPocketFree-Original",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0143,
+              "mm": 14.3,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:26:D1",
+              "m": 0.0038,
+              "mm": 3.8,
+              "name": "D1",
+              "owner": "sldprt:feature:26"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:26",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "0977db75fc78b0ba969e23a3b68f3c670885a6129824e4e490b2ce0a56255ee4",
+          "size": 113106,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 7623.312027085858,
+          "centroid": [
+            -0.044677271986150756,
+            -0.025357370586734214,
+            7.181696713233418
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0143,
+              "mm": 14.3,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:26:D1",
+              "m": 0.0038,
+              "mm": 3.8,
+              "name": "D1",
+              "owner": "sldprt:feature:26"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:26",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "54fc2af86eb4358dcd06da48b0b7bca09b276473a03aa8c11ff2d857d85baedb",
+          "size": 154468,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 33238.87034447399
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketFree.SLDPRT",
+      "path": "classic/Original/SdkPocketFree.SLDPRT",
+      "sha256": "1e864a6b439c4dd3aaea228f78cd6c5392c39ccd602f32ef531d1e940a114e8b",
+      "source": "26683dc886c92e7bdd6e46cac04c71766f1e693010f19959aaf8933ab245683f"
+    },
+    {
+      "bytes": 9693,
+      "compression": "quick",
+      "design": "SdkPocketFree-Original",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0143,
+              "mm": 14.3,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:26:D1",
+              "m": 0.0038,
+              "mm": 3.8,
+              "name": "D1",
+              "owner": "sldprt:feature:26"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:26",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "fbe251b3006158b80a2747139f901ffbedb177871516ce113a0287801668bfb6",
+          "size": 114774,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 7623.312027085858,
+          "centroid": [
+            -0.044677271986150756,
+            -0.025357370586734214,
+            7.181696713233418
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0143,
+              "mm": 14.3,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:26:D1",
+              "m": 0.0038,
+              "mm": 3.8,
+              "name": "D1",
+              "owner": "sldprt:feature:26"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:26",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "fb64eb26badc25e5a716abe33a4619bf385fb39c0b66a03949075180e573c72c",
+          "size": 156136,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 33238.87034447399
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketFree.SLDPRT",
+      "path": "quick/Original/SdkPocketFree.SLDPRT",
+      "sha256": "93075e724d0d7c0de11e3d31f820037d340e9c5bfb51ca663413a63b3431e350",
+      "source": "26683dc886c92e7bdd6e46cac04c71766f1e693010f19959aaf8933ab245683f"
+    },
+    {
+      "bytes": 8441,
+      "compression": "classic",
+      "design": "SdkPocketFree-Depth",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0143,
+              "mm": 14.3,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:26:D1",
+              "m": 0.0079,
+              "mm": 7.9,
+              "name": "D1",
+              "owner": "sldprt:feature:26"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:26",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "16a244dc9347d6864d6453ac67bbc4c5ac2f1a0db9756c8748f1e879ea2a4c3a",
+          "size": 113106,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 7728.932372099547,
+          "centroid": [
+            -0.09349070590553486,
+            -0.053062292540979245,
+            7.190428413364556
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0143,
+              "mm": 14.3,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:26:D1",
+              "m": 0.0079,
+              "mm": 7.9,
+              "name": "D1",
+              "owner": "sldprt:feature:26"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:26",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "6a50b831b3ada3c1fcbafbd536a8111657616b419c743ac185c3c145f535e572",
+          "size": 154467,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 33022.34863719593
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketFree.SLDPRT",
+      "path": "classic/Depth/SdkPocketFree.SLDPRT",
+      "sha256": "817c5efa74180df4ddd3c9f1e340b337dfc9fd036cf7f4f7f28528e71365f0bc",
+      "source": "eb196fe07349bd523e5fcb6dc4ca29028e2cddfbca5a766e41a2efc90ccce5d3"
+    },
+    {
+      "bytes": 9695,
+      "compression": "quick",
+      "design": "SdkPocketFree-Depth",
+      "documents": [
+        {
+          "area": null,
+          "centroid": null,
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0143,
+              "mm": 14.3,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:26:D1",
+              "m": 0.0079,
+              "mm": 7.9,
+              "name": "D1",
+              "owner": "sldprt:feature:26"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:26",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Design",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "d0f8dc72e1c311aff811daedc4dc945b0e9f7479e92703568baf954d0922c4f1",
+          "size": 114778,
+          "topology": null,
+          "volume": null
+        },
+        {
+          "area": 7728.932372099547,
+          "centroid": [
+            -0.09349070590553486,
+            -0.053062292540979245,
+            7.190428413364556
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "m": 0.0143,
+              "mm": 14.3,
+              "name": "D1",
+              "owner": "sldprt:feature:19"
+            },
+            {
+              "id": "sldprt:parameter:26:D1",
+              "m": 0.0079,
+              "mm": 7.9,
+              "name": "D1",
+              "owner": "sldprt:feature:26"
+            }
+          ],
+          "features": [
+            {
+              "flag": 0,
+              "id": "sldprt:feature:19",
+              "name": "BaseBoss",
+              "operation": "create",
+              "parents": [
+                "sldprt:feature:18"
+              ],
+              "profile": "sldprt:sketch:18",
+              "reversed": false
+            },
+            {
+              "flag": 1,
+              "id": "sldprt:feature:26",
+              "name": "BlindPocket",
+              "operation": "cut",
+              "parents": [
+                "sldprt:feature:19",
+                "sldprt:feature:25"
+              ],
+              "profile": "sldprt:sketch:25",
+              "reversed": false
+            }
+          ],
+          "mode": "Full",
+          "profiles": [
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 4,
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14"
+            },
+            {
+              "closed": 1,
+              "constraints": [],
+              "entities": 1,
+              "id": "sldprt:sketch:25",
+              "plane": "sldprt:plane:14"
+            }
+          ],
+          "sha256": "e9ac366334f9292670523fe58cdce879552dbbad3762f7f0110ab31101c66a98",
+          "size": 156139,
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "volume": 33022.34863719593
+        }
+      ],
+      "locator": "C:\\Kit\\Pockets\\SdkPocketFree.SLDPRT",
+      "path": "quick/Depth/SdkPocketFree.SLDPRT",
+      "sha256": "7664023b47fd3132b04b1eccf419bbc37653f7ce8ceb0168c28229ed72f26e03",
+      "source": "eb196fe07349bd523e5fcb6dc4ca29028e2cddfbca5a766e41a2efc90ccce5d3"
+    }
+  ],
+  "platform": "Windows",
+  "python": "3.14.6",
+  "revision": "d7d403652906601d466349571b20e3cfb14ff4ce",
+  "session": "offline",
+  "zlib": "1.3.1.zlib-ng"
+}

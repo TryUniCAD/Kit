@@ -2,7 +2,7 @@ from convert.adapters.solidworks.Archive.Construction.Nodes.PersistentIds import
     PersistentIds,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.CheckPartInput import (
-    CheckPartInput,
+    CheckPartUnits,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.FinishBlindMut import (
     FinishBlindMut,
@@ -29,6 +29,7 @@ from convert.adapters.solidworks.Archive.Construction.Pockets.Neutral.PocketPlan
     PocketPlan,
 )
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Enums.EnumUnits import UnitSystem
 
 
 # the first complete donor free sdk candidate must synthesize every native stream from the actual neutral graph and explicit construction settings
@@ -46,12 +47,25 @@ def MakeBlindByPlan(
     *,
     PocketValue: PocketPlan | None = None,
 ) -> PartCandidate:
+    return MakeBoundBlind(
+        DocumentValue.units, InputValue, PlanValue, PocketValue=PocketValue
+    )
+
+
+# the generated reader must prove the native plan with the same unit and owner checks before exposing drivers
+def MakeBoundBlind(
+    Units: UnitSystem,
+    InputValue: PartBuildInput,
+    PlanValue: BlindPlan,
+    *,
+    PocketValue: PocketPlan | None = None,
+) -> PartCandidate:
     Additional = (
         (PocketValue.SketchName, PocketValue.FeatureName)
         if PocketValue is not None
         else ()
     )
-    CheckPartInput(DocumentValue, InputValue, PlanValue, Additional)
+    CheckPartUnits(Units, InputValue, PlanValue, Additional)
     Allocator = PersistentIds()
     SystemValue = MakePartBaseMut(InputValue, PlanValue, Allocator)
     ProfileValue = MakePartProfMut(SystemValue, InputValue, PlanValue, Allocator)

@@ -144,6 +144,15 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-PocketSolids
+
+Status is checking. [Task 365767818](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365767818) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-pocket-solids-01a2d14d`. [PR #1017](https://github.com/TryUniCAD/Kit/pull/1017) opened at `f490fa6ed542f927c486ecd57e01fe71826509f5` ([delivery 365779143](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365779143)). Work on 2027-01-02 builds on [#1016](https://github.com/TryUniCAD/Kit/pull/1016) at `6fe04093ceb1618c727bff20337f5ae260a996e1`.
+Read the two profiles and both depth owners. Prove the complete generated stream set, build the lower-face circular pocket with its analytic floor and check the remaining solid and measures. Require strict refusals and shared candidate checks. No generic boolean or native acceptance.
+Use the [shared pocket archive rules](../Changes/Solidworks/Construction/SharedBlindPockets.md) and their disclosed designs. No reserved data or native resource. The campaign, original source selection and measured publication remain separate.
+[Windows SDK evidence](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedPocketSolids.md#evidence) at `d7d403652906601d466349571b20e3cfb14ff4ce` covers twelve generated parts and 24 JSON readbacks across both modes. Volumes and areas matched calculated values. Native verification remains open.
+On 2027-01-02, integrate [#1016](https://github.com/TryUniCAD/Kit/commit/6569e7b0c95f377438820e084ac4937eca2aedef). Retain the joined stock evidence alongside blind circular pocket geometry. Require strict design verification with BREP excluded even when the caller sets the raw extraction option. Earlier readbacks apply only to their recorded revision. Native acceptance remains open. On [review](https://github.com/TryUniCAD/Kit/pull/1017#discussion_r5122996196), align the internal binder with the dispatch rule so excluding BREP always preserves pocket verification.
+
 ### B08-SharedPocket
 
 Status is checking. [Task 365754606](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365754606) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

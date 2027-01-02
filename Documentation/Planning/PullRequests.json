@@ -6722,7 +6722,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T15:10:36Z"
+      "updatedAt": "2027-01-02T15:13:36Z"
     },
     {
       "number": 1015,
@@ -6744,13 +6744,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1016",
       "author": "fyoz",
       "headBranch": "codex/sw-shared-pocket-01a2d14d",
-      "headSha": "6fe04093ceb1618c727bff20337f5ae260a996e1",
+      "headSha": "6569e7b0c95f377438820e084ac4937eca2aedef",
       "baseBranch": "codex/sw-capsule-edits-01a2d14d",
       "baseSha": "c55eb482a83ff6fc466cb0cb1492c60689402bf4",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T01:35:38Z"
+      "updatedAt": "2027-01-02T15:13:22Z"
     },
     {
       "number": 1017,
@@ -6760,7 +6760,7 @@
       "headBranch": "codex/sw-pocket-solids-01a2d14d",
       "headSha": "75c08242753fa23778b82b1a56ee2128aa34e6f1",
       "baseBranch": "codex/sw-shared-pocket-01a2d14d",
-      "baseSha": "6fe04093ceb1618c727bff20337f5ae260a996e1",
+      "baseSha": "6569e7b0c95f377438820e084ac4937eca2aedef",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7327,7 +7327,7 @@
       "updatedAt": "2027-01-02T15:11:58Z"
     }
   ],
-  "ObservedAt": "2027-01-02T15:12:37Z",
+  "ObservedAt": "2027-01-02T15:13:53Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
