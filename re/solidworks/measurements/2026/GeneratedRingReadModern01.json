@@ -1,0 +1,1410 @@
+{
+  "revision": "eccd9b1eb5cb6070c43cd17c15bff5d3e5286db4",
+  "origin": "aea33d6014ce24e44ebaf40e990926c81761e150",
+  "runtime": "3.14.6",
+  "zlib": "1.3.1.zlib-ng",
+  "mode": "offline generated archives",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "Annulus01",
+      "dimensions_mm": [
+        2,
+        -3,
+        4,
+        9,
+        8
+      ],
+      "sha256": "ab3e4f72696d70e6a141c6a970b242949a28672786ace24f6089597c3125056e",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "2ffe06e5b4e54f412705f227b24f58378179886f01e17fd55c81a869358d8e02",
+          "size": 26930,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 9,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 4,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 8,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              2,
+              -3
+            ],
+            [
+              2,
+              -3
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        },
+        {
+          "mode": "Full",
+          "sha256": "54da5cb76f1a17fad1c8c6a93cee5a4f46f31e2006ee44ae5f029af5f55b6093",
+          "size": 46008,
+          "area": 1061.85831691335,
+          "volume": 1633.6281798666923,
+          "centroid": [
+            2,
+            -3,
+            4
+          ],
+          "topology": [
+            1,
+            1,
+            4,
+            8,
+            4,
+            4,
+            8
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 9,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 4,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 8,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              2,
+              -3
+            ],
+            [
+              2,
+              -3
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Annulus02",
+      "dimensions_mm": [
+        2,
+        -3,
+        4,
+        12.5,
+        8
+      ],
+      "sha256": "bcb2d0654c46a8a9610896f16d0a9ed8c1bf9350e943ffc2d8c4d13ed68a9c8b",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "068ad0652726d828f05e5ca211caffc066e4860a38059b3726321202a344d78e",
+          "size": 26932,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 12.5,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 4,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 8,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              2,
+              -3
+            ],
+            [
+              2,
+              -3
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        },
+        {
+          "mode": "Full",
+          "sha256": "6e839f83e33904deccaa66a7f36aaa3f5091756e3ab0b70e0de2e17d9971825b",
+          "size": 46015,
+          "area": 1710.5971998796424,
+          "volume": 3524.866957327748,
+          "centroid": [
+            2,
+            -3,
+            4
+          ],
+          "topology": [
+            1,
+            1,
+            4,
+            8,
+            4,
+            4,
+            8
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 12.5,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 4,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 8,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              2,
+              -3
+            ],
+            [
+              2,
+              -3
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Annulus03",
+      "dimensions_mm": [
+        2,
+        -3,
+        5.25,
+        9,
+        8
+      ],
+      "sha256": "6a56c336582b0340e7ddbadf54dcbb3b2e010951f018b783282779fc81bfc095",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "b6e44332e652801651cb9efb44fdc7b5993c7dccb51aab0d9ce67cc0c21c0394",
+          "size": 26936,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 9,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 5.25,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 8,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              2,
+              -3
+            ],
+            [
+              2,
+              -3
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        },
+        {
+          "mode": "Full",
+          "sha256": "3638ea923f2133e15f623a938b36bf7bb3dd988a7e9fa3b25c85896409137e9f",
+          "size": 46021,
+          "area": 1052.0408398708819,
+          "volume": 1343.0308594096366,
+          "centroid": [
+            2,
+            -3,
+            4
+          ],
+          "topology": [
+            1,
+            1,
+            4,
+            8,
+            4,
+            4,
+            8
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 9,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 5.25,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 8,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              2,
+              -3
+            ],
+            [
+              2,
+              -3
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Annulus04",
+      "dimensions_mm": [
+        2,
+        -3,
+        4,
+        9,
+        11.25
+      ],
+      "sha256": "33fb8d5ac036be9950281631ac07d94169a040873936693d64fd742e36f4e7a7",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "8e83e065611fcf34189658e73b366a896a1718a5f3d24afef257c96c3fc9781a",
+          "size": 26946,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 9,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 4,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 11.25,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              2,
+              -3
+            ],
+            [
+              2,
+              -3
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        },
+        {
+          "mode": "Full",
+          "sha256": "5aa8139e282ceacdf6bc0954040c7e748594f8d5fea8e7e55ff8584b0ab459e4",
+          "size": 46042,
+          "area": 1327.3228961416876,
+          "volume": 2297.2896279375364,
+          "centroid": [
+            2,
+            -3,
+            5.625
+          ],
+          "topology": [
+            1,
+            1,
+            4,
+            8,
+            4,
+            4,
+            8
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 9,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 4,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 11.25,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              2,
+              -3
+            ],
+            [
+              2,
+              -3
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Annulus05",
+      "dimensions_mm": [
+        0,
+        0,
+        3.75,
+        16,
+        6.5
+      ],
+      "sha256": "fb8429234fa89b8ede6e412295488f4379656447e63d0b7b1036af9c0b3971fc",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "776bafa7326a4d0ed4a6b658fa86998c0e92ea2d91342cc33c0f9677be116e0a",
+          "size": 26871,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 16,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 3.75,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 6.5,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        },
+        {
+          "mode": "Full",
+          "sha256": "901310efe72a897211dbec0796003c89d8492bcf7d5a9e8df2559cbf06f5e4d4",
+          "size": 45949,
+          "area": 2326.7420590649403,
+          "volume": 4940.4489720812235,
+          "centroid": [
+            0,
+            0,
+            3.25
+          ],
+          "topology": [
+            1,
+            1,
+            4,
+            8,
+            4,
+            4,
+            8
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 16,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 3.75,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 6.5,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Annulus06",
+      "dimensions_mm": [
+        -24,
+        5,
+        6.25,
+        17.5,
+        15
+      ],
+      "sha256": "1bf9dc2128993ac6e4296222bacc1acc48e3a6def83b82652fbe2390fb6f6629",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "3896387b1f2e0e029d0275b173a7ad96f9b2dd4d8a07cb1f7a7126f34c7aca89",
+          "size": 26959,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 17.5,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 6.25,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 15,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              -24,
+              5
+            ],
+            [
+              -24,
+              5
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        },
+        {
+          "mode": "Full",
+          "sha256": "66fc5c6a052dce2135d7234e013ef8ffecbacd643fdc296ecf98bbb82943ba2a",
+          "size": 46065,
+          "area": 3917.1733399447735,
+          "volume": 12590.914306965342,
+          "centroid": [
+            -24,
+            5,
+            7.5
+          ],
+          "topology": [
+            1,
+            1,
+            4,
+            8,
+            4,
+            4,
+            8
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 17.5,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 6.25,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 15,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              -24,
+              5
+            ],
+            [
+              -24,
+              5
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Annulus07",
+      "dimensions_mm": [
+        13,
+        -2.125,
+        2.75,
+        19,
+        1.5
+      ],
+      "sha256": "986520361d0d5b42374655ae3c8ebb47d120abd5b748b0588255076231be8e66",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "50b489e1dc4ae5749cb3805674bbfe203f3f36c0289ead156754cfa84d30bbee",
+          "size": 26959,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 19,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 2.75,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 1.5,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              13,
+              -2.125
+            ],
+            [
+              13,
+              -2.125
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        },
+        {
+          "mode": "Full",
+          "sha256": "acfc5ba4979760bc2e8af91aa6e60ecac4f94c592329bb93bd0396c9376307e4",
+          "size": 46090,
+          "area": 2425.7022276530192,
+          "volume": 1665.5349802547134,
+          "centroid": [
+            13,
+            -2.125,
+            0.75
+          ],
+          "topology": [
+            1,
+            1,
+            4,
+            8,
+            4,
+            4,
+            8
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 19,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 2.75,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 1.5,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              13,
+              -2.125
+            ],
+            [
+              13,
+              -2.125
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Annulus08",
+      "dimensions_mm": [
+        -6,
+        -9,
+        4,
+        5,
+        32
+      ],
+      "sha256": "c628e1026b372f7ed83b644dc34139ea77361d5202a985f81ab66bcd8675fbc4",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "f5ddf39344c1ce1f1ad30b3c2303c8cf9e9608bc3a68b5460c9ba8ede0ea84e4",
+          "size": 26927,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 5,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 4,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 32,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              -6,
+              -9
+            ],
+            [
+              -6,
+              -9
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        },
+        {
+          "mode": "Full",
+          "sha256": "fff0f3f004fb550966be10a754016374c8a33bc79664ba257d3a00c35c02831d",
+          "size": 46027,
+          "area": 1866.1060362323371,
+          "volume": 904.7786842338604,
+          "centroid": [
+            -6,
+            -9,
+            16
+          ],
+          "topology": [
+            1,
+            1,
+            4,
+            8,
+            4,
+            4,
+            8
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 3,
+              "closed": 2,
+              "constraints": [
+                "fixed",
+                "radius",
+                "radius"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:21",
+              "name": "RingBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19",
+              "owner": "sldprt:sketch:18",
+              "name": "OuterRadius",
+              "value": 5,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:20",
+              "owner": "sldprt:sketch:18",
+              "name": "InnerRadius",
+              "value": 4,
+              "unit": "mm"
+            },
+            {
+              "id": "sldprt:parameter:22",
+              "owner": "sldprt:feature:21",
+              "name": "D1",
+              "value": 32,
+              "unit": "mm"
+            }
+          ],
+          "diagnostics": [],
+          "body": "RingBoss",
+          "final": "sldprt:feature:21",
+          "centers": [
+            [
+              -6,
+              -9
+            ],
+            [
+              -6,
+              -9
+            ]
+          ],
+          "loops": [
+            [
+              "sldprt:sketch:18:circle:2"
+            ],
+            [
+              "sldprt:sketch:18:circle:1"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

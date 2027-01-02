@@ -151,6 +151,8 @@ Branch `codex/sw-ring-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-02 
 Restore the shared fixed centre, independent names and radii, blind depth and profile history through the SDK. Construct a closed annular solid from the proven dimensions. Require regenerated stream agreement, design-only and full reads, parameter edits and refusal of conflicting evidence. Exclude saved inputs, selection inference, publication and native measurements.
 Use [the published annular model](../../re/solidworks/WriterResearch/AnnularBoss/AnnularModel.py) from [#440](https://github.com/TryUniCAD/Kit/pull/440) and the existing [full meridian boundary builder](../../src/convert/Geometry/Revolve/FullPolySweep.py). Preserve SwarmSolidworksClosure, saved partitions, #749 and #239. No discovery, reserved data or native resource.
 
+[Generated ring readback](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedRingSolids.md#evidence) records both projections. Windows SDK eccd9b1eb5cb6070c43cd17c15bff5d3e5286db4 recovered editable histories and full analytic solids in 32 JSON exports from 16 generated part archives at aea33d6014ce24e44ebaf40e990926c81761e150. Both radii and the blind depth retained their actual owners. All 16 full reads recovered one shell, four faces, four circular edges and the exact centroid. Maximum volume and area errors against the annulus formulas were below 5e-13 mm3 and 5e-13 mm2 respectively. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+
 ### B08-RingBoss
 
 Status is checking. [Task 365931751](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365931751) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
