@@ -9,6 +9,12 @@ from convert.adapters.solidworks.Archive.Construction.Part.CheckPartInput import
 from convert.adapters.solidworks.Archive.Construction.Part.EmitPartArchive import (
     EmitPartArchive,
 )
+from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import (
+    PartBuildInput,
+)
+from convert.adapters.solidworks.Archive.Construction.ThroughAll.ThroughStock import (
+    ThroughStock,
+)
 from convert.adapters.solidworks.Archive.Definition.Construction.MakePartDef import (
     MakePartDef,
 )
@@ -41,17 +47,7 @@ def PrepareJoined(
 ) -> StockCandidate:
     Settings = CheckPartOpts(Options)
     Plate, Raised = PlanJoined(DocumentValue)
-    (Config,) = DocumentValue.configurations
-    if Settings.configuration not in (None, Config.id, Config.name):
-        raise ValueError("requested joined configuration is unavailable")
-    Recipe = MakePartRecipe(Plate, WrittenAt)
-    Output = FinalPartPath(SinkValue, Settings, Recipe.OutputValue, Plate.NameValue)
-    if PureWindowsPath(Output.PathName).stem != Plate.NameValue:
-        raise ValueError("joined destination must preserve the modeled basename")
-    Inputs = ReplaceValue(Recipe, OutputValue=Output)
-    CheckPartInput(
-        DocumentValue, Inputs, Plate, (Raised.SketchName, Raised.FeatureName)
-    )
+    Inputs = JoinedInputs(DocumentValue, SinkValue, WrittenAt, Settings, Plate, Raised)
     Graph = MakeJoinGraph(Inputs, Plate, Raised)
     Streams, _, _ = EmitPartArchive(
         Graph.SystemValue,
@@ -62,3 +58,30 @@ def PrepareJoined(
         BossKeywords(Graph.SystemValue, Graph.BossValues, Inputs, Plate.NameValue),
     )
     return StockCandidate(Streams, BuildSldprt(Streams, FormatVersion=4))
+
+
+# following reference features must share the same target path configuration and complete name checks
+def JoinedInputs(
+    DocumentValue: CadDocument,
+    SinkValue: KTargetType,
+    WrittenAt: int,
+    Settings: WriteOptions,
+    Plate: ThroughStock,
+    Raised: ThroughStock,
+    *Following: str,
+) -> PartBuildInput:
+    (Config,) = DocumentValue.configurations
+    if Settings.configuration not in (None, Config.id, Config.name):
+        raise ValueError("requested joined configuration is unavailable")
+    Recipe = MakePartRecipe(Plate, WrittenAt)
+    Output = FinalPartPath(SinkValue, Settings, Recipe.OutputValue, Plate.NameValue)
+    if PureWindowsPath(Output.PathName).stem != Plate.NameValue:
+        raise ValueError("joined destination must preserve the modeled basename")
+    Inputs = ReplaceValue(Recipe, OutputValue=Output)
+    CheckPartInput(
+        DocumentValue,
+        Inputs,
+        Plate,
+        (Raised.SketchName, Raised.FeatureName, *Following),
+    )
+    return Inputs
