@@ -37,3 +37,5 @@ On Windows 11, [SDK revision 7ebf5db8c6b9](https://github.com/TryUniCAD/Kit/comm
 | Ellipse Front B | 3 | 3 | 13470.621609 | 2.11e-9 | 9.85e-7 |
 
 The largest relative surface area difference was 2.92e-7. The [shared SDK integration cases](../../../../../tests/Convert/Solidworks/PartConversion/ConicSolids) also cover reversed circles, an additional ellipse, stale solids, raw extraction, unrepresented streams and JSON replay. Candidate execution is pending. No new SOLIDWORKS session ran. The four measured archives remain the only qualified outputs here.
+
+The additional [small offset circle](../../../../Gotchas/Solidworks/Archive/Sketches/ExactDisplayCandidate.md) requires the exact unrounded quotient during coordinate recovery. Decimal candidates retain precedence and each candidate must reproduce the original word. The joined stock reader still runs first. The additional circle awaits shared queue execution and has no new native measurement.

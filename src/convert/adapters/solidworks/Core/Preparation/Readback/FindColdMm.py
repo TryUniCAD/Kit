@@ -10,6 +10,7 @@ def FindColdMm(Display: float, HasWord: Callable[[float], bool]) -> float:
     if not IsFinite(Display):
         raise ValueError("SOLIDWORKS cold length must be finite")
     Candidates = [round(Display, Digits) for Digits in range(17)]
+    Candidates.append(Display)
     Lower = Upper = Display
     for _ in range(KFloatSteps):
         Lower, Upper = NextFloat(Lower, -float("inf")), NextFloat(Upper, float("inf"))

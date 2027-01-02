@@ -48,7 +48,7 @@ def CheckPrepRead(CaseValue: PrepCase) -> None:
     assert Solid.topology.solid_count == Solid.topology.shell_count == 1
     assert Restored.brep is not None
     Restored.AssertValid()
-    CheckPrismSize(CaseValue, Restored)
+    AssertPrismSize(CaseValue, Restored)
     Owner = next(
         Feature
         for Feature in Restored.feature_timeline
@@ -64,7 +64,7 @@ def CheckPrepRead(CaseValue: PrepCase) -> None:
 
 
 # both directions must preserve the same area while shifting bounds and centroid across the support plane
-def CheckPrismSize(CaseValue: PrepCase, Restored: CadDocument) -> None:
+def AssertPrismSize(CaseValue: PrepCase, Restored: CadDocument) -> None:
     (Solid,) = Restored.bodies
     assert Solid.topology.volume is not None
     assert IsClose(Solid.topology.volume, CaseValue.VolumeMm, rel_tol=1e-10)

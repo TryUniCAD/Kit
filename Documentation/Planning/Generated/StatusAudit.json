@@ -111,11 +111,6 @@
     773,
     772,
     771,
-    770,
-    769,
-    768,
-    767,
-    766,
     939,
     938,
     937,
@@ -195,7 +190,6 @@
     789,
     941,
     958,
-    957,
     954,
     952,
     948,
@@ -205,17 +199,12 @@
     942,
     963,
     967,
-    966,
     964,
     962,
     961,
     971,
     972,
     974,
-    975,
-    976,
-    980,
-    985,
     987,
     988,
     989,
@@ -239,7 +228,36 @@
     1011,
     1013,
     1014,
-    1015
+    1015,
+    1016,
+    1017,
+    1018,
+    1024,
+    1026,
+    1027,
+    1028,
+    1029,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050,
+    1051,
+    1052,
+    1053
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -594,6 +612,28 @@
     },
     {
       "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-ColdProcess",
+      "Boundary": "Start with a measured Kit JSON document in a clean process and require guarded reconstruction without reading the source or a layout resource. No native promotion.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53289357947",
+          "Revision": "53e56b29b792cbc13767d85360277bfab7985af1"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-ConfigGrammar",
+      "Boundary": "Prevent file opens for the existing part layout grammar during strict readback. Keep the part writer and native qualification separate.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
       "TaskId": "A12-PartObservationEvidence",
       "Boundary": "Research runner for generated parts. No new native acceptance or SDK admission.",
       "Stages": {
@@ -611,6 +651,216 @@
           "Status": "checking",
           "Evidence": "re/solidworks/records/PartConversion2026.md",
           "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:reference-axis",
+      "TaskId": "B08-JoinedAxisRead",
+      "Boundary": "Recover the generated finite intersection axis above two joined profiles on the Front plane. Keep saved data and all native campaigns separate. No publication or catalogue qualification.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53274144641",
+          "Revision": "1677557428696a4228b22fe91c8dba2a2febe67f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-JoinedEdits",
+      "Boundary": "Depth and sketch placement edits on one generated joined plate and boss. No vendor saves, public writing or generic booleans.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53268946099",
+          "Revision": "b915be6391cdb79542501131fd113bdfd0a12bd4"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:reference-axis",
+      "TaskId": "B08-JoinedAxis",
+      "Boundary": "Internal generation of the finite Top then Right axis on the origin plate and raised boss. Preserve the campaign owner and #243. No pattern, source qualification, native claim or publication.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53264442783",
+          "Revision": "3b7a7dba5c5bc7eb4837e00fad5440e662ae55a5"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-JoinedSolids",
+      "Boundary": "Typed pair of joined rectangular bosses from Kit-generated archives only. No vendor saves, pattern readback or publication.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53255324328",
+          "Revision": "8003be1ec9f402eeefdad8566120e729de18196b"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-JoinedBoss",
+      "Boundary": "Internal joined pair from two independent rectangular Front sketches. Excludes pattern, measured qualification, public writing and other end types.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53247067179",
+          "Revision": "3c05335716e0b3706b49766f27e41eea138ee299"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:subassembly",
+      "TaskId": "B08-NestedMatePaths",
+      "Boundary": "Diagnostic isolation by child source, no alternate configuration selection.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53242026412",
+          "Revision": "c6437e861ebe025403701e71b44b9f97fbea4e76"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-NestedMatePaths",
+      "Boundary": "Refuse ambiguous nested mate labels without retaining incomplete owners.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53242026412",
+          "Revision": "c6437e861ebe025403701e71b44b9f97fbea4e76"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:drawing-document",
+      "TaskId": "B08-DrawingReferences",
+      "Boundary": "Verify saved model directory identity only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53238341191",
+          "Revision": "35161155c67c413517117b371234fea93d06a098"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-format",
+      "TaskId": "B08-DrawingReferences",
+      "Boundary": "Identify explicit saved external format paths. No template resolution.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53238341191",
+          "Revision": "35161155c67c413517117b371234fea93d06a098"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:baseview:model-view",
+      "TaskId": "B08-DrawingReferences",
+      "Boundary": "Bind indexed model references to the saved directory, excluding geometry.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53238341191",
+          "Revision": "35161155c67c413517117b371234fea93d06a098"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A12-PartWriterNative47",
+      "Boundary": "Exact requested files only. No family claim.",
+      "Stages": {
+        "native": {
+          "Status": "blocked"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "A12-PartWriterNative47",
+      "Boundary": "Exact requested files only. No family claim.",
+      "Stages": {
+        "native": {
+          "Status": "blocked"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:ellipse",
+      "TaskId": "A12-PartWriterNative47",
+      "Boundary": "Exact requested files only. No family claim.",
+      "Stages": {
+        "native": {
+          "Status": "blocked"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A12-PartWriterNative47",
+      "Boundary": "Exact requested files only. No family claim.",
+      "Stages": {
+        "native": {
+          "Status": "blocked"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:cut-extrude",
+      "TaskId": "A12-PartWriterNative47",
+      "Boundary": "Exact requested files only. No family claim.",
+      "Stages": {
+        "native": {
+          "Status": "blocked"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sweep:boss-base-sweep",
+      "TaskId": "A12-PartWriterNative47",
+      "Boundary": "Exact requested files only. No family claim.",
+      "Stages": {
+        "native": {
+          "Status": "blocked"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
+      "TaskId": "A12-PartWriterNative47",
+      "Boundary": "Exact requested files only. No family claim.",
+      "Stages": {
+        "native": {
+          "Status": "blocked"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "A12-PartWriterNative47",
+      "Boundary": "Exact requested files only. No family claim.",
+      "Stages": {
+        "native": {
+          "Status": "blocked"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:configuration:equation",
+      "TaskId": "A12-PartWriterNative47",
+      "Boundary": "Exact requested files only. No family claim.",
+      "Stages": {
+        "native": {
+          "Status": "blocked"
         }
       }
     },
@@ -663,6 +913,66 @@
       }
     },
     {
+      "ScopeId": "sw:family:document:drawing-document",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved 2026 metadata inspection only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53221750391",
+          "Revision": "68403906c4520947528b998bd7c09afed7898d0c"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:drawing-sheet",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Named non-format sheets only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53221750391",
+          "Revision": "68403906c4520947528b998bd7c09afed7898d0c"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-size",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved paper dimensions in metres.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53221750391",
+          "Revision": "68403906c4520947528b998bd7c09afed7898d0c"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-scale",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved sheet scale ratio only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53221750391",
+          "Revision": "68403906c4520947528b998bd7c09afed7898d0c"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:baseview:model-view",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved view names and model references only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53221750391",
+          "Revision": "68403906c4520947528b998bd7c09afed7898d0c"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:ellipse",
       "TaskId": "A12d-SharedPartFeatures",
       "Boundary": "One free Front-plane full ellipse boss with a driving depth",
@@ -692,7 +1002,9 @@
       "Boundary": "Bind nested mate source bytes to the linked child revision and report failed sibling imports.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53203040519",
+          "Revision": "34ee9fc80b237a0bf35d7e9902976deee84c1e30"
         }
       }
     },
@@ -702,7 +1014,9 @@
       "Boundary": "Isolate nested mate source failures without changing the #236 assembly writer or selecting alternate roots.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53203040519",
+          "Revision": "34ee9fc80b237a0bf35d7e9902976deee84c1e30"
         }
       }
     },
