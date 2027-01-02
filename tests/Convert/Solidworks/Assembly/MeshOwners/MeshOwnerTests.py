@@ -179,7 +179,7 @@ def TestMeshSlash(Contrast: str) -> None:
 
 
 # standalone display consumers have no assembly tree against which to expand nonstandard labels
-def TestUnboundDisplay() -> None:
+def TestBareDisplay() -> None:
     Source, Baseline = ReadCamSource()
     First, Second = Baseline.meshes
     Payload, Changed = MakeSlashPair(Source, Second, "unique")
