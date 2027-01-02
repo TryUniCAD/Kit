@@ -146,8 +146,8 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-SlotSketch
 
-Status is active. [Task 366157859](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366157859) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-slot-sketch-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1045](https://github.com/TryUniCAD/Kit/pull/1045) at `ab96c6cbefb37b878460e494ce79322e5341a571`.
+Status is checking. [Task 366157859](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366157859) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-slot-sketch-01a2d14d`. [PR #1046](https://github.com/TryUniCAD/Kit/pull/1046) opened at `0c77c010f7b5f65c5e939cee3e4f54c8fc2d5d85` ([delivery 366167770](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366167770)). Work on 2027-01-02 depends on [#1045](https://github.com/TryUniCAD/Kit/pull/1045) at `ab96c6cbefb37b878460e494ce79322e5341a571`.
 #1045 ab96c6cbefb37b878460e494ce79322e5341a571 supplies the neutral slot authoring and restoration route. #1043 supplies common sketch and length checks. Integrate after both. Keep #916 catalogue automation, #756 saved record reading and #121 native research separate. No native resource.
 Keep the starting point or centre fixed for straight slots and preserve centre-angle or three-point control of arc slots. Produce one closed sketch, no solid, the construction axis, independent editable values, exact JSON readback and measured section areas for all four published recipes. Reject collapsed and self-overlapping slots. No saved record interpretation, SLDPRT publication, new native session or catalogue acceptance.
 [Slot section measurements](../Changes/Solidworks/Inspection/Parts/Curves/StandaloneSlotSketches.md#evidence) at `b5c4659a470c6855d365e37559a99ef70c2687c1` cover 36 identical Windows export pairs, 72 exact JSON reads and 12 exact reversals. The four catalogue entries still need saved control recovery, writing and native acceptance.
