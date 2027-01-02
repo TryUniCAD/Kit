@@ -1,5 +1,7 @@
 # Offline decision worker
 
+Check the [folder source diagnostics](FolderDiagnostics/JoinedFolderSourceReadDiagnostics.md) and each `refused` entry when the report covers fewer sources than the ranking.
+
 `DecisionWorker.py` answers the four gap decisions that had no worker in
 `GapProgress.py`: `design_decision`, `identify_class`, `incomplete_controls` and
 `missing_primitive`. It works offline with a pinned, read-only reader. It keeps
