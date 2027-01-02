@@ -305,6 +305,8 @@ def insert_candidate(report, registry, selected):
     if len(entries) != 1:
         return None
     entry = entries[0]
+    if 'insert_sha256' in call and call['insert_sha256'] != digest(entry):
+        return None
     if any(entry[key] != call[key] for key in ('owner', 'member')) or not entry['controls']:
         return None
     return dict(recipe=entry['id'], type=kind, owner=entry['owner'], member=entry['member'],
