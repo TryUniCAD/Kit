@@ -76,7 +76,7 @@ def CheckInteropPin(TmpPath: FilePath) -> None:
     assert not OutputPath.exists()
 
 
-# the compiled authoring process must retain the measured profile selection contract on success and failure
+# the compiled authoring process must distinguish profile-only bosses from scoped solid cuts on success and failure
 @CaseMark.skipif(KPlatform != "win32", reason="Windows Framework compiler")
 def CheckRevPick(TmpPath: FilePath) -> None:
     Compiler = FilePath("C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe")
@@ -103,6 +103,6 @@ def CheckRevPick(TmpPath: FilePath) -> None:
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
     assert (
-        "profile-only selection and failure receipt passed for eight process cases"
+        "boss selection, scoped cuts and failure receipts passed for eight cases"
         in Process.stdout
     )

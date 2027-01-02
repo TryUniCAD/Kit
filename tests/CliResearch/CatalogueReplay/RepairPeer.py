@@ -36,7 +36,8 @@ def Answer() -> None:
         raise SystemExit(4)
     if ProcessEnvironment.get("KIT_GAP_REPAIR_FAIL_PROVIDER"):
         raise SystemExit(4)
-    assert Packet["finding"]["cases"] == 2
+    assert Packet["finding"]["cases"] == 1
+    assert Packet["finding"]["saved_files"] == 1
     assert Packet["finding"]["failures"]["examples"]
     assert Packet["finding"]["failures"]["total"] > 0
     WriteReply(Packet["sources"])

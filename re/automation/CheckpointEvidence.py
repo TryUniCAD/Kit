@@ -88,36 +88,9 @@ def active_attempt(catalogue, run, checkpoint, revision, common_binding):
 
 
 def native_source_pins(root, revision):
-    from Corpus import git
-    from InferenceGrid.Authoring import SolidSources
+    from InferenceGrid.Authoring.SolidSources import ReadSolidPins
 
-    names = SolidSources.SolidSourceSet(root, revision)
-    queries = [revision + ":" + name for name in names]
-    if any("\n" in query or "\r" in query for query in queries):
-        raise ValueError("native source inventory contains invalid record paths")
-    response = git(root, "cat-file", "--batch", input_data=("\n".join(queries) + "\n").encode())
-    blobs = {}
-    offset = 0
-    for query in queries:
-        end = response.index(b"\n", offset)
-        header = response[offset:end].split()
-        if len(header) != 3 or header[1] != b"blob":
-            raise ValueError("native source inventory lacks its pinned Git blob")
-        offset = end + 1
-        size = int(header[2])
-        blobs[query] = response[offset:offset + size]
-        offset += size
-        if response[offset:offset + 1] != b"\n":
-            raise ValueError("native source batch read did not return a whole blob")
-        offset += 1
-    if offset != len(response):
-        raise ValueError("native source batch read returned an unexpected roster")
-    previous = SolidSources.git
-    try:
-        SolidSources.git = lambda repository, command, query: blobs[query]
-        return SolidSources.ReadSolidPins(revision, root)
-    finally:
-        SolidSources.git = previous
+    return ReadSolidPins(revision, root)
 
 
 def prepare(request, staging):

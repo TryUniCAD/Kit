@@ -1,4 +1,5 @@
 from argparse import ArgumentParser
+from hashlib import sha256 as HashBytes
 from json import dumps as DumpJson, loads as LoadJson
 from pathlib import Path as FilePath
 from shutil import copytree as CopyTree
@@ -15,7 +16,17 @@ def PublishReport() -> None:
     with (FixturePath / "Calls.log").open("a", encoding="utf-8") as Trace:
         _ = Trace.write("catalogue-child\n")
     _ = CopyTree(FixturePath / "Capture", Catalogue)
-    _ = (Catalogue / "AuthoringRun.json").write_text("{}", encoding="utf-8")
+    Program = LoadJson((Catalogue.parent / "ProgrammeCataloguePlan.json").read_bytes())
+    PlanPath = Catalogue / "AuthoringPlan.json"
+    Plan = LoadJson(PlanPath.read_bytes())
+    Plan["source_revision"] = Program["source_revision"]
+    PlanBytes = DumpJson(
+        Plan, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+    ).encode("utf-8")
+    _ = PlanPath.write_bytes(PlanBytes)
+    _ = (Catalogue / "AuthoringRun.json").write_text(
+        DumpJson({"plan_sha256": HashBytes(PlanBytes).hexdigest()}), encoding="utf-8"
+    )
     ResultPath = Catalogue / "CatalogueResult.json"
     Report = LoadJson(ResultPath.read_bytes())
     Report["samples"]["pending"] = {

@@ -273,7 +273,8 @@ def BuildCheckout(
     Checkout = TmpPath / "Checkout"
     Script = FilePath("re/automation/EncoderRoundTrip/Programme.py")
     (Checkout / Script.parent).mkdir(parents=True)
-    _ = CopyFile(RootPath / Script, Checkout / Script)
+    for SourceName in (Script, FilePath("pyproject.toml"), FilePath("uv.lock")):
+        _ = CopyFile(RootPath / SourceName, Checkout / SourceName)
     Child = Checkout / "re/automation/InferenceGrid/RunFeatureCatalogue.py"
     Child.parent.mkdir(parents=True)
     PeerName = (
