@@ -1194,6 +1194,8 @@ On 2027-01-02, integrate [#976](https://github.com/TryUniCAD/Kit/pull/976) at `8
 
 The [#976 queue](https://github.com/TryUniCAD/Kit/actions/runs/53282353813) accepted the conversion prerequisite at f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4. This integrates its main revision f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4 without changing the observation worker, request document or integration cases relative to the preceding #985 head. Existing receipts remain bound to their original revisions. No new native session.
 
+[Preparation after #976](../../Changes/Research/Automation/SolidworksPartSessionEvidence.md#preparation-after-976) · Windows SDK 42aca68ed6ec5a1f794f07102df18c8a65b34962 on accepted #976 (f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4) regenerated all 47 archives from 30 designs. The 19 stock zlib and 28 zlib-ng packet manifests matched 3c8349c903987a9661df5bd717ccc87553ce9725 byte for byte, including each file digest. No SOLIDWORKS session, new measurement or native qualification.
+
 ### Existing A12 evidence
 
 The [caller-supplied rectangular Boss candidate](../../Changes/Research/Writers/SolidWorks/Metadata/SolidWorksPortableBossCandidate.md) accepts a validated neutral document and explicit typed target state for the bounded Front/Right, signed blind-extrusion scope.
