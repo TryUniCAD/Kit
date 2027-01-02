@@ -3299,3 +3299,10 @@ captures cannot establish native acceptance.
 [Queue reservations](../../Changes/Research/Working/Offline/Experiments/ExperimentExposure.md)
 require complete exposure history and exclude controls already reserved for
 other gaps. The owner must refresh history after external work.
+
+## Missing primitive assignments
+
+[Typed insert routing](../../Changes/Research/Working/Offline/Experiments/PinnedInsertRoutes.md)
+matches a ranked native type and documented call against the pinned registry.
+Inspect the candidate in Queue.json. A match still requires a compilable
+training and reserved pair, owner authorization and verified receipts.

@@ -178,7 +178,7 @@ def fixture(root, args, budget=8, revision='a' * 40, reports=REPORTS, **changes)
     root.mkdir(parents=True, exist_ok=True)
     write(root / 'Reports.json', {r['gap']: r for r in reports})
     write(root / 'Reserved.json', ['parabola-focus-7'])
-    common = [{'gap': r['gap'], 'stage': 'undecoded_feature', 'reason': 'synthetic', 'owner': {}, 'files': 1, 'designs': 1, 'blocked': [],
+    common = [{'gap': r['gap'], 'stage': 'undecoded_feature', 'reason': 'synthetic', 'owner': r.get('owner', {}), 'files': 1, 'designs': 1, 'blocked': [],
                'usable_sources': [digest(r['gap'])]} for r in reports]
     write(root / 'Ranking.json', {'schema_version': 1, 'capture_authorized': False, 'reader_revision': revision, 'rule_sha256': 'b' * 64, 'parts': {},
                                   'ranked': [dict(row, sources={row['usable_sources'][0]: {}}) for row in common]})
@@ -322,6 +322,26 @@ def exposure_routes(base, args):
     drain(config)
     require(not requests(root), 'missing exposure history left work eligible')
     return 'same-recipe gaps reserve disjoint controls and a changed exposure withdraws only the affected request'
+
+
+def pinned_inserts(base, args):
+    root = base / 'inserts'
+    call = dict(owner='IFeatureManager', member='InsertCosmeticThread3',
+                documented_id='library:{83A33D31-27C5-11CE-BFD4-00400513BB57}:33.0:0/IFeatureManager/231/1')
+    reports = [dict(gap=letter*16, decision='missing_primitive', status='unresolved', summary='need a save',
+                    owner=dict(native_type=kind), finding=dict(existing_calls=dict(call, owner=interface)),
+                    capture_authorized=False)
+               for letter, kind, interface in [('a', 'CosmeticThread', 'IFeatureManager'),
+                                                ('b', 'CosmeticThread', 'IModelDoc2'),
+                                                ('c', 'RefCurve', 'IFeatureManager')]]
+    config = fixture(root, args, reports=reports)
+    write(root / 'Reserved.json', ['cosmetic-thread-blind'])
+    drain(config)
+    rows = queue(root)
+    require(rows['a']['state'] == 'refused' and 'cosmetic-thread-blind is reserved' in rows['a']['reason']
+            and all(rows[key]['state'] == 'needs_builder' for key in 'bc') and not requests(root),
+            'an automatic insert escaped reservations or lacked an exact typed match')
+    return 'the pinned insert was identified before reservations and conflicting calls remained held'
 
 
 def outstanding(base, args):
@@ -653,6 +673,7 @@ def main():
 
     if args.outstanding_only:
         ok(exposure_routes(base, args))
+        ok(pinned_inserts(base, args))
         ok(outstanding(base, args))
         root = base / 'outstanding'
         print(json.dumps(dict(registry_revision=args.registry_revision, registry=read(root / 'RegistryMode.json')['mode'],

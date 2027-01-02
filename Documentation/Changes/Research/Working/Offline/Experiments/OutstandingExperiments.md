@@ -6,7 +6,8 @@ a registry with experiment intake and a configured decision worker.
 
 Enable the existing [experiment queue](../GapExperimentQueue.md). Incomplete
 controls use the ranked recipe. Missing primitives use the identified candidates
-or the ranked recipe. A draft with neither enters Queue.json as needs_builder
+or the ranked recipe. The queue also checks [typed inserts](PinnedInsertRoutes.md).
+A draft without a match or owner assignment enters Queue.json as needs_builder
 with the report path and digest. After reviewing a builder, map that row's root
 to its recipe name in the optional experiments.primitive_routes object. Restart
 the supervisor with the updated configuration. The registry must still compile
