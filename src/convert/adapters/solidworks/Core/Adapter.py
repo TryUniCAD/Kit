@@ -438,9 +438,7 @@ def ReadNativePart(
     )
     Joined = ReadJoinedPart(Archive, Model, OriginValue, ConfigValues, Settings)
     if Joined is not None:
-        Joined.assert_valid()
-        ValidateSource(Label, False)
-        return RetainSource(WithPartProps(Joined, Archive), DataValue)
+        return FinishPartRead(Joined, Archive, Label, DataValue)
     UnresolvedTargets: list[Mapping[str, object]] = []
     ParamValues = (*Parameters(Model, UnresolvedTargets), *DensityParams(Model))
     PlaneValues, SketchValues = PartSketchData(
@@ -592,6 +590,13 @@ def ReadNativePart(
         units=UnitSystem.MILLIMETER,
     )
     DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
+    return FinishPartRead(DocValue, Archive, Label, DataValue)
+
+
+# both typed joins and ordinary native parts require source validation before retaining their archive identity
+def FinishPartRead(
+    DocValue: CadDoc, Archive: SldprtArchive, Label: str, DataValue: bytes
+) -> CadDoc:
     DocValue.assert_valid()
     ValidateSource(Label, False)
     return RetainSource(WithPartProps(DocValue, Archive), DataValue)

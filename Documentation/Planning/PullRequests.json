@@ -6820,10 +6820,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T03:21:26Z"
+      "updatedAt": "2027-01-02T03:24:22Z"
+    },
+    {
+      "number": 1022,
+      "title": "feat(solidworks): read joined bosses as editable profiles and a connected solid",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1022",
+      "author": "fyoz",
+      "headBranch": "codex/sw-joined-solids-01a2d14d",
+      "headSha": "423251e726ec036071935ae80ea56d93c7ebcdb4",
+      "baseBranch": "codex/sw-joined-boss-01a2d14d",
+      "baseSha": "a1877e25846d4c72d8883e3483f055f10e5bf849",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T03:31:48Z"
     }
   ],
-  "ObservedAt": "2027-01-02T03:21:32Z",
+  "ObservedAt": "2027-01-02T03:31:58Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6837,7 +6851,7 @@
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 985,
     987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004, 1005,
     1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018,
-    1020, 1021
+    1020, 1021, 1022
   ],
   "CurrentMainRevision": "35161155c67c413517117b371234fea93d06a098",
   "IntegrationBase": "35161155c67c413517117b371234fea93d06a098",

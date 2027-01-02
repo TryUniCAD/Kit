@@ -241,7 +241,8 @@
     1017,
     1018,
     1020,
-    1021
+    1021,
+    1022
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -250,7 +251,7 @@
       "Boundary": "Typed pair of joined rectangular bosses from Kit-generated archives only. No vendor saves, pattern readback or publication.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
