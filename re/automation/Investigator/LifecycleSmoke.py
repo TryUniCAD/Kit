@@ -150,8 +150,30 @@ def exercise(root, work):
         raise RuntimeError("private old history mutated state before rejection")
     oldest.write_bytes(saved)
     invoke("run", "--upgrade-from", previous, "--admit-objective", authority)
-    if snapshot(shared) != legacy or read(directory / "Manifest.json")["configuration"]["objective"] != objective:
-        raise RuntimeError("accepted objective admission changed historical charges or lost objective")
+    accepted = read(directory / "Manifest.json")
+    holdouts = Path("HostHoldouts")
+    expected = dict(legacy)
+    for scope in accepted["prior_scopes"]:
+        configuration = read(directory / "Upgrades" / (scope + ".Manifest.json"))["configuration"]
+        if digest(configuration) != scope:
+            raise RuntimeError("accepted objective admission changed a historical scope")
+        expected[str(holdouts / "CrossScopeSources" / (scope + ".json"))] = scope
+    for name, pin in legacy.items():
+        if Path(name).name != "Request.json":
+            continue
+        scope = Path(name).parent.parent.name
+        identity = digest([scope, pin])
+        marker = {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
+                  "reason": "legacy_input_has_no_authenticated_scope_roster"}
+        expected[str(holdouts / "UnattributedScopeExposure/Open" / (identity + ".json"))] = digest(marker)
+        custody = {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
+                   "catalogues": [], "cases": [], "unresolved_catalogues": [],
+                   "unresolved_captures": [], "unbounded_captures": [],
+                   "reason": "historical_scope_has_no_bound_catalogue"}
+        custody_id = digest([scope, pin, [], [], [], [], "provider_input_provenance_unavailable"])
+        expected[str(holdouts / "InvestigatorExposureV2" / (custody_id + ".json"))] = digest(custody)
+    if snapshot(shared) != expected or accepted["configuration"]["objective"] != objective:
+        raise RuntimeError("accepted objective admission changed historical charges or omitted required scope evidence")
     workspace = directory / read(directory / "Manifest.json")["sources_relative"] / "Worktree"
     if (workspace / "re/automation/Acceptance").exists() or asset not in command(["git", "ls-tree", "-r", "--name-only", "HEAD"], workspace):
         raise RuntimeError("checkout exclusions changed required source identity or materialized denied assets")

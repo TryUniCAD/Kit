@@ -721,7 +721,8 @@ def run_guard_fixture(work, script):
     revision = git(ROOT, "rev-parse", "HEAD")
     git(ROOT, "clone", "--shared", "--no-checkout", str(ROOT), str(fixture))
     git(fixture, "sparse-checkout", "set", "--no-cone", "/src/", "/re/automation/",
-        "/re/solidworks/CatalogueEvidence/", "/pyproject.toml", "/uv.lock")
+        "/re/solidworks/CatalogueEvidence/", "/re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "/pyproject.toml", "/uv.lock")
     git(fixture, "checkout", "--detach", revision)
     manager = fixture / MODULE
     source = manager.read_text(encoding="utf-8")
