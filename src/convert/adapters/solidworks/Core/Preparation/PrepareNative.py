@@ -6,9 +6,11 @@ from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import 
     PartCandidate,
 )
 from convert.adapters.solidworks.Core.Preparation.CheckPartOpts import CheckPartOpts
+from convert.adapters.solidworks.Archive.Construction.Sweeps.SweepPart import SweepPart
 from convert.adapters.solidworks.Core.Preparation.MakePartRecipe import MakePartRecipe
-from convert.adapters.solidworks.Core.Preparation.PlanPartWrite import PlanPartWrite
+from convert.adapters.solidworks.Core.Preparation.PlanNative import PlanNative
 from convert.adapters.solidworks.Core.Preparation.RunPartPrep import RunPartPrep
+from convert.adapters.solidworks.Core.Preparation.ReadPartLabels import ReadPartLabels
 from convert.adapters.solidworks.Core.Preparation.Readback.CheckColdRead import (
     CheckColdRead,
 )
@@ -16,6 +18,9 @@ from convert.adapters.solidworks.Core.Preparation.Readback.ColdReadInput import 
     ColdReadInput,
 )
 from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import IsColdRead
+from convert.adapters.solidworks.Core.Preparation.StockCut.StockCandidate import (
+    StockCandidate,
+)
 from interchange.document.Models.DocumentModel import CadDocument
 
 
@@ -25,7 +30,7 @@ def PrepareNative(
     TargetValue: KTargetType,
     WrittenAt: int,
     OptionsValue: WriteOptions | None = None,
-) -> PartCandidate:
+) -> PartCandidate | StockCandidate | SweepPart:
     SettingsValue = CheckPartOpts(OptionsValue)
     IsReadback = IsColdRead(DocumentValue)
     InputValue = DocumentValue
@@ -36,10 +41,13 @@ def PrepareNative(
                 "unnamed native streams require an explicit final destination"
             )
         InputValue = ColdReadInput(DocumentValue, PureWindowsPath(FinalValue).stem)
-    PlanValue = PlanPartWrite(InputValue)
-    RecipeValue = MakePartRecipe(PlanValue, WrittenAt)
+    PlanValue = PlanNative(InputValue)
     Candidate = RunPartPrep(
-        InputValue, TargetValue, PlanValue, RecipeValue, SettingsValue
+        InputValue,
+        TargetValue,
+        PlanValue,
+        MakePartRecipe(ReadPartLabels(PlanValue), WrittenAt),
+        SettingsValue,
     )
     if IsReadback:
         CheckColdRead(DocumentValue, Candidate.BytesValue)

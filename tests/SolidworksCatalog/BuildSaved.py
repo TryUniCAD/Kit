@@ -11,7 +11,7 @@ def BuildSaved(OutputPath: FilePath) -> CompletedProcess[str]:
     return RunCatalog(
         "BuildCatalog.py",
         "--api-snapshot",
-        str(SourceRoot / "ApiSnapshot.json"),
+        str(SourceRoot / "ApiSnapshot.json.gz"),
         "--feature-plan",
         str(SourceRoot / "FeaturePlan.json"),
         "--output",

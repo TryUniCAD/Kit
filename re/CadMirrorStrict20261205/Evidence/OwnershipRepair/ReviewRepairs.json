@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "revision": "05cde3339e6556cc50321ed53e3191c37ee06d9f",
+  "findings": [
+    {
+      "priority": "P2",
+      "finding": "snapshot serializer and cache collection links were not reciprocal",
+      "repair": "CheckMirrOwner closes component cache collection parent serializer and passive generator ownership",
+      "regressions": 3
+    },
+    {
+      "priority": "P2",
+      "finding": "neutral mirror accepted cut operation and coincident equal-volume valid second cuboid",
+      "repair": "GetMirrorValues rejects Boolean operations; CheckMirrorTopo validates complete disjoint physical topology and exact YZ reflection including line carriers plane boundaries outward normals body bounds counts and measures",
+      "regressions": 2
+    },
+    {
+      "priority": "P2",
+      "finding": "historical end-state attribute ownership was not closed independently from current-state geometry",
+      "repair": "both mirror finish and current tables run complete body closure attribute reciprocity and named lineage checks",
+      "regressions": 1
+    }
+  ],
+  "native_calls": 0,
+  "unqualified": [
+    "edited ACT tail",
+    "unused same-family semantic qualification",
+    "complete loader legal domains",
+    "full Mirror API family",
+    "writing and native output acceptance"
+  ]
+}

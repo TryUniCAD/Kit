@@ -1,3 +1,25 @@
 # Calendar windows
 
-No dated engineering windows have been supplied. Research completion dates are unknown; use the dependency Gantt.
+```mermaid
+gantt
+  title Explicit engineering windows only
+  dateFormat YYYY-MM-DD
+  axisFormat %d %b
+  B08-JoinedAxisRead :B08-JoinedAxisRead, 2027-01-02, 2027-01-02
+  B08-JoinedEdits :B08-JoinedEdits, 2027-01-02, 2027-01-02
+  B08-JoinedAxis :B08-JoinedAxis, 2027-01-02, 2027-01-02
+  B08-JoinedSolids :B08-JoinedSolids, 2027-01-02, 2027-01-02
+  B08-JoinedBoss :B08-JoinedBoss, 2027-01-02, 2027-01-02
+  B08-NestedMatePaths :B08-NestedMatePaths, 2027-01-02, 2027-01-02
+  B08-DrawingReferences :B08-DrawingReferences, 2027-01-02, 2027-01-02
+  A12-PartWriterNative47 :A12-PartWriterNative47, 2027-01-01, 2027-01-02
+  B08-DrawingInspection :B08-DrawingInspection, 2027-01-01, 2027-01-02
+  B08-PlanningInputs :B08-PlanningInputs, 2027-01-01, 2027-01-01
+  B08-NestedMateSources :B08-NestedMateSources, 2027-01-01, 2027-01-01
+  B08-AssemblyOccurrencePaths :B08-AssemblyOccurrencePaths, 2027-01-01, 2027-01-01
+  B08-NestedMateLinks :B08-NestedMateLinks, 2027-01-01, 2027-01-01
+  B08-AssemblyConfigLinks :B08-AssemblyConfigLinks, 2027-01-01, 2027-01-01
+  B04-SW2026-SKETCH-ORIGIN :B04-SW2026-SKETCH-ORIGIN, 2027-01-01, 2027-01-01
+  B04-SW2026-SOURCE-DISPLAY :B04-SW2026-SOURCE-DISPLAY, 2027-01-01, 2027-01-01
+  B08-MeasuredDocumentWrite :B08-MeasuredDocumentWrite, 2027-01-01, 2027-01-01
+```

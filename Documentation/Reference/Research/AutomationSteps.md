@@ -1112,6 +1112,13 @@ T3 Code Codex `/root` integrates accepted reader PR #396 at main `674af69c779e92
 
 ## A12 SOLIDWORKS writer research
 
+Codex owns `A12-StockPacking` on `codex/verify-stock-packing` for a separate PR.
+The exit requires one synthetic six-role packet to pass independent reconstruction
+and stock accounting for the same attempt. It depends on the private portable
+packer, stock accounting checker and owner dispatch revision `e69ab5ad7d`.
+The [synthetic process check](../../Changes/Research/Writers/StockPacking.md)
+matched six charges. No native host is reserved. A12 remains blocked.
+
 ### A12b: vendor-authored blind boss admission
 
 The Codex SOLIDWORKS encoder worker owns this active task on `codex/solidworks-vendor-boss-admission`.
@@ -1136,6 +1143,42 @@ The [native P03 SOLIDWORKS witness](https://github.com/TryUniCAD/Kit/pull/338) a
 Related deliveries preserve narrower boundaries. The [absolute depth units fix](https://github.com/TryUniCAD/Kit/pull/306) applies millimetre edits to already qualified authored requests. The [document plane visibility research](https://github.com/TryUniCAD/Kit/pull/308), [exact depth intent](https://github.com/TryUniCAD/Kit/pull/309) and [native plane witness](https://github.com/TryUniCAD/Kit/pull/310) remain separate. The plane witness measured the generated pair and On-state edit/save/reopen on the exact build in seven normal lifetimes, in 87.994 seconds. PR #310 has passing current-head CI and configured review on `95e76f0a4b`. Held-out plane coverage, visibility overrides, complete vendor-source state, public admission and merge-queue acceptance stay open. The [native exact-depth witness](https://github.com/TryUniCAD/Kit/pull/311) preserved the original D1 bits through an unchanged save and reopen in a nine-lifetime qualified batch. The [exact SI sketch intent research](https://github.com/TryUniCAD/Kit/pull/312) replays exact coordinates from prepared JSON. It still needs independent held-out and native acceptance. The [Fusion source-free cuboid candidate research](https://github.com/TryUniCAD/Kit/pull/307) remains a separate A11 delivery. Its bounded held-out candidate completed four guarded native stages. The [saved snapshot ownership fix](https://github.com/TryUniCAD/Kit/pull/313) refuses nine corruptions and preserves the existing constructor route. Two saved zero-address contrasts each passed seven native stages. Independently generated snapshots, complete vendor-source state and native qualification of that writer remain open. The [native exact-coordinate witness](https://github.com/TryUniCAD/Kit/pull/315) measures the generated SI sketch. The [combined authored intent research](https://github.com/TryUniCAD/Kit/pull/316) composes exact SI geometry and depth, Top annotation, construction planes and the supported Default configuration. Full vendor-source state and licensed combined acceptance remain separate. The [document precision research](https://github.com/TryUniCAD/Kit/pull/317) generates two and four decimal places across 16 MMGS rows with exact offline geometry preservation. Native acceptance of the new precision, other formatting and density or analysis defaults remain open.
 
 Recent independent writer evidence remains separately owned. The [Fusion snapshot generator](https://github.com/TryUniCAD/Kit/pull/318) generates snapshot geometry and ownership links from a fixed-cuboid request. Full saved-source writing remains open. The [combined SOLIDWORKS native witness](https://github.com/TryUniCAD/Kit/pull/319) records twelve healthy lifetimes across geometry and supported presentation. The [document precision native witness](https://github.com/TryUniCAD/Kit/pull/320) records four fresh controlled lifetimes. The [resaved renderer diagnostic](https://github.com/TryUniCAD/Kit/pull/321) identifies the appearance-allocator disagreement and preserves the strict reader refusals. The [generated appearance witness](https://github.com/TryUniCAD/Kit/pull/323) binds two appearance scalars through fresh Definition generation and independent readback. The [empty cut-list property owner](https://github.com/TryUniCAD/Kit/pull/324) binds a Boolean intent to a fresh typed property substream, with exact standalone comparisons. The [Fusion saved parameter handoff](https://github.com/TryUniCAD/Kit/pull/326) retains named bindings and expressions from both observed allocation families through source-free generation. The [Fusion saved camera roles](https://github.com/TryUniCAD/Kit/pull/327) records exact source-free named camera generation and retained limits. Native application verification remains open. The [P03 keyword-order fix](https://github.com/TryUniCAD/Kit/pull/330) corrects the strict design projection while retaining the other 31 members. The [Fusion empty configuration envelope](https://github.com/TryUniCAD/Kit/pull/331) preserves both empty member orders and explicit absence. The [SOLIDWORKS empty-owner composition](https://github.com/TryUniCAD/Kit/pull/332) combines the typed empty property and appearance scopes in one generated part. Whole-source, native appearance and public conversion qualification remain open.
+
+### A12c-SharedCircleWriter
+
+Stephen316 owns this task on `codex/solidworks-part-writer`, targeting `main` through [PR #811](https://github.com/TryUniCAD/Kit/pull/811).
+Scope: one Front-plane circle boss that uses the reader field definitions, and the [writer coverage table](SolidworksWriterCoverage.md).
+Dependencies: the live reader, the constructors of [PR #239](https://github.com/TryUniCAD/Kit/pull/239) and the measured part writer contract.
+No native resource is claimed. All checks are offline.
+Exit: two measured parts are reproduced exactly, a new size reads back with every parameter, and unsupported input is refused.
+Open: native measurement of the new size, reserved tests, other planes and directions, and writing a part again after a read.
+The [request file](../../../re/solidworks/measurements/2026/PartWriterRequests.json) lists the measurements.
+
+### A12d-SharedPartFeatures
+
+Stephen316 owns this task on `codex/solidworks-part-writer-2`, stacked on `codex/solidworks-part-writer`.
+Scope: more measured features that use the reader field definitions, in the order of the [writer coverage table](SolidworksWriterCoverage.md).
+Dependencies: A12c-SharedCircleWriter and the constructors of the measured feature pull requests.
+No native resource is claimed. All checks are offline.
+Exit for each feature: the measured parts are reproduced exactly, a new size reads back with every parameter, and unsupported input is refused.
+Done: the [ellipse boss](../../../re/solidworks/records/EllipseBossWriter2026.md), the [sized rectangle and its depth equation](../../../re/solidworks/records/SizedRectangleWriter2026.md), the [through-all circular cut](../../../re/solidworks/records/ThroughCutWriter2026.md), the [distance chamfer](../../../re/solidworks/records/ChamferWriter2026.md), the [quarter-arc sweep](../../../re/solidworks/records/SweepWriter2026.md), the [open shell](../../../re/solidworks/records/OpenShellWriter2026.md) (prepared, not measured), the [reversed Top Plane circle](../../../re/solidworks/records/CircleBossWriter2026.md) (prepared, not measured), and writing a circle part again after a read.
+Open: the native measurement of 47 generated files. The [batch](../../../re/solidworks/records/PartWriterNativeBatch2026.md) is ready and was not run.
+The live project item is not updated. This record is the only claim.
+
+### A12-PartWriterNative47
+
+[Task 365214042](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365214042) belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on `codex/sw-native47-01a2d14d`.
+Delivery is [PR #980](https://github.com/TryUniCAD/Kit/pull/980) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365229554)). This January 1 operator window covers only the [47 unmeasured files](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/solidworks/measurements/2026/PartWriterRequests.json) identified by [A12d](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/Documentation/Reference/Research/AutomationSteps.md#a12d-sharedpartfeatures).
+The original [worker](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/tooling/sw2026/RunPartRequests.py) used the pinned P03 control, exact compressor outputs and the 34.5.2.0604 installation on the primary Windows 11 desktop.
+The A03 lease and an idle desktop are required. The baseline and writer both include the [merged capture runtime](https://github.com/TryUniCAD/Kit/commit/ba0c2ef00e59043f91a51171409c0e91ecf2f8cf).
+The [batch estimate](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/solidworks/records/PartWriterNativeBatch2026.md) uses 143 serial sessions for one batch. Separate groups need additional controls.
+Exit requires revision-bound candidate hashes, healthy controls, fresh open, rebuild, measured dimensions and bodies, edit, restore and saved edit reopen observations for each file.
+Retain failures and pending cases. No implementation ownership transfer, feature completion or SDK release follows from an observation.
+Group 01 on Oracle 2 did not start a control session because its license server was unavailable. A03 recorded `ed67775f3a5572481d3669cfae2a08442de5b6d1b6d756f6bd95d926b406dd87`. The primary desktop has the same executable digest. All 47 generated files match the requested hashes. Group 02 on the primary desktop returned a license error before opening P03. A03 recorded `fa5099e22fe29604f8b628c4d644ae1e3edc11b8e776dd592f5ba5d573497f3f`.
+The [queue record](../../Changes/Research/Verification/SolidworksPartRequestObservations.md#delivery) for #980 at `30689962a87e804d6711ce49355c6bb71d547fde` covers the preparation and failure reports only.
+Status is blocked pending a valid seat. Both control runs were invalid, all 47 native observations remain pending and neither installation is reserved.
+[Packet digests, controls and controller receipts](../../Changes/Research/Verification/SolidworksPartRequestObservations.md)
+On 2027-01-02, the [retained worker](https://github.com/TryUniCAD/Kit/blob/3c8349c903987a9661df5bd717ccc87553ce9725/re/solidworks/records/PartWriterNativeBatch2026.md) reproduced both packet digests. The five plans cover 151 sessions with ten controls. Follow the [recovery steps](../../Changes/Research/Verification/SolidworksPartRequestObservations.md#resume) for the next licensed run. No new SOLIDWORKS session ran.
 
 ### Existing A12 evidence
 
@@ -1951,16 +1994,32 @@ The existing session was preserved; native acceptance remains unestablished.
 
 ## DecoderOptimisations bounded upstream port
 
-Delivery: [PR #612](https://github.com/TryUniCAD/Kit/pull/612). Original [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`, is closed unmerged as superseded; its exact tip and historical evidence are retained. The source branch remains intact. Configured approval and native merge-group acceptance remain required.
+The [#612 queue candidate](https://github.com/TryUniCAD/Kit/actions/runs/52613639410/job/162810776780) failed the existing `A08b-ParallelDecoder` process check on 2026-12-29.
+For this delivery only, jdharcourt coordinates the offline repair through T3 Code Codex `mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e`.
+The repair uses `fix/pr612-parallel-decoder-20261229-f0aeee` to update `codex/consolidate-reader-research`.
+Stephen316 retains the original research scopes.
+The repair depends on the existing supervisor and controller. It needs no native host.
+The [repair](https://github.com/TryUniCAD/Kit/commit/49733a4f697c0973b2bf5abef95557343f1b6c53) passed 12 offline process checks, including positive cross-process SDK overlap with matching serial hashes and clean receipts.
+The [startup experiment](../../Changes/Research/Supervisor/DecoderOperations/ParallelRescanStartup.md) records both the failure and the repaired execution.
+The [documented repair](https://github.com/TryUniCAD/Kit/commit/afeaa7c1cb73cb4487d724ec1c0bb20a7d89a603) passed 27 process and planning checks without reuse. All four SDK pairs overlapped and all eight serial hashes matched.
+The integration base is [the accepted #951 revision](https://github.com/TryUniCAD/Kit/commit/94d88da8335b1183b82334c01ce1ef45e070ba42). Its [queue run](https://github.com/TryUniCAD/Kit/actions/runs/52622042615) passed.
+The [installed first-use check](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) is complete for the local wheel and Kit JSON readback. The B11 parent still requires representative-user, narrow-view and accessibility evaluations.
+The [review of the integrated delivery](https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552294666) questioned the SOLIDWORKS timestamp word order.
+The [replay](../../Changes/Research/Readers/Decoding/SolidworksFeatureTimes.md) at [`26b06a32c`](https://github.com/TryUniCAD/Kit/commit/26b06a32c87c836cd14bbf3067206bdb803590bb) checked both orders on 25 discovery archives.
+The timeline, discovery census, advice poll and parallel process checks passed. All four SDK pairs overlapped and all eight serial hashes matched.
+The [scoped review](https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552484526) approved excerpts from 69 of 277 files at [`c7b460520d`](https://github.com/TryUniCAD/Kit/commit/c7b460520d71902959faee15557788ec5b6db850). All 92 PR checks passed.
+All 10 queue workflows passed on [`ef7614c84c`](https://github.com/TryUniCAD/Kit/commit/ef7614c84c901d04f6be8d4314deadd217ae04fc), including the [parallel process check](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162870993605) and [timestamp replay](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162870993522).
 
-Task `DecoderOptimisations` is checking, owned by Stephen316 through T3 Code Codex `/root` on `codex/decoding-optimisations`.
+Delivery: [PR #612](https://github.com/TryUniCAD/Kit/pull/612). Original [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`, is closed unmerged as superseded; its exact tip and historical evidence are retained. The [queue accepted](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162878702213) the same file tree as the reviewed revision.
+
+Task `DecoderOptimisations` is complete for the offline port, owned by Stephen316 through T3 Code Codex `/root` on `codex/decoding-optimisations`.
 Scope: offline experiment selection, exact formula search, dependency priorities, graph alignment, dependency-preserving reduction, stage caching and shared Fusion ownership indexes.
 The user requested one scoped PR against main, overriding the inherited programme PR placement for this delivery only.
 Dependencies are the current upstream reader and the standard-library research commands; no native host is claimed.
-Exit requires public process and SDK equality evidence, current-head CI and configured review.
+The upstream port passed 58 distinct public process and SDK checks at `72b1ec4`.
 See the [change entry](../../Changes/Research/Readers/Decoding/DecodingOptimisations.md).
 The broader automation and native qualification parents remain unfinished.
-The original synchronization attempt lacked `read:project`, and automatic approval review rejected requesting expanded credentials. A later bounded search could not identify a matching native project item, so no task mapping is inferred.
+The original synchronization attempt lacked project access. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505589) now records the bounded task as Done with Stephen316 retained as assignee.
 
 ## A08c-CircleDiameterPrecision
 
@@ -2167,3 +2226,25 @@ that restriction as a successful comparison.
 [Registered tangent readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegisteredTangentReadback.md)
 extends SW-AUTO-PIPELINE after #651. Use the independent native operation
 measurement for every saved variation.
+
+## A02d-PairedCutAdmission
+
+The status is checking as of 2026-12-28. This B02 child belongs to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+OpenAI runs T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high). The offline check reserves no CAD session.
+The [sealed cut preflight](https://github.com/TryUniCAD/Kit/blob/4ace13ff688750e6d1043a3b2f04e6fb1470de09/Documentation/Changes/Research/Controller/Admission/SealedCutReadback.md#a02d-pairedcutadmission) checks eleven variants against both P04 archive rosters.
+At `4ace13ff688750e6d1043a3b2f04e6fb1470de09`, the specification and both archive trees matched `89c25945f5833ad9c3a1c6c683df510b5702dd54`. PR checks passed. [PR #943 merged](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) after a later candidate passed. The [candidate report](https://github.com/TryUniCAD/Kit/actions/runs/52360068556) for `782fc546513ffd4e07b43c49bc006e0492d736d0` recorded 38 passing manifest cases, including all eight P04 cases. Other jobs failed on that candidate.
+The positive replay needs the original operator receipt, plan and measurements. Reject substitutions and retain legacy handoffs. A02d still requires independent admission of both sources and a frozen rule set. Zero pairs qualify and P05 stays unused.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505373) is blocked pending the original operator evidence. The register keeps this check open.
+
+## A14b-PinnedAssemblyReplay
+
+The bounded replay repair is complete as of 2026-12-28. This A14b repair belongs to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+OpenAI runs T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high).
+The [first](https://github.com/TryUniCAD/Kit/actions/runs/52361534769/job/161954625093) and [second](https://github.com/TryUniCAD/Kit/actions/runs/52363813156/job/161962389563) Windows candidates exceeded the 300-second process limit for the pinned V8 assembly.
+The [repaired reader](https://github.com/TryUniCAD/Kit/blob/f188534c69108a1963d486467f70daad2a55cdba/Documentation/Changes/Research/Readers/Assembly/PinnedAssemblyReplay.md#verification) reproduced three neutral documents byte for byte at `712d63f394b77503e1658527c04c415d0ea8a284`.
+Only code identity and fingerprint fields changed in the receipts. A second run reproduced all six files exactly.
+The engine retained 61 linked documents and 772 mates. The two macOS reads took 123.79 and 123.22 seconds.
+After integration with main, 19 CLI, assembly, serialization and Fusion cases passed at `c056b4fbb49cc1937dc58394dc1f69fab2a124e9`.
+The [Windows job](https://github.com/TryUniCAD/Kit/actions/runs/52374639482/job/161999539740) passed `CheckNestedLink` in 217.79 seconds under the unchanged 300-second limit.
+The [merged revision](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) verified 61 linked documents and 772 mates. Assembly writing and native conversion acceptance remain open.
+This offline repair reserves no CAD session and adds no assembly semantics. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505484) records completion of this offline check only.

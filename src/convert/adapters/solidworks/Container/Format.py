@@ -80,6 +80,9 @@ KConfigStream = "Contents/Config-0"
 # this binding exists because shared behavior needs one stable value
 KPartitionStream = "Contents/Config-0-Partition"
 
+# a sweep keeps both of its picked shapes in a separate ghost transport
+KGhostPartition = "Contents/Config-0-GhostPartition"
+
 # this binding exists because shared behavior needs one stable value
 KSolidworksStream = "Contents/SolidWorks"
 

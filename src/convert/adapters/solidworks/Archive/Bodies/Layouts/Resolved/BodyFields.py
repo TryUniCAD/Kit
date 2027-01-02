@@ -5,6 +5,28 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBody
 )
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
+# both saved and generated consumers must reference the actual prior atom through the same array layout
+KConsumedAtoms = (NativeField("Embed", "f530", "rf.suObArray"),)
+
+# a generated base feature cannot consume stock and only the ordinary existing body flag is supported
+KColdAtomInput = NativeField(
+    "Branch",
+    "",
+    BodyValue=KConsumedAtoms,
+    OtherValue=(NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+    ModeValue="Expression",
+    ExpressionValue=(
+        "And",
+        ("compare", ("Eq",), ("class_of", ("node",)), ("literal", "moICE_c")),
+        (
+            "compare",
+            ("Eq",),
+            ("lookup", ("scope",), ("literal", "has_f530")),
+            ("literal", 1),
+        ),
+    ),
+)
+
 # current resolved owner field order comes from proven serializer rules rather than saved programs
 KBodyFields = MappingProxyType(
     {
@@ -16,7 +38,10 @@ KBodyFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Node", "f3a8", "moIdKeeper_c"),),
+                    (NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
@@ -33,10 +58,7 @@ KBodyFields = MappingProxyType(
                     NativeField(
                         "Branch",
                         "",
-                        BodyValue=SavedBodyRules(
-                            (NativeField("Embed", "f528", "rf.suObArray"),),
-                            (NativeField("Fail", "alternate moAtomFeature_c Branch"),),
-                        ),
+                        BodyValue=(NativeField("Embed", "f528", "rf.suObArray"),),
                         ModeValue="Expression",
                         ExpressionValue=(
                             "compare",
@@ -49,10 +71,7 @@ KBodyFields = MappingProxyType(
                     NativeField(
                         "Branch",
                         "",
-                        BodyValue=SavedBodyRules(
-                            (NativeField("Embed", "f530", "rf.suObArray"),),
-                            (NativeField("Fail", "alternate moAtomFeature_c Branch"),),
-                        ),
+                        BodyValue=SavedBodyRules(KConsumedAtoms, (KColdAtomInput,)),
                         ModeValue="Expression",
                         ExpressionValue=(
                             "compare",
@@ -101,73 +120,35 @@ KBodyFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                OtherValue=SavedBodyRules(
-                    (
-                        NativeField(
-                            "Branch",
-                            "",
-                            OtherValue=(
-                                NativeField(
-                                    "Array",
-                                    "f498",
-                                    "i32",
-                                    BodyValue=(NativeField("Scalar", "v", "i32"),),
-                                    CountValue="n494",
-                                    ModeValue="Positive",
-                                ),
-                            ),
-                            ModeValue="Expression",
-                            ExpressionValue=(
-                                "compare",
-                                ("NotEq",),
-                                (
-                                    "BitAnd",
-                                    (
-                                        "lookup_or",
-                                        ("context",),
-                                        ("literal", "conditions"),
-                                        ("literal", 0),
-                                    ),
-                                    ("literal", 8192),
-                                ),
-                                ("literal", 0),
+                OtherValue=(
+                    NativeField(
+                        "Branch",
+                        "",
+                        OtherValue=(
+                            NativeField(
+                                "Array",
+                                "f498",
+                                "i32",
+                                BodyValue=(NativeField("Scalar", "v", "i32"),),
+                                CountValue="n494",
+                                ModeValue="Positive",
                             ),
                         ),
-                    ),
-                    (
-                        NativeField(
-                            "Branch",
-                            "",
-                            OtherValue=(
-                                NativeField(
-                                    "Array",
-                                    "f498",
-                                    "i32",
-                                    BodyValue=(
-                                        NativeField(
-                                            "Fail", "alternate moAtomFeature_c f498"
-                                        ),
-                                    ),
-                                    CountValue="n494",
-                                    ModeValue="Positive",
-                                ),
-                            ),
-                            ModeValue="Expression",
-                            ExpressionValue=(
-                                "compare",
-                                ("NotEq",),
+                        ModeValue="Expression",
+                        ExpressionValue=(
+                            "compare",
+                            ("NotEq",),
+                            (
+                                "BitAnd",
                                 (
-                                    "BitAnd",
-                                    (
-                                        "lookup_or",
-                                        ("context",),
-                                        ("literal", "conditions"),
-                                        ("literal", 0),
-                                    ),
-                                    ("literal", 8192),
+                                    "lookup_or",
+                                    ("context",),
+                                    ("literal", "conditions"),
+                                    ("literal", 0),
                                 ),
-                                ("literal", 0),
+                                ("literal", 8192),
                             ),
+                            ("literal", 0),
                         ),
                     ),
                 ),
@@ -193,7 +174,7 @@ KBodyFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                BodyValue=(NativeField("Embed", "f548", "rf.suObArray"),),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
@@ -342,7 +323,13 @@ KBodyFields = MappingProxyType(
                 "Array",
                 "f678",
                 "i32",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c f678"),),
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Scalar", "key", "i32"),
+                        NativeField("Scalar", "value", "i32"),
+                    ),
+                    (NativeField("Fail", "alternate moAtomFeature_c f678"),),
+                ),
                 CountValue="n678",
                 ModeValue="Positive",
             ),
@@ -350,7 +337,13 @@ KBodyFields = MappingProxyType(
                 "Array",
                 "f5d8",
                 "i32",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c f5d8"),),
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Node", "edge", "moCompEdge_c"),
+                        NativeField("Scalar", "value", "u32"),
+                    ),
+                    (NativeField("Fail", "alternate moAtomFeature_c f5d8"),),
+                ),
                 CountValue="n5d8",
                 ModeValue="Positive",
             ),
@@ -358,7 +351,13 @@ KBodyFields = MappingProxyType(
                 "Array",
                 "f400",
                 "i32",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c f400"),),
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Scalar", "key", "i32"),
+                        NativeField("Scalar", "value", "i32"),
+                    ),
+                    (NativeField("Fail", "alternate moAtomFeature_c f400"),),
+                ),
                 CountValue="n400",
                 ModeValue="Positive",
             ),
