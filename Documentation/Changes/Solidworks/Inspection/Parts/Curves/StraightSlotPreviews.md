@@ -28,7 +28,7 @@ Both initial designs have a 30 mm axis and a 40 mm overall length. With a 6 mm w
 
 ## Evidence
 
-Windows SDK fe8803ad584a490ee337518fb084d630a0c909bd produced 70 previews on each of Python 3.13.0 and 3.14.6. All 70 SHA-256 pairs and ten restores per runtime matched. At 30 mm centre spacing the 10 to 6 mm width edit retained that spacing. Holding the 40 mm overall length moved the far centre to 34 mm. This covers authored geometry only. No native session, saved slot inference or catalogue credit.
+Windows SDK fe8803ad584a490ee337518fb084d630a0c909bd produced 70 previews on each of Python 3.13.0 and 3.14.6. All 70 SHA-256 pairs and ten restores per runtime matched. At 30 mm centre spacing the 10 to 6 mm width edit retained that spacing. Holding the 40 mm overall length moved the far centre to 34 mm. This covers authored geometry only. No native session, saved slot inference or catalogue credit. SDK efbe51149c3f983175b2328818e43c0f19e9c625 reproduced all 140 files byte for byte with the spatial precision and sketch closure checks.
 
 Five placements included an oblique axis, a reversed direction and a vertical axis. Each used two length conventions, five independent edits and a restoration. For every preview, the section area is the width times the centre spacing plus a disc of radius half the width. The surface adds two sections to the perimeter times depth. Maximum absolute differences against the input calculations were 9.10 × 10⁻¹³ mm³ for volume, 2.28 × 10⁻¹³ mm² for surface area and 5.78 × 10⁻¹⁵ mm for a bound. Every solid had one shell, six faces, twelve edges and eight vertices.
 
