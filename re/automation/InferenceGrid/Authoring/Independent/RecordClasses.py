@@ -51,10 +51,12 @@ def configuration(archive, base, manager=None):
 def read(raw):
     """Walk the typed roots of the feature stream and keep everything the walk established before it stopped."""
     part = _walk(raw)
-    if (part.stop or {}).get('reason') == 'no typed walk: unsupported SOLIDWORKS body class moSMAndFPFeatIdPair schema 1':
+    reason = (part.stop or {}).get('reason')
+    appearance = reason == 'no typed walk: unsupported SOLIDWORKS body class moCompSolidBody_c schema 1'
+    if appearance or reason == 'no typed walk: unsupported SOLIDWORKS body class moSMAndFPFeatIdPair schema 1':
         try:
             from ManagerPairReplay import diagnose
-            part.stop['manager_pair'] = diagnose(raw, _walk)
+            part.stop['manager_pair'] = diagnose(raw, _walk, appearance)
         except (*READ_ERRORS, ImportError, RuntimeError) as error:
             part.stop['manager_pair'] = dict(status='held', reason=str(error)[:240])
     return part

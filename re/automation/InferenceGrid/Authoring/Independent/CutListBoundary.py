@@ -9,11 +9,30 @@ from convert.adapters.solidworks.Archive.Bodies.Reading.ReadSchemaMut import Rea
 
 import ClassIdentity as identity
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
+from convert.adapters.solidworks.Archive.Reading.BinaryReader import BinaryReader
+from convert.adapters.solidworks.Archive.Reading.ReadNativeScalar import ReadScalarMut
 
 NAME = "moCutListFolder_c"
 STOP = "CutListBoundary.unresolved_xml_override"
 XML = "CutListBoundary.shared_xml"
 TAIL = "CutListBoundary.unresolved_folder_tail"
+
+
+def probe_atom_word(data, cursor, conditions, root, payload, checkpoints):
+    start = cursor.GetOffset()
+    if (type(conditions) is not int or conditions != 0
+            or (root, payload, start) != (2097, 2203, 2376)
+            or checkpoints != [("xml_entry", 2368), ("xml_return", 2368),
+                               ("derived_stop", 2376)]
+            or cursor.BytesValue is not data):
+        return dict(status="held", offset=start, reason="atom-body-folder profile changed")
+    if cursor.GetRemaining() < 4:
+        return dict(status="held", offset=start, reason="truncated atom-body-folder first scalar")
+    probe = BinaryReader(data, start, start + 4)
+    value = ReadScalarMut(probe, "i32")
+    return dict(status="diagnostic_only", member="+0x374", reader_alias="f37c",
+                start=start, end=probe.GetOffset(), value=value,
+                stop=dict(offset=probe.GetOffset(), reason="atom-body-folder first scalar only"))
 
 
 def diagnose_boundary(raw, manager, baseline, walk):
@@ -53,6 +72,7 @@ def diagnose_boundary(raw, manager, baseline, walk):
     xml_end = stop["offset"]
     owner = []
     checkpoints = []
+    tail_profile = []
     folder = (NativeField("Base", "moFeature_c"), NativeField("Scalar", "f360", "i32"),
               NativeField("Scalar", "f370", "i32"))
 
@@ -62,7 +82,10 @@ def diagnose_boundary(raw, manager, baseline, walk):
             ReadSchemaMut(frame, name)
             checkpoints.append(("xml_return", frame.ReaderValue.Cursor.GetOffset()))
         elif name == TAIL:
-            checkpoints.append(("derived_stop", frame.ReaderValue.Cursor.GetOffset()))
+            cursor = frame.ReaderValue.Cursor
+            tail_profile.append((BinaryReader(cursor.BytesValue, cursor.GetOffset(), cursor.GetEnd()),
+                                 frame.ContextValue.FlagsValue.get("conditions", 0)))
+            checkpoints.append(("derived_stop", cursor.GetOffset()))
             ReadSchemaMut(frame, name)
             raise RuntimeError("unresolved cut-list payload unexpectedly entered")
         else:
@@ -114,7 +137,7 @@ def diagnose_boundary(raw, manager, baseline, walk):
     if (len(owner) != 1 or extended.data != replay.data or len(extended.roots) != len(replay.roots)
             or final.get("root") != stop["root"]
             or final.get("reason") != "unsupported SOLIDWORKS body schema " + TAIL
-            or len(checkpoints) != 3 or checkpoints[0][0] != "xml_entry"
+            or len(tail_profile) != 1 or len(checkpoints) != 3 or checkpoints[0][0] != "xml_entry"
             or not starts[0] <= checkpoints[0][1] <= xml_end
             or checkpoints[1:] != [("xml_return", xml_end), ("derived_stop", xml_end + 8)]
             or final.get("offset") != xml_end + 8 or final["offset"] > len(extended.data)
@@ -127,7 +150,9 @@ def diagnose_boundary(raw, manager, baseline, walk):
         if type(value) is not int or value != unpack_from("<i", extended.data, start)[0]:
             raise ValueError("cut-list folder scalar differs from wire")
         fields.append(dict(name=name, start=start, end=start + 4, value=value))
+    cursor, conditions = tail_profile[0]
+    atom_word = probe_atom_word(extended.data, cursor, conditions, stop["root"], starts[0], checkpoints)
     return dict(status="diagnostic_only", stream_sha256=sha256(replay.data).hexdigest(),
                 root=stop["root"], payload=starts[0], xml_override=xml_end,
-                folder_fields=fields, derived_stop=final,
+                folder_fields=fields, derived_stop=final, atom_body_folder_first_word=atom_word,
                 native_acceptance="not_established")

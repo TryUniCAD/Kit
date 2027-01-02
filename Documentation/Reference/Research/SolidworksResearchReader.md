@@ -8,6 +8,7 @@ Use the [step register](AutomationSteps.md) for current implementation and quali
 For bounded saved-file owners and unresolved semantics, see the [structure reference](SolidworksSavedFileStructure.md) and [missing-field inventory](SolidworksMissingFieldInventory.md).
 
 The independent class worker records a [manager pair replay](../../Changes/Research/Working/Rules/ManagerPairReplay.md) when a sheet-metal pair prevents setup.
+A [single appearance row](../../Changes/Research/Working/Rules/ManagerAppearance.md) can also be inspected on the isolated path.
 
 The command preserves what the reader returns.
 It does not establish complete portable semantics, fix mappings or qualify a native conversion.
@@ -203,3 +204,5 @@ It does not change ordinary class decisions or establish native acceptance.
 When the manager trial reaches a schema-1 cut-list folder, inspect the
 [separate XML boundary trace](../../Changes/Research/Working/Rules/CutListXmlBoundary.md).
 Its offsets cannot supply a missing class or clear the ordinary stop.
+
+See [joint folder diagnostics](../../Changes/Research/Working/Rules/JointFolderDiagnostics.md) for the combined flat-pattern and cross-break training evidence.
