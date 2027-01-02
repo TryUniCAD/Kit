@@ -17,6 +17,7 @@ from InferenceGrid.FeatureCatalogue import ReadCatalogue
 from OperationFields import Require
 from Records import digest
 from SelectRefill import SelectRefill
+from TrainingInventory import CheckTraining
 from VerifyRules import CheckFrozen
 
 
@@ -44,6 +45,7 @@ def RunRefill(args):
         Require(Path(record["supervisor"]).resolve() == args.supervisor.resolve(), "wrong supervisor")
         print("checking frozen input pins", file=sys.stderr, flush=True)
         CheckFrozen(record)
+        CheckTraining(db, record)
         exposure = {row[0] for row in db.execute("SELECT DISTINCT token FROM exposure")}
         refused = {row[0] for row in db.execute("SELECT DISTINCT slot FROM refused")}
         print("selecting independent authoring inputs", file=sys.stderr, flush=True)
