@@ -29,7 +29,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | History and execution state / foundation | sw:family:state:parent-child-dependencies | Parent child dependencies | Unmapped — check current claims |
 | SOLIDWORKS | History and execution state / foundation | sw:family:state:feature-folders | Feature folders | Unmapped — check current claims |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-plane | Reference plane | CadCampaign20261204 |
-| SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-axis | Reference axis | CadCampaign20261204 |
+| SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-axis | Reference axis | B08-JoinedAxis, CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-point | Reference point | CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:coordinate-system | Coordinate system | CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:center-of-mass-reference | Center of mass reference | CadCampaign20261204 |
@@ -333,8 +333,8 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:scanto3d-surface-generation | ScanTo3D surface generation | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:featureworks-recognition | FeatureWorks recognition | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:recognition-diagnostics | Recognition diagnostics | Unmapped — check current claims |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-AssemblyOccurrencePaths, B08-NestedMateLinks, B08-AssemblyConfigLinks |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:subassembly | Subassembly | B08-NestedMateSources, B08-NestedMateLinks, PR236 |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-NestedMatePaths, B08-AssemblyOccurrencePaths, B08-NestedMateLinks, B08-AssemblyConfigLinks |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:subassembly | Subassembly | B08-NestedMatePaths, B08-NestedMateSources, B08-NestedMateLinks, PR236 |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:virtual-component | Virtual component | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:flexible-subassembly | Flexible subassembly | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:fixed-component | Fixed component | Unmapped — check current claims |

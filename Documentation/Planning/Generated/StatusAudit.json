@@ -240,9 +240,18 @@
     1016,
     1017,
     1018,
-    1021,
-    1022,
-    1023
+    1023,
+    1024,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -256,12 +265,26 @@
       }
     },
     {
+      "ScopeId": "sw:family:reference:reference-axis",
+      "TaskId": "B08-JoinedAxis",
+      "Boundary": "Internal generation of the finite Top then Right axis on the origin plate and raised boss. Preserve the campaign owner and #243. No pattern, source qualification, native claim or publication.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53264442783",
+          "Revision": "3b7a7dba5c5bc7eb4837e00fad5440e662ae55a5"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:extrude:boss-base-extrude",
       "TaskId": "B08-JoinedSolids",
       "Boundary": "Typed pair of joined rectangular bosses from Kit-generated archives only. No vendor saves, pattern readback or publication.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53255324328",
+          "Revision": "8003be1ec9f402eeefdad8566120e729de18196b"
         }
       }
     },
@@ -271,7 +294,33 @@
       "Boundary": "Internal joined pair from two independent rectangular Front sketches. Excludes pattern, measured qualification, public writing and other end types.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53247067179",
+          "Revision": "3c05335716e0b3706b49766f27e41eea138ee299"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:subassembly",
+      "TaskId": "B08-NestedMatePaths",
+      "Boundary": "Diagnostic isolation by child source, no alternate configuration selection.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53242026412",
+          "Revision": "c6437e861ebe025403701e71b44b9f97fbea4e76"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-NestedMatePaths",
+      "Boundary": "Refuse ambiguous nested mate labels without retaining incomplete owners.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53242026412",
+          "Revision": "c6437e861ebe025403701e71b44b9f97fbea4e76"
         }
       }
     },

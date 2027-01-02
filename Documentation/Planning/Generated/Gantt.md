@@ -89,9 +89,13 @@ flowchart LR
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
   B08-JoinedEdits["B08-JoinedEdits: Edit joined boss placement and independent depths with an analytic solid preview"]
   B08-JoinedSolids --> B08-JoinedEdits
+  B08-JoinedAxis["B08-JoinedAxis: Prepare the finite Top and Right intersection axis on two joined rectangular bosses"]
+  B08-JoinedBoss --> B08-JoinedAxis
   B08-JoinedSolids["B08-JoinedSolids: Read generated SOLIDWORKS joined bosses as editable designs and analytic solids"]
   B08-JoinedBoss --> B08-JoinedSolids
   B08-JoinedBoss["B08-JoinedBoss: Prepare standalone joined rectangular bosses from editable Front sketches"]
+  B08-NestedMatePaths["B08-NestedMatePaths: Isolate ambiguous SOLIDWORKS mate occurrence paths during nested imports"]
+  B08-NestedMateSources --> B08-NestedMatePaths
   B08-DrawingReferences["B08-DrawingReferences: Inspect saved SOLIDWORKS drawing model links and sheet format references"]
   B08-DrawingInspection --> B08-DrawingReferences
   A12-PartWriterNative47["A12-PartWriterNative47: Native measurements for 47 SOLIDWORKS writer outputs"]

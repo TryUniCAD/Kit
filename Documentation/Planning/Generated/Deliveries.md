@@ -431,5 +431,17 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1019](https://github.com/TryUniCAD/Kit/pull/1019) | feat(solidworks): verify drawing part references across views and sheets | fyoz | codex/sw-drawing-references-01a2d14d → main |
 | [#1020](https://github.com/TryUniCAD/Kit/pull/1020) | fix(solidworks): isolate ambiguous nested mate paths during partial assembly reads | fyoz | codex/sw-nested-mate-paths-01a2d14d → main |
 | [#1021](https://github.com/TryUniCAD/Kit/pull/1021) | feat(solidworks): prepare two joined rectangular bosses from editable sketches | fyoz | codex/sw-joined-boss-01a2d14d → main |
-| [#1022](https://github.com/TryUniCAD/Kit/pull/1022) | feat(solidworks): read joined bosses as editable profiles and a connected solid | fyoz | codex/sw-joined-solids-01a2d14d → codex/sw-joined-boss-01a2d14d (stack parent #1021) |
-| [#1023](https://github.com/TryUniCAD/Kit/pull/1023) | feat(solidworks): move and resize joined bosses with exact undo | fyoz | codex/sw-joined-edits-01a2d14d → codex/sw-joined-solids-01a2d14d (stack parent #1022) |
+| [#1022](https://github.com/TryUniCAD/Kit/pull/1022) | feat(solidworks): read joined bosses as editable profiles and a connected solid | fyoz | codex/sw-joined-solids-01a2d14d → main |
+| [#1023](https://github.com/TryUniCAD/Kit/pull/1023) | feat(solidworks): move and resize joined bosses with exact undo | fyoz | codex/sw-joined-edits-01a2d14d → main |
+| [#1024](https://github.com/TryUniCAD/Kit/pull/1024) | feat(solidworks): resolve expanded assembly placements in root space | fyoz | codex/sw-assembly-placement-01a2d14d → main |
+| [#1025](https://github.com/TryUniCAD/Kit/pull/1025) | feat(solidworks): prepare a finite Top and Right intersection axis on joined stock | fyoz | codex/sw-joined-axis-01a2d14d → main |
+| [#1026](https://github.com/TryUniCAD/Kit/pull/1026) | fix(solidworks): require a unique component definition for cached meshes | fyoz | codex/sw-assembly-mesh-owners-01a2d14d → main |
+| [#1027](https://github.com/TryUniCAD/Kit/pull/1027) | feat(solidworks): preserve drawing sheet indexes and saved property captions | fyoz | codex/sw-sheet-properties-01a2d14d → main |
+| [#1028](https://github.com/TryUniCAD/Kit/pull/1028) | feat(solidworks): read literal note text from saved drawing keywords | fyoz | codex/sw-drawing-notes-01a2d14d → main |
+| [#1029](https://github.com/TryUniCAD/Kit/pull/1029) | feat(solidworks): construct two named radii on one fixed sketch centre | fyoz | codex/sw-paired-radii-01a2d14d → main |
+| [#1030](https://github.com/TryUniCAD/Kit/pull/1030) | feat(solidworks): read finite axes and their two ordered plane selections | fyoz | codex/sw-joined-axis-read-01a2d14d → main |
+| [#1031](https://github.com/TryUniCAD/Kit/pull/1031) | feat(solidworks): prepare a fresh ring boss from two named radius drivers | fyoz | codex/sw-ring-boss-01a2d14d → codex/sw-paired-radii-01a2d14d (stack parent #1029) |
+| [#1032](https://github.com/TryUniCAD/Kit/pull/1032) | feat(solidworks): read generated two-loop rings and reconstruct their solids | fyoz | codex/sw-ring-solids-01a2d14d → codex/sw-ring-boss-01a2d14d (stack parent #1031) |
+| [#1033](https://github.com/TryUniCAD/Kit/pull/1033) | feat(solidworks): edit verified ring radii and blind depth with reversible solid previews | fyoz | codex/sw-ring-edits-01a2d14d → codex/sw-ring-solids-01a2d14d (stack parent #1032) |
+| [#1034](https://github.com/TryUniCAD/Kit/pull/1034) | feat(solidworks): reconstruct blind and through simple holes on a selected upper face | fyoz | codex/sw-hole-solids-01a2d14d → codex/sw-pocket-solids-01a2d14d (stack parent #1017) |
+| [#1035](https://github.com/TryUniCAD/Kit/pull/1035) | feat(solidworks): derive the angled display plane from a recovered finite axis | fyoz | codex/sw-hinge-plane-01a2d14d → codex/sw-joined-axis-read-01a2d14d (stack parent #1030) |

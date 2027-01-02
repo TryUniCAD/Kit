@@ -15,6 +15,7 @@ from convert.adapters.solidworks.Core.Preparation.Joined.PrepareJoined import (
     PrepareJoined,
 )
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Enums.EnumFeatures import FeatureKind
 from interchange.Records.RecordTopology import TopologyCounts
 from tests.Convert.Solidworks.JoinedBoss.JoinedUnitsTests import WithMetres
 from tests.Convert.Solidworks.JoinedBoss.MakeJoinedDoc import MakeJoinedDoc
@@ -83,4 +84,11 @@ def TestJoinedKeys(IncludeBrep: bool) -> None:
     )
     assert "sldprt.joined_unresolved" in {Issue.code for Issue in Partial.diagnostics}
     assert Partial.brep is None and not Partial.brep_payloads
-    assert all(Entry.topology.solid_count == 0 for Entry in Partial.bodies)
+    assert not Partial.bodies and not Partial.parameters and not Partial.sketches
+    assert Partial.feature_timeline
+    for Order, Feature in enumerate(Partial.feature_timeline):
+        assert Feature.id.startswith("sldprt:feature:") and Feature.order == Order
+        assert Feature.kind == FeatureKind.KNative and Feature.definition is None
+        assert not Feature.OutputBodyIds
+    assert Partial.validate() == ()
+    assert CadDocument.from_json(Partial.to_json()) == Partial

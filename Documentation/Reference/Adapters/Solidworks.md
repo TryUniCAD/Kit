@@ -517,6 +517,10 @@ The SDK can also prepare an unpublished pair of joined rectangular bosses.
 Both depths start at the Front plane. The smaller rectangle must rise above the plate.
 [Joined boss inputs and offline measurements](../../Changes/Solidworks/Construction/StandaloneJoinedBoss.md)
 
+The internal [finite intersection axis](../../Changes/Solidworks/Construction/JoinedIntersectionAxis.md)
+can follow the origin-based joined pair. It retains Top and Right references and the clipped line.
+These candidates have no native publication evidence.
+
 Read these [generated joins](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md)
 with the standard SDK reader. Both D1 parameters measure absolute depth from
 the common plane. The full read returns one solid and a trimmed ledge.
