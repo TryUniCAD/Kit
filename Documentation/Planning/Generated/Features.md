@@ -4,7 +4,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 
 | Format | Family / wave | Scope ID | Feature | Linked tasks |
 | --- | --- | --- | --- | --- |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | B08-GeneratedPartSdk, B08-ColdProcess, B08-ConfigGrammar, A12-PartObservationEvidence, B10-GeneratedPartJson, A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | B08-DrawingReferences, B08-DrawingInspection |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | B04-SW2026-SOURCE-DISPLAY |
@@ -63,12 +63,12 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:three-point-center-rectangle | Three point center rectangle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:parallelogram | Parallelogram | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:polygon | Polygon | Unmapped — check current claims |
-| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | A12-PartWriterNative47, A12c-SharedCircleWriter, PR373, A08c-CircleDiameterPrecision |
+| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | B08-GeneratedPartSdk, A12-PartWriterNative47, A12c-SharedCircleWriter, PR373, A08c-CircleDiameterPrecision |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:perimeter-circle | Perimeter circle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:centerpoint-arc | Centerpoint arc | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:tangent-arc | Tangent arc | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:three-point-arc | Three point arc | Unmapped — check current claims |
-| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:ellipse | Ellipse | A12-PartWriterNative47, A12d-SharedPartFeatures |
+| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:ellipse | Ellipse | B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:partial-ellipse | Partial ellipse | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:parabola | Parabola | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:conic | Conic | Unmapped — check current claims |
@@ -136,7 +136,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-text | Sketch text | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-picture | Sketch picture | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | B08-JoinedEdits, B08-JoinedSolids, B08-JoinedBoss, A12-PartWriterNative47, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127 |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | A12-PartWriterNative47, A12d-SharedPartFeatures, CadCampaign20261204 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures, CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:thin-extrude | Thin extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:surface-extrude | Surface extrude | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:two-direction-extrude | Two direction extrude | CadCampaign20261204 |
@@ -153,7 +153,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:cut-sweep | Cut sweep | Unmapped — check current claims |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:surface-sweep | Surface sweep | Unmapped — check current claims |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:solid-profile-sweep | Solid profile sweep | Unmapped — check current claims |
-| SOLIDWORKS | Sweep family / solid | sw:family:sweep:circular-profile-sweep | Circular profile sweep | A12d-SharedPartFeatures |
+| SOLIDWORKS | Sweep family / solid | sw:family:sweep:circular-profile-sweep | Circular profile sweep | B08-GeneratedPartSdk, A12d-SharedPartFeatures |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:thin-sweep | Thin sweep | Unmapped — check current claims |
 | SOLIDWORKS | Loft family / surface | sw:family:loft:boss-base-loft | Boss base loft | Unmapped — check current claims |
 | SOLIDWORKS | Loft family / surface | sw:family:loft:cut-loft | Cut loft | Unmapped — check current claims |
@@ -180,12 +180,12 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:setback-corner | Setback corner | Unmapped — check current claims |
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:filletxpert | FilletXpert | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:angle-distance-chamfer | Angle distance chamfer | A08c-FinishExtentOwnership |
-| SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:distance-distance-chamfer | Distance distance chamfer | A12-PartWriterNative47, A12d-SharedPartFeatures, PR240 |
+| SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:distance-distance-chamfer | Distance distance chamfer | B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures, PR240 |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:vertex-chamfer | Vertex chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:offset-face-chamfer | Offset face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:face-face-chamfer | Face face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:rib | Rib | Unmapped — check current claims |
-| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | A12-PartWriterNative47, A12d-SharedPartFeatures, PR255, A08c-FinishExtentOwnership |
+| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures, PR255, A08c-FinishExtentOwnership |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:neutral-plane-draft | Neutral plane draft | A08c-NeutralDraft |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:parting-line-draft | Parting line draft | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:step-draft | Step draft | Unmapped — check current claims |
@@ -413,7 +413,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:design-table | Design table | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-table | Configuration table | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:global-variable | Global variable | Unmapped — check current claims |
-| SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:equation | Equation | A12-PartWriterNative47, PR258 |
+| SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:equation | Equation | B08-GeneratedPartSdk, A12-PartWriterNative47, PR258 |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:dimension-link | Dimension link | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-specific-parameter | Configuration specific parameter | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-specific-suppression | Configuration specific suppression | Unmapped — check current claims |

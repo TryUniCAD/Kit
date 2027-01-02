@@ -47,7 +47,13 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
     except NotFoundError as Error:
         Error.add_note(KWriterHint)
         raise
-    Document = ReadConversion(Options.Source, Reader, Writer, Options.Configuration)
+    Document = ReadConversion(
+        Options.Source,
+        Reader,
+        Writer,
+        Options.Configuration,
+        HasReceipt=Options.NativeMeasurePath is not None,
+    )
     Document, Values = PlanConversion(
         Document,
         Reader,

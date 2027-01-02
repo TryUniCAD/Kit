@@ -110,11 +110,6 @@
     774,
     773,
     772,
-    771,
-    770,
-    769,
-    768,
-    767,
     939,
     938,
     937,
@@ -194,7 +189,6 @@
     789,
     941,
     958,
-    957,
     954,
     952,
     948,
@@ -204,16 +198,12 @@
     942,
     963,
     967,
-    966,
     964,
     962,
     961,
     971,
     972,
     974,
-    976,
-    985,
-    987,
     988,
     989,
     990,
@@ -251,7 +241,27 @@
     1034,
     1035,
     1036,
-    1037
+    1037,
+    1038,
+    1039,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050,
+    1051,
+    1052,
+    1053,
+    1054,
+    1056,
+    1057,
+    1058,
+    1060,
+    1061
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -265,12 +275,154 @@
       }
     },
     {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "Generated family SDK conversion and typed writes. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK refusal for unmeasured open shells. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sweep:circular-profile-sweep",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK section and path edits. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK chamfer distances. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:cut-extrude",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK through cut and stock edits. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:ellipse",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK ellipse bosses. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK circle bosses. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:configuration:equation",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK size edits that maintain the half-width equation. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53313764344",
+          "Revision": "fc668f118709c5cbc473e6dee50c85402712d09d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-ColdProcess",
+      "Boundary": "Start with a measured Kit JSON document in a clean process and require guarded reconstruction without reading the source or a layout resource. No native promotion.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53289357947",
+          "Revision": "53e56b29b792cbc13767d85360277bfab7985af1"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-ConfigGrammar",
+      "Boundary": "Prevent file opens for the existing part layout grammar during strict readback. Keep the part writer and native qualification separate.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A12-PartObservationEvidence",
+      "Boundary": "Research runner for generated parts. No new native acceptance or SDK admission.",
+      "Stages": {
+        "native": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B10-GeneratedPartJson",
+      "Boundary": "Kit JSON round trip and dimension edits of Kit-generated part families only. No new native claim.",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/records/PartConversion2026.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:reference:reference-axis",
       "TaskId": "B08-JoinedAxisRead",
       "Boundary": "Recover the generated finite intersection axis above two joined profiles on the Front plane. Keep saved data and all native campaigns separate. No publication or catalogue qualification.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53274144641",
+          "Revision": "1677557428696a4228b22fe91c8dba2a2febe67f"
         }
       }
     },

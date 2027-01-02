@@ -3,7 +3,7 @@ from shutil import copyfile as CopyFile
 from subprocess import run as RunProcess
 
 
-# compatibility fixtures need tracked runtime source without captures caches or unrelated research output
+# compatibility fixtures need tracked runtime source and schemas without captures caches or unrelated research output
 def CopyAutomation(RepoRoot: FilePath, RootPath: FilePath) -> None:
     SourceRoot = RepoRoot.resolve()
     TargetRoot = RootPath.resolve()
@@ -15,7 +15,7 @@ def CopyAutomation(RepoRoot: FilePath, RootPath: FilePath) -> None:
         timeout=30,
     )
     for RepoName in SourceList.stdout.split("\0"):
-        if not RepoName or FilePath(RepoName).suffix != ".py":
+        if not RepoName or FilePath(RepoName).suffix not in {".py", ".sql"}:
             continue
         SourcePath = (SourceRoot / RepoName).resolve()
         TargetPath = (TargetRoot / RepoName).resolve()
