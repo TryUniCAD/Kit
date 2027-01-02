@@ -88,6 +88,8 @@ flowchart LR
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
   B10-MeasuredPartJson --> B10-GeneratedPartJson
   A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-SharedPocket["B08-SharedPocket: Prepare a circular blind pocket on a generated SOLIDWORKS boss"]
+  B08-CapsuleDepth --> B08-SharedPocket
   B08-CapsuleDepth["B08-CapsuleDepth: Edit and preview SOLIDWORKS capsule depth"]
   B08-CapsuleRead --> B08-CapsuleDepth
   B08-CapsuleRead["B08-CapsuleRead: Read generated SOLIDWORKS capsules as editable sketches and analytic solids"]

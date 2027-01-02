@@ -243,6 +243,16 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:extrude:cut-extrude",
+      "TaskId": "B08-SharedPocket",
+      "Boundary": "Internal generation of one blind circular pocket inside a single rectangular boss from neutral inputs. No native or saved-source trials.",
+      "Stages": {
+        "write": {
+          "Status": "active"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketch:closed-contour",
       "TaskId": "B08-CapsuleDepth",
       "Boundary": "Preserve the mixed profile.",

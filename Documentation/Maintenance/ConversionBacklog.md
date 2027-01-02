@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-SharedPocket
+
+Status is active. [Task 365754606](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365754606) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-shared-pocket-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1015](https://github.com/TryUniCAD/Kit/pull/1015) at `b39496ede2e31e2ceac539919f725f363f7d4bef`.
+Construct a rectangular boss and interior blind circular cut with separate depths on the Front Plane. Support radius, diameter and free circles, refuse invalid or unowned cuts, verify typed results on the disclosed designs and pass shared checks. No native qualification.
+Use the disclosed [B04-SW2026-CUT research](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/SdkBlindPocket2026.md) for shared construction only. No sealed sources or native resource. The existing campaign, original source selection and measured publication remain separate.
+
 ### B08-CapsuleDepth
 
 Status is checking. [Task 365667014](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365667014) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
