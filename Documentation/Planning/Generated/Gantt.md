@@ -87,6 +87,8 @@ flowchart LR
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-JoinedSolids["B08-JoinedSolids: Read generated SOLIDWORKS joined bosses as editable designs and analytic solids"]
+  B08-JoinedBoss --> B08-JoinedSolids
   B08-JoinedBoss["B08-JoinedBoss: Prepare standalone joined rectangular bosses from editable Front sketches"]
   B08-NestedMatePaths["B08-NestedMatePaths: Isolate ambiguous SOLIDWORKS mate occurrence paths during nested imports"]
   B08-NestedMateSources --> B08-NestedMatePaths

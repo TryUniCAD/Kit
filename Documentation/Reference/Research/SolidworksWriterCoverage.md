@@ -46,7 +46,7 @@ The field lists on those branches are separate from the reader lists. They were 
 | 12 | Simple sketch hole | 3 | [yes][holes] | [yes][holes] | unresolved | unresolved | unresolved |
 | 13 | Axis, coordinate system, point and three-point plane | 3 | [yes][datums] | [yes][datums] | unresolved | unresolved | unresolved |
 | 14 | Closed loop of lines and arcs | 4 | [yes][written] | [part][annular-geometry], full circles only | [part][annular-geometry], full circles only | unresolved | unresolved |
-| 15 | Boss that joins or cuts an existing body, other end types | 4 | [yes][extrudes] | [part][extrudes], some values were not detected when changed | [part][cut-doc], one cut and an [offline rectangular join][joined-boss] | unresolved | unresolved |
+| 15 | Boss that joins or cuts an existing body, other end types | 4 | [yes][extrudes] | [part][extrudes], some values were not detected when changed | [part][cut-doc], one cut and an [offline rectangular join][joined-boss] | [part][joined-solid], generated rectangular pair | unresolved |
 | 16 | Angle and arc length sizes, symmetric relation | 4 | [yes][tools] | [part][angles], angles below 180 degrees | unresolved | unresolved | unresolved |
 | 17 | Slot | 4 | [yes][tools] | [part][tools], width only | unresolved | unresolved | unresolved |
 | 18 | Mirror body, split, and sweep twist | 4 | [yes][choices] | [part][choices], choices and twist only | unresolved | unresolved | unresolved |
@@ -146,3 +146,4 @@ The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) t
 [#258]: https://github.com/TryUniCAD/Kit/pull/258
 [#259]: https://github.com/TryUniCAD/Kit/pull/259
 [joined-boss]: ../../Changes/Solidworks/Construction/StandaloneJoinedBoss.md
+[joined-solid]: ../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md

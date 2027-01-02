@@ -240,17 +240,31 @@
     1016,
     1017,
     1018,
-    1021,
-    1022
+    1022,
+    1023,
+    1024,
+    1025
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-JoinedSolids",
+      "Boundary": "Typed pair of joined rectangular bosses from Kit-generated archives only. No vendor saves, pattern readback or publication.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:extrude:boss-base-extrude",
       "TaskId": "B08-JoinedBoss",
       "Boundary": "Internal joined pair from two independent rectangular Front sketches. Excludes pattern, measured qualification, public writing and other end types.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53247067179",
+          "Revision": "3c05335716e0b3706b49766f27e41eea138ee299"
         }
       }
     },
