@@ -89,8 +89,11 @@ flowchart LR
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
   B08-JoinedAxisRead["B08-JoinedAxisRead: Recover the generated finite axis and its support planes on joined stock"]
   B08-JoinedAxis --> B08-JoinedAxisRead
+  B08-JoinedSolids --> B08-JoinedAxisRead
   B08-JoinedAxis["B08-JoinedAxis: Prepare the finite Top and Right intersection axis on two joined rectangular bosses"]
   B08-JoinedBoss --> B08-JoinedAxis
+  B08-JoinedSolids["B08-JoinedSolids: Read generated SOLIDWORKS joined bosses as editable designs and analytic solids"]
+  B08-JoinedBoss --> B08-JoinedSolids
   B08-JoinedBoss["B08-JoinedBoss: Prepare standalone joined rectangular bosses from editable Front sketches"]
   B08-NestedMatePaths["B08-NestedMatePaths: Isolate ambiguous SOLIDWORKS mate occurrence paths during nested imports"]
   B08-NestedMateSources --> B08-NestedMatePaths

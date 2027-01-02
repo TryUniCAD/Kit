@@ -521,6 +521,11 @@ The internal [finite intersection axis](../../Changes/Solidworks/Construction/Jo
 can follow the origin-based joined pair. It retains Top and Right references and the clipped line.
 These candidates have no native publication evidence.
 
+Read these [generated joins](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md)
+with the standard SDK reader. Both D1 parameters measure absolute depth from
+the common plane. The full read returns one solid and a trimmed ledge.
+Use `include_brep=False` to retain just the editable design.
+
 [What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
 [What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 
