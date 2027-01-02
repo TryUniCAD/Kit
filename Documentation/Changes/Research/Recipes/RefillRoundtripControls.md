@@ -32,7 +32,7 @@ The known failing edit must change, while every selected control must remain exa
 The process verifier also checks deterministic replay, finite exhaustion, exposure, prior reservations, unknown slots, failed rules, and unchanged live inputs.
 
 The [precision finding](../../../../re/automation/Acceptance/RefillPrecision/Finding.md) records the retained source failure and executed verification.
-The [guide](../../../Reference/Research/SolidWorksRecipeDiscovery.md) describes owner dispatch boundaries.
+The [guide](../../../Reference/Research/Planner/SolidWorksRecipeDiscovery.md) describes owner dispatch boundaries.
 
 ## Limits
 

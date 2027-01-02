@@ -1,0 +1,223 @@
+{
+  "corpus": "354e443f662586f8104da3589f4f95f2d28275e7",
+  "scope": "Metadata inspection controls only",
+  "native_qualified": false,
+  "controls": [
+    {
+      "source": "re/solidworks/examples/Drawings/angled.SLDDRW",
+      "blob": "05a977135f6f76943df7fc5a202c05736201fa28",
+      "original": "6589374b33a1cd22adfa220868724e8129bc004ed7dc44a437924c54e200b278",
+      "control": "69b62cd161d7f6aab7e579a8d9d049319e824372b6e551e18ba73cfcf2d578db",
+      "original_streams": {
+        "swXmlContents/KeyWords": "27ebeda5296eb933f03e2eae5a9aef04b630e991931cd5f477e1762a674c4691",
+        "docProps/ISolidWorksInformation.xml": "7bce5847308ca213b9257515b39a390aeef72c6bb50a6961a86ab4df90c8d549",
+        "Contents/Definition": "d7dca6bf0a6772a22ab656e204df96bc96cc12f4599a7e47689859bb995dbfae",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "ca760f186e9b2b683d77d0dac5c59bcec25dd2b451ff67b1fb0868995fa9871c",
+        "docProps/ISolidWorksInformation.xml": "104d33d95196e966fb539acc98b3794e6f1d37e53ac19adc03075fa42701f2dd",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/coincident.SLDDRW",
+      "blob": "ed07e1683e8408523a09da96b481fa412a3ca59a",
+      "original": "4fec078b7a8a3a896f049f1e91d50e1419101c8990b4c64bf7fe0193821e948b",
+      "control": "6e2fbeaeb9de153b92063aecd4b992debbf376c4db44b8357505638e1c1b0e4c",
+      "original_streams": {
+        "swXmlContents/KeyWords": "3bc963c4ea616c1eff8e9a72f9124fe7ab3ef6cad21d60786002c3fc41b5847e",
+        "docProps/ISolidWorksInformation.xml": "0d52a97586197a826e68d553179cf0e5b40857d84be771413a302f5fcebb784e",
+        "Contents/Definition": "af3a05db8fafffa2eb4ef719b193dad4ffa836d159d4e12071fa005da7a728bd",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "34df6c79c5cf5974217764954145d9ae93c05568081a4d8355b2169bd3cdf0f2",
+        "docProps/ISolidWorksInformation.xml": "21e8aa0906fe950753047d2e6b83dc0af064b28476822e87152bc007c79302ca",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/large.SLDDRW",
+      "blob": "a6b627480c739a01b4366010fc45ee4e508a2cbb",
+      "original": "352b2fa5c195f42b7436195fc8566937de85353cfb7645de150bc28383d72f8a",
+      "control": "f74662bab6398bfe88a845c59c94ef79717250089afb695594816018bfecee14",
+      "original_streams": {
+        "swXmlContents/KeyWords": "2a2e206e3360a84ddfc8e1b97e386fff8c7b85549ae1dcdecc493118bd13f75c",
+        "docProps/ISolidWorksInformation.xml": "2602a06532527177479c68e8e53524e2fa565f0b5ed69631340aab0d0eef3ac4",
+        "Contents/Definition": "f880dfc0051f841d6d9c85cdb1bb83d8d12423575892f1710cfcd9868d501ec8",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "75567dc77092db91de2d6acde0c0460052eb7b3f57cc94ecc13d689579363bd2",
+        "docProps/ISolidWorksInformation.xml": "477ed4afea45ca3e2c9f0a8408b98388ed6af6c931802ff5b3d4263b4df63f01",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/minimal.SLDDRW",
+      "blob": "f9119de8455eddc2d440af8ca4e38275b420d490",
+      "original": "0ee3050574c37cea9e09fdf9ed5c9c463bd89608f325098ec1cb58d5bd8fcd91",
+      "control": "7253fefd393bf4c32ee5c59b31ca12eb9d3a4562b67158e0552686ba6318beed",
+      "original_streams": {
+        "swXmlContents/KeyWords": "2fbde70be0cbbbf03b039a6e9d7eefe8c7adfb682cc7b29ed63358d0aefa5e20",
+        "docProps/ISolidWorksInformation.xml": "9d8badce925d262037cd9fe1ffc77fb3de5ab13fdf256ed685fbd806843333ac",
+        "Contents/Definition": "540d31877bce1fd4959468559a70d1a2c842275650430b042350973b9ede87f6",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "bb16c54bbf09a7bcc07222b5e7e4d3020a39f3de93047abcf75ccaf5490486f2",
+        "docProps/ISolidWorksInformation.xml": "60496db67316a132e18e48acf3c473fbac6674812515e95bf2b36cf6db051a09",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/multisheet.SLDDRW",
+      "blob": "4bc419a6318454f598d5db36999b5cbf9c5a4112",
+      "original": "75069d8d44d2ade72431dba0930d2bd8fbe7c657543221dd53c549570e00186f",
+      "control": "56679cf82f74477080da4e77a1d44a6a9687be9b7cf418350471cebb724435d2",
+      "original_streams": {
+        "swXmlContents/KeyWords": "fa0db89acce13af75f1c567d3058e778f59cde0026b4371666abb192fb3f6d77",
+        "docProps/ISolidWorksInformation.xml": "9d7ea9e9f623e2e55d54fa0c8ac001a2d09a66b9a83ad3308e066fcaf03ca49d",
+        "Contents/Definition": "0b00808f31b1189ff752594b1cebbd136e4117446ee0b01dce1df95f9146e065",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "34df6c79c5cf5974217764954145d9ae93c05568081a4d8355b2169bd3cdf0f2",
+        "docProps/ISolidWorksInformation.xml": "5dc2e5296e99cdd152886a47c03f4e1d5ec2dd15ca80e9c2b8261348574c2795",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/orient-front.SLDDRW",
+      "blob": "a268403774ae0ef76a97a792aceb7cfecfab2d80",
+      "original": "265d43ab8e9afcf2a9468f2ae7284ba77621b400498c634a2a5f0a5203395404",
+      "control": "fd570cf3e20bb11a7c4bbd5bfc85a1616e4bc5a9844aef976dab89c6a0a4a800",
+      "original_streams": {
+        "swXmlContents/KeyWords": "7a5b2cf8a52aff3a5cce93bd55d159e7de9660fd62907c6df2900e90fe7b6b1b",
+        "docProps/ISolidWorksInformation.xml": "12eef8ae74d9db2c7b2e6e00437b2d4d0fcdcba2fc1d8739194f8ac313f9e61a",
+        "Contents/Definition": "426c689cfebdb7407a915fc76c96f09f2826ab4629b2ebecca523d996d890a5f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "6bf997b28142753be041641781ed0aafe7a1b1414aec31671dbbe6d62af1779e",
+        "docProps/ISolidWorksInformation.xml": "86563bda614501731846850362f63f724f22ca698dd7500ecc17257a2cff24df",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/orient-iso.SLDDRW",
+      "blob": "0398058048aedc15c39055168c067b20be35a322",
+      "original": "6817e4c4add13e20b376f9a3a66d9ced6f38a596d5e083630e10a20d1991e29d",
+      "control": "fd570cf3e20bb11a7c4bbd5bfc85a1616e4bc5a9844aef976dab89c6a0a4a800",
+      "original_streams": {
+        "swXmlContents/KeyWords": "d09c94e2f8bf8b0c2354462355f93f2817a110145a129fb26c00e0e955aef24d",
+        "docProps/ISolidWorksInformation.xml": "e581751e777ccae129fc44f4c9baf55e9463948c8a0ac5084b7e11ec678b588d",
+        "Contents/Definition": "35652c56bb1ad07689e54df5a82b57929dc8d7c049c2effdc7982546bd17c0ab",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "6bf997b28142753be041641781ed0aafe7a1b1414aec31671dbbe6d62af1779e",
+        "docProps/ISolidWorksInformation.xml": "86563bda614501731846850362f63f724f22ca698dd7500ecc17257a2cff24df",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/orient-right.SLDDRW",
+      "blob": "5b4ebf625fefd52386a3a3739e193d663ebd8dc3",
+      "original": "037c941d72e024dbd14db9b95c9524803f8699ed5978ba0fed1d9960af3aad81",
+      "control": "fd570cf3e20bb11a7c4bbd5bfc85a1616e4bc5a9844aef976dab89c6a0a4a800",
+      "original_streams": {
+        "swXmlContents/KeyWords": "2d45d9762f84c736817f45f5d4ab4b86fc21c0c8bd7358c60c0342caac642f07",
+        "docProps/ISolidWorksInformation.xml": "9f0433dd0eb2cc5a95de96c02a03544b58bb8cf7170121bc07deb3d03fd031fd",
+        "Contents/Definition": "8f8450af738cb8ff50341367c030e602ead12d9ded42400772b4701c6ebfc4c3",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "6bf997b28142753be041641781ed0aafe7a1b1414aec31671dbbe6d62af1779e",
+        "docProps/ISolidWorksInformation.xml": "86563bda614501731846850362f63f724f22ca698dd7500ecc17257a2cff24df",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/orient-top.SLDDRW",
+      "blob": "aac956f0f03f8f600fba15b248509e2b01a877b7",
+      "original": "46f81a8a3dea768bbb589ffe79cabe77f15f37e618f05fc16a65f6d174a9a01a",
+      "control": "fd570cf3e20bb11a7c4bbd5bfc85a1616e4bc5a9844aef976dab89c6a0a4a800",
+      "original_streams": {
+        "swXmlContents/KeyWords": "f797c3bea6e688cc23ff4c946339eaa6c634f9b4b0323b52880cd81e416ac6ba",
+        "docProps/ISolidWorksInformation.xml": "a6e591e7be1eaaf0560363392d75df300b9ad0bf3ea941459a996e43c08a395a",
+        "Contents/Definition": "a756a42e06256836dbb91c844ed089692d9dc3ba2c181197bd7290f54566399a",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "6bf997b28142753be041641781ed0aafe7a1b1414aec31671dbbe6d62af1779e",
+        "docProps/ISolidWorksInformation.xml": "86563bda614501731846850362f63f724f22ca698dd7500ecc17257a2cff24df",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/projected.SLDDRW",
+      "blob": "61e1fea0e7b06ff6b5d7d523a4f18a7a2d2c7590",
+      "original": "15dfd01ea6f1070db57e6cc570acd2ebfc73b62bfa1fe916b7469a9674da3bbd",
+      "control": "2484e08660cd0e74f22042ff1904932b884af7012aec166700413189d5f310b9",
+      "original_streams": {
+        "swXmlContents/KeyWords": "6ad12bda0202d788615788c989eac6bff8eb5582f05fd0eeff5a6f81a3dc4af5",
+        "docProps/ISolidWorksInformation.xml": "2ef27c70f89dd6227b9f724a86bf077827dc8199ed1bda6d345f5788fe2b525b",
+        "Contents/Definition": "178e70d6a6190e96c97cff6e82d76c68d7695631fb8430c54c08687759f26f5f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "7838efaeeb23889b0db4cb378554fb97aad4eac0dfe24a1016f4dfc5d3bcfd59",
+        "docProps/ISolidWorksInformation.xml": "b012951e5fb72392c762555ca6f62b766b9d175e95d889dde3fc2e2a958ca78d",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/scale3.SLDDRW",
+      "blob": "63a38375b16d8fb242cbe47ecef91ea282387117",
+      "original": "cc74500c995489fb3979d28374778a3a5635032e7447dfa189adf9b697ce2432",
+      "control": "fd570cf3e20bb11a7c4bbd5bfc85a1616e4bc5a9844aef976dab89c6a0a4a800",
+      "original_streams": {
+        "swXmlContents/KeyWords": "7a5b2cf8a52aff3a5cce93bd55d159e7de9660fd62907c6df2900e90fe7b6b1b",
+        "docProps/ISolidWorksInformation.xml": "0babc27ac25c9a09f7e37b517e2db635f8c878123e88b57c7888baadc7a70530",
+        "Contents/Definition": "a9e129af4748c9300abe14ea21be78d2cdd44d6591e6325b414700e0dffc2408",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "6bf997b28142753be041641781ed0aafe7a1b1414aec31671dbbe6d62af1779e",
+        "docProps/ISolidWorksInformation.xml": "86563bda614501731846850362f63f724f22ca698dd7500ecc17257a2cff24df",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Drawings/standard.SLDDRW",
+      "blob": "a5ca02a5a0c3f951a7d4fa91650ca5b79b3ffc9f",
+      "original": "83f1d2ffa2b4cd3002fcf8072997b6ebfb2faaf8482338b8a462331d5e87e173",
+      "control": "93f39020dc6a33a182611038f72ef3299962dbbf563e885898aa4d5f23777a75",
+      "original_streams": {
+        "swXmlContents/KeyWords": "554c7b5002b8cc7e27eecac2c02636b7504614e188a74260b8f128f3aafcc58a",
+        "docProps/ISolidWorksInformation.xml": "9e80a2532cb13411dd11ac43afac1e78261ae320870e3658547ea316a0ddbb3a",
+        "Contents/Definition": "22bc7228e7167401fdccf8b882c81e631454afab62eb55afe05496fd8528288a",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      },
+      "control_streams": {
+        "swXmlContents/KeyWords": "ba054743a72320e55ed49c81ed42c949e00e0bb0926fea63690c2775c956f3e4",
+        "docProps/ISolidWorksInformation.xml": "086f0f9c2fdf2fd422e383478a56d8d832c4147a6d8d93dbc27866f707f07a7c",
+        "Contents/Definition": "ad64429a63e17f83081661d8f543d8381d5df2f49aacd366fb25155c7f90870f",
+        "_MO_VERSION_19000/History": "dd93de17b0bc222191404eadb5b4c43bd266a711606db218b309cbbadde80b07"
+      }
+    }
+  ]
+}

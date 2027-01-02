@@ -296,6 +296,7 @@ class Supervisor:
         self.locks = []
         self.counts = {"started": 0, "stale": 0, "orphans": 0, "finished": {}}
         self.stopping = False
+        self.admission_run_end = None
 
     def acquire(self):
         for directory in (self.state, self.sessions, self.claims):

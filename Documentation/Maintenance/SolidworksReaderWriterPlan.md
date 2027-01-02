@@ -10,13 +10,20 @@ Use SOLIDWORKS in research to author independent controls and measure generated 
 
 Kit has part and assembly readers, a neutral JSON model, a job controller, and deterministic inference tools.
 The bounded part writer supports one unconstrained Front-plane loop of 3–64 straight segments and one blind boss depth.
+It also supports one circle with a fixed centre, a driving radius or diameter, and one blind boss depth: forward on the Front Plane or reversed on the Top Plane.
+It also supports one free Front-plane ellipse and one blind boss depth.
+It also supports one Front-plane rectangle with driving width and height. The depth is a driving size or half of the width.
+It also supports two separate rectangle blocks and one through-all circular cut that selects the first block.
+It also supports one rectangle block with a chamfer of one or two distances on one edge.
+It also supports one circle that sweeps along a quarter arc.
+It can prepare one rectangle block with an open shell. No shell has a native measurement, so none is published.
 Publication requires offline native measurement evidence for the exact generated archive.
 Assembly writing and general editable part round trips remain open work.
 See the [SDK roadmap](../../Roadmap.md) and [measured part writer contract](../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md).
 
 1. Pin the code revision, SOLIDWORKS build, case manifests, input hashes, and measurement tolerances.
 2. Reconcile the research runtime that included PR #288 with the [automation register](../Reference/Research/AutomationSteps.md) before assigning work.
-3. Record each feature and file version in a coverage table. Track reading, writing, native reopening, editing, rebuilding, and held-out acceptance separately.
+3. Record each feature and file version in a [coverage table](../Reference/Research/SolidworksWriterCoverage.md). Track reading, writing, native reopening, editing, rebuilding, and held-out acceptance separately.
 4. Group unresolved findings by feature, record, and failure reason. Select the smallest reproducible example for each group.
 5. Admit a capture as a control only after independent checks verify its expected values.
 
