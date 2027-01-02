@@ -61,6 +61,7 @@ def AssertPlainRead(
 ) -> None:
     Readback = CastValue(dict[str, object], ReportValue["readback"])
     assert Readback["tree_rows"] == Readback["linked_root_rows"] == 19
+    assert Readback["anchored_rows"] == 19
     assert Readback["line_count"] == SideCount
     assert Readback["driving_dimension"] == ["D1", "mm", DepthValue, True]
     Geometry = CastValue(dict[str, object], ReportValue["default_geometry"])

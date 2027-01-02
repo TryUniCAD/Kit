@@ -251,6 +251,11 @@ It uses the local Codex login and writes proposals for independent verification.
 Application workers remain separate isolated research oracles.
 See [session output lifetime](../Gotchas/Research/SupervisorSessionOutputLifetime.md) before implementing a persistent decode runner.
 
+## Inspect retained research
+
+Use the [catalogue replay and investigator commands](../Changes/Research/Investigator/RetainedResearchCommands.md)
+to replay a pinned catalogue result or inspect an existing investigator profile.
+
 ## Identify an input by content
 
 Run `kit run --root . auto --input /path/to/unknown --directory /tmp/KitUnknownRun`. The [content-driven input mode](../Changes/Research/Inference/IdentifyResearchInput.md) accepts an extensionless file, probes for native Fusion and SOLIDWORKS containers, and inspects standalone ASM geometry.
