@@ -23,3 +23,6 @@ Neither mode qualifies a CAD file or proves a live capture.
 Source review compared the candidate registry and #974 at 5b336d9f6a,
 including the recipe domains, driving edits, unit controls and return IDs.
 No local CI or tests ran. Candidate execution and live returns remain pending.
+
+The [subsequent standalone run](TypedInsertDiscovery.md) passed with
+registry experiment intake and synthetic saves.

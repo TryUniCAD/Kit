@@ -235,6 +235,7 @@ def dependencies(arguments, saves=None):
             for tool in (
                 tools / "FeatureRecipeSpecs.json",
                 tools / "PairSpecs.json",
+                tools.parent / "solidworks/PlannerCatalog/Sources/ApiSnapshot.json",
                 *(tools / "CaptureTools").rglob("*"),
             ):
                 if tool.suffix in (".py", ".cs", ".json") and tool.is_file():

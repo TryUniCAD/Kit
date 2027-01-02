@@ -3306,3 +3306,10 @@ other gaps. The owner must refresh history after external work.
 matches a ranked native type and documented call against the pinned registry.
 Inspect the candidate in Queue.json. A match still requires a compilable
 training and reserved pair, owner authorization and verified receipts.
+
+## Insert discovery and paired returns
+
+[Typed discovery and request receipts](../../Changes/Research/Working/Offline/Experiments/TypedInsertDiscovery.md)
+record the two synthetic training returns, four charges and restart behavior.
+Use the worker API snapshot with the reviewed registry. A mismatch in the
+typed descriptor prevents automatic assignment.

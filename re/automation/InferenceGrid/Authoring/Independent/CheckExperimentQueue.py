@@ -326,20 +326,27 @@ def exposure_routes(base, args):
 
 def pinned_inserts(base, args):
     root = base / 'inserts'
-    call = dict(owner='IFeatureManager', member='InsertCosmeticThread3',
-                documented_id='library:{83A33D31-27C5-11CE-BFD4-00400513BB57}:33.0:0/IFeatureManager/231/1')
+    from DecisionWorker import documented, typed_insert
+    api = documented()
+    call = typed_insert(dict(native_type='CosmeticThread'), api)
     reports = [dict(gap=letter*16, decision='missing_primitive', status='unresolved', summary='need a save',
                     owner=dict(native_type=kind), finding=dict(existing_calls=dict(call, owner=interface)),
                     capture_authorized=False)
                for letter, kind, interface in [('a', 'CosmeticThread', 'IFeatureManager'),
                                                 ('b', 'CosmeticThread', 'IModelDoc2'),
                                                 ('c', 'RefCurve', 'IFeatureManager')]]
+    emboss = typed_insert(dict(native_type='Emboss'), api)
+    reports.extend(dict(gap=letter*16, decision='missing_primitive', status='unresolved', summary='need a save',
+                        owner=dict(native_type='Emboss'), finding=dict(existing_calls=evidence),
+                        capture_authorized=False)
+                   for letter, evidence in [('d', emboss), ('e', dict(emboss, insert_sha256='0'*64))])
     config = fixture(root, args, reports=reports)
-    write(root / 'Reserved.json', ['cosmetic-thread-blind'])
+    write(root / 'Reserved.json', ['cosmetic-thread-blind', 'wrap-emboss'])
     drain(config)
     rows = queue(root)
     require(rows['a']['state'] == 'refused' and 'cosmetic-thread-blind is reserved' in rows['a']['reason']
-            and all(rows[key]['state'] == 'needs_builder' for key in 'bc') and not requests(root),
+            and rows['d']['state'] == 'refused' and 'wrap-emboss is reserved' in rows['d']['reason']
+            and all(rows[key]['state'] == 'needs_builder' for key in 'bce') and not requests(root),
             'an automatic insert escaped reservations or lacked an exact typed match')
     return 'the pinned insert was identified before reservations and conflicting calls remained held'
 

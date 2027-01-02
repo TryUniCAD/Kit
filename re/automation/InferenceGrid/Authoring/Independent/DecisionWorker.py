@@ -559,6 +559,29 @@ def same_words(wanted, name):
     return len(have) == len(wanted) and all(any(alike(w, h) for h in have) for w in wanted) and all(any(alike(w, h) for w in wanted) for h in have)
 
 
+def typed_insert(owner, api):
+    source = RECIPES / 'FeatureInsertRecipes.json'
+    entries = [entry for entry in json.loads(source.read_bytes())['recipes']
+               if entry['type'] == owner.get('native_type')]
+    if not entries:
+        return None
+    if len(entries) != 1:
+        return {'held': 'several inserts share this native type'}
+    entry, = entries
+    if not entry['controls']:
+        return {'held': 'the typed insert has no driving edit'}
+    methods = [method for method in api.get(entry['owner'], ())
+               if method['invkind'] == 1 and method['name'] == entry['member']]
+    if len(methods) != 1:
+        return {'held': 'the typed insert has no unique documented method'}
+    method, = methods
+    names = [p['name'] for p in method['parameters']]
+    if len(names) != len(entry['arguments']) or set(names) != set(entry['arguments']):
+        return {'held': 'the typed insert arguments differ from the documented method'}
+    return dict(owner=entry['owner'], member=entry['member'], documented_id=method['id'],
+                insert_sha256=digest(entry), programs=[relative(source) + '#' + entry['id']])
+
+
 def draft(owner, api):
     """Propose an insert row from the newest documented call that names the native type, or else the class."""
     version = lambda name: int(re.search(r'\d*$', name)[0] or 1)
@@ -736,6 +759,13 @@ def primitive(gate, records, decision, args, api):
             if found and RecordClasses.own_class(found[0][1])['native_class'] == named:
                 candidates.append(recipe)
     if not candidates:
+        match = typed_insert(decision['owner'], api)
+        if match:
+            if 'held' in match:
+                return finding, 'unresolved', match['held']
+            finding['existing_calls'] = match
+            return finding, 'unresolved', (f"{match['owner']}.{match['member']} matches the native type and documented arguments. "
+                                           'A retained control is needed to identify the record.')
         proposed = draft(dict(decision['owner'], native_class=shared(row['native_class'] for row in rows)), api)
         if proposed is None:
             return finding, 'unresolved', 'no retained recipe and no documented insert call names this record; it needs a named native feature to build'
