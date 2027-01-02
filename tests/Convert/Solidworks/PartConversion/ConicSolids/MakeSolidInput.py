@@ -23,6 +23,7 @@ KCircleCases = (
     ("Kit circle offline gamma", (-31.4, 12.65), 14.3, 6.35, True, False),
     ("Kit circle reversed delta", (18.35, -9.4), 6.15, 21.7, False, True),
     ("Kit circle reversed epsilon", (-2.9, -13.75), 41.6, 4.45, True, True),
+    ("Kit circle small offset", (2.0**-17, 6.825), 8.725, 12.475, False, False),
 )
 
 
