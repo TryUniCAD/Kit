@@ -26,7 +26,7 @@ def AssertRingLoops(
         Point.fixed and Point.construction and isinstance(Point.geometry, PointGeometry)
     )
     Origin = Point.geometry.point
-    assert (Origin.x, Origin.y) == NearValue(Center, rel=1e-13)
+    assert (Origin.x, Origin.y) == Center
     assert len(Profile.constraints) == 3 and all(
         RuleValue.driving and not RuleValue.suppressed
         for RuleValue in Profile.constraints
