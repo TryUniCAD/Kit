@@ -22,12 +22,14 @@ from tests.Convert.Solidworks.RingBoss.MakeRingDoc import MakeRingDoc
 
 
 # a valid destination isolates design refusals and must remain empty on every failed preparation
-def RefuseRing(Model: CadDocument, *, MergeRequest: bool = True) -> None:
+def RefuseRing(
+    Model: CadDocument, *, MergeRequest: bool = True, Reason: str | None = None
+) -> None:
     Target = BytesIO()
     Settings = WriteOptions(
         values={"final_destination": r"C:\KitSdkCandidates\Ring.SLDPRT"}
     )
-    with ExpectError(ValueError):
+    with ExpectError(ValueError, match=Reason):
         _ = PrepareRing(Model, Target, 1795164617, Settings, MergeRequest=MergeRequest)
     assert Target.getvalue() == b""
 
@@ -48,6 +50,22 @@ def TestRingRadii(
     Center: tuple[float, float], Inner: float, Outer: float, Depth: float
 ) -> None:
     RefuseRing(MakeRingDoc(Center, Inner, Outer, Depth))
+
+
+# distinct native seams can conceal collapsed millimetre geometry after translation
+@TestMark.parametrize(
+    ("Center", "Inner", "Outer"),
+    (
+        ((2.0, -3.0), 3.0, NextFloat(3.0, 4.0)),
+        ((0.0, 2.0**60), 4.0, 9.0),
+        ((0.0, 2.0**57), 4.0, 9.0),
+        ((0.0, -(2.0**57)), 4.0, 9.0),
+    ),
+)
+def TestRingBounds(Center: tuple[float, float], Inner: float, Outer: float) -> None:
+    Model = MakeRingDoc(Center, Inner, Outer)
+    assert Model.validate() == ()
+    RefuseRing(Model, Reason="seams and bounds must remain distinct in millimetres")
 
 
 # sharing coordinates cannot replace a fixed construction point owned by both circles
