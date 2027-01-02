@@ -258,6 +258,46 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:sketchslots:straight-slot",
+      "TaskId": "B08-SlotSketch",
+      "Boundary": "Kit-neutral standalone straight-slot geometry and edits only. Native slot manager, field identities and publication remain unverified.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchslots:centerpoint-straight-slot",
+      "TaskId": "B08-SlotSketch",
+      "Boundary": "Kit-neutral standalone centerpoint-straight-slot geometry and edits only. Native slot manager, field identities and publication remain unverified.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchslots:three-point-arc-slot",
+      "TaskId": "B08-SlotSketch",
+      "Boundary": "Kit-neutral standalone three-point-arc-slot geometry and edits only. Native slot manager, field identities and publication remain unverified.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchslots:centerpoint-arc-slot",
+      "TaskId": "B08-SlotSketch",
+      "Boundary": "Kit-neutral standalone centerpoint-arc-slot geometry and edits only. Native slot manager, field identities and publication remain unverified.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchslots:straight-slot",
       "TaskId": "B08-SlotDocument",
       "Boundary": "Kit-neutral straight slot document and dimensional edits only. Native slot manager, field identities and publication remain unverified.",
       "Stages": {

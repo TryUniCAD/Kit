@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-SlotSketch["B08-SlotSketch: Build standalone straight and arc slot sketches with round-trip driver ownership"]
+  B08-SlotDocument --> B08-SlotSketch
   B08-SlotDocument["B08-SlotDocument: Round trip an editable straight slot through Kit JSON with named dimensions"]
   B08-StraightSlot --> B08-SlotDocument
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]

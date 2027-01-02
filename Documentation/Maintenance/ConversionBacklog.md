@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-SlotSketch
+
+Status is active. [Task 366157859](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366157859) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-slot-sketch-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1045](https://github.com/TryUniCAD/Kit/pull/1045) at `ab96c6cbefb37b878460e494ce79322e5341a571`.
+#1045 ab96c6cbefb37b878460e494ce79322e5341a571 supplies the neutral slot authoring and restoration route. #1043 supplies common sketch and length checks. Integrate after both. Keep #916 catalogue automation, #756 saved record reading and #121 native research separate. No native resource.
+Keep the starting point or centre fixed for straight slots and preserve centre-angle or three-point control of arc slots. Produce one closed sketch, no solid, the construction axis, independent editable values, exact JSON readback and measured section areas for all four published recipes. Reject collapsed and self-overlapping slots. No saved record interpretation, SLDPRT publication, new native session or catalogue acceptance.
+
 ### B08-SlotDocument
 
 Status is checking. [Task 366145859](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366145859) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
