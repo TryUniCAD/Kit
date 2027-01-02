@@ -33,7 +33,8 @@ store can call a rule validated while the project holds it, as one does for
 - The change goes before each fallback that reports the same native code as
   `native:<code>`. The new code tests the proven container version, archive
   generation, native class, schema and operation codes, and the restrictions.
-- One restriction text has generated code: "single join, ordinary midplane end and
+- [Typed operation conditions](TypedReaderConditions.md) also support non-midplane rules.
+  The legacy restriction remains "single join, ordinary midplane end and
   complete typed owner graph". It is matched exactly; any other text is refused.
   - Single join: the part has exactly one decoded join.
   - Complete typed owner graph: `ReadMidplaneScope.py`, which the patch adds to the

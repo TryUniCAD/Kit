@@ -27,7 +27,7 @@ from RuleContract import load, pinned_bytes, reader_check, require
 from RuleGate import agrees
 from RuleObserve import observe
 from RunRuleReplay import bound, neutral, owner, still
-from SourceConditions import mismatch, survey
+from SourceConditions import TYPED, mismatch, operation_guards, survey
 
 HOLDS = HERE / 'ReaderRules/Holds.json'
 READER = 'src/convert/adapters/solidworks'
@@ -250,6 +250,11 @@ def branches(value):
     while isinstance(value, ast.IfExp):
         tests = value.test.values if isinstance(value.test, ast.BoolOp) and isinstance(value.test.op, ast.And) else [value.test]
         test = tests[-1]
+        if (carrier and len(tests) == 1 and isinstance(test, ast.Compare) and ast.unparse(test.left) == carrier
+                and len(test.ops) == 1 and isinstance(test.ops[0], ast.Is) and ast.unparse(test.comparators[0]) == 'None'
+                and ast.unparse(value.body) == 'None'):
+            value = value.orelse
+            continue
         if not (isinstance(test, ast.Compare) and isinstance(test.left, ast.Attribute) and isinstance(test.left.value, ast.Name)
                 and len(test.ops) == 1 and isinstance(test.ops[0], ast.Eq) and isinstance(test.comparators[0], ast.Constant)
                 and type(test.comparators[0].value) is int and carrier in (None, ast.unparse(test.left))):
@@ -280,6 +285,7 @@ def sites(root, name):
 
 def written(sample, value):
     """Write the value in the form its neighbours have: an enum member or its wire text."""
+    require(isinstance(value, str) and re.fullmatch('[a-z][a-z0-9_]*', value), 'unsupported wire name')
     if isinstance(sample, ast.Attribute):
         return ast.unparse(sample.value) + '.' + value.upper()
     require(isinstance(sample, ast.Constant) and isinstance(sample.value, str), 'unsupported value form beside the new code')
@@ -292,10 +298,38 @@ def guard(variable, codes):
             for name, allowed in codes.items()]
 
 
-def insert(root, name, values, codes):
+def end_mode_site(root, values, codes):
+    """The current reader delegates the first end to a helper that sees no source context."""
+    relative = READER + '/Core/Adapter.py'
+    path = root / relative
+    source = path.read_bytes().decode()
+    statements = [n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == 'BuildExtrude']
+    locations = [n for fn in statements for n in fn.body if isinstance(n, ast.Assign)
+                 and ast.unparse(n) == 'EndMode = ReadEndMode(Operation.termination_code)']
+    if not locations:
+        return []
+    require(len(locations) == 1 and ReaderAllowed(relative), 'ambiguous end mode site')
+    anchor, = locations
+    lines = source.split(chr(10))
+    block = []
+    for code, wire in sorted(values.items()):
+        member = written(ast.parse('ExtrusionEndCondition.BLIND', mode='eval').body, wire)
+        tests = [f'EndMode == "native:{code}"', f'Operation.termination_code == {code}', *guard('Operation', codes)]
+        block.extend(['    if (', '        ' + tests[0], *('        and ' + t for t in tests[1:]),
+                      '    ):', '        EndMode = ' + member])
+    lines[anchor.end_lineno:anchor.end_lineno] = block
+    path.write_bytes(chr(10).join(lines).encode())
+    return [dict(file=relative, line=anchor.lineno, carrier='Operation.termination_code', codes=sorted(values))]
+
+
+def insert(root, name, values, codes, code_field=None):
     """Add each proven code before the fallback. Codes that the reader maps already must agree with the rule."""
     edits, places = {}, []
+    if name == 'end_condition' and code_field == 'termination_code':
+        places.extend(end_mode_site(root, values, codes))
     for path, relative, mapped, carrier, fallback in sites(root, name):
+        if code_field is not None and carrier != 'Operation.' + code_field:
+            continue
         sample = next(iter(mapped.values()))
         missing = {}
         for code, value in values.items():
@@ -372,11 +406,14 @@ def outside(before, after, wanted, rule, base, paths):
                 'the patch changes another value of part ' + pin)
         for path, (native, value) in old['values'].items():
             if value != new['values'][path][1]:
+                require(native == new['values'][path][0], 'the patch changes a native owner')
                 require(unread(value) and any(new['values'][path][1] in (w, w['value']) for w in wanted), 'the patch replaces a value it does not own in part ' + pin)
                 changed.setdefault(pin, set()).add(native)
     parts = survey(str(base), [[str(paths[pin]), pin] for pin in changed])
     for (pin, natives), part in zip(changed.items(), parts, strict=True):
         for native in natives:
+            if rule['conditions'].get('restrictions') == TYPED:
+                require(type(native) is int, 'changed value lacks a native operation owner')
             why = mismatch(rule['conditions'], part, native)
             require(why is None, f'the patch reaches part {pin} outside the proven conditions: {why}')
     return sorted(changed)
@@ -396,8 +433,12 @@ def both(workers, function, *rows):
 def build(args, rule, binding, work):
     """Return a patch and its evidence, or no patch when the reader applies the rule already."""
     conditions = rule['conditions']
-    require(set(conditions) == {'schema', 'restrictions', *CARRIED} and conditions['restrictions'] == RESTRICTIONS,
-            f"unenforced condition: no generated code tests {({k: v for k, v in conditions.items() if k not in {'schema', *CARRIED}} or 'missing restrictions')}")
+    if conditions.get('restrictions') == TYPED:
+        restrictions = operation_guards(conditions)
+    else:
+        require(set(conditions) == {'schema', 'restrictions', *CARRIED} and conditions['restrictions'] == RESTRICTIONS,
+                'unenforced condition: unknown restriction or extra condition')
+        restrictions = RESTRICTED
     base = checkout(args.repo, work / 'Base', args.reader_revision)
     proven = originals(rule, binding['fields'], work / 'Originals')
     sources = {pin: str(v['path']) for pin, v in proven.items()}
@@ -417,11 +458,25 @@ def build(args, rule, binding, work):
     units = {f['name']: f['unit'] for f in rule['fields']}
     codes, missing = {c: set() for c in CODES}, set()
     owners = {}
+    typed = conditions.get('restrictions') == TYPED
+    if typed:
+        originals_scope = survey(str(base), [[path, pin] for pin, path in sources.items()])
+        scope_by_pin = dict(zip(sources, originals_scope, strict=True))
     for (pin, part), observed in zip(proven.items(), observations, strict=True):
         for f, measured in part['fields'].items():
             require(agrees(f, observed[f], measured, units[f]), f'stale rule: on the target reader it no longer gives the measured {f} of {pin}')
         position, step = owner(load((work / 'Before' / (pin + '.json')).read_bytes()), binding, observed)
         owners[pin] = position
+        if typed:
+            native = step['attributes']['native_object_id']
+            require(type(native) is int, 'typed rule requires one native operation owner')
+            surveyed = scope_by_pin[pin]
+            why = mismatch(conditions, surveyed, native)
+            require(why is None, f'proven owner outside typed conditions: {why}')
+            record, = [r for r in surveyed['records'] if r['object_id'] == native]
+            actual = record['scope'][conditions['code_field']]
+            require(type(actual) is int and str(actual) == str(part['fields'][field]),
+                    'the proven code is not carried by the specified operation field')
         for c in CODES:
             codes[c].add(step['attributes'].get(c))
         for f, s in binding['fields'].items():
@@ -439,11 +494,11 @@ def build(args, rule, binding, work):
     require(shown == set(spec['values']), 'the binding lists a code that no proven original shows')
     listed = {k: v if isinstance(v, list) else [v] for k, v in rule['conditions'].items()}
     codes['schema_code'] = listed['schema']
-    codes = RESTRICTED | {CARRIED[k]: sorted(listed[k] if k == 'native_class' else map(int, listed[k])) for k in CARRIED} | {c: sorted(v) for c, v in codes.items()}
+    codes = restrictions | {CARRIED[k]: sorted(listed[k] if k == 'native_class' else map(int, listed[k])) for k in CARRIED} | {c: sorted(v) for c, v in codes.items()}
 
     candidate = checkout(args.repo, work / 'Candidate', args.reader_revision)
     carried = carry(candidate)
-    places = insert(candidate, name, {int(k): v for k, v in spec['values'].items()}, codes)
+    places = insert(candidate, name, {int(k): v for k, v in spec['values'].items()}, codes, conditions.get('code_field'))
     require(places, 'the reader has no place that carries this native code; its typed source path is missing')
     places += carried
     files, recipes, left = freeze(args.registry, work / 'Registry', args.reserved, args.recipes)
