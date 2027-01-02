@@ -28,7 +28,7 @@ def definitions(data):
     return found
 
 
-def configuration(archive, base):
+def configuration(archive, base, manager=None):
     """Read the inherited map as far as the reader can. A later reference to a missing entry stops the walk."""
     header = Identity.ReadHeaderGraph(archive.require(Identity.CONFIG + '-ModelHeader'), 19000)
     reader = Identity.GraphReader(Identity.BinaryReader(archive.require(Identity.CONFIG)), Identity.ArchiveMaps(1),
@@ -43,13 +43,24 @@ def configuration(archive, base):
     entries = tuple(e for e in reader.MapValue.EntryMap.values() if e.IndexValue < base)
     root, = [e.EntryValue for e in entries if getattr(getattr(e.EntryValue, 'ClassValue', None), 'NameValue', None) == 'moPart_c']
     link = Identity.MakeLinkContext(SimpleNamespace(VersionValue=19000, RootValue=root),
-                                    Identity.ReadCmgrMut(archive.require('Contents/CMgr'), 19000))
+                                    manager if manager is not None else Identity.ReadCmgrMut(archive.require('Contents/CMgr'), 19000))
     return MapSnapshot(base, entries), link, stop
 
 
 @lru_cache(maxsize=2)
 def read(raw):
     """Walk the typed roots of the feature stream and keep everything the walk established before it stopped."""
+    part = _walk(raw)
+    if (part.stop or {}).get('reason') == 'no typed walk: unsupported SOLIDWORKS body class moSMAndFPFeatIdPair schema 1':
+        try:
+            from ManagerPairReplay import diagnose
+            part.stop['manager_pair'] = diagnose(raw, _walk)
+        except (*READ_ERRORS, ImportError, RuntimeError) as error:
+            part.stop['manager_pair'] = dict(status='held', reason=str(error)[:240])
+    return part
+
+
+def _walk(raw, manager=None):
     archive = Identity.SldprtArchive.from_bytes(raw)
     data = archive.require(Identity.STREAM)
     part = SimpleNamespace(data=data, model=Identity.NativePartModel(archive, None), defined=definitions(data),
@@ -61,7 +72,7 @@ def read(raw):
     cursor = Identity.BinaryReader(data)
     base = cursor.ReadUnsigned(4)
     try:
-        snapshot, link, part.configuration_stop = configuration(archive, base)
+        snapshot, link, part.configuration_stop = configuration(archive, base, manager)
         context = Identity.MakeResolvedCtx(19000, snapshot, link, None, ReadSource=link['cmgr_f658'] == 1)
         count, cursor.OffsetValue = Identity.ReadCount(data, cursor.OffsetValue)
     except READ_ERRORS as error:
