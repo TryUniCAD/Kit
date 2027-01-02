@@ -57,6 +57,7 @@ class Context:
         Clean(self.reader, self.config["pins"]["reader"])
 
     def sdk(self):
+        Clean(self.reader, self.config["pins"]["reader"])
         sys.path.insert(0, str(self.reader / "src"))
         import convert
         Require(Path(convert.__file__).resolve().is_relative_to(self.reader / "src"), "unexpected reader")

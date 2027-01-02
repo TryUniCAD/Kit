@@ -1,0 +1,14 @@
+{
+  "revision": "8d016f2e0a7422bec02f9f1f21271c49bbb00b22",
+  "platform": "Windows",
+  "python": "3.14.6",
+  "parallel_scenario": {
+    "mode": "worker_processes",
+    "completed": 8,
+    "reader_pids": [14968, 18768, 19044, 37996, 41876, 44276, 45412, 45576],
+    "maximum_pair_overlap_ns": 520462100,
+    "serial_neutral_hashes_match": true,
+    "clean_current_claim_receipts": true
+  },
+  "qualification": "Research process evidence only; native acceptance and portable semantics remain unestablished."
+}

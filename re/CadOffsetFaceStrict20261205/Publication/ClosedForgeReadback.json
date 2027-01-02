@@ -1,0 +1,86 @@
+[
+  {
+    "baseRefName": "main",
+    "baseRefOid": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "closedAt": "2026-12-05T15:21:02Z",
+    "headRefName": "feat/decoding-research-ci-20261204",
+    "headRefOid": "cc348f891dd32a2c0477f47694830eef4e15c833",
+    "mergedAt": "2026-12-05T15:21:02Z",
+    "number": 467,
+    "state": "MERGED",
+    "updatedAt": "2026-12-05T15:22:05Z",
+    "url": "https://github.com/TryUniCAD/Kit/pull/467"
+  },
+  {
+    "baseRefName": "main",
+    "baseRefOid": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+    "closedAt": "2026-12-05T11:12:13Z",
+    "headRefName": "feat/cad-semantic-decoding-20261204",
+    "headRefOid": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+    "mergedAt": "2026-12-05T11:12:13Z",
+    "number": 476,
+    "state": "MERGED",
+    "updatedAt": "2026-12-05T11:12:16Z",
+    "url": "https://github.com/TryUniCAD/Kit/pull/476"
+  },
+  {
+    "baseRefName": "main",
+    "baseRefOid": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+    "closedAt": "2026-12-05T09:14:17Z",
+    "headRefName": "feat/cad-capture-controller-20261204",
+    "headRefOid": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
+    "mergedAt": "2026-12-05T09:14:17Z",
+    "number": 477,
+    "state": "MERGED",
+    "updatedAt": "2026-12-05T09:14:20Z",
+    "url": "https://github.com/TryUniCAD/Kit/pull/477"
+  },
+  {
+    "baseRefName": "codex/programme-cache-integration-base",
+    "baseRefOid": "bdc44435bbad1bbf73b096e3feddaf335d8ad0a6",
+    "closedAt": "2026-12-05T15:28:20Z",
+    "headRefName": "codex/programme-cache-delivery",
+    "headRefOid": "c54f59fb1284ace8f0d90cd2e286c69a15a09be8",
+    "mergedAt": "2026-12-05T15:28:19Z",
+    "number": 493,
+    "state": "MERGED",
+    "updatedAt": "2026-12-05T15:28:25Z",
+    "url": "https://github.com/TryUniCAD/Kit/pull/493"
+  },
+  {
+    "baseRefName": "codex/programme-cache-delivery",
+    "baseRefOid": "c54f59fb1284ace8f0d90cd2e286c69a15a09be8",
+    "closedAt": "2026-12-05T15:28:21Z",
+    "headRefName": "codex/programme-fillet-qualification",
+    "headRefOid": "6008e242c0d3276163e62414de4a8e6eaccc76e0",
+    "mergedAt": "2026-12-05T15:28:21Z",
+    "number": 494,
+    "state": "MERGED",
+    "updatedAt": "2026-12-05T15:28:26Z",
+    "url": "https://github.com/TryUniCAD/Kit/pull/494"
+  },
+  {
+    "baseRefName": "codex/programme-fillet-qualification",
+    "baseRefOid": "6008e242c0d3276163e62414de4a8e6eaccc76e0",
+    "closedAt": "2026-12-05T15:28:23Z",
+    "headRefName": "codex/programme-final-runtime",
+    "headRefOid": "024a053702ec3cbeb8a2f10a6baa28fef8f81148",
+    "mergedAt": "2026-12-05T15:28:22Z",
+    "number": 496,
+    "state": "MERGED",
+    "updatedAt": "2026-12-05T15:28:28Z",
+    "url": "https://github.com/TryUniCAD/Kit/pull/496"
+  },
+  {
+    "baseRefName": "feat/decoding-research-ci-20261204",
+    "baseRefOid": "7f4005b342c38d574787dc2c7d8bf2ce98eccbdf",
+    "closedAt": "2026-12-05T14:06:23Z",
+    "headRefName": "feat/decoding-pr-codeql-20261205",
+    "headRefOid": "595dc1b0c49a339aefcf0a94d6c38118989d8bad",
+    "mergedAt": "2026-12-05T14:06:23Z",
+    "number": 514,
+    "state": "MERGED",
+    "updatedAt": "2026-12-05T14:25:10Z",
+    "url": "https://github.com/TryUniCAD/Kit/pull/514"
+  }
+]

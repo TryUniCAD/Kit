@@ -52,7 +52,9 @@ def AlterCircleText(Source: bytes, ConflictMode: str) -> bytes:
 def CheckCircleSize(
     FixtureName: str, ReceiptName: str, DisplayText: str, ConflictMode: str
 ) -> None:
-    Evidence = ReadJson((KPrecisionCohort / f"{ReceiptName}.json").read_bytes())
+    Evidence = ReadJson((KPrecisionCohort / "Observations.json").read_bytes())[
+        ReceiptName
+    ]
     Source = (KPrecisionCohort / f"{FixtureName}.SLDPRT").read_bytes()
     assert HashBytes(Source).hexdigest() == Evidence["sha256"]
     if ConflictMode:
@@ -64,6 +66,9 @@ def CheckCircleSize(
         IncludeTess=False,
         StrictMode=True,
     )
+    if FixtureName == "TrimmedCircle":
+        Expected = 3 if ConflictMode == "precision" else Evidence["display_decimals"]
+        assert Document.metadata["source_display_decimal_places"] == Expected
     if ConflictMode:
         (SketchValue,) = Document.sketches
         (Diameter,) = Document.parameters

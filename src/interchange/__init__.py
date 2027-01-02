@@ -102,6 +102,7 @@ from interchange.Features.FeatureBody import DesignBody
 from interchange.Features.FeatureContract import FeatureDef
 from interchange.Features.FeatureBoundPlane import BoundConstructionPlane
 from interchange.Features.Axes.BoundPlaneAxis import BoundPlaneAxis
+from interchange.Features.Mirrors.BoundMirror import BoundMirror
 from interchange.Features.FeatureBoundScale import BoundScale
 from interchange.Features.Move.FeatureBoundMove import BoundMove
 from interchange.Features.Hole.FeatureBoundHole import BoundHole
@@ -130,6 +131,7 @@ from interchange.Features.FeatureKinds import (
 from interchange.Features.FeaturePlaneExt import PlaneExtrude
 from interchange.Features.FeaturePlaneRev import PlaneRevolve
 from interchange.Features.FeatureStep import FeatureCfgState, FeatureStep
+from interchange.Features.SweepFeature import SweepFeature
 from interchange.Features.ScopedExtrude import ScopedExtrude
 from interchange.geometry.Models.GeometryConics import (
     ArcEllipseGeom,
@@ -478,6 +480,7 @@ RegisterTypes(
     RadiusFillet,
     BoundConstructionPlane,
     BoundScale,
+    BoundMirror,
     BoundMove,
     BoundHole,
     OffsetPlane,
@@ -487,6 +490,7 @@ RegisterTypes(
     FaceOffset,
     PlaneExtrude,
     PlaneRevolve,
+    SweepFeature,
     *(
         # nosemgrep: python.lang.security.dangerous-globals-use.dangerous-globals-use
         globals()[NameValue]

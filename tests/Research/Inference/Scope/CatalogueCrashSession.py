@@ -46,19 +46,27 @@ class CrashSession:
         )
         Lifetime: dict[str, object] = {
             "phase": PhaseName,
-            "exit_observed": Outcome != "unconfirmed",
+            "exit_observed": Outcome not in {"unconfirmed", "unconfirmed_registration"},
             "exit_code": Process.returncode,
             "manifest_sha256": HashBytes(Manifest.read_bytes()).hexdigest(),
             "planned_retained_documents": CountValue,
-            "unexpected_native_exit": Outcome not in {"registration", "validation"},
+            "unexpected_native_exit": Outcome in {"crash", "changed", "unconfirmed"},
             "native_exit_code": (
-                None
-                if Outcome in {"registration", "validation"}
-                else Process.returncode
+                Process.returncode
+                if Outcome in {"crash", "changed", "unconfirmed"}
+                else None
             ),
             "worker_exit_code": Process.returncode,
             "timed_out": False,
         }
+        if Outcome == "attachment_exit":
+            Lifetime["termination_error"] = (
+                "error: (5, TerminateProcess, Access is denied)"
+            )
+        else:
+            Lifetime["forced_stop"] = True
+        if Outcome == "attached_timeout":
+            Lifetime["attached"] = 1
         return FinishPhase(Folder, PhaseName, Outcome, Process, Lifetime)
 
 
@@ -74,11 +82,30 @@ def FinishPhase(
     _ = (Folder / "Lifetime.json").write_text(EncodeJson(Lifetime), encoding="utf-8")
     if Process.returncode == 1:
         Classifier = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRetryKind")
+        if Outcome == "validation":
+            Unforced = dict(Lifetime)
+            _ = Unforced.pop("forced_stop")
+            for ExitCode in (0, 1):
+                Unforced["exit_code"] = ExitCode
+                assert (
+                    Classifier.DesktopRetryKind(Unforced, Process.stderr.decode())
+                    is None
+                )
+            Unforced["timed_out"] = True
+            assert (
+                Classifier.DesktopRetryKind(Unforced, Process.stderr.decode())
+                == "phase_timeout"
+            )
         RetryKind = Classifier.DesktopRetryKind(Lifetime, Process.stderr.decode())
-        if RetryKind is None and Outcome != "unconfirmed":
+        if RetryKind is None and Outcome not in {
+            "unconfirmed",
+            "unconfirmed_registration",
+        }:
             raise RuntimeError("nonretryable owned worker failure")
-        if Outcome == "registration":
+        if Outcome in {"registration", "legacy_registration", "registration_exhausted"}:
             assert RetryKind == "owned_registration_timeout"
+        if Outcome == "attachment_exit":
+            assert RetryKind == "native_exit"
         Failure = Lifetime
         if RetryKind is not None:
             Failure = {**Lifetime, "retry_kind": RetryKind}

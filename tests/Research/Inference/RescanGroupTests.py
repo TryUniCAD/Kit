@@ -11,22 +11,33 @@ from json import dumps as EncodeJson, loads as ParseJson
 from typing import cast as CastValue
 from pathlib import Path as FilePath
 
+from pytest import mark as TestMark
+
 from tests.Research.Inference.InferenceHost import PrepareWorker
 from tests.Research.Supervisor.Grouping.BatchRecords import BatchEvents, ReadTryResult
 from tests.Research.SupervisorClient import FixtureJob, SessionHost
 
 
 # the real registry must enable grouping only for the worker rescan job kind
-def EnableGrouping(Harness: SessionHost) -> None:
+def EnableGrouping(Harness: SessionHost, Parallel: bool) -> None:
     RegistryPath = FilePath(ParseJson(Harness.ConfigFile.read_bytes())["registry"])
     Registry = ParseJson(RegistryPath.read_bytes())
-    Registry["runners"]["inference.rescan"].update(
+    Rescan = Registry["runners"]["inference.rescan"]
+    Rescan.update(
         group_protocol=1, group_limit_bytes=16 * 1024 * 1024, group_peak_memory_mib=256
     )
+    if Parallel:
+        Rescan["argv"].extend(["--parallel-members", "2"])
+        Rescan.update(
+            threads=2,
+            initial_peak_memory_mib=1536,
+            max_memory_mib=1536,
+            group_peak_memory_mib=1536,
+        )
     _ = RegistryPath.write_text(EncodeJson(Registry), encoding="utf-8")
 
 
-# committed native captures exercise both sdk decoders inside one child process
+# committed native captures exercise both sdk decoders in the same supervised group
 def BindCaptures(Harness: SessionHost) -> dict[str, tuple[str, str]]:
     ArchiveRoot = (
         FilePath(__file__).resolve().parents[3] / "re/automation/PairedCaptures/P03"
@@ -62,10 +73,11 @@ def RescanJob(
     )
 
 
-# a refused archive must retry alone while its peers keep the results produced by the shared worker
-def CheckRescans(TmpPath: FilePath) -> None:
+# a refused first pair member must release its peer and leave the last archive free to run
+@TestMark.parametrize("Parallel", (False, True))
+def CheckRescans(TmpPath: FilePath, Parallel: bool) -> None:
     Harness = PrepareWorker(TmpPath)
-    EnableGrouping(Harness)
+    EnableGrouping(Harness, Parallel)
     Archives = BindCaptures(Harness)
     Report = {
         "inference_version": 1,
@@ -109,11 +121,13 @@ def CheckRescans(TmpPath: FilePath) -> None:
         and RecordFields(SoloFinish["receipt"])["exit_status"] == 1
     )
 
-    VerifyPeers(Harness, Archives)
+    VerifyPeers(Harness, Archives, Parallel)
 
 
 # grouped rescan results must agree with independent runs on both archive formats
-def VerifyPeers(Harness: SessionHost, Archives: dict[str, tuple[str, str]]) -> None:
+def VerifyPeers(
+    Harness: SessionHost, Archives: dict[str, tuple[str, str]], Parallel: bool
+) -> None:
     for JobName, Family in (("first-fusion", "fusion"), ("third-sw", "solidworks")):
         JobInfo = Harness.ReadJob(JobName)
         assert JobInfo["state"] == "completed" and JobInfo["attempts"] == 1
@@ -129,6 +143,19 @@ def VerifyPeers(Harness: SessionHost, Archives: dict[str, tuple[str, str]]) -> N
         SoloRecords = RecordFields(RecordFields(SoloResult["result"])["records"])
         GroupExecution = RecordFields(GroupRecords.pop("execution"))
         SoloExecution = RecordFields(SoloRecords.pop("execution"))
+        GroupProcess = RecordFields(GroupResult["receipt"])["pid"]
+        DecodeProcess = RecordFields(GroupRecords["decoder_execution"])["pid"]
+        assert (DecodeProcess != GroupProcess) == Parallel
+        for DecoderExecution in (
+            RecordFields(GroupRecords.pop("decoder_execution")),
+            RecordFields(SoloRecords.pop("decoder_execution")),
+        ):
+            ProcessId = DecoderExecution["pid"]
+            StartedAt = DecoderExecution["started_monotonic_ns"]
+            FinishedAt = DecoderExecution["finished_monotonic_ns"]
+            assert isinstance(ProcessId, int) and ProcessId > 0
+            assert isinstance(StartedAt, int) and isinstance(FinishedAt, int)
+            assert 0 < StartedAt < FinishedAt
         assert GroupExecution["fingerprint"] == JobInfo["fingerprint"]
         assert SoloExecution["fingerprint"] == Harness.ReadJob(SoloName)["fingerprint"]
         assert (

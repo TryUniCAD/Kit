@@ -84,6 +84,7 @@ The SOLIDWORKS reader supports a resident offline session. The feature inventory
 `kit run solidworks` also shares one reader across its scheduled SOLIDWORKS rescans and native-authoring decode jobs.
 Inspect `SolidworksReaderSession.json` in the run directory for process reuse and shutdown evidence.
 Pause closes the reader, and resume starts a new invocation at the same required source revision.
+An explicit supervisor pool pause or lost active worker stops that claim's reader. The same mailbox owner replaces it before executing another live claim; the lifetime report retains cancelled process identities. See [claim cancellation recovery](../Changes/Research/Readers/Sessions/ResidentClaimRecovery.md).
 See [catalogue reader reuse](../Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md) for its receipt, deadline and coverage boundaries.
 
 ## Decode committed inputs
@@ -189,6 +190,12 @@ Kit starts fresh verification sessions automatically.
 Close existing vendor sessions before verification.
 See [automatic native reader verification](../Changes/Research/Automation/AutomaticNativeReaderVerification.md) for checks, scope, and current limitations.
 
+### Verify a pinned assembly replay
+
+Follow the [engine replay procedure](../Changes/Research/Readers/Assembly/PinnedAssemblyReplay.md) in two different staging directories.
+Keep the same interpreter, checkout and options. Compare both `document.json` and `receipt.json` byte for byte.
+Match each linked document's source path and digest to its sibling pin. Cached meshes alone do not verify a linked source.
+
 ## Manage durable research jobs
 
 The corpus and controller retain their existing commands:
@@ -244,6 +251,11 @@ It uses the local Codex login and writes proposals for independent verification.
 Application workers remain separate isolated research oracles.
 See [session output lifetime](../Gotchas/Research/SupervisorSessionOutputLifetime.md) before implementing a persistent decode runner.
 
+## Inspect retained research
+
+Use the [catalogue replay and investigator commands](../Changes/Research/Investigator/RetainedResearchCommands.md)
+to replay a pinned catalogue result or inspect an existing investigator profile.
+
 ## Identify an input by content
 
 Run `kit run --root . auto --input /path/to/unknown --directory /tmp/KitUnknownRun`. The [content-driven input mode](../Changes/Research/Inference/IdentifyResearchInput.md) accepts an extensionless file, probes for native Fusion and SOLIDWORKS containers, and inspects standalone ASM geometry.
@@ -289,9 +301,26 @@ Kit still requires enough available memory for each worker's estimated demand.
 Kit runs mapped scopes sequentially in prerequisite order.
 Each scope's assessment depends on all jobs from the preceding scope.
 Kit automatically runs independent offline jobs within a scope in parallel when memory and CPU are available.
-Small compatible rescans can share one worker process in groups of up to four files.
+By default, SOLIDWORKS decode jobs execute the SDK in their own supervised worker processes.
+They do not forward concurrent work to a shared serial decoder.
+Compatible rescans run as parallel process groups, with CPU and memory reserved for every member.
+Group width is bounded by the worker ceiling, measured headroom and eight members.
+Each process [synchronizes its first rescan](../Changes/Research/Supervisor/DecoderOperations/ParallelRescanStartup.md) before the SDK timer starts.
+A refused or unaffected member releases its peers. Later members do not wait again.
+An explicit `--workers 1` retains shared-reader reuse and grouped rescans for serial operation.
+Each worker remains subject to its process-group memory limit, controller lease and deadline.
+The run records its mode in `SolidworksReaderPool.json` when it selects independent workers.
+Accepted decode records include process identifiers and monotonic SDK execution intervals in `decoder_execution`.
 Each file retains its own result and receipt.
 Use `--workers N` to cap the number of offline workers.
+Without an override, catalogue runs use the maximum ceiling of 64 offline workers.
+Desktop round-trip batches use ceilings of 32 native workers, writer workers and comparison workers.
+Builder workers inherit the native ceiling unless `--builder-workers` supplies an explicit limit.
+The programme wrapper preserves these defaults instead of inserting smaller worker counts.
+The measurement command also defaults to 64 offline workers.
+Actual concurrency remains subject to ready work, resource admission, adaptive limits and application ownership.
+The shared resident SOLIDWORKS reader serves decode requests sequentially, even when multiple supervised jobs await responses.
+See [resident decoder serialization](../Gotchas/Research/Supervisor/DecoderOperations/ResidentReaderSerializesDecodes.md).
 Set `--workers 1` for a serial offline run. Native capture workers follow their own supervisor configuration.
 
 With a configured native worker, a reviewed capture can start while independent offline jobs run.

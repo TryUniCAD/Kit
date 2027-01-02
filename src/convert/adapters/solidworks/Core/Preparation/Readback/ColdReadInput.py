@@ -1,14 +1,20 @@
-from dataclasses import replace as ReplaceValue
-
-from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdBoss import (
-    ReadColdBoss,
+from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdChmf import (
+    ReadColdChmf,
 )
-from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdSketch import (
-    ReadColdSketch,
+from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdCut import (
+    ReadColdCut,
 )
-from interchange.Core.Common import FreezeMapping
+from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdPlain import (
+    ReadColdPlain,
+)
+from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdShell import (
+    ReadColdShell,
+)
+from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdSweep import (
+    ReadColdSweep,
+)
 from interchange.document.Models.DocumentModel import CadDocument
-from interchange.Records.RecordTopology import TopologyCounts
+from interchange.Enums.EnumFeatures import BooleanOp, FeatureKind
 
 
 # only the shared plain inputs reach construction while the enclosing writer verifies all readback state
@@ -18,70 +24,21 @@ def ColdReadInput(Document: CadDocument, NameValue: str) -> CadDocument:
         or Document.brep_payloads
         or Document.meshes
         or Document.materials
-        or any(
-            len(RowsValue) != 1
-            for RowsValue in (
-                Document.configurations,
-                Document.parameters,
-                Document.sketches,
-                Document.bodies,
-            )
-        )
+        or len(Document.configurations) != 1
     ):
         raise ValueError(
-            "SOLIDWORKS cold readback requires one ordinary body profile and D1"
+            "SOLIDWORKS cold readback requires one ordinary body and profile"
         )
-    Sketch, Driver, BodyValue, Config = (
-        Document.sketches[0],
-        Document.parameters[0],
-        Document.bodies[0],
-        Document.configurations[0],
-    )
-    Owners = tuple(
-        ItemValue
-        for ItemValue in Document.feature_timeline
-        if ItemValue.id == Driver.owner_id
-    )
-    Planes = tuple(
-        ItemValue
-        for ItemValue in Document.support_planes
-        if ItemValue.id == Sketch.support_plane_id
-    )
-    if len(Owners) != 1 or len(Planes) != 1 or Owners[0].sketch_id != Sketch.id:
-        raise ValueError(
-            "SOLIDWORKS cold readback lacks an exact feature and datum owner"
-        )
-    Owner = Owners[0]
-    SketchLinks = tuple(
-        ItemValue.id
-        for ItemValue in Document.feature_timeline
-        if ItemValue.id in Owner.input_feature_ids and ItemValue.sketch_id == Sketch.id
-    )
-    if len(SketchLinks) != 1 or Owner.input_feature_ids != SketchLinks:
-        raise ValueError("SOLIDWORKS cold boss requires its owned sketch dependency")
-    Feature, Parameter = ReadColdBoss(Owner, Driver)
-    return ReplaceValue(
-        Document,
-        source=ReplaceValue(Document.source, attributes=FreezeMapping()),
-        configurations=(ReplaceValue(Config, attributes=FreezeMapping()),),
-        parameters=(Parameter,),
-        support_planes=(
-            ReplaceValue(Planes[0], attributes=FreezeMapping(), provenance=None),
-        ),
-        sketches=(ReadColdSketch(Sketch),),
-        selections=(),
-        feature_timeline=(Feature,),
-        bodies=(
-            ReplaceValue(
-                BodyValue,
-                name=Feature.name,
-                topology=TopologyCounts(),
-                attributes=FreezeMapping(),
-                provenance=None,
-            ),
-        ),
-        brep=None,
-        diagnostics=(),
-        metadata=FreezeMapping({"name": NameValue}),
-        capabilities=frozenset(),
-    )
+    Kinds = {Feature.kind for Feature in Document.feature_timeline}
+    if FeatureKind.KSweep in Kinds:
+        return ReadColdSweep(Document, NameValue)
+    if FeatureKind.KChamfer in Kinds:
+        return ReadColdChmf(Document, NameValue)
+    if FeatureKind.KShell in Kinds:
+        return ReadColdShell(Document, NameValue)
+    if any(
+        Feature.operation == BooleanOp.KCutOperation
+        for Feature in Document.feature_timeline
+    ):
+        return ReadColdCut(Document, NameValue)
+    return ReadColdPlain(Document, NameValue)

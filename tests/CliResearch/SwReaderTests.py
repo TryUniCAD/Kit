@@ -130,7 +130,7 @@ def CheckAssembly(TmpPath: FilePath, FileName: str, MateCount: int) -> None:
         + FileName
     )
     First = TmpPath / "First"
-    Second = TmpPath / "Second"
+    Second = TmpPath / "Réplica[2]+" / "Second"
     for Target in (First, Second):
         Result = DirectReader(
             TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
@@ -229,7 +229,7 @@ def CheckNestedLink(TmpPath: FilePath) -> None:
     )
     assert Result.returncode == 0, Result.stderr
     Receipt = DecodeJson((Target / "receipt.json").read_bytes())
-    assert Receipt["assembly_counts"]["documents"] == 45
+    assert Receipt["assembly_counts"]["documents"] == 61
     assert Receipt["assembly_counts"]["mates"] == 772
     Linked = Receipt["linked_sources"]
     assert (
@@ -238,7 +238,15 @@ def CheckNestedLink(TmpPath: FilePath) -> None:
     )
     assert (
         sum(Entry["source"]["format_id"] == "solidworks.sldprt" for Entry in Linked)
-        == 41
+        == 57
+    )
+    SourcePins = {
+        Entry["path"]: Entry["sha256"] for Entry in Receipt["assembly_sources"]
+    }
+    assert len({Entry["source"]["path"] for Entry in Linked}) == 61
+    assert all(
+        SourcePins[Entry["source"]["path"]] == Entry["source"]["sha256"]
+        for Entry in Linked
     )
     assert Receipt["portable_complete"] is False
 
