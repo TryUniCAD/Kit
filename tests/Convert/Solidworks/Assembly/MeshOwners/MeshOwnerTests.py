@@ -211,3 +211,20 @@ def TestBareDisplay(Local: str) -> None:
     )
     Bound = DecodeDisplay(Display, Expanded=frozenset((Changed.casefold(),)))
     assert Bound == Plain and Bound[-1].occurrence_path == Changed
+
+
+# changing both the component name and the caption must leave the preceding face group untouched
+def TestStaleLabel() -> None:
+    Source, Baseline = ReadCamSource()
+    Original = Baseline.assembly
+    assert Original is not None
+    First, Second = Baseline.meshes
+    Payload, _ = MakeSlashPair(Source, Second, "renamed", True, "A@B")
+    Target = MeshOwner(Original, Second)
+    Missing = Original.definition(Target).name
+    Document = ReadPair(Payload, True, Missing)
+    assert Document.meshes == (First,)
+    Assembly = Document.assembly
+    assert Assembly is not None
+    assert not Assembly.definition(Target).mesh_ids
+    assert CadDocument.from_json(Document.to_json()) == Document

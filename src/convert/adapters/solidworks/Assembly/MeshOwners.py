@@ -1,5 +1,6 @@
 from convert.adapters.solidworks.Assembly.Assembly import NativeAsm
 from convert.adapters.solidworks.Assembly.MatePaths import IndexMateNames
+from convert.adapters.solidworks.Assembly.MixedAliases import HasMixedOwner, MixedSpans
 from convert.adapters.solidworks.Core.Display import DisplayNames
 
 
@@ -31,12 +32,14 @@ def DisplayTarget(
     Aliases: dict[tuple[int, str], set[int]],
     Expanded: dict[str, int | None],
     Label: str,
+    Spans: dict[tuple[int, str], set[int]],
 ) -> int | None:
     KeyValue = Label.casefold()
     Names = DisplayNames(Label)
     if not Names:
         return Expanded.get(KeyValue)
     Owner = RootId
+    Owners = [RootId]
     for Instance in Names:
         Matches = Aliases.get((Owner, Instance))
         if not Matches:
@@ -44,6 +47,13 @@ def DisplayTarget(
         if len(Matches) != 1:
             return None
         (Owner,) = Matches
+        Owners.append(Owner)
+    if (
+        Spans
+        and KeyValue not in Expanded
+        and HasMixedOwner(KeyValue, Owners, Aliases, Spans)
+    ):
+        return None
     return Owner if Expanded.get(KeyValue, Owner) == Owner else None
 
 
@@ -62,10 +72,13 @@ def MeshOwners(Native: NativeAsm) -> dict[str, int]:
         if Label[0] in Parents
     }
     Expanded = ExactTargets(Native, Aliases)
+    Spans = MixedSpans(Aliases)
     Result: dict[str, int] = {}
     for Component in Native.display_components:
         Label = Component.occurrence_path
-        Target = DisplayTarget(Native.root_definition_id, Aliases, Expanded, Label)
+        Target = DisplayTarget(
+            Native.root_definition_id, Aliases, Expanded, Label, Spans
+        )
         if Target is None:
             continue
         Result[Label] = Target

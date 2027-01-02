@@ -104,10 +104,8 @@ def HasDisplayRoot(Value: str, Instances: frozenset[str] | None) -> bool:
         if Symbol != "@" or not Value[Index + 1 :].strip():
             continue
         Local = Value[:Index].strip().casefold()
-        if Instances is not None:
-            if Local in Instances:
-                return True
-            continue
+        if Instances is not None and Local in Instances:
+            return True
         Prefix, _, Number = Local.rpartition("-")
         if Prefix and Number.isascii() and Number.isdecimal():
             return True

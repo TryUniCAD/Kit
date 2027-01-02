@@ -137,8 +137,10 @@ def MakeSlashPair(
     Sibling = Target if Contrast == "same" else Other
     AddTwinsMut(TreeValue, Owner, (Target, Sibling), Local, "1")
     Latest = Elements(Owner, "swReference")[-1]
-    if Contrast == "unique":
+    if Contrast in ("unique", "renamed"):
         Owner.remove(Latest)
+        if Contrast == "renamed":
+            Elements(Owner, "swReference")[-1].set("swName", "C@D")
     elif Contrast == "alias":
         Latest.set("swName", f"{Local.lower()}-1")
     DisplayName = "X" * len(Caption) if Historical else Caption
