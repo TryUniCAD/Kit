@@ -146,8 +146,8 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-HingePlane
 
-Status is active. [Task 365973383](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365973383) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-hinge-plane-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1030](https://github.com/TryUniCAD/Kit/pull/1030) at `a7f95e469fdaebf4a5aec256b2966dc0f1b81b96` for development and its acceptance for integration.
+Status is checking. [Task 365973383](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365973383) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-hinge-plane-01a2d14d`. [PR #1035](https://github.com/TryUniCAD/Kit/pull/1035) opened at `71169fea2dc6b94537f16303449dc28abbda9840` ([delivery 365979431](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365979431)). Work on 2027-01-02 depends on [#1030](https://github.com/TryUniCAD/Kit/pull/1030) at `a7f95e469fdaebf4a5aec256b2966dc0f1b81b96` for development and its acceptance for integration.
 Given a proven joined-stock SDK axis and an explicit acute angle, calculate the Right plane rotation, signed borders, corners, centre and forward direction. Retain the selected owner IDs. Compare the resulting frame with disclosed measurements and reject inconsistent reads. No saved-feature inference, pattern construction, generated native plane stream or native qualification.
 Use only the disclosed [finite hinge measurements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternFiniteHinge2026.md) and [geometric rules](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternPlaneDirectionRule2026.md) from #121. Keep #243 pattern writing, #802 saved sources and CadCampaign20261204 capture separate. No capture, reserved data or native resource.
 

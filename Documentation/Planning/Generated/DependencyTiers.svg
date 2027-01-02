@@ -123,7 +123,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="1045.6" y="1241" width="54.2" height="22" rx="2" fill="#9b773f"><title>A12d-SharedPartFeatures: Measured parts are reproduced exactly, a new size reads back, and unsupported input is refused</title></rect>
 <text x="16" y="1288">B08-HingePlane · Derive the finite angled plane and its normal from a recov…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="796.7" y="1277" width="54.2" height="22" rx="2" fill="#9b773f"><title>B08-HingePlane: Given a proven joined-stock SDK axis and an explicit acute angle, calculate the Right plane rotation, signed borders, corners, centre and forward direction. Retain the selected owner IDs. Compare the resulting frame with disclosed measurements and reject inconsistent reads. No saved-feature inference, pattern construction, generated native plane stream or native qualification.</title></rect>
 <text x="16" y="1324">B08-JoinedAxisRead · Recover the generated finite axis and its support plan…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>

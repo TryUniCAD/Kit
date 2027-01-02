@@ -32,8 +32,8 @@ def HingePointMm(Point: SpaceVector) -> SpaceVector:
     return SpaceVector(Point.x / 0.001, Point.y / 0.001, Point.z / 0.001)
 
 
-# the ordered intersection points toward negative z and rotates the positive right normal toward negative y
-def HingePlane(Document: CadDocument, AngleRad: float) -> HingeView:
+# only acute rotations admit the preserved intersection and the original choice of support
+def CheckHingeAngle(AngleRad: float) -> float:
     try:
         Angle = RequireScalar(AngleRad)
     except (TypeError, OverflowError) as Error:
@@ -44,6 +44,11 @@ def HingePlane(Document: CadDocument, AngleRad: float) -> HingeView:
         raise ValueError(
             "only acute unreversed angles from the right plane are supported"
         )
+    return Angle
+
+
+# the ordered intersection points toward negative z and rotates the positive right normal toward negative y
+def ProjectHinge(Document: CadDocument, Angle: float) -> HingeView:
     AxisId, TopId, RightId, StartM, FinishM = ReadHinge(Document)
     Normal = HingeUnit((Cosine(Angle), -SinValue(Angle), 0.0))
     Vertical = HingeUnit((-Normal[1], Normal[0], 0.0))
