@@ -6188,7 +6188,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T01:02:51Z"
+      "updatedAt": "2027-01-02T01:06:23Z"
     },
     {
       "number": 976,
@@ -6674,13 +6674,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1011",
       "author": "fyoz",
       "headBranch": "codex/sw-offset-preview-01a2d14d",
-      "headSha": "c57ac7575b54cf69e3a02791805df9997da8c67e",
+      "headSha": "e2e63c83d3da071f6dcbf1e6a6f8fcc58bbc853c",
       "baseBranch": "codex/sw-offset-solids-01a2d14d",
       "baseSha": "25d6614d04ca2c101fa04141f583cc6963d7f739",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T01:04:02Z"
+      "updatedAt": "2027-01-02T01:05:45Z"
     },
     {
       "number": 1012,
@@ -6702,13 +6702,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1013",
       "author": "fyoz",
       "headBranch": "codex/sw-capsule-boss-01a2d14d",
-      "headSha": "8cbfb3a02b5bec868832ffbd24bd2421e055ab0a",
+      "headSha": "4e3e1c1a5d45c6e51203b8cabe0f5e5de07e5075",
       "baseBranch": "codex/sw-offset-preview-01a2d14d",
-      "baseSha": "c57ac7575b54cf69e3a02791805df9997da8c67e",
+      "baseSha": "e2e63c83d3da071f6dcbf1e6a6f8fcc58bbc853c",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T01:02:53Z"
+      "updatedAt": "2027-01-02T01:06:37Z"
     },
     {
       "number": 1014,
@@ -6718,7 +6718,7 @@
       "headBranch": "codex/sw-capsule-read-01a2d14d",
       "headSha": "9ebee052ce88bf2fb2feef204984085842bd60ec",
       "baseBranch": "codex/sw-capsule-boss-01a2d14d",
-      "baseSha": "8cbfb3a02b5bec868832ffbd24bd2421e055ab0a",
+      "baseSha": "4e3e1c1a5d45c6e51203b8cabe0f5e5de07e5075",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6739,7 +6739,7 @@
       "updatedAt": "2027-01-01T23:29:39Z"
     }
   ],
-  "ObservedAt": "2027-01-02T01:05:02Z",
+  "ObservedAt": "2027-01-02T01:07:15Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
