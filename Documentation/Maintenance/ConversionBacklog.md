@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-JoinedSolids
+
+Status is active. [Task 365837093](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365837093) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1021](https://github.com/TryUniCAD/Kit/pull/1021) at `a1877e25846d4c72d8883e3483f055f10e5bf849`.
+Recover both rectangle loops and absolute depths with an explicit join and the sole surviving body. Verify the entire regenerated archive stream sequence before admitting the generated interpretation. Build the planar ledge, joined BREP and measures in the full read. Require strict refusals and shared candidate checks. Exclude general booleans, vendor saves, publication and native acceptance.
+Use the [joined boss preparation rules](../Changes/Solidworks/Construction/StandaloneJoinedBoss.md) and their disclosed designs. No reserved data or native resource. The campaign, original source selection and measured publication remain separate.
+
 ### B08-JoinedBoss
 
 Status is checking. [Task 365823654](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365823654) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
