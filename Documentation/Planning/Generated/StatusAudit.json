@@ -251,9 +251,20 @@
     1034,
     1035,
     1036,
-    1037
+    1037,
+    1038
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:baseview:model-view",
+      "TaskId": "B08-ViewOrientation",
+      "Boundary": "Inspect only a unique centre-matched definition transform for one positioned model view. No construction, named orientation recovery or independent qualification.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:baseview:model-view",
       "TaskId": "B08-ViewPlacements",
