@@ -30,7 +30,7 @@ def BindPocket(
     Model: NativeModel, Archive: SldprtArchive, Settings: ReadOptions
 ) -> tuple[NativeModel, PocketOwner | None]:
     if (
-        Settings.extract_raw_brep
+        (Settings.include_brep and Settings.extract_raw_brep)
         or Model.active_configuration_id != 0
         or len(Model.sketches) != 2
         or tuple(Entry.kind for Entry in Model.operations) != ("join", "cut")
