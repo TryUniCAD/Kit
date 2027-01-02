@@ -1,0 +1,539 @@
+{
+  "compressor": "1.3.1.zlib-ng",
+  "cases": [
+    {
+      "id": "circle-gamma",
+      "file": "circle-gamma.SLDPRT",
+      "sha256": "d28f1ebbc88ba539d77055d875bf8ed2a83b3b6bd8055f30d44fad0738bbdbee",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 14.3,
+          "D1@Boss-Extrude1": 6.35
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 1019.8485472504656,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 1234.0167421730637,
+          "D1@Boss-Extrude1": 1121.8334019755123
+        }
+      }
+    },
+    {
+      "id": "circle-alpha-zlib-ng",
+      "file": "circle-alpha-zlib-ng.SLDPRT",
+      "sha256": "3546fcd4f58f123d03d713f62a2c01ee538de5f77b8c0e810888d694b3154b12",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 8.725,
+          "D1@Boss-Extrude1": 12.475
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 2983.467410517895,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 3609.9955667266536,
+          "D1@Boss-Extrude1": 3281.814151569685
+        }
+      }
+    },
+    {
+      "id": "circle-beta-zlib-ng",
+      "file": "circle-beta-zlib-ng.SLDPRT",
+      "sha256": "1d23bd9094dafcbbb053671bdccd3843a7002a1dcc120095e52ea0a99af80c3f",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 22.95,
+          "D1@Boss-Extrude1": 17.825
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 7373.688714995752,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 8922.163345144862,
+          "D1@Boss-Extrude1": 8111.057586495329
+        }
+      }
+    },
+    {
+      "id": "circle-reversed-delta",
+      "file": "circle-reversed-delta.SLDPRT",
+      "sha256": "309860251fa0471c145f2da81abc2911fba8f42904a8095087675b72a25ad6ad",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 6.15,
+          "D1@Boss-Extrude1": 21.7
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 2578.456672646679,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 3119.932573902482,
+          "D1@Boss-Extrude1": 2836.302339911347
+        }
+      }
+    },
+    {
+      "id": "circle-reversed-epsilon",
+      "file": "circle-reversed-epsilon.SLDPRT",
+      "sha256": "c153680c997b6739fc67d1a1fe22a988f040d871ed57f72d64b51688b0ccae41",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 41.6,
+          "D1@Boss-Extrude1": 4.45
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 6048.344973138443,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 7318.497417497518,
+          "D1@Boss-Extrude1": 6653.179470452287
+        }
+      }
+    },
+    {
+      "id": "ellipse-translated",
+      "file": "ellipse-translated.SLDPRT",
+      "sha256": "dc28344491b0ae18e5d6f1e2299f026dc6ca21515c62a26f704fdc85d8e3da04",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@EllipseBoss": 15.0
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 56548.66776461627,
+        "edited_volume_mm3": {
+          "D1@EllipseBoss": 62203.534541077905
+        }
+      }
+    },
+    {
+      "id": "ellipse-front-a-zlib-ng",
+      "file": "ellipse-front-a-zlib-ng.SLDPRT",
+      "sha256": "932cc9f9ee75d7494225cdafe97d3d1f6baf3da39f272d45018686c035cd1d01",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@EllipseBoss": 13.125
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 7822.105513202218,
+        "edited_volume_mm3": {
+          "D1@EllipseBoss": 8604.316064522442
+        }
+      }
+    },
+    {
+      "id": "ellipse-front-b-zlib-ng",
+      "file": "ellipse-front-b-zlib-ng.SLDPRT",
+      "sha256": "c81aed6cb54d344c6832e16e5e42935688b67f59aae2b2d060d4d27db4330de5",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@EllipseBoss": 21.625
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 13470.621609202,
+        "edited_volume_mm3": {
+          "D1@EllipseBoss": 14817.683770122201
+        }
+      }
+    },
+    {
+      "id": "sized-equation-gamma",
+      "file": "sized-equation-gamma.SLDPRT",
+      "sha256": "783b51fcfcd4567726f25305dc76b702c7fdd6ed10bd2edc8a0c40ec99cdd65e",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 52.75,
+          "D2@Sketch1": 23.625
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 32869.01953125,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 39771.51363281251,
+          "D2@Sketch1": 36155.921484375
+        }
+      }
+    },
+    {
+      "id": "sized-depth-delta",
+      "file": "sized-depth-delta.SLDPRT",
+      "sha256": "b15c1c345047591bf7935e91c0bb71ab97dcc308fe481026ff92aeb00efc72a6",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 28.375,
+          "D2@Sketch1": 41.25,
+          "D1@Boss-Extrude1": 9.125
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 10680.52734375,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 11748.580078125,
+          "D2@Sketch1": 11748.580078125002,
+          "D1@Boss-Extrude1": 11748.580078125002
+        }
+      }
+    },
+    {
+      "id": "sized-equation-zlib-ng",
+      "file": "sized-equation-zlib-ng.SLDPRT",
+      "sha256": "af4429a24283c2df315fe34c6bc525c0cc87871bcdee5f4f108a597e9b577429",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 39.125,
+          "D2@Sketch1": 17.375
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 13298.5263671875,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 16091.216904296876,
+          "D2@Sketch1": 14628.379003906251
+        }
+      }
+    },
+    {
+      "id": "sized-depth-zlib-ng",
+      "file": "sized-depth-zlib-ng.SLDPRT",
+      "sha256": "aa76b29c7b797db5f6133d14cc2d5f0eea74f49d24844d101c4d250d529e8b4f",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@Sketch1": 39.125,
+          "D2@Sketch1": 17.375,
+          "D1@Boss-Extrude1": 19.5625
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 13298.5263671875,
+        "edited_volume_mm3": {
+          "D1@Sketch1": 14628.379003906251,
+          "D2@Sketch1": 14628.379003906251,
+          "D1@Boss-Extrude1": 14628.37900390625
+        }
+      }
+    },
+    {
+      "id": "through-hole-gamma",
+      "file": "through-hole-gamma.SLDPRT",
+      "sha256": "65278cae2226ffe64e4169f67df8f41a4e1b625007f68c7ae188557bdc8f8cfc",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Drilled plate": 13.625,
+          "D1@Loose block": 31.875
+        },
+        "bodies": 2,
+        "density_kg_m3": null,
+        "volume_mm3": 10456.38568490995,
+        "edited_volume_mm3": {
+          "D1@Drilled plate": 11005.172690900947,
+          "D1@Loose block": 10953.23724740995
+        }
+      }
+    },
+    {
+      "id": "through-notch-delta",
+      "file": "through-notch-delta.SLDPRT",
+      "sha256": "68224c435bda42ae268a019dcf70a336491b8328ca7c31f0f0683a7b24a2c294",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Notched plate": 6.75,
+          "D1@Loose block": 18.25
+        },
+        "bodies": 2,
+        "density_kg_m3": null,
+        "volume_mm3": 11163.45041885454,
+        "edited_volume_mm3": {
+          "D1@Notched plate": 11744.614210739996,
+          "D1@Loose block": 11698.631668854541
+        }
+      }
+    },
+    {
+      "id": "through-cut-zlib-ng",
+      "file": "through-cut-zlib-ng.SLDPRT",
+      "sha256": "0766e3357259a0fcc9371088c4d59434b0ad19645cfac5b8ebc6fcf2b4a1ffa0",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@SteadyStock": 12.0,
+          "D1@MovingStock": 10.0
+        },
+        "bodies": 2,
+        "density_kg_m3": null,
+        "volume_mm3": 2376.3060357342374,
+        "edited_volume_mm3": {
+          "D1@SteadyStock": 2501.9366393076607,
+          "D1@MovingStock": 2488.3060357342374
+        }
+      }
+    },
+    {
+      "id": "chamfer-equal-gamma",
+      "file": "chamfer-equal-gamma.SLDPRT",
+      "sha256": "aebf9cbf78339a31f985519394b78859e116bf549da70c2a4d4f6c8843dc5b8c",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Bevel block": 31.125,
+          "D1@Even bevel": 2.625
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 23382.4130859375,
+        "edited_volume_mm3": {
+          "D1@Bevel block": 25720.65439453125,
+          "D1@Even bevel": 23359.893662109374
+        }
+      }
+    },
+    {
+      "id": "chamfer-two-delta",
+      "file": "chamfer-two-delta.SLDPRT",
+      "sha256": "fc14760505b2101d44e956c333894590494a823e696485e105e83c9643604cdc",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Bevel slab": 12.375,
+          "D1@Uneven bevel": 6.125,
+          "D3@Uneven bevel": 3.375
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 13614.64453125,
+        "edited_volume_mm3": {
+          "D1@Bevel slab": 15017.96953125,
+          "D1@Uneven bevel": 13572.783984375,
+          "D3@Uneven bevel": 13572.783984375
+        }
+      }
+    },
+    {
+      "id": "chamfer-equal-zlib-ng",
+      "file": "chamfer-equal-zlib-ng.SLDPRT",
+      "sha256": "46fa242ca56d530894a04b0e374fd88182f4514c3393e6f6110a5b1a6d8b3a5d",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@ChamferStockBoss": 18.75,
+          "D1@DistancePairEdgeChamfer": 4.875
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 55443.603515625,
+        "edited_volume_mm3": {
+          "D1@ChamferStockBoss": 60987.9638671875,
+          "D1@DistancePairEdgeChamfer": 55396.81494140626
+        }
+      }
+    },
+    {
+      "id": "chamfer-two-zlib-ng",
+      "file": "chamfer-two-zlib-ng.SLDPRT",
+      "sha256": "cc21d09d6debe4e1e30b5f3ca438c71bd4ba40eabbb76fc79e0f2728d03b6056",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@ChamferStockBoss": 18.75,
+          "D1@DistancePairEdgeChamfer": 4.875,
+          "D3@DistancePairEdgeChamfer": 8.375
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 55283.642578125,
+        "edited_volume_mm3": {
+          "D1@ChamferStockBoss": 60812.0068359375,
+          "D1@DistancePairEdgeChamfer": 55245.3662109375,
+          "D3@DistancePairEdgeChamfer": 55245.3662109375
+        }
+      }
+    },
+    {
+      "id": "sweep-gamma",
+      "file": "sweep-gamma.SLDPRT",
+      "sha256": "c59b7588044d6a9e8d00ab16b18dcab288afd23d877be7233c9d44569310d769",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@SweepSection": 6.35,
+          "D1@SweepPath": 52.875
+        },
+        "bodies": 1,
+        "density_kg_m3": 2710.0,
+        "volume_mm3": 2630.3139566377736,
+        "edited_volume_mm3": {
+          "D1@SweepSection": 3182.679887531707,
+          "D1@SweepPath": 2893.3453523015514
+        }
+      }
+    },
+    {
+      "id": "sweep-delta",
+      "file": "sweep-delta.SLDPRT",
+      "sha256": "ba0594cccb63482cb027019c51004700cfc9b18cad5979c0b0a615383e0dd14c",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@PipeCircle": 17.25,
+          "D1@PipeElbow": 33.5
+        },
+        "bodies": 1,
+        "density_kg_m3": 7850.0,
+        "volume_mm3": 12297.95116832145,
+        "edited_volume_mm3": {
+          "D1@PipeCircle": 14880.520913668954,
+          "D1@PipeElbow": 13527.746285153595
+        }
+      }
+    },
+    {
+      "id": "sweep-near-zlib-ng",
+      "file": "sweep-near-zlib-ng.SLDPRT",
+      "sha256": "f59e0931e0619aa53b7c92162e9954e3f76c8ca05516f035d3fee6112963fb97",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@SweepSection": 8.642,
+          "D1@SweepPath": 28.703
+        },
+        "bodies": 1,
+        "density_kg_m3": 1031.7,
+        "volume_mm3": 2644.6339776031996,
+        "edited_volume_mm3": {
+          "D1@SweepSection": 3200.0071128998716,
+          "D1@SweepPath": 2909.09737536352
+        }
+      }
+    },
+    {
+      "id": "sweep-wide-zlib-ng",
+      "file": "sweep-wide-zlib-ng.SLDPRT",
+      "sha256": "e4f9a235005a050b499e542adf25a47b4c04e302f58976efcfd0f7b245d20699",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@SweepSection": 11.426,
+          "D1@SweepPath": 41.297
+        },
+        "bodies": 1,
+        "density_kg_m3": 1031.7,
+        "volume_mm3": 6651.455678562485,
+        "edited_volume_mm3": {
+          "D1@SweepSection": 8048.261371060608,
+          "D1@SweepPath": 7316.601246418735
+        }
+      }
+    },
+    {
+      "id": "shell-calibration",
+      "file": "shell-calibration.SLDPRT",
+      "sha256": "11aafacd40c5976868fd7d6dbdf15250123f601a11dc62da9f03651ea056738c",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@ShellStockBoss": 28.0,
+          "D1@OpenShell": 2.8
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 18559.408000000003,
+        "edited_volume_mm3": {
+          "D1@ShellStockBoss": 19945.52000000001,
+          "D1@OpenShell": 20176.91244799999
+        }
+      }
+    },
+    {
+      "id": "shell-translated",
+      "file": "shell-translated.SLDPRT",
+      "sha256": "71784b89d7e3cc19eb5435a78b7a4255debd9b0949129c73f5fa043e111c15f1",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@ShellStockBoss": 36.0,
+          "D1@OpenShell": 4.15
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 34018.75349999999,
+        "edited_volume_mm3": {
+          "D1@ShellStockBoss": 36758.7495,
+          "D1@OpenShell": 36834.97084850001
+        }
+      }
+    },
+    {
+      "id": "shell-distinct",
+      "file": "shell-distinct.SLDPRT",
+      "sha256": "8afd3a21da6b6656357bb091d7dd15bdfb308aa56f1f44bb8da43c3739333883",
+      "priority": 2,
+      "expected": {
+        "sizes_mm": {
+          "D1@ShellStockBoss": 23.0,
+          "D1@OpenShell": 1.875
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 14392.1484375,
+        "edited_volume_mm3": {
+          "D1@ShellStockBoss": 15334.4296875,
+          "D1@OpenShell": 15714.4775390625
+        }
+      }
+    },
+    {
+      "id": "shell-gamma",
+      "file": "shell-gamma.SLDPRT",
+      "sha256": "81212493848a44b02a7d6110b7ec3bed365819069dba1890d354b9bd65058bbf",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Tray block": 9.625,
+          "D1@Tray cavity": 1.0625
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 4674.701171875,
+        "edited_volume_mm3": {
+          "D1@Tray block": 4902.2421875,
+          "D1@Tray cavity": 5110.340930664061
+        }
+      }
+    },
+    {
+      "id": "shell-delta",
+      "file": "shell-delta.SLDPRT",
+      "sha256": "090abfa553709ff47c16ee05340cc1527dea73b0e53ef405369b31d7e456b2d5",
+      "priority": 1,
+      "expected": {
+        "sizes_mm": {
+          "D1@Cup block": 64.5,
+          "D1@Cup cavity": 7.375000000000001
+        },
+        "bodies": 1,
+        "density_kg_m3": null,
+        "volume_mm3": 28701.65625,
+        "edited_volume_mm3": {
+          "D1@Cup block": 31531.996875,
+          "D1@Cup cavity": 29866.376632812502
+        }
+      }
+    }
+  ]
+}
