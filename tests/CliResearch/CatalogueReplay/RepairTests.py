@@ -226,7 +226,7 @@ def CheckResume(TmpPath: FilePath, AdoptSaved: bool, Concurrent: bool) -> None:
         str(RunPath),
     )
     for Extra in (
-        ("--catalogue", "fixture", "--solidworks-host", str(TmpPath / "Host.json")),
+        ("--offline", "--catalogue", "fixture"),
         ("--resume",),
     ):
         Reply = RunProcess(
