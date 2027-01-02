@@ -8,6 +8,13 @@ Use SOLIDWORKS in research to author independent controls and measure generated 
 
 ## Establish the baseline
 
+`SW-ENV-29` is the offline reader task for the inherited environment name.
+Codex owns `t3/bind-inherited-environment` and uses the existing typed prism link and two generated archives.
+The exit requires 19 anchored rows in each archive, stable timeline order and retention of unrelated warnings.
+The [generated readback evidence](../Changes/Solidworks/Inspection/Model/InheritedEnvironmentName.md) meets this offline exit.
+Track delivery on [the reader branch](https://github.com/TryUniCAD/Kit/tree/t3/bind-inherited-environment).
+GitHub rate limits blocked the project status update.
+
 Kit has part and assembly readers, a neutral JSON model, a job controller, and deterministic inference tools.
 The bounded part writer supports one unconstrained Front-plane loop of 3–64 straight segments and one blind boss depth.
 It also supports one circle with a fixed centre, a driving radius or diameter, and one blind boss depth: forward on the Front Plane or reversed on the Top Plane.

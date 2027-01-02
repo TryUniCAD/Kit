@@ -27,4 +27,12 @@ See [reading a child twice](../../../../Gotchas/Conversion/Solidworks/Readers/As
 
 The [earlier replay](../../../../../re/solidworks/AssemblyLinks/Replay.json) records 124 mates and 288 mate entities in the parent and three mates and six entities in the child. These figures predate [the source change](https://github.com/TryUniCAD/Kit/commit/a28b4b8ad826b0c9ad6e462eff53fdad8d58d172).
 
-The [shared integration cases](../../../../../tests/Convert/Solidworks/Assembly/MateSources) exercise a missing sibling, a truncated archive and an unavailable configuration. They require the remaining 121 parent mates and 282 entities to survive both partial read modes and JSON reconstruction. A separate process counts file opens while the public SDK imports the linked pair. Candidate execution and independent native acceptance remain open.
+The [shared integration cases](../../../../../tests/Convert/Solidworks/Assembly/MateSources) exercise a missing sibling, a truncated archive and an unavailable configuration. They require the remaining 121 parent mates and 282 entities to survive both partial read modes and JSON reconstruction. A separate process counts file opens while the public SDK imports the linked pair. Offline execution is recorded below. Independent native acceptance remains open.
+
+## Accepted offline delivery
+
+[Scoped approval](https://github.com/TryUniCAD/Kit/pull/1001#pullrequestreview-6586164219) covered excerpts at `9d8b2649004d81bbbbba4867dfc53bc66ebf7bb0`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53203040519) passed at `34ee9fc80b237a0bf35d7e9902976deee84c1e30`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/34ee9fc80b237a0bf35d7e9902976deee84c1e30) is `34ee9fc80b237a0bf35d7e9902976deee84c1e30`.
+
+Offline linked child revisions only. All five selected Linux cases passed, including one child read, linked mates and isolation of missing, truncated or configuration-mismatched children. No native session or catalogue qualification.
+
+Linux call records for this scope (5 passed) · [TestReport-1](https://github.com/TryUniCAD/Kit/actions/runs/53203040519/artifacts/18426933695) · [TestReport-2](https://github.com/TryUniCAD/Kit/actions/runs/53203040519/artifacts/18426663228) · [TestReport-16](https://github.com/TryUniCAD/Kit/actions/runs/53203040519/artifacts/18426332967) · [TestReport-35](https://github.com/TryUniCAD/Kit/actions/runs/53203040519/artifacts/18427615398) · [TestReport-42](https://github.com/TryUniCAD/Kit/actions/runs/53203040519/artifacts/18426673015)
