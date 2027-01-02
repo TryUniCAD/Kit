@@ -229,7 +229,6 @@
     997,
     998,
     999,
-    1002,
     1004,
     1005,
     1006,
@@ -330,6 +329,66 @@
       "Stages": {
         "native": {
           "Status": "blocked"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:drawing-document",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved 2026 metadata inspection only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53221750391",
+          "Revision": "68403906c4520947528b998bd7c09afed7898d0c"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:drawing-sheet",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Named non-format sheets only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53221750391",
+          "Revision": "68403906c4520947528b998bd7c09afed7898d0c"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-size",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved paper dimensions in metres.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53221750391",
+          "Revision": "68403906c4520947528b998bd7c09afed7898d0c"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-scale",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved sheet scale ratio only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53221750391",
+          "Revision": "68403906c4520947528b998bd7c09afed7898d0c"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:baseview:model-view",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved view names and model references only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53221750391",
+          "Revision": "68403906c4520947528b998bd7c09afed7898d0c"
         }
       }
     },

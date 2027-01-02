@@ -89,6 +89,7 @@ flowchart LR
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
   A12-PartWriterNative47["A12-PartWriterNative47: Native measurements for 47 SOLIDWORKS writer outputs"]
   A03 --> A12-PartWriterNative47
+  B08-DrawingInspection["B08-DrawingInspection: Inspect saved SOLIDWORKS drawing sheets and view references"]
   A12c-SharedCircleWriter["A12c-SharedCircleWriter: Write a circle boss from the reader field definitions"]
   A12 --> A12c-SharedCircleWriter
   B10-FirstConversion["B10-FirstConversion: CLI conversion"]
