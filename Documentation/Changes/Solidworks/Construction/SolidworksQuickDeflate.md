@@ -52,3 +52,7 @@ Revision `1afd20988c229c4866a162af1cd384ff21f7667d` generated six archives on Wi
 | HeldOutEdited | `d670154e2eca290eba02440d24b28ac1ca11f0ef390aa01c7668909fba930bfd` |
 
 [Skew and Step](../../../../re/solidworks/measurements/2026/SdkDefaultPartZlibNgNative01.json) came from independent polygon models. The [depth pairs](../../../../re/solidworks/measurements/2026/EncoderRoundTrip) used the reconstruction requests and edited the resulting portable parameters. The six files reproduce existing evidence. There was no new SOLIDWORKS session, feature qualification, assembly writing or expansion of the measured domain. [Shared coverage](../../../../tests/Convert/Solidworks/PlainWriting/ColdQuick) requires the restored digests even when host compression differs. The merge candidate runs that suite.
+
+## Encoder startup
+
+The [ordinary writer import boundary](../../../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md) covers quick compression too. Both explicit encoders now load with the SDK so that selecting quick compression never requires a first-use module import while preparing an archive. The default compressor and rejection of conflicting settings are unchanged.
