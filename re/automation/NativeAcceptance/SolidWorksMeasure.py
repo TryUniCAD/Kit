@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 import math
+import random
 from pathlib import Path
 import sys
 
@@ -83,7 +84,7 @@ def MeasurePart(document, app):
         props = body.GetMassProperties(1.0)
         if props is None or len(props) < 6:
             raise ValueError("native body has no measured mass properties")
-        bodies.append({"name": body.Name, "volume_mm3": float(props[3]) * 1e9, "area_mm2": float(props[4]) * 1e6, "center_mm": [float(item) * 1000 for item in props[:3]], "faces": int(Member(body, "GetFaceCount")), "edges": int(Member(body, "GetEdgeCount")), "vertices": len(Member(body, "GetVertices") or ()), "geometry": MeasureBrep(body, f"body:{index}", semantics["gaps"])})
+        bodies.append({"name": body.Name, "volume_mm3": float(props[3]) * 1e9, "area_mm2": float(props[4]) * 1e6, "center_mm": [float(item) * 1000 for item in props[:3]], "faces": int(Member(body, "GetFaceCount")), "edges": int(Member(body, "GetEdgeCount")), "vertices": len(Member(body, "GetVertices") or ()), "geometry": MeasureBrep(body, f"body:{index}", semantics["gaps"], document.Extension)})
     return {"bodies": bodies, "features": features, "parameters": parameters, "sketches": sketches, "semantics": semantics, "configuration": str(document.ConfigurationManager.ActiveConfiguration.Name), "density_kg_m3": float(document.Extension.GetUserPreferenceDouble(7, 0))}
 
 
@@ -133,7 +134,7 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
             raise NativeDesktopLoadFailure(request, int(errors.value), int(warnings.value))
         raise ValueError(f"SOLIDWORKS could not open the candidate: {errors.value}")
     try:
-        if (retain_document or request.get("part_evidence")) and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
+        if (retain_document or request.get("part_evidence") or request["role"] == "capture_sample") and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
             raise ValueError("owned batch opened a different document")
         if sharing_violation:
             raise NativeSharingViolation(request["source"], int(errors.value), int(warnings.value))
@@ -143,17 +144,29 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
         result["rebuilt"] = MeasurePart(document, app)
         if any(item["health"] for item in result["rebuilt"]["features"]):
             raise ValueError("SOLIDWORKS feature tree contains a rebuild error or warning")
-        if request["role"] == "candidate":
+        if request["role"] in ("candidate", "capture_sample"):
             export_data = VARIANT(pythoncom.VT_DISPATCH, None)
             parameters = {item["name"]: item for item in result["rebuilt"]["parameters"]}
             driving = {item["name"] for item in result["rebuilt"]["semantics"]["parameters"] if item["role"] == "driving"}
             independent = [item for item in parameters.values() if item["driving"] and item["name"] in driving]
+            factor = 1.1
+            if request["role"] == "capture_sample":
+                if any(gap.startswith("equations:") for gap in result["rebuilt"]["semantics"]["gaps"]):
+                    raise ValueError("unresolved equations prevent safe driving-dimension selection")
+                eligible = sorted((item for item in independent if item["unit"] == "m" and item["dimension_type"] == 2 and item["value"] > 1e-9), key=lambda item: item["name"])
+                if not eligible:
+                    raise ValueError("no supported positive linear driving dimension")
+                rng = random.Random(request["sample_seed"])
+                independent = [rng.choice(eligible)]
+                factor = rng.choice((0.95, 0.98, 1.02, 1.05))
+                result["selection"] = {"seed": request["sample_seed"], "eligible": [item["name"] for item in eligible], "factor": factor, "parameter": independent[0]["name"]}
+                WriteJson(work / "selection.json", result["selection"])
             if not independent or len(independent) > 16:
                 raise ValueError("candidate needs between one and sixteen independent driving parameters for this verification batch")
             for index, parameter in enumerate(independent):
                 handle = document.Parameter(parameter["name"])
                 original = float(handle.SystemValue)
-                value = original * 1.1 if abs(original) > 1e-12 else (0.1 if parameter["unit"] == "rad" else 0.001)
+                value = original * factor if abs(original) > 1e-12 else (0.1 if parameter["unit"] == "rad" else 0.001)
                 edit = {"parameter": parameter["name"], "original_value": original, "edited_value": value, "unit": parameter["unit"]}
                 if part_evidence:
                     result["edits"].append(edit)
@@ -285,6 +298,12 @@ def MainMeasure():
                 result.update(pid=pid, process_start=creation_time(int(handle)), exit_observed=False)
             else:
                 handle = win32api.OpenProcess(0x100000, False, pid)
+            if request["role"] == "capture_sample":
+                from WindowsIdentity import process_start
+
+                result.update(pid=pid, process_start=process_start(pid), documents_before=0)
+                if not result["process_start"]:
+                    raise ValueError("verification process identity unavailable")
             app.UserControlBackground = True
             app.Visible = False
             result.update(MeasureSource(app, work, request, observations=observations), pid=pid)

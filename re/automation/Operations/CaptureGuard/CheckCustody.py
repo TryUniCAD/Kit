@@ -111,12 +111,6 @@ def check(folder):
         wait(request / 'Expired.json')
         time.sleep(.1)
         assert (folder / 'Launches.jsonl').read_bytes() != before, 'expiry did not restore admission'
-        second = client.request(owner='process-check', after='Run12', before='Run13', lease_seconds=2, wait_seconds=5)
-        wait(second / 'Held.json')
-        client.begin(second)
-        wait(second / 'Working0.json')
-        client.rehold(second)
-        assert client.inspect(second)['mutex_held'] is True
         runtime = folder / 'Runtime'
         archive = runtime / 'ParallelHostTransitions'
         archive.mkdir(parents=True)
@@ -129,6 +123,12 @@ def check(folder):
         (runtime / 'ParallelHostFallback.recovery.next.json').write_bytes(transition)
         (archive / (prior_pin + '.json')).write_bytes(previous)
         (archive / (pin + '.json')).write_bytes(transition)
+        second = client.request(owner='process-check', after='Run12', before='Run13', lease_seconds=10, wait_seconds=5)
+        wait(second / 'Held.json')
+        client.begin(second)
+        wait(second / 'Working0.json')
+        client.rehold(second)
+        assert client.inspect(second)['mutex_held'] is True
         client.commit(second, 1, dict(previous_sha256=prior_pin, sha256=pin))
         assert (runtime / 'ParallelHostFallback.json').read_bytes() == transition
         client.finish(second)
@@ -152,11 +152,11 @@ def check(folder):
 
         def working(identity_created):
             request = client.request(owner='process-check', after='Run12', before='Run13', lease_seconds=.3, wait_seconds=5)
+            if identity_created is not None:
+                publish(request / 'Child0.json', dict(identity=client.identity, token=request.name, pid=os.getpid(), created=identity_created, command=command))
             wait(request / 'Held.json')
             client.begin(request)
             wait(request / 'Working0.json')
-            if identity_created is not None:
-                publish(request / 'Child0.json', dict(identity=client.identity, token=request.name, pid=os.getpid(), created=identity_created, command=command))
             return request
 
         unowned = working(None)
@@ -164,8 +164,8 @@ def check(folder):
         wait(unowned / 'Expired.json')
         assert not (unowned / 'Overrun0.json').exists(), 'unowned SOLIDWORKS extended a lease'
         remove(folder / 'Native.json')
-        reused = working(created + 10**7)
         write(owned_child, [os.getpid(), 'python.exe', command, cim])
+        reused = working(created + 10**7)
         wait(reused / 'Expired.json')
         assert not (reused / 'Overrun0.json').exists(), 'a different process creation time extended a lease'
         owned = working(created)
@@ -179,8 +179,8 @@ def check(folder):
         assert not (owned / 'Expired.json').exists() and (folder / 'Launches.jsonl').read_bytes() == before, 'maximum overrun released an owned child'
         remove(owned_child)
         wait(owned / 'Expired.json')
-        finished = working(created)
         write(owned_child, [os.getpid(), 'python.exe', command, cim])
+        finished = working(created)
         wait(finished / 'Overrun0.json')
         client.finish(finished)
         wait(finished / 'Released.json')
@@ -201,6 +201,11 @@ def check(folder):
             time.sleep(.02)
         assert not list(folder.rglob('*Pause*'))
         print('custody process drain hold release expiry overrun and fencing passed')
+    except Exception:
+        for event in ('Expired', 'Rejected', 'Released', 'GuardExited', 'ProtocolError'):
+            for path in sorted((folder / 'Gate').glob('*/' + event + '.json')):
+                print(f'{path.parent.name}/{path.name}: {path.read_text()}', file=sys.stderr)
+        raise
     finally:
         db.close()
         write(folder / 'Exit.json', {})
