@@ -3242,3 +3242,10 @@ The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749
 Codex owns the [single-part completion report](../../Changes/Research/Working/Status/WholePartEvidence.md) in [PR #1044](https://github.com/TryUniCAD/Kit/pull/1044) above [#974](https://github.com/TryUniCAD/Kit/pull/974).
 The status process checks the native batch, original replay and independent audits. The simulated command and controller checks passed.
 The exit for a real part requires the complete independently reviewed evidence at the pinned revision. Native acceptance remains open.
+
+### Outstanding experiment routing
+
+AUTO-03 (Codex, depends on #1048 and registry intake) adds
+[primitive and control routing](../../Changes/Research/Working/Offline/Experiments/OutstandingExperiments.md).
+The exit requires a budgeted request and verified return for the same gap.
+Native evidence remains pending.

@@ -82,8 +82,8 @@ remaining integer needs a third recipe. No SOLIDWORKS process was started.
 
 ## Limitations
 
-- Only `design_decision` reports are served. Other waiting gaps are refused with the
-  reason of their attempt.
+- [Primitive and control requests](Experiments/OutstandingExperiments.md) also
+  enter the queue. An unknown builder stays held until the registry can compile it.
 - A recipe without a parameter domain is refused, because no independent case can be
   reserved.
 - Nothing evaluates the reserved cases yet.
