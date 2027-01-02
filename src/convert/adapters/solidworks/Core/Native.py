@@ -51,6 +51,7 @@ from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.Records.SketchPattern import SketchPattern
 from convert.adapters.solidworks.Core.ConstructionLines import ReadGuideLines
 from convert.adapters.solidworks.Core.Records.CurvePoints import CurvePoints
+from convert.adapters.solidworks.Core.Records.FeatureSetting import FeatureSetting
 from convert.adapters.solidworks.Core.CountedPoints import (
     CountedPoints,
     SpatialPoints,
@@ -64,7 +65,10 @@ from convert.adapters.solidworks.Core.Dimensions.CircleDriver import (
     CircleDriver,
     CircleTable,
 )
-from convert.adapters.solidworks.Core.OriginPoints import KOriginHandle, OriginPoints
+from convert.adapters.solidworks.Core.OriginPoints import (
+    KOriginHandle,
+    OriginPoints,
+)
 from convert.adapters.solidworks.Core.PolylineTable import IsPolyline
 from convert.adapters.solidworks.Core.Dimensions.InlineAxis import InlineAxis
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
@@ -90,6 +94,9 @@ from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
     RefineFinish,
 )
 from convert.adapters.solidworks.Core.Dimensions.ChamferMode import ChamferMode
+from convert.adapters.solidworks.Core.TypedResolved.Curves.TypedArc import TypedArc
+from convert.adapters.solidworks.Core.TypedResolved.Curves.TypedCurve import TypedCurve
+from convert.adapters.solidworks.Core.TypedResolved.Sweeps.SweepLinks import SweepLinks
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineLoop import LineLoop
 from interchange.geometry.Models.Transform import Transform
 from convert.adapters.solidworks.Core.Dimensions.CountValue import CountValue
@@ -128,6 +135,11 @@ from convert.adapters.solidworks.Container.Format import (
     RESOLVED_FEATURES_STREAM as ResolvedFeaturesStream,
     SERIALIZED_STRING_MARKER as SerializedStringMarker,
     dimension_scalar_value_offset as DimensionScalarValue,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Chamfers.EdgePicks import EdgePicks
+from convert.adapters.solidworks.Core.TypedResolved.Shells.CapPick import CapPick
+from convert.adapters.solidworks.Core.TypedResolved.StockBodies.StockScope import (
+    StockScope,
 )
 from convert.adapters.solidworks.Core.ProfileHeader import ProfileHeader
 from convert.adapters.solidworks.Resolved.Core import (
@@ -381,8 +393,8 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
         StateData.UnframedPlaneIds,
         BadRefs=BadRefs,
     )
-    if DatumSupport is not None:
-        Support, SupportSource, UnframedSupport = DatumSupport, KRefSupportSource, None
+    if DatumSupport is not None and DatumSupport != Support:
+        Support, SupportSource = DatumSupport, KUnresolvedSupportSource
     StateData.LatestSketch = DecodeSketch(
         StateData.Resolved,
         Feature,
@@ -1192,6 +1204,8 @@ class NativeSketch:
     rectangle: RectanglePart | None = None
     rectangle_geometry_stream: str | None = None
     TypedLines: LineLoop | None = None
+    TypedCurve: TypedCurve | None = None
+    TypedArc: TypedArc | None = None
     TypedFrame: Transform | None = None
     FaceOwner: int | None = None
     Relations: tuple[tuple[int, tuple[int, ...]], ...] | None = None
@@ -1268,6 +1282,8 @@ class NativeOperation(NativeOpFrame):
     creates_base_body: bool = False
     start_offset_mm: float | None = None
     second_termination_code: int | None = None
+    Picks: EdgePicks | None = None
+    Cap: CapPick | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1287,6 +1303,9 @@ class NativeFeature:
     EmptySheetMetalMaster: bool = False
     Axes: tuple[AxisGeometry, ...] = ()
     EnteredPoints: CurvePoints | None = None
+    Setting: FeatureSetting | None = None
+    ConceptParents: tuple[int, ...] = ()
+    Sweep: SweepLinks | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1330,6 +1349,8 @@ class NativeModel:
     linear_display: LinearDisplay | None = None
     cut_source: CutSource | None = None
     saved_blind_body: SavedBlindBody | None = None
+    Density: FeatureSetting | None = None
+    StockBodies: StockScope | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -3463,6 +3484,25 @@ def ComponentPlane(DataValue: bytes, Start: int, EndValue: int) -> list[int]:
     return list(dict.fromkeys(Sources))
 
 
+# only points referenced by a saved rectangle edge are its construction aliases
+def CornerAliases(
+    Markers: Sequence[NativeMarker], Profiles: Sequence[NativeProfile]
+) -> list[tuple[NativeMarker, bool]]:
+    Edges = {
+        Offset
+        for Profile in Profiles
+        if Profile.kind == "rectangle" and Profile.HeaderOffset is not None
+        for Offset in Profile.marker_offsets
+    }
+    Corners = {
+        Handle
+        for Marker in Markers
+        if Marker.offset in Edges
+        for Handle in Marker.endpoint_indices or ()
+    }
+    return [(Marker, Index in Corners) for Index, Marker in enumerate(Markers)]
+
+
 # this definition exists because focused behavior needs one stable owner
 def DecodeSketch(
     DataValue: bytes,
@@ -3542,6 +3582,11 @@ def DecodeSketch(
                 ),
                 construction=Marker.construction
                 or (
+                    Marker.semantic == "point"
+                    and Marker.offset not in ProfileMarkers
+                    and CornerAlias
+                )
+                or (
                     Marker.semantic != "native"
                     and len(Marker.data) > 37
                     and bool(Marker.data[37] & 8)
@@ -3570,7 +3615,7 @@ def DecodeSketch(
                     Proxies.get(Marker.offset) if Marker.offset not in Owners else None
                 ),
             )
-            for Marker in Markers
+            for Marker, CornerAlias in CornerAliases(Markers, ProfileValues)
         )
     )
     Circles = CircleTable(DataValue, NormalizedMarkers, Start)
@@ -4171,7 +4216,8 @@ def AppendRectsMut(
             (Rectangle[2], Rectangle[3]),
         }
         if any(
-            Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
+            (not SpanValue or Marker.offset in SpanValue)
+            and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
             and Marker.endpoint_indices is not None
             and all(
                 0 <= Point < len(Markers) and Markers[Point].coordinates_mm in Corners

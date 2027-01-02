@@ -1,0 +1,644 @@
+{
+  "schema": "kit.sw2026.part-writer-measurement-requests.v1",
+  "state": "requested",
+  "executed": false,
+  "oracle": "SOLIDWORKS 2026 SP05.2 34.5.2.0604",
+  "generator": "re/tooling/sw2026/RunPartRequests.py",
+  "lifecycle": [
+    "healthy control before",
+    "fresh open with no errors",
+    "full rebuild",
+    "read feature tree, sketch, relations and driving sizes",
+    "mass, area, centre of mass and body count",
+    "edit sketch size, rebuild and measure",
+    "edit depth, rebuild and measure",
+    "save",
+    "reopen in a fresh process and measure",
+    "healthy control after"
+  ],
+  "generated_files": [
+    {
+      "id": "circle-gamma",
+      "family": "circle",
+      "slot": 2,
+      "priority": 1,
+      "part": "Kit circle offline gamma",
+      "destination": "C:\\KitSdkCandidates\\Kit circle offline gamma.SLDPRT",
+      "plane": "Front Plane",
+      "direction": "forward",
+      "centre_mm": [
+        -31.4,
+        12.65
+      ],
+      "diameter_mm": 14.3,
+      "depth_mm": 6.35,
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8426,
+          "sha256": "9ca2395fa5f6007a5631ebffa0b929a8db5c8b27e388321e55924452fbdb1e72"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9703,
+          "sha256": "d28f1ebbc88ba539d77055d875bf8ed2a83b3b6bd8055f30d44fad0738bbdbee"
+        }
+      ],
+      "reason": "First size that no native receipt covers"
+    },
+    {
+      "id": "circle-alpha-zlib-ng",
+      "family": "circle",
+      "slot": 0,
+      "priority": 2,
+      "part": "SDK circle radius alpha",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9691,
+          "sha256": "3546fcd4f58f123d03d713f62a2c01ee538de5f77b8c0e810888d694b3154b12"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "circle-beta-zlib-ng",
+      "family": "circle",
+      "slot": 1,
+      "priority": 2,
+      "part": "SDK circle diameter beta",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9691,
+          "sha256": "1d23bd9094dafcbbb053671bdccd3843a7002a1dcc120095e52ea0a99af80c3f"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "circle-reversed-delta",
+      "family": "circle",
+      "slot": 3,
+      "priority": 1,
+      "part": "Kit circle reversed delta",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8430,
+          "sha256": "ffaf381c8caf496616c3e27d2f0cce357c6409249697784aace717ca891b1d2e"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9723,
+          "sha256": "309860251fa0471c145f2da81abc2911fba8f42904a8095087675b72a25ad6ad"
+        }
+      ],
+      "reason": "Top Plane, reversed, with a radius driver. No native result"
+    },
+    {
+      "id": "circle-reversed-epsilon",
+      "family": "circle",
+      "slot": 4,
+      "priority": 1,
+      "part": "Kit circle reversed epsilon",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8463,
+          "sha256": "1cb64520af890faab0b855c471b5f84bf1f8e55c1531853389421e3e401ce775"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9763,
+          "sha256": "c153680c997b6739fc67d1a1fe22a988f040d871ed57f72d64b51688b0ccae41"
+        }
+      ],
+      "reason": "Top Plane, reversed, with a diameter driver. No native result"
+    },
+    {
+      "id": "ellipse-translated",
+      "family": "ellipse",
+      "slot": 2,
+      "priority": 1,
+      "part": "EllipseTranslated",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8115,
+          "sha256": "06506e1545ea9d6c25ef3d7343dd4f93bcf82aa3ecfc59d7ca934194c3918acd"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9346,
+          "sha256": "dc28344491b0ae18e5d6f1e2299f026dc6ca21515c62a26f704fdc85d8e3da04"
+        }
+      ],
+      "reason": "Size that no native receipt covers"
+    },
+    {
+      "id": "ellipse-front-a-zlib-ng",
+      "family": "ellipse",
+      "slot": 0,
+      "priority": 2,
+      "part": "EllipseFrontA",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9342,
+          "sha256": "932cc9f9ee75d7494225cdafe97d3d1f6baf3da39f272d45018686c035cd1d01"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "ellipse-front-b-zlib-ng",
+      "family": "ellipse",
+      "slot": 1,
+      "priority": 2,
+      "part": "EllipseFrontB",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9341,
+          "sha256": "c81aed6cb54d344c6832e16e5e42935688b67f59aae2b2d060d4d27db4330de5"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "sized-equation-gamma",
+      "family": "sized",
+      "slot": 2,
+      "priority": 1,
+      "part": "WidthDepthOfflineGamma",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 9151,
+          "sha256": "ba84d3d220f62728bb80b8adef2bfa55a87ed6a30b1fea5a327384864064a21d"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10597,
+          "sha256": "783b51fcfcd4567726f25305dc76b702c7fdd6ed10bd2edc8a0c40ec99cdd65e"
+        }
+      ],
+      "reason": "Size that no native receipt covers"
+    },
+    {
+      "id": "sized-depth-delta",
+      "family": "sized",
+      "slot": 3,
+      "priority": 1,
+      "part": "WidthHeightOfflineDelta",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8737,
+          "sha256": "89d360346c8046264a2925eaa636ca6e83c3ca8e5ea365a6b132628e6028292e"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10145,
+          "sha256": "b15c1c345047591bf7935e91c0bb71ab97dcc308fe481026ff92aeb00efc72a6"
+        }
+      ],
+      "reason": "Size that no native receipt covers"
+    },
+    {
+      "id": "sized-equation-zlib-ng",
+      "family": "sized",
+      "slot": 0,
+      "priority": 2,
+      "part": "WidthDepthSameLocator04 with the depth equation",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10597,
+          "sha256": "af4429a24283c2df315fe34c6bc525c0cc87871bcdee5f4f108a597e9b577429"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "sized-depth-zlib-ng",
+      "family": "sized",
+      "slot": 1,
+      "priority": 2,
+      "part": "WidthDepthSameLocator04 with a driving depth",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10132,
+          "sha256": "aa76b29c7b797db5f6133d14cc2d5f0eea74f49d24844d101c4d250d529e8b4f"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "through-hole-gamma",
+      "family": "through-cut",
+      "slot": 1,
+      "priority": 1,
+      "part": "ThroughHoleOfflineGamma",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8637,
+          "sha256": "47d8fdf11ac7fd85a6982acd6a92cf80d151c7b0dcbc449fd1b7da732761de15"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9952,
+          "sha256": "65278cae2226ffe64e4169f67df8f41a4e1b625007f68c7ae188557bdc8f8cfc"
+        }
+      ],
+      "reason": "Size that no native receipt covers"
+    },
+    {
+      "id": "through-notch-delta",
+      "family": "through-cut",
+      "slot": 2,
+      "priority": 1,
+      "part": "ThroughNotchOfflineDelta",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8632,
+          "sha256": "7e1b733cd2279cca8a98273c272ea44ee5665b11c94f42369ebef1fe0616ab99"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9951,
+          "sha256": "68224c435bda42ae268a019dcf70a336491b8328ca7c31f0f0683a7b24a2c294"
+        }
+      ],
+      "reason": "Size that no native receipt covers"
+    },
+    {
+      "id": "through-cut-zlib-ng",
+      "family": "through-cut",
+      "slot": 0,
+      "priority": 2,
+      "part": "GeneratedTwoStockGraph01",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9851,
+          "sha256": "0766e3357259a0fcc9371088c4d59434b0ad19645cfac5b8ebc6fcf2b4a1ffa0"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "chamfer-equal-gamma",
+      "family": "chamfer",
+      "slot": 2,
+      "priority": 1,
+      "part": "EqualChamferOfflineGamma",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8943,
+          "sha256": "8a636c358477030691723823d4df1e5e52dde8421a480da97986529ed31be91e"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10378,
+          "sha256": "aebf9cbf78339a31f985519394b78859e116bf549da70c2a4d4f6c8843dc5b8c"
+        }
+      ],
+      "reason": "Size that no native receipt covers"
+    },
+    {
+      "id": "chamfer-two-delta",
+      "family": "chamfer",
+      "slot": 3,
+      "priority": 1,
+      "part": "TwoChamferOfflineDelta",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 9113,
+          "sha256": "674f5190d2b8e3c866c710a68ff7094ad2c7fafee20a67544e4e2c65162c58cd"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10626,
+          "sha256": "fc14760505b2101d44e956c333894590494a823e696485e105e83c9643604cdc"
+        }
+      ],
+      "reason": "Size that no native receipt covers"
+    },
+    {
+      "id": "chamfer-equal-zlib-ng",
+      "family": "chamfer",
+      "slot": 0,
+      "priority": 2,
+      "part": "EqualDistanceEdge",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10438,
+          "sha256": "46fa242ca56d530894a04b0e374fd88182f4514c3393e6f6110a5b1a6d8b3a5d"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "chamfer-two-zlib-ng",
+      "family": "chamfer",
+      "slot": 1,
+      "priority": 2,
+      "part": "UnequalDistanceEdge",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10683,
+          "sha256": "cc21d09d6debe4e1e30b5f3ca438c71bd4ba40eabbb76fc79e0f2728d03b6056"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "sweep-gamma",
+      "family": "sweep",
+      "slot": 2,
+      "priority": 1,
+      "part": "SweepArcOfflineGamma",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 10511,
+          "sha256": "d9690884ee745cf3cef1345870e36d97429f3ac2ba636115f64d2f57a8609c2a"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 12074,
+          "sha256": "c59b7588044d6a9e8d00ab16b18dcab288afd23d877be7233c9d44569310d769"
+        }
+      ],
+      "reason": "Size that no native receipt covers"
+    },
+    {
+      "id": "sweep-delta",
+      "family": "sweep",
+      "slot": 3,
+      "priority": 1,
+      "part": "SweepArcOfflineDelta",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 10490,
+          "sha256": "cc315762e6dac30a527dd01e49f7f6b233a470f24c3f6f5fe5f54cf2c8eb28ab"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 12051,
+          "sha256": "ba0594cccb63482cb027019c51004700cfc9b18cad5979c0b0a615383e0dd14c"
+        }
+      ],
+      "reason": "Size that no native receipt covers"
+    },
+    {
+      "id": "sweep-near-zlib-ng",
+      "family": "sweep",
+      "slot": 0,
+      "priority": 2,
+      "part": "SweepArcNear",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 12075,
+          "sha256": "f59e0931e0619aa53b7c92162e9954e3f76c8ca05516f035d3fee6112963fb97"
+        }
+      ],
+      "reason": "Packed body streams depend on the compressor. The zlib-ng file is not measured"
+    },
+    {
+      "id": "sweep-wide-zlib-ng",
+      "family": "sweep",
+      "slot": 1,
+      "priority": 2,
+      "part": "SweepArcWide",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 12071,
+          "sha256": "e4f9a235005a050b499e542adf25a47b4c04e302f58976efcfd0f7b245d20699"
+        }
+      ],
+      "reason": "Packed body streams depend on the compressor. The zlib-ng file is not measured"
+    },
+    {
+      "id": "line-boss-forward",
+      "family": "line-boss",
+      "slot": 0,
+      "priority": 3,
+      "part": "discoveryTriangleForward",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8133,
+          "sha256": "64681c0990f65daf7b828a529e8f5faf1c13731be6bc5fbd20e2e606fb021b10"
+        }
+      ],
+      "reason": "Forward pair of the reversed boss. No native result"
+    },
+    {
+      "id": "line-boss-reversed",
+      "family": "line-boss",
+      "slot": 1,
+      "priority": 3,
+      "part": "discoveryTriangleReverse",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8109,
+          "sha256": "1dfc4ba8ee778fa931000f226065c55adf564dfd0eeeed005ab77eea44eb45b6"
+        }
+      ],
+      "reason": "Prepared reversed boss. No native result"
+    },
+    {
+      "id": "shell-calibration",
+      "family": "shell",
+      "slot": 0,
+      "priority": 1,
+      "part": "OpenShellCalibration",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8885,
+          "sha256": "84cc9032447eefd717f9fb4bc3a6c62ecf941af80aa45da861ca7bd1d456f4a1"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10268,
+          "sha256": "11aafacd40c5976868fd7d6dbdf15250123f601a11dc62da9f03651ea056738c"
+        }
+      ],
+      "reason": "Recorded open shell. No native result"
+    },
+    {
+      "id": "shell-translated",
+      "family": "shell",
+      "slot": 1,
+      "priority": 2,
+      "part": "OpenShellTranslated",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8919,
+          "sha256": "bf778bbd668b5600172f37e3a6c8b842ef4ffdeed72cb61e60b9a691e0b94e84"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10297,
+          "sha256": "71784b89d7e3cc19eb5435a78b7a4255debd9b0949129c73f5fa043e111c15f1"
+        }
+      ],
+      "reason": "Recorded open shell. No native result"
+    },
+    {
+      "id": "shell-distinct",
+      "family": "shell",
+      "slot": 2,
+      "priority": 2,
+      "part": "OpenShellDistinct",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8914,
+          "sha256": "df63c4c39f73d50b48cf17fb68361581823195a74b3909e4190c79636c4b1fec"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10286,
+          "sha256": "8afd3a21da6b6656357bb091d7dd15bdfb308aa56f1f44bb8da43c3739333883"
+        }
+      ],
+      "reason": "Recorded open shell. No native result"
+    },
+    {
+      "id": "shell-gamma",
+      "family": "shell",
+      "slot": 3,
+      "priority": 1,
+      "part": "OpenShellOfflineGamma",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8920,
+          "sha256": "abf9a382f4ea4558d3be9421cac8b02aa737bfe0450318fd384be432082b3690"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10326,
+          "sha256": "81212493848a44b02a7d6110b7ec3bed365819069dba1890d354b9bd65058bbf"
+        }
+      ],
+      "reason": "New sizes, position and names. No native result"
+    },
+    {
+      "id": "shell-delta",
+      "family": "shell",
+      "slot": 4,
+      "priority": 1,
+      "part": "OpenShellOfflineDelta",
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8916,
+          "sha256": "3c80e60c247e51fb571b2f1db8d0ecfb5ab2368521ec47f9b31b2abcf8ddd2f7"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 10316,
+          "sha256": "090abfa553709ff47c16ee05340cc1527dea73b0e53ef405369b31d7e456b2d5"
+        }
+      ],
+      "reason": "New sizes, position and names. No native result"
+    }
+  ],
+  "reserved_tests": [
+    {
+      "id": "circle-reserved",
+      "priority": 3,
+      "needs": "Two circle parts with sizes chosen by an independent author and hidden until the writer revision is frozen",
+      "vary": [
+        "centre quadrant",
+        "radius or diameter driver",
+        "depth above and below the radius"
+      ]
+    },
+    {
+      "id": "line-boss-reserved",
+      "priority": 3,
+      "needs": "The four other prepared line bosses. Keep them closed until the writer revision is frozen",
+      "source": "re/solidworks/DecodedPromotion20261127/Preparation/Receipt.json"
+    }
+  ],
+  "captures": [
+    {
+      "id": "circle-top-reversed",
+      "priority": 3,
+      "needs": "Authored circle boss on the Top Plane, reversed, with a radius",
+      "pairs": [
+        "forward and reversed",
+        "Front, Top and Right Plane"
+      ],
+      "fields": [
+        "profile support reference",
+        "end direction",
+        "display text point",
+        "mass and centre of mass"
+      ]
+    },
+    {
+      "id": "ring-boss",
+      "priority": 4,
+      "needs": "Generated two-circle ring boss, after a file can be prepared",
+      "fields": [
+        "display leader and ratio values that differ by up to four units in the last place",
+        "contour order"
+      ]
+    },
+    {
+      "id": "line-arc-loop",
+      "priority": 4,
+      "needs": "One closed loop with three lines and one arc, then two arcs",
+      "pairs": [
+        "arc before and after the first line",
+        "clockwise and anticlockwise arc"
+      ],
+      "fields": [
+        "arc start, end and centre slots",
+        "handles between lines and arcs",
+        "tangent relation",
+        "mass and centre of mass"
+      ]
+    },
+    {
+      "id": "offset-plane",
+      "priority": 4,
+      "needs": "One offset plane from Front Plane with a sketch boss on it",
+      "pairs": [
+        "two offsets",
+        "positive and flipped"
+      ],
+      "fields": [
+        "plane identifiers",
+        "parent reference",
+        "display corners",
+        "driving distance owner"
+      ]
+    }
+  ],
+  "rules": [
+    "Do not use a vendor save as a template",
+    "Bind each result to the exact SHA-256",
+    "Discard the batch if a control fails"
+  ]
+}

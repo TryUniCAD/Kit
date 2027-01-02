@@ -24,9 +24,6 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.HoleSchem
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.HoleVirtuals import (
     KHoleVirtuals,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedArcLength import (
-    KSavedArcLength,
-)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedCurveFields import (
     KSavedCurveFields,
 )
@@ -41,12 +38,6 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedFace
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedHoleFields import (
     KSavedHoleFields,
-)
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedPatternFields import (
-    KSavedPatternFields,
-)
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedSlotFields import (
-    KSavedSlotFields,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SharedLayouts import (
     KSharedLayouts,
@@ -68,10 +59,10 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Sketches.
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Sketches.SavedSizeFields import (
     KSavedSizeFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SketchSchemas import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Sketches.SketchSchemas import (
     KSketchSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SketchVirtuals import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Sketches.SketchVirtuals import (
     KSketchVirtuals,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidSchemas import (
@@ -107,6 +98,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.St
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SurfaceIds import (
     KSurfaceIdFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SweepFields import (
+    KSweepFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.ToolFields import (
     KToolFields,
 )
@@ -141,9 +135,6 @@ KSavedLayouts = MappingProxyType(
         **KHelixFields,
         **KSavedExtrudeFields,
         **KShapeFields,
-        **KSavedArcLength,
-        **KSavedPatternFields,
-        **KSavedSlotFields,
         **KSavedThreadFields,
         **KSavedShapeFields,
         **KSavedSizeFields,
@@ -157,6 +148,7 @@ KSavedLayouts = MappingProxyType(
         **KEdgeIdFields,
         **KFilletFields,
         **KSplitFields,
+        **KSweepFields,
     }
 )
 

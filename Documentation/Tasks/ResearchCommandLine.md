@@ -190,6 +190,12 @@ Kit starts fresh verification sessions automatically.
 Close existing vendor sessions before verification.
 See [automatic native reader verification](../Changes/Research/Automation/AutomaticNativeReaderVerification.md) for checks, scope, and current limitations.
 
+### Verify a pinned assembly replay
+
+Follow the [engine replay procedure](../Changes/Research/Readers/Assembly/PinnedAssemblyReplay.md) in two different staging directories.
+Keep the same interpreter, checkout and options. Compare both `document.json` and `receipt.json` byte for byte.
+Match each linked document's source path and digest to its sibling pin. Cached meshes alone do not verify a linked source.
+
 ## Manage durable research jobs
 
 The corpus and controller retain their existing commands:
@@ -245,6 +251,11 @@ It uses the local Codex login and writes proposals for independent verification.
 Application workers remain separate isolated research oracles.
 See [session output lifetime](../Gotchas/Research/SupervisorSessionOutputLifetime.md) before implementing a persistent decode runner.
 
+## Inspect retained research
+
+Use the [catalogue replay and investigator commands](../Changes/Research/Investigator/RetainedResearchCommands.md)
+to replay a pinned catalogue result or inspect an existing investigator profile.
+
 ## Identify an input by content
 
 Run `kit run --root . auto --input /path/to/unknown --directory /tmp/KitUnknownRun`. The [content-driven input mode](../Changes/Research/Inference/IdentifyResearchInput.md) accepts an extensionless file, probes for native Fusion and SOLIDWORKS containers, and inspects standalone ASM geometry.
@@ -294,6 +305,8 @@ By default, SOLIDWORKS decode jobs execute the SDK in their own supervised worke
 They do not forward concurrent work to a shared serial decoder.
 Compatible rescans run as parallel process groups, with CPU and memory reserved for every member.
 Group width is bounded by the worker ceiling, measured headroom and eight members.
+Each process [synchronizes its first rescan](../Changes/Research/Supervisor/DecoderOperations/ParallelRescanStartup.md) before the SDK timer starts.
+A refused or unaffected member releases its peers. Later members do not wait again.
 An explicit `--workers 1` retains shared-reader reuse and grouped rescans for serial operation.
 Each worker remains subject to its process-group memory limit, controller lease and deadline.
 The run records its mode in `SolidworksReaderPool.json` when it selects independent workers.
