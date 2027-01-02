@@ -28,7 +28,7 @@ def HoleSelections(Sizes: SimpleHoleSpec) -> tuple[Selection, Selection]:
     return Support, Scope
 
 
-# through cuts have a derived extent and no editable depth parameter even when their evaluated length equals the stock height
+# through holes keep an inactive zero depth while the stock determines the removed length
 def HoleHistory(
     Sizes: SimpleHoleSpec, Diameter: Parameter
 ) -> tuple[FeatureStep, FeatureStep, tuple[Parameter, ...]]:
@@ -47,7 +47,7 @@ def HoleHistory(
     Drivers = [Stock]
     CutIds: tuple[str, ...] = ()
     if Sizes.BlindDepth is None:
-        Depth = Height
+        Depth = ParameterValue(0.0, ValueKind.KLength, "mm")
         EndValue = ExtrudeEnd.KThroughAll
     else:
         Depth = ParameterValue(Sizes.BlindDepth, ValueKind.KLength, "mm")
