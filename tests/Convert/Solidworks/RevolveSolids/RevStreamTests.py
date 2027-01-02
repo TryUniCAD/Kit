@@ -22,7 +22,7 @@ def TestRevStreams(Plane: str, Quick: bool) -> None:
     assert Design.brep is None and not Design.brep_payloads
     (Profile,) = Design.sketches
     (Support,) = (
-        Item for Item in Design.support_planes if Item.id == Profile.support_plane_id
+        Datum for Datum in Design.support_planes if Datum.id == Profile.support_plane_id
     )
     assert Support.transform == Source.support_planes[0].transform
     assert (

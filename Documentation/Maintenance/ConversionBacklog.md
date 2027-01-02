@@ -153,6 +153,7 @@ Use the two disclosed historical edits from [#244](https://github.com/TryUniCAD/
 On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `0002597bd2845a07cd54065aeff09cdba387e275`. Authenticate the original directed axis and projection before each angular edit. Preserve the two disclosed revolution cases and the existing publication boundary.
 On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `0469c363b7b8b5a1067f1210614a1e8fd24b9da4`. Authenticate the full generated design before an angle edit, including the directed axis and every stream name.
 On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/commit/bd0e3f3204502caf778c86ec1e556d5ddd235492). Keep the angle preview on the revised design-only reader with the signed datum and exact ordered stream checks. Earlier results apply only to their recorded revisions. Native acceptance remains open.
+On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/commit/fa632deca3699ed81e0cd8869b524acdf895b46e). Retain the corrected part option handling and both signed directions of the angle preview. The earlier Windows exports remain revision specific. Native acceptance remains open.
 
 ### B08-RevolveSolids
 
