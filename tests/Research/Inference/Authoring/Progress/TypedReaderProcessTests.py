@@ -40,6 +40,6 @@ def CheckTypedReader(TmpPath: FilePath) -> None:
     assert Report["reader_revision"] == Revision
     assert Report["rule_promoted"] is False
     assert Report["native_acceptance"] == "not_established"
-    assert len(Report["changed"]) == 1
-    assert len(Report["unchanged"]) == 3
+    assert len(Report["changed"]) == 2
+    assert len(Report["unchanged"]) == 2
     assert set(Report["refused"]) == {"unknown", "join_count", "code_field", "schema"}

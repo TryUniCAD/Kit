@@ -1,0 +1,95 @@
+{
+  "changed": [
+    "8b5ca43a1cbef645e689519da996fe916ecda091509e6715793eabf23ef61a86",
+    "905184d5fee1ea6ac2ce9885d60afa7ae17cb264501d8d9214cc59730bdfb937"
+  ],
+  "conditions": {
+    "code_field": "termination_code",
+    "container_version": 4,
+    "generation": 19000,
+    "join_count": 1,
+    "native_class": "moExtrusion_c",
+    "operation_kind": "join",
+    "restrictions": "typed operation",
+    "schema": 64,
+    "second_termination_code": 0
+  },
+  "evidence": {
+    "After.json": "7453542d3ee26cb01806206a7663b3759bf0708b6c3a5721a781067e58647628",
+    "Before.json": "b343769eb95933611e06dc8cd0bf68c6f39d4f6a80ab1bf240e4ee8e530513a7",
+    "Reference.json": "0796e17cd1fb45465bdfc950d1e54b96877eb069120e14349315a655a73e18b0",
+    "Scope.json": "e9d2e66ccf7b4056b8b0faa6f3362282d8df6df897083173e212d57aebdeef01"
+  },
+  "guards": {
+    "family_code": [
+      320
+    ],
+    "kind": [
+      "join"
+    ],
+    "operation_code": [
+      0
+    ],
+    "rule_class": [
+      "moExtrusion_c"
+    ],
+    "rule_container_version": [
+      4
+    ],
+    "rule_generation": [
+      19000
+    ],
+    "rule_joins": [
+      1
+    ],
+    "schema_code": [
+      64
+    ],
+    "second_termination_code": [
+      0
+    ]
+  },
+  "native_acceptance": "not_established",
+  "reader_revision": "d704f577e257a4e1d5a54840a19c1f41da339e6d",
+  "refused": [
+    "unknown",
+    "join_count",
+    "code_field",
+    "schema"
+  ],
+  "rule_promoted": false,
+  "sites": [
+    {
+      "carrier": "Operation.termination_code",
+      "codes": [
+        0
+      ],
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "line": 3940
+    },
+    {
+      "carrier": "Operation.termination_code",
+      "codes": [
+        0
+      ],
+      "file": "src/convert/adapters/solidworks/Core/LengthAttrs.py",
+      "line": 7
+    },
+    {
+      "carrier": "final operation context",
+      "codes": [],
+      "file": "src/convert/adapters/solidworks/Core/Native.py",
+      "line": 1163
+    },
+    {
+      "carrier": "final operation context",
+      "codes": [],
+      "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "line": 2313
+    }
+  ],
+  "unchanged": [
+    "3d38df6929773876ed4ed1a652c50c57eca00cacfce627ce3615325b7c3a0c51",
+    "984cca8b11b5259bb5e76b4e72256624803939c43cdfaae66007346c692fa3d0"
+  ]
+}

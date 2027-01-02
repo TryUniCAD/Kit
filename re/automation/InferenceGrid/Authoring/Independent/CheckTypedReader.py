@@ -18,6 +18,10 @@ def run(output, revision):
     manifest = json.loads((fixtures / 'Manifest.json').read_bytes())
     sources = {row['source_sha256']: str(fixtures / row['fixture']) for row in manifest['sources']}
     target, = [pin for pin, path in sources.items() if Path(path).name == 'TwoDirection.SLDPRT']
+    expected = {row['source_sha256'] for row in manifest['sources'] if row['case_recipe'] == 'extrude-two-direction'}
+    require({Path(sources[pin]).name for pin in expected} == {'TwoDirection.SLDPRT', 'InchUnits.SLDPRT'}
+            and {Path(sources[pin]).name for pin in sources.keys() - expected} == {'OffsetStart.SLDPRT', 'ThinWall.SLDPRT'},
+            'unexpected control roster')
     base = checkout(ROOT, output / 'Base', revision)
     candidate = checkout(ROOT, output / 'Candidate', revision)
     spec = dict(target='end_condition', enum='ExtrusionEndCondition', values={'0': 'blind'})
@@ -43,7 +47,7 @@ def run(output, revision):
         require(original.count(line) == 1, 'unexpected primary mapping')
         path.write_bytes(original.replace(line, b'        return f"native:{CodeValue}"'))
     before = read(base, sources, output / 'Before.json', spec['target'])
-    require(reference[target] != before[target], 'fixture did not exercise the removed mapping')
+    require(all(reference[pin] != before[pin] for pin in sources), 'a control did not exercise the removed mapping')
     refused = []
     for change in (dict(unknown=True), dict(join_count=True), dict(code_field='unsupported'), dict(schema=[conditions['schema']])):
         try:
@@ -56,8 +60,9 @@ def run(output, revision):
     guards, sites = emit(candidate, conditions, spec, codes)
     after = read(candidate, sources, output / 'After.json', spec['target'])
     changed = outside(before, after, spec, dict(conditions=conditions), base, sources, guards)
-    require(changed == [target] and after[target] == reference[target], 'the generated reader did not restore exactly one control')
-    require(all(after[key] == before[key] for key in sources if key != target), 'unrelated control changed')
+    require(changed == sorted(expected) and all(after[key] == reference[key] for key in expected),
+            'the generated reader did not restore both two-direction saves')
+    require(all(after[key] == before[key] for key in sources.keys() - expected), 'unrelated control changed')
     report = dict(reader_revision=revision, changed=changed, unchanged=sorted(set(sources) - set(changed)),
                   conditions=conditions, guards=guards, sites=sites, refused=refused,
                   evidence={file.name: sha256(file.read_bytes()).hexdigest() for file in output.glob('*.json')
