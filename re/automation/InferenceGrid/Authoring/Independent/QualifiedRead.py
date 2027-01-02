@@ -15,7 +15,7 @@ from OperationFields import Require
 from ReplayRetained import Candidates, ReadBytes, SourceKey
 from Records import digest
 from RetainedCycle import ROOT, Clean, Pin
-from VerifyRules import CheckFrozen, CompareCase, ProjectCase
+from VerifyRules import OBSERVATION_VERSION, CheckFrozen, CompareCase, ProjectCase
 
 
 def LoadProof(db, baseline, slot):
@@ -52,6 +52,9 @@ def BatchProjector():
 def _Project(args, db, verified):
     raw = ReadBytes(args.validation)
     report = json.loads(raw)
+    observation_version = report.get("observation_version")
+    Require(observation_version in (None, OBSERVATION_VERSION), "unsupported observation report")
+    provenance = observation_version is not None
     slot = args.slot
     Require(report["baseline"] == args.baseline and slot in report["qualified"] and slot not in report["held"],
             "rule is not independently qualified")
@@ -75,7 +78,7 @@ def _Project(args, db, verified):
     pending=set()
     for evidence in proof["evidence"]:
         row = rows[tuple(evidence["source"])]
-        case = CaseEvidence(row)
+        case = CaseEvidence(row, provenance=provenance)
         owner = digest(dict(baseline=args.baseline,slot=slot,source=list(SourceKey(row))))
         Require(used.isdisjoint(case["tokens"]), "duplicate validation evidence")
         used.update(case["tokens"])
@@ -88,7 +91,8 @@ def _Project(args, db, verified):
                               sample["checkpoint"],digest(sample["native"])] for sample in case["samples"]]])
         if fingerprint not in verified:
             with TemporaryDirectory() as directory:
-                Require(CompareCase(record,slot,case,Path(directory)) == evidence, "native evidence changed")
+                Require(CompareCase(record, slot, case, Path(directory), provenance=provenance) == evidence,
+                        "native evidence changed")
             pending.add(fingerprint)
     Require(builds == {args.build}, "different native build")
     data = ReadBytes(args.source,256*1024*1024)

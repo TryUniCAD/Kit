@@ -108,6 +108,14 @@ log is valid. Direct `phase` invocations do not create this parent custody file.
 
 Use the phase preparation directory and its separately retained `PhaseInputs.json` SHA-256.
 Supply the four raw JSON records from the observer's `phase` command.
+Run the phases in this order.
+
+1. `ControlBefore`
+2. `EditControl`
+3. `CandidateGenerated`
+4. `ControlAfter`
+
+Wait for each owned SOLIDWORKS process to exit before starting the next phase.
 Use the SHA-256 values independently recorded for those outputs.
 Keep `Edited.SLDPRT` beside the `CandidateGenerated` observation JSON.
 Choose a fresh output directory with an existing parent outside the phase inputs, owner bundle and source tree.
@@ -124,6 +132,7 @@ python -B re/tooling/sw2026/PrepareWriterReopenInput.py `
 
 [The handoff command](../../../../re/tooling/sw2026/PrepareWriterReopenInput.py) checks the phase requests against custody.
 Each observation must match its phase and source digest, and report a normal exit for a distinct owned SOLIDWORKS process.
+The command requires each recorded process exit time to precede the next process start time.
 The command checks the edited depth and the derivative digest from the candidate's save record.
 It publishes `CandidateReopen.json`, with no edit, and `ReopenInput.json`, which pins the evidence and request.
 The record stays at `awaiting_fresh_reopen` with write verification pending.
@@ -223,9 +232,12 @@ Replay mode requires that file and accepts only measured public SOLIDWORKS part
 contracts. It uses the existing receipt and discovery checks.
 
 The command observes the base and candidate against the pinned cases. It then
-reads the generated contract from the Git index and replays its cases through the
-same restricted container and pinned reference decoder. A failed qualification,
-failed replay, unavailable image, or existing destination prevents publication.
+records a Git tree and checks its contract and module bytes against the originals
+supplied to staging. It rebuilds the replay checkout from the pinned base and
+the verified module blobs. Replay uses the same restricted container and pinned
+reference decoder. The patch comes from the same Git tree after replay passes.
+A stage mismatch, failed qualification, failed replay, unavailable image, or
+existing destination prevents publication. See [the replay tree gotcha](../../../Gotchas/Research/Encoder/WriterReplayNeedsPinnedPatchTree.md).
 The JSON result binds the patch to its base and receipt and reports the replay
 case count, image ID, and SHA-256 digests of the request, candidate and staged
 contract. The command produces a patch for review without applying it.

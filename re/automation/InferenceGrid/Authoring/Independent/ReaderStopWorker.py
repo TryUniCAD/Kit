@@ -2,10 +2,12 @@
 """Find where the pinned reader stops for one offline gap, without changing the reader or claiming a fix."""
 import argparse
 import ast
+from bisect import bisect_left
 import contextlib
 from hashlib import sha1
 import io
 import json
+from operator import itemgetter
 import os
 from pathlib import Path
 import re
@@ -24,6 +26,7 @@ from Records import digest
 from GapProgress import atomic, gap_identity
 from GapRanking import READERS, normalize, rows, signature
 from WorkingFiles import CheckedReader, Hash, Run
+from ReviewedWorkerRead import configure_reviewed_read, check_reviewed_read
 import TypedStops
 
 SOURCES = 3
@@ -34,7 +37,11 @@ DOCUMENT = {'undecoded_feature', 'retained_record_bytes', 'uninterpreted_code', 
 HELD = set(READERS) | {'typed_scalars', 'scalar_projection', 'archive_generation'}
 LIMIT = ('This investigates where the pinned reader stops. It does not change the reader, does not fix or close the gap, '
          'and establishes no native acceptance.')
+BASELINE = 'sdk_baseline_only'
 CURSORS = ('Cursor', 'CursorValue', 'ReaderValue', 'FrameValue', 'Section')
+COPIED_REFERENCE_REVISION = '4e408c4ebe49f6057fd63ee7dd2276daee17b94b'
+REFERENCE_EVENTS = 64
+REFERENCE_VALUES = 16
 
 
 def require(condition, message):
@@ -272,7 +279,116 @@ def traced(classes, codes, reader, sites, diagnostics):
     return held
 
 
-def neutral(source, expected, reader, targets, streams):
+def copied_reference_row(frame, feature, result):
+    values = frame.f_locals
+    copied = values['Copied']
+    handles = values['Handles']
+    found = values['Found']
+    orders = values['Orders']
+    earlier = values['Earlier']
+    floor, order = values['Floor'], values['Order']
+    row = dict(function='BodyRefs', feature=feature.object_id, feature_class=feature.class_name,
+               line=frame.f_lineno, span_hash=TypedStops.digest(values['RawData']),
+               floor=floor, order=order, stamp_gap=values['StampGap'])
+    counts = {}
+    for key, items in (('handles', handles), ('copies', copied), ('stamps', values['StampAt']),
+                       ('singles', values['Single']), ('found', found), ('inputs', result)):
+        row[key] = items[:REFERENCE_VALUES]
+        counts[key] = len(items)
+    row['counts'] = counts
+    row['truncated'] = any(count > REFERENCE_VALUES for count in counts.values())
+    runs = []
+    collapsed = 0
+    handle_runs = values['HandleRuns']
+    for start, end in row['copies']:
+        first = bisect_left(handles, start, key=itemgetter(0))
+        run_index = bisect_left(handle_runs, start, key=lambda run: run[0][0])
+        run = handle_runs[run_index]
+        require(first >= collapsed and len(run) > 1 and run[0][0] == start,
+                'copied reference offsets do not align with the observed handles')
+        # Each preceding copied run contributed one entry to Found in place of its handles.
+        owner = found[first - collapsed]
+        require(owner in earlier and floor < orders.get(owner, -1) < order,
+                'copied reference owner is outside the earlier feature window')
+        raw = run[:REFERENCE_VALUES]
+        runs.append(dict(start=start, end=end, owner=owner, handle_count=len(run),
+                         raw_handles=raw, earlier_raw_owners=[
+                             handle for _, handle in raw
+                             if handle in earlier and floor < orders.get(handle, -1) < order
+                         ]))
+        collapsed += len(run) - 1
+    row['copied_runs'] = runs
+    return row
+
+
+def reference_trace(monitoring, tool, reader, face, copied):
+    core = reader / 'src/convert/adapters/solidworks/Core'
+    sites = {}
+    for module, name, filename in (
+        ('Records.ReadFaceOwner', 'ReadFaceOwner', 'Records/ReadFaceOwner.py'),
+        ('Records.DeleteFaceRefs', 'DeleteFaceRefs', 'Records/DeleteFaceRefs.py'),
+        ('Adapter', 'BodyRefs', 'Adapter.py'),
+    ):
+        loaded = sys.modules.get('convert.adapters.solidworks.Core.' + module)
+        code = getattr(getattr(loaded, name, None), '__code__', None)
+        if code is not None and Path(code.co_filename) == core / filename:
+            sites[code] = name
+    if copied is not None and 'BodyRefs' not in sites.values():
+        copied['incomplete'] = True
+
+    def returned(code, offset, result):
+        frame = sys._getframe(1)
+        name = sites[code]
+        try:
+            owner = frame.f_back
+            if name == 'ReadFaceOwner':
+                if owner.f_code.co_name != 'DeleteFaceRefs':
+                    return
+                owner = owner.f_back
+            if owner.f_code.co_name != 'TimelineInputs' or Path(owner.f_code.co_filename) != core / 'Adapter.py':
+                return
+            feature = owner.f_locals['Feature']
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            if name == 'BodyRefs' and copied is not None:
+                copied['incomplete'] = True
+            else:
+                face['incomplete'] = True
+            return
+        if name == 'BodyRefs' and copied is not None:
+            try:
+                if frame.f_locals['Copied']:
+                    if len(copied['events']) >= REFERENCE_EVENTS:
+                        copied['truncated'] = True
+                    else:
+                        copied['events'].append(copied_reference_row(frame, feature, result))
+            except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+                copied['incomplete'] = True
+        try:
+            if feature.class_name != 'moDelFace_c':
+                return
+            if len(face['events']) >= REFERENCE_EVENTS:
+                face['truncated'] = True
+                return
+            row = dict(function=name, feature=feature.object_id, line=frame.f_lineno)
+            if name == 'ReadFaceOwner':
+                row['body_offset'] = frame.f_locals['Offset']
+                row['accepted'] = result is not None
+                if result is not None:
+                    row['owner'], row['body_end'] = result
+            else:
+                row['owners'] = list(result[:REFERENCE_VALUES])
+                row['owner_count'] = len(result)
+            face['events'].append(row)
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            face['incomplete'] = True
+
+    monitoring.register_callback(tool, monitoring.events.PY_RETURN, returned)
+    for code in sites:
+        monitoring.set_local_events(tool, code, monitoring.events.PY_RETURN)
+    return sites
+
+
+def neutral(source, expected, reader, revision, targets, streams):
     import WorkingFiles
     reasons = set(targets['reasons'])
     stops, kept, sites, diagnostics, raised, checks = [], [], {}, [], {}, {}
@@ -296,7 +412,7 @@ def neutral(source, expected, reader, targets, streams):
     def started(code, offset):
         if (code.co_filename, code.co_qualname) not in watch:
             return monitoring.DISABLE
-        monitoring.set_local_events(tool, code, monitoring.events.LINE)
+        monitoring.set_local_events(tool, code, monitoring.events.LINE | monitoring.get_local_events(tool, code))
     def checked(code, line):
         for guard in watch[(code.co_filename, code.co_qualname)]:
             if line not in (guard['line'], guard['frame']['line']):
@@ -318,15 +434,22 @@ def neutral(source, expected, reader, targets, streams):
     monitoring.register_callback(tool, monitoring.events.PY_START, started)
     monitoring.register_callback(tool, monitoring.events.LINE, checked)
     events = (monitoring.events.RAISE | monitoring.events.EXCEPTION_HANDLED) if reasons else 0
-    monitoring.set_events(tool, events | (monitoring.events.PY_START if watch else 0))
+    face = {'events': []}
+    copied = {'events': []} if revision == COPIED_REFERENCE_REVISION else None
+    monitored = {}
     escaped = None
     try:
+        from convert.adapters.solidworks.Core import Adapter
+        monitored = reference_trace(monitoring, tool, reader, face, copied)
+        monitoring.set_events(tool, events | (monitoring.events.PY_START if watch else 0))
         with tempfile.TemporaryDirectory(prefix='rs-') as scratch, contextlib.redirect_stdout(io.StringIO()):
             WorkingFiles.ReadOne(source, source.parent, Path(scratch) / 'Document.json', True, expected, True)
     except Exception as error:
         escaped = describe(error, reader, 'escaped', raised)
     finally:
         monitoring.set_events(tool, 0)
+        for code in monitored:
+            monitoring.set_local_events(tool, code, 0)
         monitoring.free_tool_id(tool)
         for cls, original in held:
             cls.__init__ = original
@@ -338,8 +461,13 @@ def neutral(source, expected, reader, targets, streams):
         listed = sorted(({'builder': json.loads(k), 'built': n, 'field_unset': m} for k, (n, m) in value['sites'].items()),
                         key=lambda r: (-r['built'], json.dumps(r['builder'], sort_keys=True)))
         constructions[wire] = {'status': 'traced', 'field': value['field'], 'sites': listed}
-    return {'stops': stops, 'escaped': escaped, 'diagnostics': diagnostics, 'constructions': constructions,
-            'checks': checks}
+    result = {'stops': stops, 'escaped': escaped, 'diagnostics': diagnostics, 'constructions': constructions,
+              'checks': checks}
+    if face['events'] or face.get('incomplete'):
+        result['delete_face'] = face
+    if copied is not None and (copied['events'] or copied.get('incomplete')):
+        result['copied_references'] = copied
+    return result
 
 
 def probe(request):
@@ -360,7 +488,7 @@ def probe(request):
             streams = {name: archive.require(name) for name in sorted(archive.streams)}
         except Exception:
             streams = {}
-        result['neutral'] = neutral(source, expected, reader, request['targets'], streams)
+        result['neutral'] = neutral(source, expected, reader, request['revision'], request['targets'], streams)
     return result
 
 
@@ -564,6 +692,8 @@ def run_probe(source, pin, reader, revision, targets, folder, gate):
                              cwd=reader, capture_output=True, encoding='utf-8', timeout=900)
     require(process.returncode == 0, 'probe failed for ' + pin[:16] + ': ' + process.stderr[-600:])
     result = json.loads(process.stdout)
+    if targets.get('scope') == BASELINE:
+        result['scope'] = BASELINE
     atomic(folder / (pin[:16] + '.json'), result)
     return result
 
@@ -719,7 +849,7 @@ def next_steps(groups, observed, command):
     return steps
 
 
-def investigate(output, reader, revision, criteria, sources, refused, nominated, limit_note, command, gate):
+def investigate(output, reader, revision, criteria, sources, refused, nominated, limit_note, command, gate, reviewed_pin=None):
     folder = output / 'Read'
     folder.mkdir()
     probes = output / 'Probes'
@@ -727,6 +857,7 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
     paths = [p for _, p in sources] + [p for _, p in nominated]
     with contextlib.redirect_stdout(sys.stderr):
         report = Run(paths, folder, reader)
+    check_reviewed_read(report, reviewed_pin)
     documents = {e['sha256']: e for e in report['documents'].values()}
     ranking = json.loads((folder / 'GapRanking.json').read_bytes())
     loaded = {}
@@ -739,7 +870,7 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
         return loaded[pin]
     rows_ = [row for row in ranking['ranked'] if matches(row, criteria)][:10]
     targets = {}
-    for pin, _ in sources:
+    for pin, _ in sources if reviewed_pin is None else ():
         target = targets.setdefault(pin, {'reasons': set(), 'codes': set(), 'classes': {}, 'neutral': False})
         for row in rows_:
             if pin not in row['sources']:
@@ -757,11 +888,13 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
                         target['classes'][where[0]] = where[1] if kind == 'absent_without_finding' else target['classes'].get(where[0])
     results = {}
     for pin, path in sources:
-        target = targets[pin]
-        results[pin] = run_probe(path, pin, Path(reader['root']), revision, {'reasons': sorted(target['reasons']), 'codes': sorted(target['codes']),
-                                                                   'classes': sorted(target['classes'].items()), 'neutral': target['neutral']}, probes, gate)
+        target = targets.get(pin)
+        request = ({'neutral': False, 'scope': BASELINE} if reviewed_pin is not None else
+                   {'reasons': sorted(target['reasons']), 'codes': sorted(target['codes']),
+                    'classes': sorted(target['classes'].items()), 'neutral': target['neutral']})
+        results[pin] = run_probe(path, pin, Path(reader['root']), revision, request, probes, gate)
     found = {}
-    for row in rows_:
+    for row in rows_ if reviewed_pin is None else ():
         for pin, _ in sources:
             if pin in row['sources']:
                 item = occurrence(row, kind_of(row, documents.get(pin)), pin, documents.get(pin), document(pin), results[pin])
@@ -770,14 +903,17 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
     guards = [i['predicate'] for items in found.values() for i in items if i['predicate']]
     watch = list({guard_key(g): g for g in guards}.values())
     for pin, path in nominated:
-        results[pin] = run_probe(path, pin, Path(reader['root']), revision, {'reasons': [], 'codes': [], 'classes': [], 'watch': watch,
-                                                                   'neutral': bool(watch)}, probes, gate)
+        request = ({'neutral': False, 'scope': BASELINE} if reviewed_pin is not None else
+                   {'reasons': [], 'codes': [], 'classes': [], 'watch': watch, 'neutral': bool(watch)})
+        results[pin] = run_probe(path, pin, Path(reader['root']), revision, request, probes, gate)
     named = {pin: relative(path) for pin, path in sources + nominated}
     read = [{'sha256': pin, 'path': named[pin], 'strict': (documents.get(pin) or {}).get('strict', False),
              'read_errors': [e.strip().splitlines()[-1][:240] for e in (documents.get(pin) or {}).get('errors', [])]} for pin, _ in sources]
+    reviewed_inconclusive = ({s['sha256'] for s in read if not s['strict'] or s['read_errors']}
+                             if reviewed_pin is not None else set())
     gaps = []
     for row in rows_:
-        failing = [pin for pin, _ in sources if pin in row['sources']]
+        failing = [pin for pin, _ in sources if pin in row['sources'] and pin not in reviewed_inconclusive]
         occurrences = found.get(row['gap'], [])
         grouped = {}
         for item in occurrences:
@@ -788,19 +924,26 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
         passing = [pin for pin, _ in nominated if pin in documents and documents[pin]['strict'] and pin not in row['sources']
                    and (not row['owner'] or any(signature(s) == row['owner'] for s in rows(document(pin).get('feature_timeline'))))]
         also = [pin for pin, _ in nominated if pin in row['sources']]
-        observed = observations([facts(i['sha256'], document(i['sha256']), results[i['sha256']], row)
-                                 for i in occurrences], [facts(p, document(p), results[p], row) for p in passing])
+        observed = (observations([facts(i['sha256'], document(i['sha256']), results[i['sha256']], row)
+                                  for i in occurrences], [facts(p, document(p), results[p], row) for p in passing])
+                    if reviewed_pin is None else [])
         gaps.append({'gap': row['gap'], 'stage': row['stage'], 'reason': row['reason'], 'owner': row['owner'], 'field': row.get('field'),
-                     'reproduced_on': failing, 'not_reproduced_on': [pin for pin, _ in sources if pin not in row['sources']],
+                     'reproduced_on': failing, 'not_reproduced_on': [pin for pin, _ in sources
+                                                                      if pin not in row['sources'] and pin not in reviewed_inconclusive],
                      'groups': groups, 'comparison': {'label': 'other differences, not proposed causes',
                                                       'controls': [comparisons(p, named[p], groups, results[p]) for p in passing],
                                                       'nominated_parts_that_also_stop': [{'sha256': p, 'path': named[p]} for p in also],
                                                       'observations': observed},
                      'likely_cause': hypothesis(groups, len(failing)),
-                     'next_steps': next_steps(groups, observed, command), 'gap_status': 'open'})
+                     'next_steps': (next_steps(groups, observed, command) if reviewed_pin is None else
+                                    ['Trace the reproduced finding with a probe that applies the reviewed roster.']),
+                     'gap_status': 'open'})
     result = {'schema_version': 1, 'scope': 'research_only', 'capture_authorized': False, 'native_acceptance': 'not_established',
               'fix_claimed': False, 'reader_edited': False, 'reader_revision': revision, 'request': criteria,
               'sources': {'limit': limit_note, 'read': read, 'refused': refused}, 'gaps': gaps, 'limits': LIMIT}
+    if reviewed_pin is not None:
+        result.update(reviewed_roster_sha256=reviewed_pin, probe_scope=BASELINE,
+                      inconclusive_sources=sorted(reviewed_inconclusive))
     atomic(output / 'ReaderStops.json', result)
     (output / 'ReaderStops.md').write_text(markdown(result), encoding='utf-8', newline='\n')
     return result, results
@@ -809,6 +952,8 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
 def markdown(report):
     lines = ['# Reader stop investigation', '',
              f"Pinned reader {report['reader_revision']}. {LIMIT} Native acceptance: not established.", '']
+    if 'reviewed_roster_sha256' in report:
+        lines += [f"Reviewed roster {report['reviewed_roster_sha256']}. SDK probes describe the baseline only.", '']
     sources = report['sources']
     lines += ['## Sources', '', f"Re-read strictly: {len(sources['read'])} ({sources['limit']}).",
               *[f"- {s['path']} ({s['sha256'][:16]}), strict read {'succeeded' if s['strict'] else 'failed'}" for s in sources['read']]]
@@ -954,6 +1099,7 @@ def execute(args, job, index, selection_path, ranking_path):
                          rerun=os.environ.get('GAP_RERUN') or None)
     require(job == 'gap-' + digest(basis), 'job identity does not match selected decision')
     reader = {'root': str(args.reader_root), 'revision': revision}
+    reviewed_pin = configure_reviewed_read(reader, ranking)
     CheckedReader(reader)
     gate = Gate(args.exposure_store, args.intake)
     finished, has_owner = finished_index(args.passing_from)
@@ -977,7 +1123,7 @@ def execute(args, job, index, selection_path, ranking_path):
     command = ('ReaderStopWorker.py ' + ('--intake INTAKE ' if gate.intake else '') + ' '.join('--source ' + relative(p) for _, p in sources)
                + ''.join(' --compare ' + relative(p) for _, p in nominated) + ' --reason "' + gap['reason'] + '"')
     with staged(args.output, job) as (output, final):
-        report, results = investigate(output, reader, revision, criteria, sources, refused, nominated, note, command, gate)
+        report, results = investigate(output, reader, revision, criteria, sources, refused, nominated, note, command, gate, reviewed_pin)
         CheckedReader(reader)
         require(selection_path.read_bytes() == selection_raw and ranking_path.read_bytes() == ranking_raw, 'selection or ranking changed during run')
         evidence = pins(output, sources, nominated, results, reader_files(report, args.reader_root))
@@ -993,6 +1139,8 @@ def execute(args, job, index, selection_path, ranking_path):
               f"{len(decision['usable_sources'])} usable sources, {len(refused)} refused; the stop reproduced on {reproduced} "
               f"in {groups} group(s); {len(found['comparison']['controls']) if found else 0} comparison control(s). "
               f"The gap itself stays open and no fix is claimed; any cause in the report is a hypothesis. {LIMIT}")
+    if reviewed_pin is not None:
+        reason += ' SDK probes provide baseline observations only. The reviewed reread does not attribute a cause.'
     return 'completed', reason, evidence
 
 

@@ -1,4 +1,5 @@
 from argparse import ArgumentParser
+from itertools import pairwise
 from math import isclose, isfinite
 import os
 from pathlib import Path
@@ -130,6 +131,12 @@ def reopen_evidence(requests, observations, locator):
         lifetimes.add(lifetime)
         observed[role] = pin
         records[role] = record
+
+    for previous_role, role in pairwise(ROLES):
+        previous_exit = records[previous_role]["exit"]["exit_filetime"]
+        started = int(records[role]["oracle_identity"]["started"].removeprefix("windows:"))
+        if started <= previous_exit:
+            raise ValueError(f"{role} must start after {previous_role} exits")
 
     generated = records["CandidateGenerated"]
     candidate = requests["CandidateGenerated"]
