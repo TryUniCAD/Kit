@@ -1,0 +1,28 @@
+{
+  "job": "a90e7f679b6e399089bbdc26edb0ee5e",
+  "script_sha256": "008e773a0b8c6e4068457573574aac085702e8b79def52289515feb26cdfa63f",
+  "cad_launches": 0,
+  "input_archives": [
+    {
+      "name": "source.f3d",
+      "sha256": "5e370bdecb27487df41cccffd3c26fc15033fa262e4d6c5de62668bfa08c2efc",
+      "bytes": 136574
+    },
+    {
+      "name": "TailProbeInputs/Original.f3d",
+      "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+      "bytes": 72253
+    },
+    {
+      "name": "TailProbeInputs/Trimmed.f3d",
+      "sha256": "a2e7cf5df019abf0d8be708880f2db81717c15f50997e04814702fffcea1c379",
+      "bytes": 72192
+    }
+  ],
+  "transport_script_sha256": "f957bda53f7f006b2ab7b29b0236484df974ef5913fe979c0ecff19c33e6b1c7",
+  "windows_newline_conversion_proved": true,
+  "native_report_raw_sha256": "dc7a66fa9f638eb0b6ed289803882eafd414d1cc74f35f286ca7d6bbdc1bb687",
+  "native_report_published_lf_sha256": "6559fc521957bbc8169ba00484e55b4b474229e539357874e13ce7b7bb80a4ce",
+  "raw_native_report_preserved": "NativeReport.json.xz",
+  "decoded_report_json_equal": true
+}

@@ -1,0 +1,123 @@
+{
+  "Id": "B08-FusionActMirror",
+  "Name": "Fusion ACT storage and historical mirror fields",
+  "Status": "checking",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root 01a2c845-cc3e-7601-86b9-65044380265f",
+  "Runner": "OpenAI",
+  "Area": "Research",
+  "Source": "re/Fusion/ActMirror/Register.json",
+  "Dependencies": [
+    "B08",
+    "B08-FusionActExtent",
+    "CadMirrorStrict20261205"
+  ],
+  "Branch": "feat/b08-fusion-mirror-20261230-207bb5",
+  "Scope": "Trace the ACT residuals and unresolved record owners. Check five historical mirror schemas against independent records.",
+  "Exit": "Reproducible offline ownership and field evidence, counterexamples and exact limits on strict admission.",
+  "Details": "re/Fusion/ActMirror/Register.json",
+  "Base": "main",
+  "BaseAtClaim": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+  "ClaimedOn": "2026-12-30",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/969",
+  "Window": "Assigned offline on 2026-12-30. No scheduled window or native lease.",
+  "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhWmus0",
+  "NativeStatus": "In Review",
+  "Selection": {
+    "OpenDeliveries": 151,
+    "ObservedOn": "2026-12-30",
+    "Prior": [
+      {
+        "number": 94,
+        "state": "closed",
+        "headBranch": "docs/automation-plan",
+        "headSha": "fb723e0a920b4d03ad2d5635882860b800a9b61c",
+        "baseBranch": "main",
+        "url": "https://github.com/tryunicad/kit/pull/94",
+        "author": "Stephen316"
+      },
+      {
+        "number": 508,
+        "state": "merged",
+        "headBranch": "feat/cad-scope-completion-20261205",
+        "headSha": "6484318267dc41976ab8a5fc87613b8d637fdd71",
+        "baseBranch": "main",
+        "url": "https://github.com/tryunicad/kit/pull/508",
+        "author": "jdharcourt"
+      },
+      {
+        "number": 510,
+        "state": "merged",
+        "headBranch": "feat/fusion-offset-face-strict-20261205",
+        "headSha": "dd39da96950812fc6343b27cc1044ccbcb21fe65",
+        "baseBranch": "main",
+        "url": "https://github.com/tryunicad/kit/pull/510",
+        "author": "jdharcourt"
+      },
+      {
+        "number": 513,
+        "state": "merged",
+        "headBranch": "feat/fusion-hole-strict-20261205",
+        "headSha": "0df35bbf7e3177250599f41bcd3cef5fa795c151",
+        "baseBranch": "feat/fusion-offset-face-strict-20261205",
+        "url": "https://github.com/tryunicad/kit/pull/513",
+        "author": "jdharcourt"
+      },
+      {
+        "number": 515,
+        "state": "merged",
+        "headBranch": "feat/fusion-mirror-strict-20261205",
+        "headSha": "8f1d10312443cb0fc3423ef071f35a86b3e1dcb4",
+        "baseBranch": "main",
+        "url": "https://github.com/tryunicad/kit/pull/515",
+        "author": "jdharcourt"
+      },
+      {
+        "number": 956,
+        "state": "merged",
+        "headBranch": "feat/b08-fusion-act-extent-20261228-f0aeee",
+        "headSha": "810cb8f2496913e55a54a22742b291f4418b116c",
+        "baseBranch": "main",
+        "url": "https://github.com/tryunicad/kit/pull/956",
+        "author": "jdharcourt"
+      },
+      {
+        "number": 612,
+        "state": "merged",
+        "headBranch": "codex/consolidate-reader-research",
+        "headSha": "c7b460520d71902959faee15557788ec5b6db850",
+        "baseBranch": "main",
+        "url": "https://github.com/tryunicad/kit/pull/612",
+        "author": "Stephen316"
+      }
+    ]
+  },
+  "Limits": "No change to the owner of the campaign or A05c. Native capture, migration, writing and qualification require separate evidence.",
+  "Predictions": "ffd526f81647de79c4f1d3ec6033e770ea9b7708",
+  "Project": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363248333",
+  "Native": "Two read-only host status attempts timed out. No dispatch or lease. Native tail tolerance remains unverified for the four edits.",
+  "Evidence": "re/Fusion/ActMirror/Evidence/Report.json",
+  "TestedRevision": "3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1",
+  "Verification": "Two identical offline runs on 140 archives and five earlier blobs. Report e753030a6c56602be60c17ad773fca9b943af1314d6a0926b1ae2857388eb73a. Strict batch exited 3 with three reads, 24 refusals and no fallback.",
+  "Stages": {
+    "capture": "Existing vendor captures and controls only",
+    "decode": "Resolved ten record owners and measured ten residual boundaries. Matched five registrations across 19 historical and three current files.",
+    "semantics": "The source and allowed values of the residual remain unproved. No general migration inference.",
+    "write": "No writer change",
+    "native": "Unavailable. No new native session or acceptance."
+  },
+  "AutomationGap": "Offline checks isolate the typed cursor but cannot observe how Fusion finalizes or initializes the retained capacity.",
+  "Next": "Verify the final write position and independently measure original, trimmed and changed suffixes through edit, restore and reopen on an available licensed host.",
+  "OpeningHead": "429a2d82db5e885d5c15ab89a1b9574450e97229",
+  "OpeningBase": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+  "QueueHistory": [
+    {
+      "Head": "d7b0308e41e4ad93122fc20dfb1257e1f7bb83c0",
+      "Base": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "Review": "https://github.com/TryUniCAD/Kit/pull/969#pullrequestreview-6565087039",
+      "Ci": "https://github.com/TryUniCAD/Kit/actions/runs/52819296840/job/163500664660",
+      "Outcome": "Removed for a merge conflict after #968 merged. No queue acceptance.",
+      "IntegrationBase": "f0e7479d621729df973d5152a059d78681606342"
+    }
+  ]
+}

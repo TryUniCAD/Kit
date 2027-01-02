@@ -117,6 +117,15 @@ from convert.adapters.solidworks.Assembly.Assembly import (
     decode_mate_list as DecodeMateList,
     decode_native_assembly as DecodeNativeAsm,
 )
+from convert.adapters.solidworks.Assembly.InstanceChains import InstanceChains
+from convert.adapters.solidworks.Assembly.PartSelections import (
+    PartLinkMut,
+    LinkSelections,
+    PartSelections,
+)
+from convert.adapters.solidworks.Assembly.NestedOwners import NarrowOwners, OwnerKey
+from convert.adapters.solidworks.Assembly.ReadMateSource import ReadMateSource
+from convert.adapters.solidworks.Assembly.ReadSavedRoot import ReadSavedRoot
 from convert.adapters.solidworks.Config.OrdinaryMap import ReadOrdinaryMap
 from convert.adapters.solidworks.Config.RootLayout import KConfigGen
 from convert.adapters.solidworks.Container.Archive import ArchiveError, ContainerMo
@@ -171,6 +180,7 @@ from convert.adapters.solidworks.Core.SketchIdentity import (
     MarkerId as MarkerId,
 )
 from convert.adapters.solidworks.Core.Display import NativeDisplay
+from convert.adapters.solidworks.Core.Properties.DisplayMetadata import DisplayMetadata
 from convert.adapters.solidworks.Core.Properties.WithPartProps import WithPartProps
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.LocalBody.FindLocalOwner import (
     FindLocalOwner,
@@ -590,14 +600,7 @@ def ReadNativePart(
                     if UnresolvedTargets
                     else {}
                 ),
-                **(
-                    {
-                        "source_display_units": Model.linear_display.UnitName,
-                        "source_display_units_stream": KInformationStream,
-                    }
-                    if Model.linear_display is not None
-                    else {}
-                ),
+                **DisplayMetadata(Model.linear_display),
             }
         ),
         units=UnitSystem.MILLIMETER,
@@ -1115,7 +1118,7 @@ def AsmDoc(
     Label: str,
     Settings: ReadOptions,
 ) -> CadDoc:
-    Native = DecodeNativeAsm(Archive, include_tessellation=True)
+    Native = ReadSavedRoot(Archive, Settings.configuration, IncludeTess=True)
     (
         Model,
         ConfigValues,
@@ -1132,21 +1135,31 @@ def AsmDoc(
     Documents, DocIds, ResolvedPaths, DocDiagnostics = AsmDocuments(
         Adapter, Native, Index if ResolveComponents else {}, Settings
     )
+    LinkedDocuments = {DocValue.id: DocValue.document for DocValue in Documents}
     Definitions = AsmDefinitions(
         Native,
         DocIds,
         ResolvedPaths,
-        {DocValue.id: DocValue.document for DocValue in Documents},
+        LinkedDocuments,
         MeshIds if Settings.include_tessellation else {},
         Label,
         ResolveComponents=ResolveComponents,
     )
     Instances = AsmInstances(Native)
     MateSourceValues, SourceDiagnostics = MateSources(
-        Native, Archive, Label, Index, Settings
+        Native,
+        Archive,
+        Label,
+        Index,
+        Settings,
+        (
+            {Owner: LinkedDocuments[DocId] for Owner, DocId in DocIds.items()}
+            if ResolveComponents
+            else None
+        ),
     )
     MatePayloads, MateEntities, Mates, MateGroups = AsmMates(Native, MateSourceValues)
-    FlatMateValues = FlattenedMates(Native, Mates)
+    PathRecords, FlatMateValues = Flattened(Native, Mates)
     PayloadSettings = Replace(Settings, strict=False)
     BrepValues, PayloadDiagnostics = BrepPayloads(Archive, PayloadSettings)
     CompanionPayloads = (
@@ -1184,8 +1197,6 @@ def AsmDoc(
         + DocDiagnostics
         + SourceDiagnostics
     )
-    PathRecords = Flattened(Native)
-    LinkedDocuments = {DocValue.id: DocValue.document for DocValue in Documents}
     LinkedPartDocuments = tuple(
         (
             DocValue
@@ -1403,7 +1414,7 @@ def FindAsmSources(Native: NativeAssembly, Index: dict[str, tuple[Path, ...]]) -
     return (dict(DefinitionsByPath), ResolvedPaths, Diagnostics)
 
 
-# this definition exists because focused behavior needs one stable owner
+# a missing part configuration must leave only its own definitions unresolved in a partial read
 def AsmDocuments(
     Adapter: SldprtAdapter,
     Native: NativeAssembly,
@@ -1418,13 +1429,9 @@ def AsmDocuments(
     if not Index:
         return ((), {}, {}, ())
     DefinitionsByPath, ResolvedPaths, Diagnostics = FindAsmSources(Native, Index)
-    Documents: list[ComponentDoc] = []
-    DocIds: dict[int, str] = {}
-
-    # this callback exists because local behavior needs one focused transformation
-    for Resolved, Definitions in sorted(
-        DefinitionsByPath.items(), key=lambda ItemValue: str(ItemValue[0]).casefold()
-    ):
+    Loaded: list[tuple[CadDocument, list[NativeAsmDefinition]]] = []
+    Digests: dict[PathValue, str] = {}
+    for Resolved, Definitions in PartSelections(DefinitionsByPath):
         Representative = Definitions[0]
         Values = dict(Settings.values)
         Values["resolve_components"] = False
@@ -1440,6 +1447,7 @@ def AsmDocuments(
         )
         try:
             DocValue = Adapter.read(Resolved, Options)
+            PartLinkMut(DocValue, Representative, Resolved, Digests)
         except (OSError, SldprtFormatError, TypeError, ValueError) as ErrorInfo:
             if Settings.strict:
                 raise
@@ -1458,11 +1466,9 @@ def AsmDocuments(
                 )
             )
             continue
-        DocId = f"sldasm:document:{DocValue.source.sha256[:20]}"
-        Documents.append(ComponentDoc(DocId, DocValue))
-        for Definition in Definitions:
-            DocIds[Definition.object_id] = DocId
-    return (tuple(Documents), DocIds, ResolvedPaths, tuple(Diagnostics))
+        Loaded.append((DocValue, Definitions))
+    Documents, DocIds = LinkSelections(Loaded)
+    return (Documents, DocIds, ResolvedPaths, tuple(Diagnostics))
 
 
 # this definition exists because component faces share one indexed mesh accumulator
@@ -1710,13 +1716,14 @@ def AsmInstances(Native: NativeAssembly) -> tuple[ComponentInstance, ...]:
     )
 
 
-# this definition exists because focused behavior needs one stable owner
+# nested mates must come from the selected child revision even if the sibling file changes during import
 def MateSources(
     RootValue: NativeAssembly,
     Archive: SldprtArchive,
     Label: str,
     Index: dict[str, tuple[Path, ...]],
     Settings: ReadOptions,
+    Linked: Mapping[int, CadDocument] | None,
 ) -> tuple[
     tuple[tuple[NativeAsm, SldprtArchive, dict[int, int], dict[int, int], str], ...],
     tuple[DiagValue, ...],
@@ -1758,12 +1765,13 @@ def MateSources(
                 )
             )
             continue
-        NestedArchive = SldprtArchive.open(Resolved)
-        Nested = DecodeNativeAsm(NestedArchive, include_tessellation=False)
         try:
+            Nested, NestedArchive = ReadMateSource(
+                Target, Resolved, Linked, KSourceBytesKey
+            )
             DefinitionMap = NestedMap(RootValue, Nested, Target.object_id)
             ItemMap = NestedItemMap(RootValue, Nested, DefinitionMap)
-        except SldprtFormatError as ErrorInfo:
+        except (OSError, ValueError, TypeError) as ErrorInfo:
             if Settings.strict:
                 raise
             Diagnostics.append(
@@ -1771,6 +1779,12 @@ def MateSources(
                     code="sldasm.nested_mates_unmapped",
                     message=f"cannot map nested mates from {Resolved}: {ErrorInfo}",
                     severity=Severity.WARNING,
+                    attributes=FrozenMapping(
+                        {
+                            "native_definition_id": Target.object_id,
+                            "configuration": Target.configuration_name,
+                        }
+                    ),
                 )
             )
             continue
@@ -1778,61 +1792,57 @@ def MateSources(
     return (tuple(Sources), tuple(Diagnostics))
 
 
-# this definition exists because focused behavior needs one stable owner
+# part configurations must match the exact selection used to resolve their linked documents
 def NativeKey(Definition: NativeAssemblyDefinition) -> tuple[str, str, str]:
     return (
         ComponentKey(PureWindowsPath(Definition.source_path).name),
-        Definition.configuration_name.casefold(),
+        (
+            Definition.configuration_name
+            if Definition.document_type == "PART"
+            else Definition.configuration_name.casefold()
+        ),
         Definition.document_type.casefold(),
     )
 
 
-# this definition exists because focused behavior needs one stable owner
+# nested mate sources can share part names even when they describe different components
 def NestedMap(
     RootValue: NativeAssembly, Nested: NativeAssembly, TargetRootId: int
 ) -> dict[int, int]:
-    Result = {Nested.root_definition_id: TargetRootId}
-    Targets: Defaultdict[tuple[str, str, str], list[NativeAsmDefinition]] = Defaultdict(
-        list
-    )
+    Targets: Defaultdict[tuple[str, str, str], set[int]] = Defaultdict(set)
     for Definition in RootValue.definitions:
-        Targets[NativeKey(Definition)].append(Definition)
-    for Definition in Nested.definitions:
-        if Definition.object_id == Nested.root_definition_id:
-            continue
-        Candidates = Targets.get(NativeKey(Definition), [])
-        if len(Candidates) != 1:
-            raise SldprtFormatError(
-                f"nested definition {Definition.name!r} has {len(Candidates)} root mappings"
-            )
-        Result[Definition.object_id] = Candidates[0].object_id
-    return Result
+        Targets[NativeKey(Definition)].add(Definition.object_id)
+    Groups = {Label: frozenset(Values) for Label, Values in Targets.items()}
+    Choices: dict[int, frozenset[int]] = {
+        Entry.object_id: Groups.get(NativeKey(Entry), frozenset[int]())
+        for Entry in Nested.definitions
+    }
+    Choices[Nested.root_definition_id] = frozenset((TargetRootId,))
+    return NarrowOwners(RootValue, Nested, Choices)
 
 
-# this definition exists because focused behavior needs one stable owner
+# an accepted definition still needs exactly one distinct occurrence per nested mate reference
 def NestedItemMap(
     RootValue: NativeAssembly, Nested: NativeAssembly, DefinitionMap: dict[int, int]
 ) -> dict[int, int]:
     Result: dict[int, int] = {}
+    Targets: Defaultdict[tuple[tuple[int, str, int, int], int], list[int]] = (
+        Defaultdict(list)
+    )
+    for Target in RootValue.occurrences:
+        Identity = OwnerKey(Target.owner_definition_id, Target)
+        Targets[Identity, Target.definition_id].append(Target.object_id)
     for ItemValue in Nested.occurrences:
         OwnerId = DefinitionMap[ItemValue.owner_definition_id]
         DefinitionId = DefinitionMap[ItemValue.definition_id]
-        Candidates = tuple(
-            (
-                Target
-                for Target in RootValue.occurrences
-                if Target.owner_definition_id == OwnerId
-                and Target.definition_id == DefinitionId
-                and (Target.name.casefold() == ItemValue.name.casefold())
-                and (Target.reference_number == ItemValue.reference_number)
-                and (Target.feature_id == ItemValue.feature_id)
-            )
-        )
+        Candidates = Targets[OwnerKey(OwnerId, ItemValue), DefinitionId]
         if len(Candidates) != 1:
             raise SldprtFormatError(
                 f"nested occurrence {ItemValue.name}-{ItemValue.reference_number} has {len(Candidates)} root mappings"
             )
-        Result[ItemValue.object_id] = Candidates[0].object_id
+        Result[ItemValue.object_id] = Candidates[0]
+    if len(set(Result.values())) != len(Result):
+        raise SldprtFormatError("different nested occurrences share a root mapping")
     return Result
 
 
@@ -2200,46 +2210,33 @@ def MateGroups(
     return tuple(Result)
 
 
-# this definition exists because focused behavior needs one stable owner
-def Flattened(Native: NativeAssembly) -> tuple[dict[str, object], ...]:
-    Identity = {
-        ItemValue.object_id: ItemValue.object_id for ItemValue in Native.occurrences
-    }
-    return tuple(
-        (
-            {
-                "occurrence_id": AsmInstanceId(ItemValue.occurrence_id),
-                "definition_id": AsmDefinitionId(ItemValue.definition_id),
-                "path": ItemValue.path,
-                "instance_path": tuple(
-                    (
-                        AsmInstanceId(Value)
-                        for Value in MateInstance(Native, Identity, ItemValue.path)
-                    )
-                ),
-                "depth": ItemValue.depth,
-            }
-            for ItemValue in Native.occurrence_paths
-        )
-    )
-
-
-# this definition exists because focused behavior needs one stable owner
-def FlattenedMates(
+# the display label can resemble a sibling name so it must remain independent of instance identity
+def Flattened(
     Native: NativeAssembly, Mates: tuple[MateConstraint, ...]
+) -> tuple[tuple[dict[str, object], ...], tuple[dict[str, object], ...]]:
+    Chains = InstanceChains(Native, AsmInstanceId)
+    Paths: tuple[dict[str, object], ...] = tuple(
+        {
+            "occurrence_id": InstanceIds[-1],
+            "definition_id": AsmDefinitionId(ItemValue.definition_id),
+            "path": ItemValue.path,
+            "instance_path": InstanceIds,
+            "depth": ItemValue.depth,
+        }
+        for ItemValue, InstanceIds in zip(Native.occurrence_paths, Chains, strict=True)
+    )
+    return Paths, FlattenedMates(Native, Mates, Chains)
+
+
+# repeated subassemblies share mate definitions but each owner keeps its own expanded chain
+def FlattenedMates(
+    Native: NativeAssembly,
+    Mates: tuple[MateConstraint, ...],
+    Chains: tuple[tuple[str, ...], ...],
 ) -> tuple[dict[str, object], ...]:
-    Identity = {
-        ItemValue.object_id: ItemValue.object_id for ItemValue in Native.occurrences
-    }
     OwnerPaths: Defaultdict[int, list[tuple[str, tuple[str, ...]]]] = Defaultdict(list)
     OwnerPaths[Native.root_definition_id].append(("", ()))
-    for ItemValue in Native.occurrence_paths:
-        InstanceIds = tuple(
-            (
-                AsmInstanceId(Value)
-                for Value in MateInstance(Native, Identity, ItemValue.path)
-            )
-        )
+    for ItemValue, InstanceIds in zip(Native.occurrence_paths, Chains, strict=True):
         OwnerPaths[ItemValue.definition_id].append((ItemValue.path, InstanceIds))
     Result: list[dict[str, object]] = []
     for MateValue in Mates:
@@ -3191,8 +3188,8 @@ def SketchMarkers(
             else (
                 "line"
                 if Index in DatumIndices
-                or Marker.ProjectedHandles is not None
                 or Marker.CountedConstruction
+                or Marker.ProjectedHandles is not None
                 else MarkerCurve(Marker)
             )
         )
@@ -3507,7 +3504,15 @@ def MarkerEntity(
         id=EntityId,
         kind=KindValue,
         geometry=GeomValue,
-        construction=Marker.construction
+        construction=(
+            KindValue == GeomKind.NATIVE
+            and Marker.semantic == "line"
+            and Marker.endpoint_indices is not None
+            and min(Marker.endpoint_indices) >= len(Sketch.markers)
+            and len(Sketch.profiles) == 1
+            and Sketch.profiles[0].kind == "circle"
+        )
+        or Marker.construction
         and not (
             KindValue == GeomKind.CIRCLE
             and not Sketch.profiles

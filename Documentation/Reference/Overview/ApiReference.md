@@ -50,10 +50,29 @@ Reader strictness and writer usability policy are independent.
 The public API translates `allow_carrier` into writer values.
 `WriteOptions` does not have an `allow_carrier` constructor field.
 
+For [measured SOLIDWORKS part interchange](../../Changes/Solidworks/Construction/MeasuredPartSdk.md), pass the exact envelope in `write_values["solidworks_native_measurement"]`.
+The SDK uses strict reads for this route. Specify `destination_format` for streams.
+The export result contains the portable model. The return result contains the regenerated native readback.
+
 For SOLIDWORKS assemblies, `include_tessellation=False` omits meshes and their
 definition links from the returned assembly and its linked documents.
 Component source resolution and its diagnostics remain available.
 See [assembly tessellation control](../../Changes/Solidworks/Inspection/Assemblies/SolidworksAssemblyTessellation.md).
+
+When multiple components have the same filename and configuration,
+[nested mate ownership](../../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md)
+also depends on the parent's occurrence records. Strict reads reject
+ambiguous mappings. With `strict=False`, check for
+`sldasm.nested_mates_unmapped` before using the returned mate set.
+
+Use the [expanded instance paths](../../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md)
+in `flattened_occurrences` and `flattened_mate_occurrences` to distinguish
+placements when component names overlap numbered display labels.
+
+The [nested mate reader](../../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md)
+uses the linked assembly revision. An explicit configuration must match the
+saved root. On partial reads, inspect `sldasm.nested_mates_missing` and
+`sldasm.nested_mates_unmapped` before using the parent mate list.
 
 ## Options by operation
 
@@ -67,6 +86,9 @@ See [assembly tessellation control](../../Changes/Solidworks/Inspection/Assembli
 Shared options retain the defaults in the conversion table.
 `write_document` uses `validate=True` and `values=None`.
 Its mapping keyword is `values`, not `write_values`.
+For a [typed measured SOLIDWORKS part](../../Changes/Solidworks/Construction/MeasuredDocumentWrites.md),
+keep validation enabled and supply the envelope in `values["solidworks_native_measurement"]`.
+Native stream output also needs `values["final_destination"]`.
 `convert` always constructs writer options with validation enabled.
 
 For [generated offset-plane bosses](../../Changes/Solidworks/Inspection/Parts/Curves/PrincipalOffsetSolids.md), use `open_document` to read the signed datum and its positive D1 distance, radius and extrusion depth. The default read derives the translated cylinder. Use `include_brep=False` for the same verified history without body geometry.
@@ -77,6 +99,7 @@ For these generated revolutions, [pass the single D1 parameter ID and positive r
 
 For [generated SOLIDWORKS parts](../../Changes/Commands/Parts/SolidworksGeneratedPartSdk.md), pass `solidworks_native_measurement` in the writer mapping.
 Measured part export uses a strict design-only read. To export a typed document, open the part with `include_brep=False`.
+Use an empty seekable text or binary stream at position zero for measured JSON output. On input, repeated or conflicting fields cannot replace the original part metadata.
 Use `EditPartSizes` from `convert.api.EditPartSizes` to change independent drivers of the portable projection.
 Call [`PreviewPart`](../../Changes/Commands/Parts/SolidworksPartEditPreviews.md) from `convert.api.PreviewPart` on that projection for regenerated solids and body measures. Previewing a change leaves native write and measurement requirements intact.
 On a generated Front Plane boss, [`EditBossProfile`](../../Changes/Commands/Parts/SolidworksConicProfiles.md) from `convert.api.EditBossProfile` moves or resizes a circle and selects its radial driving convention, or updates a full ellipse with its signed major axis and semiaxes.
