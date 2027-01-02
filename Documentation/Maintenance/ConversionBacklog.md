@@ -144,6 +144,16 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-RingEdits
+
+Status is checking. [Task 365957120](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365957120) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-ring-edits-01a2d14d`. [PR #1033](https://github.com/TryUniCAD/Kit/pull/1033) opened at `7ecd767f547ba73055ba7b7fbf78c61645080d97` ([delivery 365961402](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365961402)). Work on 2027-01-02 depends on [#1032](https://github.com/TryUniCAD/Kit/pull/1032) at `8aeb098ce74153136af3115d7bc8213fc537226b` for development and its acceptance for integration.
+Accept only proven generated rings. Apply named length edits in millimetres, validate the final pair together, regenerate the analytic solid, and recover the original design from retained native drivers. Exercise design-only and full SDK inputs and reject inconsistent histories. Exclude saved-source recovery, publication, native editing and rebuild.
+Use [the published annular model](../../re/solidworks/WriterResearch/AnnularBoss/AnnularModel.py) from [#440](https://github.com/TryUniCAD/Kit/pull/440) and the existing [full meridian boundary builder](../../src/convert/Geometry/Revolve/FullPolySweep.py). Preserve SwarmSolidworksClosure, saved partitions, #749 and #239. No discovery, reserved data or native resource.
+
+[Ring edit evidence](../Changes/Commands/Parts/SolidworksRingEdits.md#evidence) records both encoders. Windows SDK 80ebdd660f4ee1f5090776b20078193c7476e2d8 used both reads of 16 generated rings from eccd9b1eb5cb6070c43cd17c15bff5d3e5286db4. All 128 bore, outer wall, depth and simultaneous edits restored the exact baseline JSON after reloading. All 64 full and design-only pairs produced identical edited and preview hashes. Maximum area and volume differences were below 5e-13 mm² and 1e-12 mm³. All centroids matched. After moving the adapter calls behind the qualified API boundary, 5f7b2befb8aff5bce07b80cba8d60ef26776ba93 reproduced all 128 edited rings and their analytic previews with unchanged hashes on both runtimes. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+On 2027-01-02, integrate [#1032](https://github.com/TryUniCAD/Kit/commit/cbb693db18b54ef17e42be4a3a372b4eeab513b9) with millimetre bounds and the exact ring quotient. Require the original design to survive an edit with coincident millimetre seams. The additional case awaits queue execution. Integrate [#1032 at the dispatch repair](https://github.com/TryUniCAD/Kit/commit/026959b3448dbb3276fae7ea78f84d5a6e421cbc) after inherited [steering failure](https://github.com/TryUniCAD/Kit/actions/runs/53300698579/job/165065699308) and the [superseded review](https://github.com/TryUniCAD/Kit/actions/runs/53300728300).
+
 ### B08-RingSolids
 
 Status is checking. [Task 365948832](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365948832) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
