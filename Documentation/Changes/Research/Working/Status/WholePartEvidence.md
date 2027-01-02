@@ -61,3 +61,5 @@ The independent reviewer remains responsible for confirming that the records cam
 The check exercises the command through subprocesses, including a drained intake, additional input, missing audits, changed revisions, duplicate sessions, failed controls, incomplete cases, exposed holdouts, lost content, regressions and a changed reopen file.
 The expanded checks also reject a renamed body without a shape change, unrelated semantic rows, duplicate comparisons, substituted measurements, an original reused as blind evidence and missing finding files.
 These are simulated process results. No native part has earned acceptance from this exercise.
+
+See [queue drain assessment](QueueDrainAssessment.md) for automatic execution.

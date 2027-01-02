@@ -598,9 +598,44 @@ def GapStop(children, attempts):
                     raise OSError("gap worker group remains; inspect its identity")
 
 
+def AssessDrain(spec, config, output, guard, result):
+    """Use only the independent pins in the trusted supervisor configuration."""
+    target = output / "CompletionAssessment.json"
+    try:
+        evidence = spec["assessment"]
+        Require(isinstance(evidence, dict) and set(evidence) == {"manifest", "owner_sha256", "revision"}
+                and all(isinstance(v, str) and v for v in evidence.values())
+                and Path(evidence["manifest"]).is_absolute(), "expected a separately pinned completion bundle")
+        Require(not (guard / "Stop.json").exists(), "stop requested")
+        command = [sys.executable, "-B", str(Path(__file__).with_name("Independent") / "PipelineStatus.py"),
+                   "--config", str(config), "--whole-part", evidence["manifest"], "--json",
+                   "--owner-sha256", evidence["owner_sha256"], "--revision", evidence["revision"]]
+        run = subprocess.run(command, capture_output=True, timeout=30, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+        Require(run.returncode in (0, 3), "assessment command failed or register invalid")
+        report = json.loads(run.stdout)
+        verdict = report["whole_part"]
+        Require(verdict["owner_sha256"] == evidence["owner_sha256"]
+                and verdict["complete"] is (run.returncode == 0) and report["complete"] is verdict["complete"]
+                and sha256(ReadBytes(config)).hexdigest() == spec["sha256"]
+                and not (guard / "Stop.json").exists(), "assessment state changed")
+        if verdict["complete"]:
+            Require(verdict["controller"]["config"] == spec["sha256"]
+                    and verdict["controller"]["reader_revision"] == evidence["revision"],
+                    "assessment belongs to another queue or reader")
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, subprocess.SubprocessError) as error:
+        report = dict(complete=False, blockers={"assessment": str(error)[:300]})
+    Publish(target, report)
+    complete = report["complete"]
+    return dict(result, state="complete" if complete else "held", complete=complete,
+                summary="verified pinned evidence" if complete else "completion assessment blocked",
+                wait=None if complete else {"condition": "incomplete evidence", "resume": "inspect completion report"},
+                assessment=str(target), assessment_sha256=sha256(ReadBytes(target)).hexdigest(),
+                verified_closures=report.get("whole_part", {}).get("verified_closures") if complete else None)
+
+
 def GapProgress(spec, guard, output, children, attempts, rechecks):
     from Processes import process_start, start_process
-    Require(isinstance(spec, dict) and set(spec) == {"config", "sha256"}
+    Require(isinstance(spec, dict) and set(spec) - {"assessment"} == {"config", "sha256"}
             and isinstance(spec["config"], str) and Path(spec["config"]).is_absolute()
             and isinstance(spec["sha256"], str) and len(spec["sha256"]) == 64
             and all(c in "0123456789abcdef" for c in spec["sha256"]), "invalid gap settings")
@@ -704,6 +739,9 @@ def GapProgress(spec, guard, output, children, attempts, rechecks):
             result.update(state="held", summary="gap wake failed, will be repeated; inspect gap log")
         elif result["state"] == "ready" or not report:
             result.update(state="held", summary="unchanged gap wake; inspect gap log")
+        elif (result["state"] == "waiting" and record.get("exit") == 0 and "assessment" in spec
+              and not report.get("running") and not report.get("blocked") and not report.get("next_action")):
+            return AssessDrain(spec, config, output, guard, result)
         return result
     recovery_count = recoveries + 1 if retry and not changed else 0
     args = [sys.executable, "-B", str(Path(__file__).with_name("Independent") / "GapProgress.py"),
