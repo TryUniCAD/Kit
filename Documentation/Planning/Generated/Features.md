@@ -29,7 +29,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | History and execution state / foundation | sw:family:state:parent-child-dependencies | Parent child dependencies | Unmapped — check current claims |
 | SOLIDWORKS | History and execution state / foundation | sw:family:state:feature-folders | Feature folders | Unmapped — check current claims |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-plane | Reference plane | CadCampaign20261204 |
-| SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-axis | Reference axis | CadCampaign20261204 |
+| SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-axis | Reference axis | B08-JoinedAxis, CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:reference-point | Reference point | CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:coordinate-system | Coordinate system | CadCampaign20261204 |
 | SOLIDWORKS | Reference geometry / foundation | sw:family:reference:center-of-mass-reference | Center of mass reference | CadCampaign20261204 |

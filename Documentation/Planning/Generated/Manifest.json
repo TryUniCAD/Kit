@@ -2,12 +2,12 @@
   "MainRevision": "c6437e861ebe025403701e71b44b9f97fbea4e76",
   "ObservedOn": "2027-01-02",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "4991ea0c0ac109628e1e7664661a551fcd1e5be1268d2ebcadeb8cc1ff5e93e4",
+    "Documentation/Planning/Links.json": "12fe0580c12bbd0228b04041c60c94237b0adcde0af10c7de40253548bde0d5c",
     "Documentation/Planning/SupplementalLinks.json": "134debf9e7d8d1221f5dce4333f683563851d07e7167cdf0a54a6bf9ea68e20c",
-    "Documentation/Planning/PullRequests.json": "754e7490aac895d8346907751c327ffa12a356b5100ea5107e80691434d616c4",
+    "Documentation/Planning/PullRequests.json": "62672c3a2e62bf06e68cea03c948f357011e1c5d25599f4f7cb6fe553ef5cdc9",
     "Documentation/Planning/SdkScopes.json": "3881e7e691d50afa7529b4325982e28b8e04fe546457085dd69cf46234bcf555",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
-    "Documentation/Maintenance/ConversionBacklog.md": "b0a2ea37d395642747621597c376cfedaef7a33f52e94c7634a13550771ddbce",
+    "Documentation/Maintenance/ConversionBacklog.md": "7b89ed841425340e04a213d9b94e387cb7c50ffe24291910607e53059025a398",
     "Documentation/Reference/Research/AutomationSteps.md": "212ad999c7af1275e73ff64ebbc126938a545f6f5d2faa09644fa78e24282ad3",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
@@ -21,10 +21,10 @@
     "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
     "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 169,
+  "ParentTasks": 170,
   "RegisterRows": 90,
   "Scopes": 4580,
-  "OpenPullRequests": 179,
-  "DeliveryRecords": 428,
-  "ProseClaims": 153
+  "OpenPullRequests": 181,
+  "DeliveryRecords": 430,
+  "ProseClaims": 154
 }

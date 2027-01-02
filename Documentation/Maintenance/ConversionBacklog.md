@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-JoinedAxis
+
+Status is active. [Task 365872467](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365872467) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-axis-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1021](https://github.com/TryUniCAD/Kit/pull/1021) at `5596076595f2a692d552f9ed1a64d371c1e415b5` for development and its acceptance for integration.
+Generate an ordered Top and Right intersection axis on origin-based Front stock with an interior raised boss. Check derived finite endpoints and typed principal references against the disclosed independent observations. Serialize and re-read the generated graph with the shared layout path, with deterministic comparisons and integration coverage. Exclude patterns, angled planes, vendor saves, public writing and native qualification.
+Use the [disclosed support measurements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternFiniteHinge2026.md) and [existing constructor evidence](https://github.com/TryUniCAD/Kit/blob/4ae882fc962da90e62f6aae29736a4ee5a2aa00e/src/convert/adapters/solidworks/Archive/Construction/Datums/MakeHingeMut.py). Preserve the distinct #243 pattern, #802 saved reader and CadCampaign20261204 owners. No campaign, reserved data or native resource.
+
 ### B08-JoinedBoss
 
 Status is checking. [Task 365823654](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365823654) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
