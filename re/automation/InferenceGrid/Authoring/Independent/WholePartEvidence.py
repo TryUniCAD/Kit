@@ -265,7 +265,8 @@ def audit(bundle, ref, key, identity, roster=None):
         row = comparison['parts'][source]
         require((row['closed'] or roster and not before['parts'][source]['gaps']) and not any(row[k] for k in ('remaining', 'added', 'moved', 'refused'))
                 and receipt['regressions'] == [], 'original gap or regression outstanding')
-        return dict(receipt, comparison=comparison)
+        closures = closure_roster(before, comparison)
+        return dict(receipt, comparison=comparison, replay_candidates=closures)
     return receipt
 
 
@@ -310,9 +311,31 @@ def assess(path, owner_pin, revision, roster=None):
             checks[key] = 'passed'
         result['controls'] = [bundle.sessions[0], bundle.sessions[-1]]
         result.update(complete=not failures, vendor_loadable=True, application_usable=True)
+        if not failures and roster is None:
+            result['verified_closures'] = records['regression']['replay_candidates']
     except ERRORS as error:
         failures['bundle'] = str(error)
     return result
+
+
+def closure_roster(before, comparison):
+    """Count causes once across jobs, and only after every affected original was repaired."""
+    owners = {}
+    for source, part in before['parts'].items():
+        for gap in part['gaps']:
+            owners.setdefault(gap, set()).add(source)
+    ranked = {row['gap']: row for row in before['ranked']}
+    require(len(ranked) == len(before['ranked']) and ranked.keys() == owners.keys(),
+            'ambiguous or missing original gap identities')
+    verified = {}
+    for gap, sources in owners.items():
+        row = ranked[gap]
+        if 'sources' in row:
+            require(set(row['sources']) == sources, 'original gap source roster differs')
+        if all(gap in comparison['parts'][source]['closed'] and not comparison['parts'][source]['refused']
+               for source in sources):
+            verified[gap] = sorted(sources)
+    return dict(original_gaps_closed=len(verified), by_gap=verified, original_gaps=len(owners))
 
 
 def assess_set(bundle, manifest, pin, revision):
@@ -357,7 +380,9 @@ def assess_set(bundle, manifest, pin, revision):
             except ERRORS as error:
                 blockers[source] = str(error)
         bundle.verify_files()
-        result.update(complete=not blockers, vendor_loadable=not blockers, application_usable=not blockers)
+        if not blockers:
+            result['verified_closures'] = closure_roster(before, comparison)
+            result.update(complete=True, vendor_loadable=True, application_usable=True)
     except ERRORS as error:
         blockers['bundle'] = str(error)
     return result

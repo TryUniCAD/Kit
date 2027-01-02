@@ -19,3 +19,5 @@ Source review traced each body from its regions through oriented shells
 and face uses to edges and vertices. Every original, output and driving edit
 requires body measurements. No multi-part native acceptance run or local
 tests were performed.
+
+See [verified original gap counts](VerifiedGapCounts.md) for shared causes.

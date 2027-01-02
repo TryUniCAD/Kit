@@ -3262,3 +3262,6 @@ No held family is released.
 AUTO-06 (Codex, after #1050) requires every original and body to pass the
 [part set assessment](../../Changes/Research/Working/Status/PartSetEvidence.md).
 Independent native evidence is pending.
+
+AUTO-07 (Codex, after #1051) counts [verified original gaps](../../Changes/Research/Working/Status/VerifiedGapCounts.md)
+once across the accepted queue. Replayed repairs alone remain unverified.
