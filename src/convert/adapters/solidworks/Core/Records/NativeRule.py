@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from dataclasses import dataclass as Dataclass
 
 
@@ -11,3 +12,4 @@ class NativeRule:
     value: float | None
     native_offset: int | None
     native_code: int | None
+    Pattern: Mapping[str, object] | None = None

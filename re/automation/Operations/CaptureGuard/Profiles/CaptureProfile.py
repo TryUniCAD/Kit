@@ -3,15 +3,23 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import stat
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from CaptureTools.Catalogue.SolidWorks.StartupProfile import MARKETPLACE, STARTUP, ProfileOwner, ReadStartup, VerifyProfile
+
+def redirected(path):
+    if path.is_symlink():
+        return True
+    junction = getattr(path, 'is_junction', None)
+    if junction is not None:
+        return junction()
+    return bool(getattr(path.lstat(), 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
 
 
 def regular(path):
     path = path.absolute()
-    if path.resolve(strict=True) != path or any(p.is_symlink() or p.is_junction() for p in (path, *path.parents)):
+    if path.resolve(strict=True) != path or any(redirected(p) for p in (path, *path.parents)):
         raise ValueError('profile bundle paths must be regular and unlinked')
     return path.read_bytes()
 
@@ -26,6 +34,8 @@ def publish(path, value):
 
 
 def prepare(directory, hosts, policy):
+    from CaptureTools.Catalogue.SolidWorks.StartupProfile import ProfileOwner, ReadStartup
+
     profile = ProfileOwner(policy, preparing=True)
     originals = [(path, regular(path)) for path in hosts]
     before = ReadStartup(policy['capture_sid'])
@@ -52,6 +62,7 @@ def prepare(directory, hosts, policy):
 
 def operate(directory, action, expected):
     import winreg
+    from CaptureTools.Catalogue.SolidWorks.StartupProfile import STARTUP, ProfileOwner, ReadStartup, VerifyProfile
 
     raw_receipt = regular(directory / 'ProfileReceipt.json')
     if hashlib.sha256(raw_receipt).hexdigest() != expected:
@@ -113,6 +124,8 @@ def main():
     if args.action == 'prepare':
         if not args.host or not args.capture_sid or not args.interactive_sid or args.receipt_sha256:
             parser.error('prepare requires hosts and both reviewed account identities')
+        from CaptureTools.Catalogue.SolidWorks.StartupProfile import MARKETPLACE
+
         policy = dict(schema_version=1, capture_sid=args.capture_sid, interactive_sid=args.interactive_sid,
                       disabled_addins=[MARKETPLACE])
         result = prepare(directory, [path.absolute() for path in args.host], policy)

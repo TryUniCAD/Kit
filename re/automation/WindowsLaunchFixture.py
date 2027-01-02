@@ -83,26 +83,37 @@ def refused(root, mode):
     else:
         claim = host.adapter.ClaimJob("decode", "launch:fixture", path)
         session = Session(host, "decode", claim, path, "launch-proof")
-    session.prepare()
-    if mode == "metadata-failure":
-        (session.directory / "session.json").mkdir()
-    elif mode == "stale-owner":
-        subprocess.run(host.adapter.command + ["rotate-owner", "--new-owner", "b" * 64], check=True, capture_output=True)
-    elif mode == "group-stale":
-        changed = root / "Changed.bin"
-        changed.write_bytes(b"changed input after grouped staging")
-        host.adapter.BindInput("launch:second", changed)
-    elif mode == "stale-lease":
-        time.sleep(1.2)
-    elif mode == "deadline":
-        time.sleep(max(0, session.stop_at - time.time()) + 0.05)
     try:
+        session.prepare()
+        if mode == "metadata-failure":
+            (session.directory / "session.json").mkdir()
+        elif mode == "stale-owner":
+            subprocess.run(host.adapter.command + ["rotate-owner", "--new-owner", "b" * 64], check=True, capture_output=True)
+        elif mode == "group-stale":
+            changed = root / "Changed.bin"
+            changed.write_bytes(b"changed input after grouped staging")
+            host.adapter.BindInput("launch:second", changed)
+        elif mode == "stale-lease":
+            time.sleep(1.2)
+        elif mode == "deadline":
+            time.sleep(max(0, session.stop_at - time.time()) + 0.05)
         session.start()
     except (OSError, ValueError) as error:
-        assert session.process is not None
-        assert session.process.poll() is not None
-        assert not has_job_members(session.process.job)
-        assert session.process.thread is None
+        if mode == "deadline":
+            assert time.time() >= session.stop_at
+            assert str(error) in {
+                "input preparation cancelled before fetch",
+                "input preparation cancelled after lease service before fetch",
+                "input preparation cancelled after fetch",
+                "runner admission cancelled before held process creation",
+            }
+            assert session.process is None
+            assert not (session.directory / "session.json").exists()
+        else:
+            assert session.process is not None
+            assert session.process.poll() is not None
+            assert not has_job_members(session.process.job)
+            assert session.process.thread is None
         assert not (root / "entered.json").exists()
         print(json.dumps({"refused": mode, "terminated": True, "reason": str(error)}), flush=True)
     else:
