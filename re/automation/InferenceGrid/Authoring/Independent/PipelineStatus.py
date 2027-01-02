@@ -463,11 +463,12 @@ def whole_part(args, info, problems):
         except ERRORS + (sqlite3.Error, GapProgress.EmptyIntake) as error:
             report['blockers']['controller'] = str(error)
     report['complete'] = report['complete'] and not report['blockers']
+    if not report['complete']:
+        report.pop('verified_closures', None)
     if args.config:
         info['complete'] = report['complete']
         if info['complete']:
-            comparison = report['comparison'] if batch else report['audits']['regression']['comparison']
-            info['investigations']['original_gaps_closed'] = comparison['closed']
+            info['investigations']['original_gaps_closed'] = report['verified_closures']['original_gaps_closed']
             info['accepted_note'] = 'only the pinned parts are accepted'
             info.update(native_acceptance='verified_for_pinned_parts' if batch else 'verified_for_pinned_part', completion_reason='all part requirements verified',
                         wait=None, next_action=None, work_state='complete', status='complete')
