@@ -79,8 +79,16 @@ def build_case(root, base, case):
     return {"file": path, "sha256": sample_pin, "expect": case["expect"], "native_measurement": measurement}
 
 
-def build_request(root, spec):
+def build_request(root, spec, *, store=None):
     fields = {"name", "base", "scope", "reference", "rule", "modules", "cases", "composed_cases", "discovery_sha256"}
+    if "learn" in spec:
+        from LearnEncoder import from_receipt
+
+        if set(spec) != (fields - {"rule", "discovery_sha256"}) | {"learn"}:
+            raise ValueError("learn replaces both rule and discovery_sha256")
+        rule, sources = from_receipt(store, spec["learn"], spec["scope"])
+        spec = {**spec, "rule": rule, "discovery_sha256": sorted(sources)}
+        fields.add("learn")
     if set(spec) != fields or not isinstance(spec["name"], str) or not re.fullmatch("[A-Z][A-Za-z]{3,18}", spec["name"]):
         raise ValueError("invalid writer request inputs or patch name")
     base = head(root)
@@ -116,6 +124,8 @@ def build_request(root, spec):
     }
     validate(contract, pins)
     request = {key: spec[key] for key in ("name", "base", "scope", "reference", "rule", "modules")}
+    if "learn" in spec:
+        request["learn"] = spec["learn"]
     payload = (json.dumps({**request, "contract": contract}, indent=2, allow_nan=False) + "\n").encode("utf-8")
     if len(payload) > REQUEST_LIMIT:
         raise ValueError("assembled writer request exceeds the codec-patch input limit")
@@ -124,13 +134,14 @@ def build_request(root, spec):
 
 def main():
     parser = argparse.ArgumentParser(description="Build an offline measured writer request for codec-patch.", allow_abbrev=False)
+    parser.add_argument("--store", type=Path, help="Controller store for receipt-bound encoder learning")
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
         spec = parse_metadata(read_file(args.inputs, REQUEST_LIMIT))
-        base, payload = build_request(args.root, spec)
+        base, payload = build_request(args.root, spec, store=args.store)
         with TemporaryDirectory(dir=args.output.parent) as directory:
             staged = Path(directory) / "request.json"
             staged.write_bytes(payload)
@@ -138,7 +149,7 @@ def main():
                 raise ValueError("checkout revision changed during request assembly")
             os.link(staged, args.output)
         print(json.dumps({"base": base, "request_sha256": hashlib.sha256(payload).hexdigest()}))
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+    except (OSError, KeyError, TypeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"writer request refused: {error}\n")
 
 

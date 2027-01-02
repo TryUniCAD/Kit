@@ -81,7 +81,7 @@ def produce(args):
         raise ValueError("output path already exists")
     request_bytes = read_file(args.request, 128 * 1024)
     spec = parse_metadata(request_bytes)
-    if set(spec) != {"name", "base", "scope", "reference", "rule", "modules", "contract"} or not re.fullmatch("[A-Z][A-Za-z]{3,18}", spec["name"]):
+    if set(spec) - {"learn"} != {"name", "base", "scope", "reference", "rule", "modules", "contract"} or not re.fullmatch("[A-Z][A-Za-z]{3,18}", spec["name"]):
         raise ValueError("invalid codec request or patch name")
     if not isinstance(spec["rule"], str) or not 1 <= len(spec["rule"].strip()) <= 3200:
         raise ValueError("supply a bounded independently documented format rule")
@@ -111,6 +111,16 @@ def produce(args):
         finding = {**finding, "round_trip_failure": failure}
     contract = spec["contract"]
     validate(contract, sources)
+    if "learn" in spec:
+        from LearnEncoder import from_receipt
+
+        if contract["mode"] != "writer" or spec["learn"] != {"job": args.job, "receipt": args.receipt}:
+            raise ValueError("learned writer requires the original field receipt")
+        if from_receipt(args.store, spec["learn"], spec["scope"]) != (spec["rule"], sources):
+            raise ValueError("learned encoder differs from the settled evidence")
+        # A discovered location belongs to the investigation, never to the writer.
+        finding = {**finding, "finding": {"encoding": finding["finding"]["encoding"]}}
+
     if replay and not requires_measurement(contract):
         raise ValueError("writer contract replay requires a measured public SOLIDWORKS part contract")
     modules = spec["modules"]
@@ -172,11 +182,14 @@ def produce(args):
         name = spec["name"]
         category = "Readers" if contract["mode"] == "reader" else "Writers"
         contract_path = f"re/automation/CodecPromotion/Cases/{name}.json"
+        rule_note = spec["rule"]
+        if "learn" in spec:
+            rule_note = f"Learned field candidate from job `{args.job}`\n\n```python\n{rule_note}```\n"
         additions = {
             f"tests/Research/CodecPromotion/{name}Tests.py": regression(name),
             contract_path: json.dumps(contract, indent=2) + "\n",
             f"Documentation/Changes/Research/{category}/Promotion/{name}.md": (
-                f"# {name}\n\n{spec['rule']}\n\n{contract.get('writer_stage', 'public')} {contract['mode']} qualification passed "
+                f"# {name}\n\n{rule_note}\n\n{contract.get('writer_stage', 'public')} {contract['mode']} qualification passed "
                 f"{len(before)} holdouts and {len(inputs)-len(before)} composed cases. The original codec passed {sum(before)} holdouts. "
                 f"Format evidence: `{note}`. Base `{base}`, evidence receipt `{args.receipt}`, qualification image `{args.image}`.\n"
             ),

@@ -157,3 +157,30 @@ class Expected:
             for encoded in adjacent_finite(codec, self.exact):
                 if self.matches(encoded, codec.unpack(encoded)[0]):
                     yield encoded
+
+
+def numeric_search(unit, controls, wire=None):
+    if wire is not None:
+        if not isinstance(wire, dict) or set(wire) != {"type", "endian"}:
+            raise ValueError("wire requires a numeric type and byte order")
+        if not isinstance(controls, list) or len(controls) > 8:
+            raise ValueError("expected at most eight control axes")
+        # A known wire layout frees search budget for powers, products and ratios.
+        from Records import label
+
+        formulas = [({}, power) for power in sorted(POWERS)]
+        formulas.extend(({label(axis): exponent}, 1) for axis in controls for exponent in (1, -1))
+        return [
+            {**wire, "unit": unit, "scale": scale, "offset": 0, "power": power, "factors": factors}
+            for factors, power in formulas
+            for scale in (1, -1, 0.5, 2, 0.001, 1000)
+        ]
+
+    # Seven transforms across eighteen distinct wire layouts stay within MAX_ENCODINGS.
+    return [
+        {"type": kind, "endian": endian, "unit": unit, "scale": scale, "offset": 0}
+        for kind in FORMATS
+        for endian in ENDIANS
+        if endian == "little" or not kind.endswith("8")
+        for scale in (1, -1, 0.5, 2, 0.001, 1000, 0.01)
+    ]

@@ -1,5 +1,14 @@
 # Research automation implementation steps
 
+## A09-EncoderLearning
+
+Codex owns numeric encoder derivation on `codex/learn-writer-rules` against [PR #972](https://github.com/TryUniCAD/Kit/pull/972).
+The [project](https://github.com/orgs/TryUniCAD/projects/1) item `A09-EncoderLearning` is in progress.
+Delivery uses the pull request from that branch. It depends on A07 field receipts and composed writer qualification.
+Exit requires exact independent predictions, rejection of ambiguous and changed rules, and a receipt-bound [writer request](Writers/CodecWriterQualification.md#learn-a-numeric-field-encoder).
+The [change record](../../Changes/Research/Writers/Promotion/EncoderLearning.md) tracks the evidence boundary.
+Full native writers and application acceptance remain open.
+
 ## A03-SqliteContentionRecovery
 
 Owner: Codex Sol 6.1 implementation child, branch `codex/controller-ledger-contention`.
