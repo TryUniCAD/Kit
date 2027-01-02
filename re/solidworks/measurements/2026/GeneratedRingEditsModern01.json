@@ -1,0 +1,3050 @@
+{
+  "revision": "80ebdd660f4ee1f5090776b20078193c7476e2d8",
+  "origin": "eccd9b1eb5cb6070c43cd17c15bff5d3e5286db4",
+  "runtime": "3.14.6",
+  "zlib": "1.3.1.zlib-ng",
+  "mode": "offline generated archives",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "Annulus01",
+      "mode": "Design",
+      "source": "2ffe06e5b4e54f412705f227b24f58378179886f01e17fd55c81a869358d8e02",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 2.5
+      },
+      "baseline": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "edited": "1f6ab783bb4a810e001de4f2e9b3371414c87031b4b938bb458be7fccdabf899",
+      "preview": "408a1a148c801653626d19325eb9f7e923ba6f1a97da9023fca09be58cdc2e11",
+      "restored": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "area": 1047.721149972196,
+      "volume": 1878.6724068466963,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        2.5,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus01",
+      "mode": "Design",
+      "source": "2ffe06e5b4e54f412705f227b24f58378179886f01e17fd55c81a869358d8e02",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 12.625
+      },
+      "baseline": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "edited": "9de786df53b202cfb512d035e139614a761d59f2cd39837efbaa9d69daed34f9",
+      "preview": "4f49e8afbfd8ba53b1ccea8f30b6e193009d65a216facfeb7fa4aa701af9e798",
+      "restored": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "area": 1736.6135140421827,
+      "volume": 3603.7994727491914,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        12.625,
+        4.0,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus01",
+      "mode": "Design",
+      "source": "2ffe06e5b4e54f412705f227b24f58378179886f01e17fd55c81a869358d8e02",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 10.0
+      },
+      "baseline": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "edited": "dd52b930d65e487eb53405da6d8e57ccb2f5c58a7293dcf247a604e0caba982d",
+      "preview": "e5a9cd4fc950db5b6a658004a8644656cd1e34730cfb89c25f29dd39b19d3543",
+      "restored": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "area": 1225.2211349000193,
+      "volume": 2042.0352248333654,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        4.0,
+        10.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus01",
+      "mode": "Design",
+      "source": "2ffe06e5b4e54f412705f227b24f58378179886f01e17fd55c81a869358d8e02",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 13.0,
+        "sldprt:parameter:19": 16.25,
+        "sldprt:parameter:22": 10.125
+      },
+      "baseline": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "edited": "5d771f0807b1f53cf4a00251067548695bdd9613853f9abb9f359e33a8cfc0d2",
+      "preview": "8806f61ee298c8ec4e34458ebccceb9e392a7c5bf9688ac9f3bf7b1723b59510",
+      "restored": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "area": 2458.099901893164,
+      "volume": 3023.807472772782,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        16.25,
+        13.0,
+        10.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus01",
+      "mode": "Full",
+      "source": "54da5cb76f1a17fad1c8c6a93cee5a4f46f31e2006ee44ae5f029af5f55b6093",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 2.5
+      },
+      "baseline": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "edited": "1f6ab783bb4a810e001de4f2e9b3371414c87031b4b938bb458be7fccdabf899",
+      "preview": "408a1a148c801653626d19325eb9f7e923ba6f1a97da9023fca09be58cdc2e11",
+      "restored": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "area": 1047.721149972196,
+      "volume": 1878.6724068466963,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        2.5,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus01",
+      "mode": "Full",
+      "source": "54da5cb76f1a17fad1c8c6a93cee5a4f46f31e2006ee44ae5f029af5f55b6093",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 12.625
+      },
+      "baseline": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "edited": "9de786df53b202cfb512d035e139614a761d59f2cd39837efbaa9d69daed34f9",
+      "preview": "4f49e8afbfd8ba53b1ccea8f30b6e193009d65a216facfeb7fa4aa701af9e798",
+      "restored": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "area": 1736.6135140421827,
+      "volume": 3603.7994727491914,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        12.625,
+        4.0,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus01",
+      "mode": "Full",
+      "source": "54da5cb76f1a17fad1c8c6a93cee5a4f46f31e2006ee44ae5f029af5f55b6093",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 10.0
+      },
+      "baseline": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "edited": "dd52b930d65e487eb53405da6d8e57ccb2f5c58a7293dcf247a604e0caba982d",
+      "preview": "e5a9cd4fc950db5b6a658004a8644656cd1e34730cfb89c25f29dd39b19d3543",
+      "restored": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "area": 1225.2211349000193,
+      "volume": 2042.0352248333654,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        4.0,
+        10.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus01",
+      "mode": "Full",
+      "source": "54da5cb76f1a17fad1c8c6a93cee5a4f46f31e2006ee44ae5f029af5f55b6093",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 13.0,
+        "sldprt:parameter:19": 16.25,
+        "sldprt:parameter:22": 10.125
+      },
+      "baseline": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "edited": "5d771f0807b1f53cf4a00251067548695bdd9613853f9abb9f359e33a8cfc0d2",
+      "preview": "8806f61ee298c8ec4e34458ebccceb9e392a7c5bf9688ac9f3bf7b1723b59510",
+      "restored": "5ebd5c4ce4f7bc980424ad99a44623440552f8c848a04106fb2fed91517e841e",
+      "area": 2458.099901893164,
+      "volume": 3023.807472772782,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        16.25,
+        13.0,
+        10.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus02",
+      "mode": "Design",
+      "source": "068ad0652726d828f05e5ca211caffc066e4860a38059b3726321202a344d78e",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 2.5
+      },
+      "baseline": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "edited": "5a9ec4046c8eb19286d4005e3df195fff9854f4d4a386c145813cb776f55f70b",
+      "preview": "752f13c5bebdc3c205f53d3d2ee0444fc50f1be1c03f04bc3bc512f0fad39a83",
+      "restored": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "area": 1696.4600329384882,
+      "volume": 3769.9111843077517,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        12.5,
+        2.5,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus02",
+      "mode": "Design",
+      "source": "068ad0652726d828f05e5ca211caffc066e4860a38059b3726321202a344d78e",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 16.125
+      },
+      "baseline": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "edited": "253caac4663c7e459d59dddc6195fd3a4ffb3e29f6dcb0c8f5f0bb8ae4c4b686",
+      "preview": "d7da02b5f04000430f7ea9655c2ef726f684ce5d8bbee0c9c1af4b66e1f695d4",
+      "restored": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "area": 2544.788224178157,
+      "volume": 6132.781558888975,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        16.125,
+        4.0,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus02",
+      "mode": "Design",
+      "source": "068ad0652726d828f05e5ca211caffc066e4860a38059b3726321202a344d78e",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 10.0
+      },
+      "baseline": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "edited": "65ac769061064ed45aa2e21175d1bda42063a9da22d8098df9b9592289cc3483",
+      "preview": "900f04917ba7e68e56adee0d50e5d732a3fe495d6db4dcc59c3b61be5883153b",
+      "restored": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "area": 1917.9423150165687,
+      "volume": 4406.083696659684,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        12.5,
+        4.0,
+        10.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus02",
+      "mode": "Design",
+      "source": "068ad0652726d828f05e5ca211caffc066e4860a38059b3726321202a344d78e",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 16.5,
+        "sldprt:parameter:19": 19.75,
+        "sldprt:parameter:22": 10.125
+      },
+      "baseline": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "edited": "28f9d985e98f73ba6f6e494da384b653984c7aaff418935a7f7445f7bc371780",
+      "preview": "9315f51dce6530d0cbb6bca39ee60d53a8478eccaaee725b762463051bde35e5",
+      "restored": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "area": 3046.3631262778526,
+      "volume": 3747.453705573106,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        19.75,
+        16.5,
+        10.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus02",
+      "mode": "Full",
+      "source": "6e839f83e33904deccaa66a7f36aaa3f5091756e3ab0b70e0de2e17d9971825b",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 2.5
+      },
+      "baseline": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "edited": "5a9ec4046c8eb19286d4005e3df195fff9854f4d4a386c145813cb776f55f70b",
+      "preview": "752f13c5bebdc3c205f53d3d2ee0444fc50f1be1c03f04bc3bc512f0fad39a83",
+      "restored": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "area": 1696.4600329384882,
+      "volume": 3769.9111843077517,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        12.5,
+        2.5,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus02",
+      "mode": "Full",
+      "source": "6e839f83e33904deccaa66a7f36aaa3f5091756e3ab0b70e0de2e17d9971825b",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 16.125
+      },
+      "baseline": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "edited": "253caac4663c7e459d59dddc6195fd3a4ffb3e29f6dcb0c8f5f0bb8ae4c4b686",
+      "preview": "d7da02b5f04000430f7ea9655c2ef726f684ce5d8bbee0c9c1af4b66e1f695d4",
+      "restored": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "area": 2544.788224178157,
+      "volume": 6132.781558888975,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        16.125,
+        4.0,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus02",
+      "mode": "Full",
+      "source": "6e839f83e33904deccaa66a7f36aaa3f5091756e3ab0b70e0de2e17d9971825b",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 10.0
+      },
+      "baseline": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "edited": "65ac769061064ed45aa2e21175d1bda42063a9da22d8098df9b9592289cc3483",
+      "preview": "900f04917ba7e68e56adee0d50e5d732a3fe495d6db4dcc59c3b61be5883153b",
+      "restored": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "area": 1917.9423150165687,
+      "volume": 4406.083696659684,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        12.5,
+        4.0,
+        10.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus02",
+      "mode": "Full",
+      "source": "6e839f83e33904deccaa66a7f36aaa3f5091756e3ab0b70e0de2e17d9971825b",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 16.5,
+        "sldprt:parameter:19": 19.75,
+        "sldprt:parameter:22": 10.125
+      },
+      "baseline": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "edited": "28f9d985e98f73ba6f6e494da384b653984c7aaff418935a7f7445f7bc371780",
+      "preview": "9315f51dce6530d0cbb6bca39ee60d53a8478eccaaee725b762463051bde35e5",
+      "restored": "98ee323456e1418c7b1c852480430212d9e8d517f54652b151a970f2ecc79760",
+      "area": 3046.3631262778526,
+      "volume": 3747.453705573106,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        19.75,
+        16.5,
+        10.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus03",
+      "mode": "Design",
+      "source": "b6e44332e652801651cb9efb44fdc7b5993c7dccb51aab0d9ce67cc0c21c0394",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 3.28125
+      },
+      "baseline": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "edited": "9b74529a8e106d53963f6029525ff05e6464c4455912f8f611f86be8bdafb4e5",
+      "preview": "4dd88e80ac3e4c7b719b1c84bad5c2b62c57d7fbd3fff578bf1497b9e879820b",
+      "restored": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "area": 1058.6124135661842,
+      "volume": 1765.1578285431588,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        3.28125,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus03",
+      "mode": "Design",
+      "source": "b6e44332e652801651cb9efb44fdc7b5993c7dccb51aab0d9ce67cc0c21c0394",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 12.625
+      },
+      "baseline": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "edited": "762050cefcb0eeeb652acbee4616a7ac9b80a93cb6842ca8e8a77e0abe82c734",
+      "preview": "eae3ce05e6faeaef14ea81e987783056262b8ba5593fb1eff48b794239e4d7c1",
+      "restored": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "area": 1726.7960369997147,
+      "volume": 3313.2021522921355,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        12.625,
+        5.25,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus03",
+      "mode": "Design",
+      "source": "b6e44332e652801651cb9efb44fdc7b5993c7dccb51aab0d9ce67cc0c21c0394",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 10.0
+      },
+      "baseline": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "edited": "8fb8808ba70cbd865465dd5829bdf85216b6761e3bf01f19cfaa336ac8870467",
+      "preview": "b5ba0c1dd3596f4f5b4d1472871e4c2e78ca90b80525e07b9d4d803bfdd63154",
+      "restored": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "area": 1231.1116211255003,
+      "volume": 1678.7885742620456,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        5.25,
+        10.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus03",
+      "mode": "Design",
+      "source": "b6e44332e652801651cb9efb44fdc7b5993c7dccb51aab0d9ce67cc0c21c0394",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 13.0,
+        "sldprt:parameter:19": 16.25,
+        "sldprt:parameter:22": 10.125
+      },
+      "baseline": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "edited": "f5bf47d328b358fdbd1b60643037f670564b8b0b8993378d0ef520d7829fad5a",
+      "preview": "84510ced5a87d3978d62f5f2254860356b7d5adca215ee656372aed8d9707ddc",
+      "restored": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "area": 2458.099901893164,
+      "volume": 3023.807472772782,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        16.25,
+        13.0,
+        10.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus03",
+      "mode": "Full",
+      "source": "3638ea923f2133e15f623a938b36bf7bb3dd988a7e9fa3b25c85896409137e9f",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 3.28125
+      },
+      "baseline": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "edited": "9b74529a8e106d53963f6029525ff05e6464c4455912f8f611f86be8bdafb4e5",
+      "preview": "4dd88e80ac3e4c7b719b1c84bad5c2b62c57d7fbd3fff578bf1497b9e879820b",
+      "restored": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "area": 1058.6124135661842,
+      "volume": 1765.1578285431588,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        3.28125,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus03",
+      "mode": "Full",
+      "source": "3638ea923f2133e15f623a938b36bf7bb3dd988a7e9fa3b25c85896409137e9f",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 12.625
+      },
+      "baseline": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "edited": "762050cefcb0eeeb652acbee4616a7ac9b80a93cb6842ca8e8a77e0abe82c734",
+      "preview": "eae3ce05e6faeaef14ea81e987783056262b8ba5593fb1eff48b794239e4d7c1",
+      "restored": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "area": 1726.7960369997147,
+      "volume": 3313.2021522921355,
+      "centroid": [
+        2.0,
+        -3.0,
+        4.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        12.625,
+        5.25,
+        8.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus03",
+      "mode": "Full",
+      "source": "3638ea923f2133e15f623a938b36bf7bb3dd988a7e9fa3b25c85896409137e9f",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 10.0
+      },
+      "baseline": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "edited": "8fb8808ba70cbd865465dd5829bdf85216b6761e3bf01f19cfaa336ac8870467",
+      "preview": "b5ba0c1dd3596f4f5b4d1472871e4c2e78ca90b80525e07b9d4d803bfdd63154",
+      "restored": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "area": 1231.1116211255003,
+      "volume": 1678.7885742620456,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        5.25,
+        10.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus03",
+      "mode": "Full",
+      "source": "3638ea923f2133e15f623a938b36bf7bb3dd988a7e9fa3b25c85896409137e9f",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 13.0,
+        "sldprt:parameter:19": 16.25,
+        "sldprt:parameter:22": 10.125
+      },
+      "baseline": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "edited": "f5bf47d328b358fdbd1b60643037f670564b8b0b8993378d0ef520d7829fad5a",
+      "preview": "84510ced5a87d3978d62f5f2254860356b7d5adca215ee656372aed8d9707ddc",
+      "restored": "64a55cee0f10c9ad9aa5fbcccc2441c0e365a492fa32228e3bae1cc8288c6801",
+      "area": 2458.099901893164,
+      "volume": 3023.807472772782,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.0625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        16.25,
+        13.0,
+        10.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus04",
+      "mode": "Design",
+      "source": "8e83e065611fcf34189658e73b366a896a1718a5f3d24afef257c96c3fc9781a",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 2.5
+      },
+      "baseline": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "edited": "1f40b9fe0a7dde6b1d62919936d2cdb1e63216103326b24e47ef25b9b29fa459",
+      "preview": "628ae4233e140eae2cac77df4c68048c06460fd4842ee6b7fab3a15ac69a60e0",
+      "restored": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "area": 1282.555200828033,
+      "volume": 2641.8830721281665,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        2.5,
+        11.25
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus04",
+      "mode": "Design",
+      "source": "8e83e065611fcf34189658e73b366a896a1718a5f3d24afef257c96c3fc9781a",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 12.625
+      },
+      "baseline": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "edited": "f1c79f556ec7079e21f36f1a192b26a068cef1d224ceb41f6331dba3aeb62616",
+      "preview": "bae8e87776dfdd3d6f4d5353d07e3b8f426e330d9c26f2f3ed342043eda0486b",
+      "restored": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "area": 2076.10187017073,
+      "volume": 5067.84300855355,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        12.625,
+        4.0,
+        11.25
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus04",
+      "mode": "Design",
+      "source": "8e83e065611fcf34189658e73b366a896a1718a5f3d24afef257c96c3fc9781a",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 14.0625
+      },
+      "baseline": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "edited": "d18437f7ded0360127f4c73997ac301aeebf4223b0fc260228bdd2dbe4761a5b",
+      "preview": "522a1b728ef4eda363f6d3c72c539e3f7f81fc904103289918dd7158c75522c2",
+      "restored": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "area": 1557.0518589354413,
+      "volume": 2871.6120349219204,
+      "centroid": [
+        2.0,
+        -3.0,
+        7.03125
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        4.0,
+        14.0625
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus04",
+      "mode": "Design",
+      "source": "8e83e065611fcf34189658e73b366a896a1718a5f3d24afef257c96c3fc9781a",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 13.0,
+        "sldprt:parameter:19": 16.25,
+        "sldprt:parameter:22": 13.375
+      },
+      "baseline": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "edited": "7e0ef642f5b69cf3b68dcf7eacb80ad6fbadbda19a36eb08f1c6d41729f44be0",
+      "preview": "e70efcb610d612d0b097628749aecb2feb4e6d570285c569b8c97bec206fd7a2",
+      "restored": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "area": 3055.395205156923,
+      "volume": 3994.412340576391,
+      "centroid": [
+        2.0,
+        -3.0,
+        6.6875
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        16.25,
+        13.0,
+        13.375
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus04",
+      "mode": "Full",
+      "source": "5aa8139e282ceacdf6bc0954040c7e748594f8d5fea8e7e55ff8584b0ab459e4",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 2.5
+      },
+      "baseline": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "edited": "1f40b9fe0a7dde6b1d62919936d2cdb1e63216103326b24e47ef25b9b29fa459",
+      "preview": "628ae4233e140eae2cac77df4c68048c06460fd4842ee6b7fab3a15ac69a60e0",
+      "restored": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "area": 1282.555200828033,
+      "volume": 2641.8830721281665,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        2.5,
+        11.25
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus04",
+      "mode": "Full",
+      "source": "5aa8139e282ceacdf6bc0954040c7e748594f8d5fea8e7e55ff8584b0ab459e4",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 12.625
+      },
+      "baseline": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "edited": "f1c79f556ec7079e21f36f1a192b26a068cef1d224ceb41f6331dba3aeb62616",
+      "preview": "bae8e87776dfdd3d6f4d5353d07e3b8f426e330d9c26f2f3ed342043eda0486b",
+      "restored": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "area": 2076.10187017073,
+      "volume": 5067.84300855355,
+      "centroid": [
+        2.0,
+        -3.0,
+        5.625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        12.625,
+        4.0,
+        11.25
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus04",
+      "mode": "Full",
+      "source": "5aa8139e282ceacdf6bc0954040c7e748594f8d5fea8e7e55ff8584b0ab459e4",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 14.0625
+      },
+      "baseline": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "edited": "d18437f7ded0360127f4c73997ac301aeebf4223b0fc260228bdd2dbe4761a5b",
+      "preview": "522a1b728ef4eda363f6d3c72c539e3f7f81fc904103289918dd7158c75522c2",
+      "restored": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "area": 1557.0518589354413,
+      "volume": 2871.6120349219204,
+      "centroid": [
+        2.0,
+        -3.0,
+        7.03125
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        9.0,
+        4.0,
+        14.0625
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus04",
+      "mode": "Full",
+      "source": "5aa8139e282ceacdf6bc0954040c7e748594f8d5fea8e7e55ff8584b0ab459e4",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 13.0,
+        "sldprt:parameter:19": 16.25,
+        "sldprt:parameter:22": 13.375
+      },
+      "baseline": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "edited": "7e0ef642f5b69cf3b68dcf7eacb80ad6fbadbda19a36eb08f1c6d41729f44be0",
+      "preview": "e70efcb610d612d0b097628749aecb2feb4e6d570285c569b8c97bec206fd7a2",
+      "restored": "eadf9b82dd35dc25d5e149eecbfeebc136f7f16fadb4b64839325f166dbe4c0d",
+      "area": 3055.395205156923,
+      "volume": 3994.412340576391,
+      "centroid": [
+        2.0,
+        -3.0,
+        6.6875
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        2.0,
+        -3.0
+      ],
+      "lengths_mm": [
+        16.25,
+        13.0,
+        13.375
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus05",
+      "mode": "Design",
+      "source": "776bafa7326a4d0ed4a6b658fa86998c0e92ea2d91342cc33c0f9677be116e0a",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 2.34375
+      },
+      "baseline": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "edited": "2716c9d2e87cf0e62e5e82451a7c786ff25490d1b3ddfbe7961d9d4d2ccc50df",
+      "preview": "8b446d7380cb0588670485bb2af44220db9169b9f0a737a65c03fa3723e8be81",
+      "restored": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "area": 2323.152544021288,
+      "volume": 5115.437830459278,
+      "centroid": [
+        0.0,
+        0.0,
+        3.25
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "lengths_mm": [
+        16.0,
+        2.34375,
+        6.5
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus05",
+      "mode": "Design",
+      "source": "776bafa7326a4d0ed4a6b658fa86998c0e92ea2d91342cc33c0f9677be116e0a",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 19.625
+      },
+      "baseline": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "edited": "47f11e164ae151fb3ba953590a2c20cf5b06116482d62f4936208f9691342310",
+      "preview": "71c4af6165c8c03c9656e72bd27472bb64b9cf992eca9f90baad9a2a13c06426",
+      "restored": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "area": 3286.204090425348,
+      "volume": 7577.546024151187,
+      "centroid": [
+        0.0,
+        0.0,
+        3.25
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "lengths_mm": [
+        19.625,
+        3.75,
+        6.5
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus05",
+      "mode": "Design",
+      "source": "776bafa7326a4d0ed4a6b658fa86998c0e92ea2d91342cc33c0f9677be116e0a",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 8.125
+      },
+      "baseline": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "edited": "af5abc6b85730a59244947a7b12afb5b6467a48625adc65f92e1ec47d6099094",
+      "preview": "962a76193548f7383c64f945827382b2dd3c16b825e8940980b993019586a083",
+      "restored": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "area": 2528.3930375172354,
+      "volume": 6175.561215101529,
+      "centroid": [
+        0.0,
+        0.0,
+        4.0625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "lengths_mm": [
+        16.0,
+        3.75,
+        8.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus05",
+      "mode": "Design",
+      "source": "776bafa7326a4d0ed4a6b658fa86998c0e92ea2d91342cc33c0f9677be116e0a",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 20.0,
+        "sldprt:parameter:19": 23.25,
+        "sldprt:parameter:22": 8.625
+      },
+      "baseline": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "edited": "9a44b3ce28a9881921cc2397892501eec6eb1bea57446969591a30f2406d39b9",
+      "preview": "aaa85ad55d66ca17f1f34cb081ed183e13bb07637b8afcabd29d26b440567e31",
+      "restored": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "area": 3227.0047038592656,
+      "volume": 3808.7147623181068,
+      "centroid": [
+        0.0,
+        0.0,
+        4.3125
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "lengths_mm": [
+        23.25,
+        20.0,
+        8.625
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus05",
+      "mode": "Full",
+      "source": "901310efe72a897211dbec0796003c89d8492bcf7d5a9e8df2559cbf06f5e4d4",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 2.34375
+      },
+      "baseline": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "edited": "2716c9d2e87cf0e62e5e82451a7c786ff25490d1b3ddfbe7961d9d4d2ccc50df",
+      "preview": "8b446d7380cb0588670485bb2af44220db9169b9f0a737a65c03fa3723e8be81",
+      "restored": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "area": 2323.152544021288,
+      "volume": 5115.437830459278,
+      "centroid": [
+        0.0,
+        0.0,
+        3.25
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "lengths_mm": [
+        16.0,
+        2.34375,
+        6.5
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus05",
+      "mode": "Full",
+      "source": "901310efe72a897211dbec0796003c89d8492bcf7d5a9e8df2559cbf06f5e4d4",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 19.625
+      },
+      "baseline": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "edited": "47f11e164ae151fb3ba953590a2c20cf5b06116482d62f4936208f9691342310",
+      "preview": "71c4af6165c8c03c9656e72bd27472bb64b9cf992eca9f90baad9a2a13c06426",
+      "restored": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "area": 3286.204090425348,
+      "volume": 7577.546024151187,
+      "centroid": [
+        0.0,
+        0.0,
+        3.25
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "lengths_mm": [
+        19.625,
+        3.75,
+        6.5
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus05",
+      "mode": "Full",
+      "source": "901310efe72a897211dbec0796003c89d8492bcf7d5a9e8df2559cbf06f5e4d4",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 8.125
+      },
+      "baseline": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "edited": "af5abc6b85730a59244947a7b12afb5b6467a48625adc65f92e1ec47d6099094",
+      "preview": "962a76193548f7383c64f945827382b2dd3c16b825e8940980b993019586a083",
+      "restored": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "area": 2528.3930375172354,
+      "volume": 6175.561215101529,
+      "centroid": [
+        0.0,
+        0.0,
+        4.0625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "lengths_mm": [
+        16.0,
+        3.75,
+        8.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus05",
+      "mode": "Full",
+      "source": "901310efe72a897211dbec0796003c89d8492bcf7d5a9e8df2559cbf06f5e4d4",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 20.0,
+        "sldprt:parameter:19": 23.25,
+        "sldprt:parameter:22": 8.625
+      },
+      "baseline": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "edited": "9a44b3ce28a9881921cc2397892501eec6eb1bea57446969591a30f2406d39b9",
+      "preview": "aaa85ad55d66ca17f1f34cb081ed183e13bb07637b8afcabd29d26b440567e31",
+      "restored": "c63c04ffa9231cda1e326402c05d4a2481f7bac6d53a4a0b5c2e9e6ba59a8471",
+      "area": 3227.0047038592656,
+      "volume": 3808.7147623181068,
+      "centroid": [
+        0.0,
+        0.0,
+        4.3125
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "lengths_mm": [
+        23.25,
+        20.0,
+        8.625
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus06",
+      "mode": "Design",
+      "source": "3896387b1f2e0e029d0275b173a7ad96f9b2dd4d8a07cb1f7a7126f34c7aca89",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 3.90625
+      },
+      "baseline": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "edited": "7cf37682cfe339bac74defd6642034ac0e499005141dc7a78aa763edcb0baea8",
+      "preview": "48b86dbcebb67dd012c887a706bbc4d73f125b8dbe430ae6ff2a888ed8506d6d",
+      "restored": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "area": 3845.843233308091,
+      "volume": 13712.637758106717,
+      "centroid": [
+        -24.0,
+        5.0,
+        7.5
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -24.0,
+        5.0
+      ],
+      "lengths_mm": [
+        17.5,
+        3.90625,
+        15.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus06",
+      "mode": "Design",
+      "source": "3896387b1f2e0e029d0275b173a7ad96f9b2dd4d8a07cb1f7a7126f34c7aca89",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 21.125
+      },
+      "baseline": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "edited": "444691079ff21d9b3c554ee46607c11cbb846f686dbcc22f8ab3c6d81690ce79",
+      "preview": "0efb538cb2a3d3a0ba367dd2ee2f4db80900f9d773c66d3b51486d62f748dffb",
+      "restored": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "area": 5138.56565879823,
+      "volume": 19188.995190282094,
+      "centroid": [
+        -24.0,
+        5.0,
+        7.5
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -24.0,
+        5.0
+      ],
+      "lengths_mm": [
+        21.125,
+        6.25,
+        15.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus06",
+      "mode": "Design",
+      "source": "3896387b1f2e0e029d0275b173a7ad96f9b2dd4d8a07cb1f7a7126f34c7aca89",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 18.75
+      },
+      "baseline": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "edited": "6f3e374abc1833990db4ed5c3cc942efe672cf99672a5e8e541fe5e5c91f0993",
+      "preview": "0a43444987142f7f3967809160159af4e835a743c9020678f40cc9867ed3af32",
+      "restored": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "area": 4476.769531365455,
+      "volume": 15738.642883706678,
+      "centroid": [
+        -24.0,
+        5.0,
+        9.375
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -24.0,
+        5.0
+      ],
+      "lengths_mm": [
+        17.5,
+        6.25,
+        18.75
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus06",
+      "mode": "Design",
+      "source": "3896387b1f2e0e029d0275b173a7ad96f9b2dd4d8a07cb1f7a7126f34c7aca89",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 21.5,
+        "sldprt:parameter:19": 24.75,
+        "sldprt:parameter:22": 17.125
+      },
+      "baseline": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "edited": "3aeeda18f73b8f4f1a0b34a80e7b02747aea4bc52d86663be76b42207c30ef18",
+      "preview": "3591252e97974e7eaf2f8ceac9e65ba055b7b67f6e12817038163ac55ecf0bfa",
+      "restored": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "area": 5920.920404312513,
+      "volume": 8086.778558344007,
+      "centroid": [
+        -24.0,
+        5.0,
+        8.5625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -24.0,
+        5.0
+      ],
+      "lengths_mm": [
+        24.75,
+        21.5,
+        17.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus06",
+      "mode": "Full",
+      "source": "66fc5c6a052dce2135d7234e013ef8ffecbacd643fdc296ecf98bbb82943ba2a",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 3.90625
+      },
+      "baseline": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "edited": "7cf37682cfe339bac74defd6642034ac0e499005141dc7a78aa763edcb0baea8",
+      "preview": "48b86dbcebb67dd012c887a706bbc4d73f125b8dbe430ae6ff2a888ed8506d6d",
+      "restored": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "area": 3845.843233308091,
+      "volume": 13712.637758106717,
+      "centroid": [
+        -24.0,
+        5.0,
+        7.5
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -24.0,
+        5.0
+      ],
+      "lengths_mm": [
+        17.5,
+        3.90625,
+        15.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus06",
+      "mode": "Full",
+      "source": "66fc5c6a052dce2135d7234e013ef8ffecbacd643fdc296ecf98bbb82943ba2a",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 21.125
+      },
+      "baseline": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "edited": "444691079ff21d9b3c554ee46607c11cbb846f686dbcc22f8ab3c6d81690ce79",
+      "preview": "0efb538cb2a3d3a0ba367dd2ee2f4db80900f9d773c66d3b51486d62f748dffb",
+      "restored": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "area": 5138.56565879823,
+      "volume": 19188.995190282094,
+      "centroid": [
+        -24.0,
+        5.0,
+        7.5
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -24.0,
+        5.0
+      ],
+      "lengths_mm": [
+        21.125,
+        6.25,
+        15.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus06",
+      "mode": "Full",
+      "source": "66fc5c6a052dce2135d7234e013ef8ffecbacd643fdc296ecf98bbb82943ba2a",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 18.75
+      },
+      "baseline": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "edited": "6f3e374abc1833990db4ed5c3cc942efe672cf99672a5e8e541fe5e5c91f0993",
+      "preview": "0a43444987142f7f3967809160159af4e835a743c9020678f40cc9867ed3af32",
+      "restored": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "area": 4476.769531365455,
+      "volume": 15738.642883706678,
+      "centroid": [
+        -24.0,
+        5.0,
+        9.375
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -24.0,
+        5.0
+      ],
+      "lengths_mm": [
+        17.5,
+        6.25,
+        18.75
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus06",
+      "mode": "Full",
+      "source": "66fc5c6a052dce2135d7234e013ef8ffecbacd643fdc296ecf98bbb82943ba2a",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 21.5,
+        "sldprt:parameter:19": 24.75,
+        "sldprt:parameter:22": 17.125
+      },
+      "baseline": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "edited": "3aeeda18f73b8f4f1a0b34a80e7b02747aea4bc52d86663be76b42207c30ef18",
+      "preview": "3591252e97974e7eaf2f8ceac9e65ba055b7b67f6e12817038163ac55ecf0bfa",
+      "restored": "635442b3929ec894087933a244ccf116dc1d19bd5c7b944f74628cc01d2fee9a",
+      "area": 5920.920404312513,
+      "volume": 8086.778558344007,
+      "centroid": [
+        -24.0,
+        5.0,
+        8.5625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -24.0,
+        5.0
+      ],
+      "lengths_mm": [
+        24.75,
+        21.5,
+        17.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus07",
+      "mode": "Design",
+      "source": "50b489e1dc4ae5749cb3805674bbfe203f3f36c0289ead156754cfa84d30bbee",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 1.71875
+      },
+      "baseline": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "edited": "695c298f07963307e3a6cc970e451123a738d40ffd1716feb5b7ac9ff4f23261",
+      "preview": "96e99ec37f0b737cce47b6a2e6807eba4e346f19a2357fe721c0dbc2ae2e9184",
+      "restored": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "area": 2444.938346733105,
+      "volume": 1687.2515462688107,
+      "centroid": [
+        13.0,
+        -2.125,
+        0.75
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        13.0,
+        -2.125
+      ],
+      "lengths_mm": [
+        19.0,
+        1.71875,
+        1.5
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus07",
+      "mode": "Design",
+      "source": "50b489e1dc4ae5749cb3805674bbfe203f3f36c0289ead156754cfa84d30bbee",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 22.625
+      },
+      "baseline": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "edited": "11930dd85675d14d11b9ea373458d5e11462fbb8a79ab0dbf5978d57909de7c0",
+      "preview": "03df334924787e213b9ff8901e7ddce62423d4ece34ab20c0de9f3437a51657e",
+      "restored": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "area": 3407.9408057519527,
+      "volume": 2376.590298748072,
+      "centroid": [
+        13.0,
+        -2.125,
+        0.75
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        13.0,
+        -2.125
+      ],
+      "lengths_mm": [
+        22.625,
+        2.75,
+        1.5
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus07",
+      "mode": "Design",
+      "source": "50b489e1dc4ae5749cb3805674bbfe203f3f36c0289ead156754cfa84d30bbee",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 1.875
+      },
+      "baseline": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "edited": "4d128cce2d591e6176aa9d975b81b9d5f3954f2ffd79a5d3604ebef159879227",
+      "preview": "f88d4b82d590a662cd525a42333462d640cdcfc01eb65982e4adb846c134c9af",
+      "restored": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "area": 2476.9494578147023,
+      "volume": 2081.918725318392,
+      "centroid": [
+        13.0,
+        -2.125,
+        0.9375
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        13.0,
+        -2.125
+      ],
+      "lengths_mm": [
+        19.0,
+        2.75,
+        1.875
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus07",
+      "mode": "Design",
+      "source": "50b489e1dc4ae5749cb3805674bbfe203f3f36c0289ead156754cfa84d30bbee",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 23.0,
+        "sldprt:parameter:19": 26.25,
+        "sldprt:parameter:22": 3.625
+      },
+      "baseline": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "edited": "e302def855cf64329df26ab62eb85a3e134cebd46da4b0a4965d43ba185c0298",
+      "preview": "e5a42bd3d2de50a3fc3cc767867c15febbd3ce40c13c72dffbb2497e438c6183",
+      "restored": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "area": 2127.447275102838,
+      "volume": 1822.8355061676589,
+      "centroid": [
+        13.0,
+        -2.125,
+        1.8125
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        13.0,
+        -2.125
+      ],
+      "lengths_mm": [
+        26.25,
+        23.0,
+        3.625
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus07",
+      "mode": "Full",
+      "source": "acfc5ba4979760bc2e8af91aa6e60ecac4f94c592329bb93bd0396c9376307e4",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 1.71875
+      },
+      "baseline": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "edited": "695c298f07963307e3a6cc970e451123a738d40ffd1716feb5b7ac9ff4f23261",
+      "preview": "96e99ec37f0b737cce47b6a2e6807eba4e346f19a2357fe721c0dbc2ae2e9184",
+      "restored": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "area": 2444.938346733105,
+      "volume": 1687.2515462688107,
+      "centroid": [
+        13.0,
+        -2.125,
+        0.75
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        13.0,
+        -2.125
+      ],
+      "lengths_mm": [
+        19.0,
+        1.71875,
+        1.5
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus07",
+      "mode": "Full",
+      "source": "acfc5ba4979760bc2e8af91aa6e60ecac4f94c592329bb93bd0396c9376307e4",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 22.625
+      },
+      "baseline": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "edited": "11930dd85675d14d11b9ea373458d5e11462fbb8a79ab0dbf5978d57909de7c0",
+      "preview": "03df334924787e213b9ff8901e7ddce62423d4ece34ab20c0de9f3437a51657e",
+      "restored": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "area": 3407.9408057519527,
+      "volume": 2376.590298748072,
+      "centroid": [
+        13.0,
+        -2.125,
+        0.75
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        13.0,
+        -2.125
+      ],
+      "lengths_mm": [
+        22.625,
+        2.75,
+        1.5
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus07",
+      "mode": "Full",
+      "source": "acfc5ba4979760bc2e8af91aa6e60ecac4f94c592329bb93bd0396c9376307e4",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 1.875
+      },
+      "baseline": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "edited": "4d128cce2d591e6176aa9d975b81b9d5f3954f2ffd79a5d3604ebef159879227",
+      "preview": "f88d4b82d590a662cd525a42333462d640cdcfc01eb65982e4adb846c134c9af",
+      "restored": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "area": 2476.9494578147023,
+      "volume": 2081.918725318392,
+      "centroid": [
+        13.0,
+        -2.125,
+        0.9375
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        13.0,
+        -2.125
+      ],
+      "lengths_mm": [
+        19.0,
+        2.75,
+        1.875
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus07",
+      "mode": "Full",
+      "source": "acfc5ba4979760bc2e8af91aa6e60ecac4f94c592329bb93bd0396c9376307e4",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 23.0,
+        "sldprt:parameter:19": 26.25,
+        "sldprt:parameter:22": 3.625
+      },
+      "baseline": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "edited": "e302def855cf64329df26ab62eb85a3e134cebd46da4b0a4965d43ba185c0298",
+      "preview": "e5a42bd3d2de50a3fc3cc767867c15febbd3ce40c13c72dffbb2497e438c6183",
+      "restored": "ee4044a84e96e5cd36471bbfabb5563b0d2f11ec514529518ba0be0e3a1ee9d1",
+      "area": 2127.447275102838,
+      "volume": 1822.8355061676589,
+      "centroid": [
+        13.0,
+        -2.125,
+        1.8125
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        13.0,
+        -2.125
+      ],
+      "lengths_mm": [
+        26.25,
+        23.0,
+        3.625
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus08",
+      "mode": "Design",
+      "source": "f5ddf39344c1ce1f1ad30b3c2303c8cf9e9608bc3a68b5460c9ba8ede0ea84e4",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 2.5
+      },
+      "baseline": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "edited": "de11b372cc73904ca4930d5428e71578c08be05820374ed5da440f4a186d9c1d",
+      "preview": "4d2547d5f120ca16c373769113de29963b5990fa7aeea1f02c9028d71a5ad407",
+      "restored": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "area": 1625.774198232718,
+      "volume": 1884.9555921538758,
+      "centroid": [
+        -6.0,
+        -9.0,
+        16.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -6.0,
+        -9.0
+      ],
+      "lengths_mm": [
+        5.0,
+        2.5,
+        32.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus08",
+      "mode": "Design",
+      "source": "f5ddf39344c1ce1f1ad30b3c2303c8cf9e9608bc3a68b5460c9ba8ede0ea84e4",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 8.625
+      },
+      "baseline": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "edited": "e66501ab901423600215c935b86c3429bffa38fe3223b8406ef10915c84e4767",
+      "preview": "64140caa2fb0d1b9ee3e3bb5ec2fbeb86d0ed79a6b957d07f33b0fe761ff0e1c",
+      "restored": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "area": 2905.2859811775857,
+      "volume": 5870.065873232528,
+      "centroid": [
+        -6.0,
+        -9.0,
+        16.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -6.0,
+        -9.0
+      ],
+      "lengths_mm": [
+        8.625,
+        4.0,
+        32.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus08",
+      "mode": "Design",
+      "source": "f5ddf39344c1ce1f1ad30b3c2303c8cf9e9608bc3a68b5460c9ba8ede0ea84e4",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 40.0
+      },
+      "baseline": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "edited": "a877d44d955490ec7acfe8e99e454a38030f0d38fa48e9b286ccda0dd8cbfad8",
+      "preview": "eebf55fcfeb0e030b286c0f2a500ee6645cb7c1240a3a48ea088104032eb876d",
+      "restored": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "area": 2318.4953783492674,
+      "volume": 1130.9733552923256,
+      "centroid": [
+        -6.0,
+        -9.0,
+        20.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -6.0,
+        -9.0
+      ],
+      "lengths_mm": [
+        5.0,
+        4.0,
+        40.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus08",
+      "mode": "Design",
+      "source": "f5ddf39344c1ce1f1ad30b3c2303c8cf9e9608bc3a68b5460c9ba8ede0ea84e4",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 9.0,
+        "sldprt:parameter:19": 12.25,
+        "sldprt:parameter:22": 34.125
+      },
+      "baseline": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "edited": "b49dc137f529a53e5a0d32413f5c439b9d2f8a6563bf63f6388aa2eb151927a8",
+      "preview": "e0be5f1768b6a800c0727778becbdf0c73d22bee71babd2b23cd4e9c104ece30",
+      "restored": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "area": 4990.223580686537,
+      "volume": 7403.973030040351,
+      "centroid": [
+        -6.0,
+        -9.0,
+        17.0625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -6.0,
+        -9.0
+      ],
+      "lengths_mm": [
+        12.25,
+        9.0,
+        34.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus08",
+      "mode": "Full",
+      "source": "fff0f3f004fb550966be10a754016374c8a33bc79664ba257d3a00c35c02831d",
+      "label": "Bore",
+      "changes_mm": {
+        "sldprt:parameter:20": 2.5
+      },
+      "baseline": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "edited": "de11b372cc73904ca4930d5428e71578c08be05820374ed5da440f4a186d9c1d",
+      "preview": "4d2547d5f120ca16c373769113de29963b5990fa7aeea1f02c9028d71a5ad407",
+      "restored": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "area": 1625.774198232718,
+      "volume": 1884.9555921538758,
+      "centroid": [
+        -6.0,
+        -9.0,
+        16.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -6.0,
+        -9.0
+      ],
+      "lengths_mm": [
+        5.0,
+        2.5,
+        32.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus08",
+      "mode": "Full",
+      "source": "fff0f3f004fb550966be10a754016374c8a33bc79664ba257d3a00c35c02831d",
+      "label": "Wall",
+      "changes_mm": {
+        "sldprt:parameter:19": 8.625
+      },
+      "baseline": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "edited": "e66501ab901423600215c935b86c3429bffa38fe3223b8406ef10915c84e4767",
+      "preview": "64140caa2fb0d1b9ee3e3bb5ec2fbeb86d0ed79a6b957d07f33b0fe761ff0e1c",
+      "restored": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "area": 2905.2859811775857,
+      "volume": 5870.065873232528,
+      "centroid": [
+        -6.0,
+        -9.0,
+        16.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -6.0,
+        -9.0
+      ],
+      "lengths_mm": [
+        8.625,
+        4.0,
+        32.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus08",
+      "mode": "Full",
+      "source": "fff0f3f004fb550966be10a754016374c8a33bc79664ba257d3a00c35c02831d",
+      "label": "Depth",
+      "changes_mm": {
+        "sldprt:parameter:22": 40.0
+      },
+      "baseline": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "edited": "a877d44d955490ec7acfe8e99e454a38030f0d38fa48e9b286ccda0dd8cbfad8",
+      "preview": "eebf55fcfeb0e030b286c0f2a500ee6645cb7c1240a3a48ea088104032eb876d",
+      "restored": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "area": 2318.4953783492674,
+      "volume": 1130.9733552923256,
+      "centroid": [
+        -6.0,
+        -9.0,
+        20.0
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -6.0,
+        -9.0
+      ],
+      "lengths_mm": [
+        5.0,
+        4.0,
+        40.0
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "Annulus08",
+      "mode": "Full",
+      "source": "fff0f3f004fb550966be10a754016374c8a33bc79664ba257d3a00c35c02831d",
+      "label": "Expand",
+      "changes_mm": {
+        "sldprt:parameter:20": 9.0,
+        "sldprt:parameter:19": 12.25,
+        "sldprt:parameter:22": 34.125
+      },
+      "baseline": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "edited": "b49dc137f529a53e5a0d32413f5c439b9d2f8a6563bf63f6388aa2eb151927a8",
+      "preview": "e0be5f1768b6a800c0727778becbdf0c73d22bee71babd2b23cd4e9c104ece30",
+      "restored": "ebbc4c8ac23fbf8ea1ee3ab0f29b761662c13e68e26c9b9da73b98d680adc5d2",
+      "area": 4990.223580686537,
+      "volume": 7403.973030040351,
+      "centroid": [
+        -6.0,
+        -9.0,
+        17.0625
+      ],
+      "topology": [
+        1,
+        1,
+        4,
+        8,
+        4,
+        4,
+        8
+      ],
+      "center": [
+        -6.0,
+        -9.0
+      ],
+      "lengths_mm": [
+        12.25,
+        9.0,
+        34.125
+      ],
+      "parameters": [
+        "sldprt:parameter:19",
+        "sldprt:parameter:20",
+        "sldprt:parameter:22"
+      ],
+      "profiles": [
+        "sldprt:sketch:18"
+      ],
+      "diagnostics": []
+    }
+  ]
+}

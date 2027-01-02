@@ -496,6 +496,9 @@ builds one fixed centre and two named, independently driven circles on the Front
 and returns an unpublished candidate. Region selection and a native solid rebuild remain open.
 The [generated ring reader](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedRingSolids.md)
 recovers the two radius drivers and blind depth. The default read also constructs the bore and annular caps.
+[Ring edits](../../Changes/Commands/Parts/SolidworksRingEdits.md) change either or both radii and the
+depth by parameter ID in millimetres. Preview the annular solid and restore the original design from
+the same JSON when the encoder reproduces the source digest.
 
 It also writes one free ellipse boss on the Front Plane, forward and blind.
 Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json) in the same option. It covers two exact parts.

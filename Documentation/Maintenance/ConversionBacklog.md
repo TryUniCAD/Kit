@@ -151,6 +151,8 @@ Branch `codex/sw-ring-edits-01a2d14d`. Delivery PR pending. Work on 2027-01-02 d
 Accept only proven generated rings. Apply named length edits in millimetres, validate the final pair together, regenerate the analytic solid, and recover the original design from retained native drivers. Exercise design-only and full SDK inputs and reject inconsistent histories. Exclude saved-source recovery, publication, native editing and rebuild.
 Use [the published annular model](../../re/solidworks/WriterResearch/AnnularBoss/AnnularModel.py) from [#440](https://github.com/TryUniCAD/Kit/pull/440) and the existing [full meridian boundary builder](../../src/convert/Geometry/Revolve/FullPolySweep.py). Preserve SwarmSolidworksClosure, saved partitions, #749 and #239. No discovery, reserved data or native resource.
 
+[Ring edit evidence](../Changes/Commands/Parts/SolidworksRingEdits.md#evidence) records both encoders. Windows SDK 80ebdd660f4ee1f5090776b20078193c7476e2d8 used both reads of 16 generated rings from eccd9b1eb5cb6070c43cd17c15bff5d3e5286db4. All 128 bore, outer wall, depth and simultaneous edits restored the exact baseline JSON after reloading. All 64 full and design-only pairs produced identical edited and preview hashes. Maximum area and volume differences were below 5e-13 mm² and 1e-12 mm³. All centroids matched. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+
 ### B08-RingSolids
 
 Status is checking. [Task 365948832](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365948832) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
