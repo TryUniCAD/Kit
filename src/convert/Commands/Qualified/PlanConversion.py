@@ -4,8 +4,8 @@ from convert.api.ApiContext import GetRegistry
 from convert.adapters.json.Adapter import JsonAdapter
 from convert.adapters.solidworks.Container.Format import KPartFormatId
 from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
+from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import IsColdRead
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
-from convert.Commands.Qualified.ExportPartJson import ExportPartJson
 from convert.Commands.Qualified.ProjectPartJson import KPartLocator
 from convert.Commands.Qualified.RestorePart import RestorePart
 from convert.Commands.CheckPortable import CheckPortable
@@ -42,13 +42,11 @@ def PlanConversion(
             "Measured part interchange requires separate input and output paths"
         )
     if IsProjection:
-        Document = ExportPartJson(
-            Document, NativeMeasVals(Receipt, Target, KPartFormatId)
-        )
-    CheckPortable(Document, WriterQualifiedPart=IsPartWriter or IsProjection)
-    Values = NativeMeasVals(
-        None if IsProjection else Receipt, Target, Writer.info.FormatId
-    )
+        if not IsColdRead(Document):
+            raise ValueError("Measured part JSON requires a complete native part read")
+        return Document, NativeMeasVals(Receipt, Target, KPartFormatId)
+    CheckPortable(Document, WriterQualifiedPart=IsPartWriter)
+    Values = NativeMeasVals(Receipt, Target, Writer.info.FormatId)
     if IsRestore:
         Document = RestorePart(Document, str(Target.expanduser().resolve()), Values)
     return Document, Values

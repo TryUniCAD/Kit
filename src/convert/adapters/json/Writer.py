@@ -32,7 +32,7 @@ class JsonWriter:
         CheckInchWrite(DocValue)
         CheckEquations(DocValue)
         CheckSupports(DocValue)
-        CheckNative(DocValue)
+        CheckNative(DocValue, self)
         Settings = Options or WriteOptions()
         if Settings.validate:
             DocValue.assert_valid()

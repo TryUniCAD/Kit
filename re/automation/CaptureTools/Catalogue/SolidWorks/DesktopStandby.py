@@ -5,10 +5,6 @@ from tempfile import mkdtemp
 from threading import Event, Thread
 from time import monotonic, time
 
-from ApplicationWorkers.WindowsIdentity import creation_time
-from EncoderRoundTrip.DesktopCapacity import memory_status
-from EncoderRoundTrip.DesktopSession import stop_owned
-
 
 @dataclass
 class StandbyProcess:
@@ -103,6 +99,9 @@ class DesktopStandby:
                     self.capacity.phase_event("standby_ready", "", pid=cad.pid, created=entry.created)
 
     def refill(self):
+        from ApplicationWorkers.WindowsIdentity import creation_time
+        from EncoderRoundTrip.DesktopCapacity import memory_status
+
         capacity = self.capacity
         now = monotonic()
         memory = memory_status()
@@ -140,6 +139,8 @@ class DesktopStandby:
             life = {"operation": "standby", "pid": cad.pid, "created": entry.created,
                     "started": entry.started, "standby_discard_reason": reason}
             try:
+                from EncoderRoundTrip.DesktopSession import stop_owned
+
                 folder = Path(mkdtemp(prefix="standby-", dir=self.desktop.root))
                 stop_owned(cad, folder, life, self.capacity, on_unconfirmed=self.capacity.block_launches)
             except Exception as error:

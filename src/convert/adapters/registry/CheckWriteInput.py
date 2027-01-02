@@ -8,6 +8,7 @@ from convert.adapters.registry.InchWrite import CheckInchWrite
 from convert.adapters.registry.NativeHistory import CheckHistory
 from convert.adapters.registry.ResearchWrite import CheckResearch
 from convert.adapters.registry.SupportWrite import CheckSupports
+from convert.adapters.registry.ThroughProof import HasThroughProof
 from convert.Formats.CheckSourceText import CheckSourceText
 
 
@@ -30,4 +31,7 @@ def CheckWriteInput(
     CheckSourceText(DocumentData)
     IsPart = type(AdapterData) is SldprtWriter
     if not IsPart or not IsColdRead(DocumentData):
-        CheckHistory(DocumentData, WritesThrough=IsPart)
+        CheckHistory(
+            DocumentData,
+            WritesThrough=IsPart or HasThroughProof(DocumentData, AdapterData),
+        )
