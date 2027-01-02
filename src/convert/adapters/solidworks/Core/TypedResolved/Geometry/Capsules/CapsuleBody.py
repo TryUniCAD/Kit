@@ -11,10 +11,27 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.Capsules.CapsuleRim
     CapsuleRim,
 )
 from interchange.brep.Topology.BrepModel import BrepModel
+from interchange.geometry.Models.BoundingBox import BoundingBox
 from interchange.geometry.Models.Transform import Transform
 from interchange.geometry.Models.VectorPlane import PlaneVector
 from interchange.geometry.Models.VectorSpace import SpaceVector
 from interchange.Records.RecordTopology import TopologyCounts
+
+
+# the envelope of a straight slot in its own plane extends exactly one radius beyond each centre extremum
+def SlotBounds(
+    Points: tuple[tuple[float, float], ...], Depth: float, Radius: float
+) -> BoundingBox:
+    First, Second = Points[4:]
+    LeftX = min(First[0], Second[0]) - Radius
+    RightX = max(First[0], Second[0]) + Radius
+    LowerY = min(First[1], Second[1]) - Radius
+    UpperY = max(First[1], Second[1]) + Radius
+    if not all(map(IsFinite, (LeftX, RightX, LowerY, UpperY))):
+        raise ValueError("Slot bounds exceed floating range")
+    return BoundingBox(
+        SpaceVector(LeftX, LowerY, 0.0), SpaceVector(RightX, UpperY, Depth)
+    )
 
 
 # capsule symmetry fixes the centroid midway between arc centres at half depth
@@ -25,9 +42,12 @@ def CapsuleBody(
     Depth: float,
     Radius: float,
     Start: float,
+    *,
+    PlanarSlot: bool = False,
 ) -> tuple[BrepModel, TopologyCounts, SpaceVector]:
     if (
         not BodyId.strip()
+        or (PlanarSlot and Frame != Transform())
         or len(set(Points)) != 6
         or not all(IsFinite(Value) for Point in Points for Value in Point)
         or not all(map(IsFinite, (Depth, Radius, Start)))
@@ -56,7 +76,14 @@ def CapsuleBody(
     Joins = tuple(Portion.Start for Portion in Operands)
     RingUses: tuple[KTrimUse, ...] = tuple((Portion, False) for Portion in Operands)
     Vertices, Curves, Edges = BuildTrimEdges(
-        Prefix, Frame, Joins, RingUses, 0.0, Depth, JoinTolerance(Operands)
+        Prefix,
+        Frame,
+        Joins,
+        RingUses,
+        0.0,
+        Depth,
+        JoinTolerance(Operands),
+        StableAngles=PlanarSlot,
     )
     Surfaces, Faces, Loops, Coedges = BuildTrimFaces(
         Prefix, Frame, Curves, Edges, RingUses, 0.0, Depth
@@ -72,7 +99,9 @@ def CapsuleBody(
         vertex_count=len(Model.vertices),
         volume=Volume,
         surface_area=SurfaceArea,
-        bounding_box=GetTrimBounds(Operands, Frame, 0.0, Depth),
+        bounding_box=SlotBounds(Points, Depth, Radius)
+        if PlanarSlot
+        else GetTrimBounds(Operands, Frame, 0.0, Depth),
         valid=True,
     )
     Middle = PlaneVector(

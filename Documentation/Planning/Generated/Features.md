@@ -72,7 +72,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:partial-ellipse | Partial ellipse | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:parabola | Parabola | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:conic | Conic | Unmapped — check current claims |
-| SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:straight-slot | Straight slot | Unmapped — check current claims |
+| SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:straight-slot | Straight slot | B08-StraightSlot |
 | SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:centerpoint-straight-slot | Centerpoint straight slot | Unmapped — check current claims |
 | SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:three-point-arc-slot | Three point arc slot | Unmapped — check current claims |
 | SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:centerpoint-arc-slot | Centerpoint arc slot | Unmapped — check current claims |

@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-StraightSlot["B08-StraightSlot: Preview editable SOLIDWORKS straight slot geometry from explicit dimensions"]
+  B08-CapsuleRead --> B08-StraightSlot
   B08-CapsuleRead["B08-CapsuleRead: Read generated SOLIDWORKS capsules as editable sketches and analytic solids"]
   B08-CapsuleBoss --> B08-CapsuleRead
   B08-CapsuleBoss["B08-CapsuleBoss: Prepare generated SOLIDWORKS capsule bosses with shared sketch endpoints"]

@@ -204,7 +204,6 @@
     971,
     972,
     974,
-    987,
     988,
     989,
     990,
@@ -260,9 +259,22 @@
     1054,
     1056,
     1057,
-    1058
+    1058,
+    1060,
+    1061,
+    1063
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:sketchslots:straight-slot",
+      "TaskId": "B08-StraightSlot",
+      "Boundary": "Front plane straight slot profile and analytic extrusion from authored dimensions only. No saved record inference or publication.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:sketch:closed-contour",
       "TaskId": "B08-CapsuleRead",
