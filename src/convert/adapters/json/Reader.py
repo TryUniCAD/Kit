@@ -3,6 +3,7 @@ from convert.adapters.base import Source
 from convert.adapters.json.MarkJsonCustody import MarkJsonCustody
 from convert.adapters.json.ReadConfigJson import ReadConfigJson
 from convert.adapters.json.StreamIo import ReadText
+from convert.Commands.Qualified.ReadModelFields import CheckPartJson
 from interchange import CadDocument
 from interchange import filter_document as FilterDocument
 
@@ -29,4 +30,5 @@ class JsonReader:
         )
         if Settings.strict:
             Document.assert_valid()
+        CheckPartJson(TextValue, Document)
         return Document
