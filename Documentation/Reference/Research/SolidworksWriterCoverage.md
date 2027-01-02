@@ -41,8 +41,8 @@ The field lists on those branches are separate from the reader lists. They were 
 | 7 | Reversed line-loop boss | 1 | [yes][reverse] | [yes][reverse] | [yes][reverse] | [yes][reverse] | [pending][reverse] |
 | 8 | Reversed circle boss on the Top Plane | 1 | [yes][written] | [yes][circle-record] | [yes][circle-record] | [yes][circle-record] | [pending][circle-doc], two parts prepared |
 | 9 | Open shell | 1 | [yes][written] | [yes][shell-doc] | [yes][shell-doc] | [yes][shell-doc] | [pending][shell-doc], five parts prepared |
-| 10 | Ring boss from two circles with one centre | 2 | [yes][written] | [yes][annular-geometry] | [yes][annular-values] | [part][annular-display], some display points differ in the last bits | unresolved |
-| 11 | Offset plane | 2 | [yes][plane-layout] | [yes][offset-intent] | [yes][offset-ids] | [part][offset-doc], signed frame and centred circle | [pending][offset-report] |
+| 10 | Offset plane | 1 | [yes][plane-layout] | [yes][offset-intent] | [yes][offset-ids] | [yes][offset-geometry], centred circular boss | [pending][offset-report] |
+| 11 | Ring boss from two circles with one centre | 2 | [yes][written] | [yes][annular-geometry] | [yes][annular-values] | [part][annular-display], some display points differ in the last bits | unresolved |
 | 12 | Simple sketch hole | 3 | [yes][holes] | [yes][holes] | unresolved | unresolved | unresolved |
 | 13 | Axis, coordinate system, point and three-point plane | 3 | [yes][datums] | [yes][datums] | [part][joined-axis], Top and Right | [part][joined-axis], finite axis on an origin plate | [pending][joined-axis], this axis only |
 | 14 | Closed loop of lines and arcs | 4 | [yes][written] | [part][annular-geometry], full circles only | [part][annular-geometry], full circles only | unresolved | unresolved |
@@ -59,14 +59,14 @@ The field lists on those branches are separate from the reader lists. They were 
 | 25 | Cosmetic thread, helix and spiral | 4 | [yes][stops] | [part][stops], depth, height, pitch and turns | unresolved | unresolved | unresolved |
 | 26 | Sketch on a body face, and projected curve | 4 | [yes][bodies] | [part][curves], most meanings unknown | unresolved | [unresolved][bodies], the save holds a kernel body that Kit only carries | unresolved |
 
-"Layout yes" for ranks 11 to 26 means that the typed walk reaches the end of the saves that were tested.
+"Layout yes" for ranks 12 to 26 means that the typed walk reaches the end of the saves that were tested.
 It does not mean that every field has a known meaning.
 The linked reader pages give the exact limits.
 All the saves that the reader used are training evidence.
 
 Ranks 2 to 6 hold only for the exact parts in their receipts. Other sizes need their own measurement.
 
-Rank 11 reuses the saved plane layout with separate constructor checks. The [bound datum reader][plane-doc] covers a different source. The [three prior designs](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/AggregateOffsetDatumDelivery2026.md) have [native evidence](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/measurements/2026/ReferencePlaneBlindMethod01.json) for their own files. The 18 new candidates have different digests and remain outside the existing native batch.
+The [offset plane][offset-doc] moved from rank 11 to rank 10 after [solid readback][offset-geometry]. It reuses the saved plane layout with separate constructor checks. The [bound datum reader][plane-doc] covers a different source. The [three prior designs](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/AggregateOffsetDatumDelivery2026.md) have [native evidence](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/measurements/2026/ReferencePlaneBlindMethod01.json) for their own files. The 18 new candidates have different digests and remain outside the existing native batch.
 
 ## Features left out
 
@@ -96,7 +96,7 @@ Steps 1 to 3, 6 and 7 are general. Steps 4 and 5 still need work for each featur
 Ranks 2 to 6 were made this way. The writer took the value rules from open pull requests and the field rows from the reader.
 The results equal the measured files, so the separate field lists of those pull requests are not needed.
 Ranks 8 and 9 were made the same way. The three recorded shells equal the offline record of [#252].
-Ranks 7 to 9 now need only a native measurement.
+Ranks 7 to 10 still need native measurements for the listed generated designs.
 
 ## Update this page
 
@@ -128,6 +128,7 @@ The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) t
 [offset-intent]: ../../../src/convert/adapters/solidworks/Core/Preparation/OffsetPlane/ReadOffIntent.py
 [offset-ids]: ../../Changes/Solidworks/Construction/SharedOffsetPlanes.md#identifiers
 [offset-doc]: ../../Changes/Solidworks/Construction/SharedOffsetPlanes.md
+[offset-geometry]: ../../Changes/Solidworks/Inspection/Parts/Curves/PrincipalOffsetSolids.md#evidence
 [offset-report]: ../../../re/solidworks/measurements/2026/SharedOffsetPlanes01.json
 [plane-doc]: ../../Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md
 [tools]: ../../Changes/Solidworks/Archive/Features/SavedFeatureTools.md

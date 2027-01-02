@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-OffsetSolids
+
+Status is checking. [Task 365594948](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365594948) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-offset-solids-01a2d14d`. [PR #1010](https://github.com/TryUniCAD/Kit/pull/1010) opened at `07653467215d7446a6ff3d38b7d7f5df5cc63a31` ([delivery 365604348](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365604348)). [Offset solids](../Changes/Solidworks/Inspection/Parts/Curves/PrincipalOffsetSolids.md#evidence) at `586ebf7e29e848e0d35d04104d0b534165a9e59e` recovered all 18 generated solids in the Windows SDK. Each editable projection reconstructed the exact digest. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1009](https://github.com/TryUniCAD/Kit/pull/1009) at `1b57df01c1fcf242bee1a1de848423af829e5e86`.
+Open generated offset parts in strict SDK geometry and design modes. Recover the signed support, driver and profile, prove every stream and verify cylinder volume, area and centroid. Require refusals on changed data, shared candidate execution and review.
+Use the disclosed designs from [#121](https://github.com/TryUniCAD/Kit/pull/121) at `2a5df64b86454ac01518b71bb97e57ca0205ef96`. No exclusive CAD resource requested. Original-save semantics, the two reserved requests and native qualification stay outside this scope.
+On 2027-01-02, integrate [#1009](https://github.com/TryUniCAD/Kit/pull/1009) at `616a57c584c151fa30b9352c5de3f0f921658db4`. Check the plane owner and driver independently, then rebuild the signed support and solid geometry. The Windows comparison covers generated archives only.
+Check the exact unrounded display during length recovery. Require distinct feature names and a complete set of generated streams during offset readback, including design-only reads.
+On 2027-01-02, integrate [#1009](https://github.com/TryUniCAD/Kit/pull/1009) at `1407b06ac028f06900e270b2c3c7a5b62e6a0197`. Reject a substituted cache name and duplicate sketch and boss labels in strict designs. Exercise the exact round trip of a small radial dimension in both encoders.
+On 2027-01-02, integrate [#1009](https://github.com/TryUniCAD/Kit/commit/72a5c38f4a41c070de17f1f26c4e4c076960e77a). Reuse the identical unrounded millimetre search from #993 and keep strict design verification when a raw extraction request accompanies disabled BREP. The prior 18 Windows digests remain specific to their recorded revision. Native acceptance remains open.
+
 ### B08-SharedOffset
 
 Status is checking. [Task 365576092](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365576092) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

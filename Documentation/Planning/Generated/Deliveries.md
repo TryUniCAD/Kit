@@ -465,3 +465,4 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1053](https://github.com/TryUniCAD/Kit/pull/1053) | Feat - Select authorized repair effort within call and unit budgets | Stephen316 | codex/gap-model-effort → codex/verified-gap-counts (stack parent #1052) |
 | [#1054](https://github.com/TryUniCAD/Kit/pull/1054) | Feat - Run six native writer observations under pinned owner approval | Stephen316 | codex/live-writer-provider → codex/compose-writer-owner-dispatch (stack parent #935) |
 | [#1056](https://github.com/TryUniCAD/Kit/pull/1056) | Feat - Run the trusted completion assessment when the gap queue drains | Stephen316 | codex/assess-queue-drain → codex/gap-model-effort (stack parent #1053) |
+| [#1057](https://github.com/TryUniCAD/Kit/pull/1057) | Feat - Isolate interrupted sources across offline intake restarts | Stephen316 | codex/isolate-gap-intake → codex/assess-queue-drain (stack parent #1056) |
