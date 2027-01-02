@@ -449,6 +449,18 @@ def locate(recorded, intake=None):
     return None
 
 
+def exposed(store):
+    """The hash of every part the exposure store holds for validation."""
+    if store is None:
+        return set()
+    db = sqlite3.connect(Path(store).resolve(strict=True).as_uri() + '?mode=rw', uri=True, timeout=30)
+    try:
+        return {token.removeprefix('archive:') for token, in
+                db.execute("SELECT token FROM exposure WHERE token LIKE 'archive:%' AND owner<>'training'")}
+    finally:
+        db.close()
+
+
 def exposure(store, pins):
     """Sources the exposure store holds for validation. Writable, so a killed writer's journal is rolled back."""
     if store is None or not pins:
