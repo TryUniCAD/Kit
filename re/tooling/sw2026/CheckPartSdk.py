@@ -1,6 +1,9 @@
+from codecs import lookup
 from dataclasses import replace
 from hashlib import sha256
+from importlib import import_module
 from io import BytesIO
+from math import nextafter
 import json
 import sys
 from zlib import ZLIB_RUNTIME_VERSION
@@ -81,28 +84,53 @@ def check_edits(family, model, values):
     return len(sizes)
 
 
-def check_family(family):
+def check_family(family, classic):
     receipt = json.loads((MEASURED / RECEIPTS[family]).read_bytes())
     requests = json.loads((MEASURED / "PartWriterRequests.json").read_bytes())["generated_files"]
     pins = {row["slot"]: {item["sha256"]: item["compressor"] for item in row["files"]}
             for row in requests if row["family"] == ("through-cut" if family == "cut" else family)}
     cases = family_cases(family)
+    for module in (
+        "interchange.document.Behavior.DocumentIo",
+        "interchange.document.Models.DocumentProvenance",
+        "interchange.document.Validation.DocumentAssemblyValidate",
+        "interchange.document.Validation.DocumentFeatureValidate",
+        "interchange.document.Validation.DocumentReferenceValidate",
+    ):
+        import_module(module)
+    for encoding in ("utf-8", "utf-16-le", "latin-1", "cp1252"):
+        lookup(encoding)
+    preparing = False
+    accesses = []
+
+    def observe(event, _):
+        if preparing and event in {"open", "os.listdir", "os.scandir"}:
+            accesses.append(event)
+            raise PermissionError("in-memory part preparation attempted " + event)
+
+    sys.addaudithook(observe)
     models, results = [], []
     for slot, (document, locator, epoch) in enumerate(cases):
-        values = values_for(receipt, epoch, locator)
-        payload = generate(document, locator, epoch)
+        values = values_for(receipt, epoch, locator, classic)
+        preparing = True
+        try:
+            payload = generate(document, locator, epoch, classic)
+        finally:
+            preparing = False
+        demand(not accesses, "part preparation accessed the filesystem")
         digest = sha256(payload).hexdigest()
         pending = pins[slot].get(digest)
         cold = open_document(payload, source_format=FORMAT, include_brep=False, strict=True)
-        converted = transfer(payload, JSON, {OPTION: values[OPTION]}, not pending)
-        written = transfer(cold, JSON, {OPTION: values[OPTION]}, not pending)
+        options = {OPTION: values[OPTION], "solidworks_classic_deflate": classic}
+        converted = transfer(payload, JSON, options, not pending)
+        written = transfer(cold, JSON, options, not pending)
         demand(converted == written, "SDK byte projections disagree")
         stream = open_document(BytesIO(payload), source_format=FORMAT, include_brep=False, strict=True)
-        streamed = transfer(BytesIO(payload), JSON, {OPTION: values[OPTION]}, not pending)
-        stream_written = transfer(stream, JSON, {OPTION: values[OPTION]}, not pending)
+        streamed = transfer(BytesIO(payload), JSON, options, not pending)
+        stream_written = transfer(stream, JSON, options, not pending)
         demand(streamed == stream_written, "SDK stream projections disagree")
         if pending:
-            demand(("zlib-ng" in pending) == ("zlib-ng" in ZLIB_RUNTIME_VERSION), "unexpected compressor")
+            demand(("zlib-ng" in pending) == (not classic and "zlib-ng" in ZLIB_RUNTIME_VERSION), "unexpected compressor")
             model = ProjectPartJson(cold, locator, epoch)
         else:
             demand(not any(word.encode() in converted for word in HIDDEN), "retained state in JSON")
@@ -116,7 +144,17 @@ def check_family(family):
         results.append({"sha256": digest, "pending_compressor": pending,
                         "edits": check_edits(family, model, values)})
         models.append((model, payload, values))
-    report = {"family": family, "cases": results}
+    report = {"family": family, "cases": results, "classic": classic}
+    if family == "circle":
+        source, _, values = models[0]
+        depth, = set(ReadPartSizes(source)).difference(source.sketches[0].parameter_ids)
+        canonical = 15.626
+        requested = nextafter(canonical, float("inf"))
+        demand(requested != canonical and requested * 0.001 == canonical * 0.001, "distinct native length")
+        edited = EditPartSizes(source, {depth: requested})
+        demand(ReadPartSizes(edited)[depth] == requested, "edit silently rounded before regeneration")
+        check_native(edited, values, None)
+        report["same_metre"] = requested
     if family == "sweep":
         source = models[0][0]
         target, payload, values = models[1]
@@ -132,4 +170,4 @@ def check_family(family):
 
 if __name__ == "__main__":
     sys.addaudithook(guard)
-    print(json.dumps(check_family(sys.argv[1]), indent=2))
+    print(json.dumps(check_family(sys.argv[1], "--classic" in sys.argv[2:]), indent=2))

@@ -1165,6 +1165,23 @@ Done: the [ellipse boss](../../../re/solidworks/records/EllipseBossWriter2026.md
 Open: the native measurement of 47 generated files. The [batch](../../../re/solidworks/records/PartWriterNativeBatch2026.md) is ready and was not run.
 The live project item is not updated. This record is the only claim.
 
+### A12-ClassicDeflate
+
+Status is checking. [Task 365304772](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365304772) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-classic-deflate-01a2d14d`. [PR #988](https://github.com/TryUniCAD/Kit/pull/988) opened at `d0e725d36920b3249e9a91d527a20cdd2e76ae7d` ([delivery 365311312](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365311312)). Work on 2027-01-01 builds on [#987](https://github.com/TryUniCAD/Kit/pull/987) originally at `eeed1f80637054be59454adb6446e57cd1ce2485`, updated to `e368be833093396b10c0704b1ef513af7a5306a3` for qualified adapter selection, with the generated part writer from [#976](https://github.com/TryUniCAD/Kit/pull/976).
+On 2027-01-02, integrate #987 at `43de7a4828fd668789f7143a52a9ba0f9b1f0377` and keep the selected encoder across the canonical dimension comparison. The revised circle and multi-block scenarios await candidate execution.
+Allow explicit classic level-one compression in the SDK and CLI for generated parts, including internal sweep partitions, across Python runtimes.
+The original Windows delivery at `dc95e39219cf2719df06c3ba1beaba883286cbae` used #987 at `6cdcd4c8dfd45b9d82b607e5adf62dce49ba30c9`. It generated 12 exact files including a two-driver sweep edit. The measured cut failed JSON export, requiring the updated dependency.
+Keep host defaults and the complete native measurement requirement. Exact classic archives and nested partitions through SDK export and restore with integration, CI and review evidence.
+Windows SDK publication at `68b88329159550d83f6267e2475d5f4d813b8695` generated [13 exact archives](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md#windows-sdk-publication-on-2027-01-01), including the through-all cut and a sweep edit, using existing receipts only.
+After the adapter selection change the [Windows export](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md#qualified-sdk-publication) at `00821bc174b1009f2a318956dd53241210d44901` reproduced all 13 and six host-compressed archives including variants of two polygons. Original measurements only.
+No exclusive CAD resource requested. Candidate integration and native acceptance remain outstanding.
+On 2027-01-02, integrate [#987](https://github.com/TryUniCAD/Kit/pull/987) at `94ba05d4f4d391c44eae1f532ba8d5e9947e2de6`. The accepted planning split now accompanies the SDK integration. No earlier receipt is transferred to a different file.
+On 2027-01-02, integrate [#987](https://github.com/TryUniCAD/Kit/pull/987) at `15ac4ec442bd4a44ba27d9f56ea6ccd55537b7ad`. Keep matching direct and typed input forms under both compression choices. Load the classic encoder before guarded writes. No change to native eligibility.
+[Matched exports](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md#matched-sdk-exports) at `27cd4f2bcefe24c9a515d66c3f6e7c55f41d2e34` cover 13 original archives, two SDK input forms and both Windows runtimes. All 52 native files are byte exact.
+Initialize the document validation modules and text codecs before guarding the first archive preparation. Both compressor selections remain under audit. Shared candidate execution is pending.
+On 2027-01-02, integrate [#987 at the refreshed base](https://github.com/TryUniCAD/Kit/commit/2f680eb7e159e7ef079fe4c7efc6c9586d091729) after its queue timeout. No compressor or product changes from this reconciliation.
+
 ### A12-PartWriterNative47
 
 [Task 365214042](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365214042) belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on `codex/sw-native47-01a2d14d`.

@@ -44,6 +44,7 @@ The [measured SOLIDWORKS part requirements](Documentation/Changes/Solidworks/Con
 [Measured Kit JSON interchange](Documentation/Changes/Commands/Parts/SolidworksMeasuredJson.md) uses that gate for eligible Kit-generated sources and native destinations. Broader vendor-authored part and assembly interchange remains open.
 The [Python SDK route](Documentation/Changes/Solidworks/Construction/MeasuredPartSdk.md) uses the same exact measurements for the existing part profile.
 The [generated part SDK](Documentation/Changes/Commands/Parts/SolidworksGeneratedPartSdk.md) applies the same gate to file and typed conversions with edits to independent driving dimensions. This adds no native measurements.
+The [classic compression option](Documentation/Changes/Solidworks/Construction/SolidworksClassicDeflate.md) targets byte reproducibility across Python runtimes while retaining the exact measurement requirement.
 
 [PR #397](https://github.com/TryUniCAD/Kit/pull/397) adds bounded reversed cold-part reading and generative candidate preparation.
 Reversed native publication still requires independent application measurements.

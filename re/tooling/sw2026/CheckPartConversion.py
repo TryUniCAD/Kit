@@ -69,8 +69,8 @@ def family_cases(family):
     return [(make(row), rf"{row.FolderValue}\{row.NameValue}.SLDPRT", row.WrittenAt) for row in rows]
 
 
-def generate(document, locator, epoch):
-    settings = WriteOptions(values={"final_destination": locator})
+def generate(document, locator, epoch, classic=True):
+    settings = WriteOptions(values={"final_destination": locator, "solidworks_classic_deflate": classic})
     return PrepareNative(document, BytesIO(), epoch, settings).BytesValue
 
 
@@ -81,8 +81,9 @@ def read_text(text):
     return model
 
 
-def values_for(receipt, epoch, locator):
-    return {OPTION: {"written_at": epoch, "receipt": receipt}, "final_destination": locator}
+def values_for(receipt, epoch, locator, classic=True):
+    return {OPTION: {"written_at": epoch, "receipt": receipt}, "final_destination": locator,
+            "solidworks_classic_deflate": classic}
 
 
 def publish(document, values):
@@ -258,6 +259,7 @@ if __name__ == "__main__":
     names = sys.argv[1:] or list(RECEIPTS)
     with ProcessPoolExecutor(max_workers=min(7, len(names))) as pool:
         families = list(pool.map(run_family, names))
-    print(json.dumps({"schema": "kit.sw2026.part-conversion-offline.v1", "compressor": ZLIB_RUNTIME_VERSION,
+    print(json.dumps({"schema": "kit.sw2026.part-conversion-offline.v1", "compressor": "classic-level-one",
+                      "host_compressor": ZLIB_RUNTIME_VERSION,
                       "families": families}, indent=2,
                      default=lambda value: dict(value) if isinstance(value, Mapping) else str(value)))

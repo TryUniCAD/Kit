@@ -4,6 +4,8 @@ from pathlib import Path as FilePath
 from convert.adapters.Fusion.Measurement.FusionMeasOpt import KFusionMeasOpt
 from convert.adapters.Fusion.Bridge.WriterInfo import KWriterInfo as KFusionInfo
 from convert.adapters.solidworks.Container.Format import KPartFormatId
+from convert.adapters.solidworks.Container.Classic.PartCompression import KClassicOption
+from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasMap import ReadMeasMap
 from convert.Commands.Qualified.ReadPartFields import ReadPartFields
 
 from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
@@ -40,7 +42,12 @@ def NativeMeasVals(
         Payload = ReceiptFile.read(KReceiptLimit + 1)
     if len(Payload) > KReceiptLimit:
         raise ValueError("native measurement receipt exceeds the CLI input limit")
-    Values[ReceiptKey] = LoadJson(
+    Envelope: object = LoadJson(
         Payload, object_pairs_hook=ReadPartFields if FormatId == KPartFormatId else None
     )
+    if FormatId == KPartFormatId:
+        Settings = ReadMeasMap(Envelope)
+        if KClassicOption in Settings:
+            Values[KClassicOption] = Settings.pop(KClassicOption)
+    Values[ReceiptKey] = Envelope
     return Values

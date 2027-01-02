@@ -1,5 +1,6 @@
 from typing import cast as CastValue
 from convert.adapters.base.WriteOptions import WriteOptions
+from convert.adapters.solidworks.Container.Classic.PartCompression import KClassicOption
 from convert.adapters.solidworks.Container.Format import KPartFormatId, KPartSuffix
 from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
     KPartMeasureOpt,
@@ -41,6 +42,7 @@ def CheckPartOpts(OptionsValue: WriteOptions | None) -> WriteOptions:
         "require_native_transfers",
         "allow_non_native",
         "portable",
+        KClassicOption,
         KPartMeasureOpt,
     }
     if set(SettingsValue.values) - AllowedNames:
