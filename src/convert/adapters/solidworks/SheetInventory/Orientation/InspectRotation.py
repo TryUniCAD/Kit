@@ -1,3 +1,4 @@
+from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.SheetInventory.Orientation.OrientedView import (
     OrientedView,
 )
@@ -11,6 +12,11 @@ from convert.adapters.solidworks.SheetInventory.Placement.InspectViews import (
 
 # a rotation cannot resolve which of several unnamed display pairs belongs to a model view
 def InspectRotation(Payload: bytes) -> OrientedView:
+    return OpenRotation(Payload)[1]
+
+
+# projection and vertex inspection must read their frame and segments from the same parsed archive
+def OpenRotation(Payload: bytes) -> tuple[SldprtArchive, OrientedView]:
     Archive, Report = OpenPlacements(Payload)
     Owner = Report.SoleOwner
     if Owner is None:
@@ -19,4 +25,4 @@ def InspectRotation(Payload: bytes) -> OrientedView:
     Transform = ReadTransform(
         Archive.Require("Contents/Definition"), Position.ModelCenter
     )
-    return OrientedView(Report.Inventory, Owner, Position, Transform)
+    return Archive, OrientedView(Report.Inventory, Owner, Position, Transform)
