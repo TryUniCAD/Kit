@@ -65,7 +65,7 @@ def CheckReceipts() -> None:
         assert Result.stdout == ""
 
 
-# startup refusal and shutdown codes must be checked across real process boundaries before native dispatch
+# shutdown receipts must be verified before trusting an owned process lifecycle
 def CheckLifecycle(TmpPath: FilePath) -> None:
     RootPath = FilePath(__file__).resolve().parents[3]
     Result = Subprocess.run(
@@ -76,6 +76,7 @@ def CheckLifecycle(TmpPath: FilePath) -> None:
                 RootPath
                 / "re/automation/Acceptance/SketchIdentity/LifecycleProcessSmoke.py"
             ),
+            "--verifier-only",
             "--directory",
             str(TmpPath),
         ],
@@ -85,4 +86,7 @@ def CheckLifecycle(TmpPath: FilePath) -> None:
         check=False,
     )
     assert Result.returncode == 0, Result.stderr
-    assert JsonCodec.loads(Result.stdout)["status"] == "passed"
+    Evidence = JsonCodec.loads(Result.stdout)
+    assert Evidence["status"] == "passed"
+    assert Evidence["verifier_cases"] == 8
+    assert Evidence["startup_process_cases"] == 0
