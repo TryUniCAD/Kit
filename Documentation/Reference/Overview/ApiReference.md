@@ -47,6 +47,9 @@ The result keeps the same `Inventory`. `Positions` lists saved centres in metres
 For a drawing with exactly one positioned model view, pass its bytes to `convert.adapters.solidworks.SheetInventory.Orientation.InspectRotation.InspectRotation`.
 The [saved transform](../../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingFrames.md) exposes the stored basis and a `Project` operation from a model point to sheet coordinates in metres. Multiple views or ambiguous transforms raise `ValueError`. This operation cannot establish a named orientation or predict a rebuild.
 
+Use `InspectEdges` in `convert.adapters.solidworks.SheetInventory.Edges.InspectEdges` for [named model segments](../../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingSegments.md).
+The same module provides `ProjectEdges` for one model view with a unique saved transform. Both accept immutable drawing bytes and return coordinates in metres. The inspection requires complete, uniquely named vertex data.
+
 ## Conversion options
 
 | Keyword                | Default | Meaning                                           |

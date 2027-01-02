@@ -206,6 +206,8 @@ Branch `codex/sw-saved-view-edges-01a2d14d`. Delivery PR pending. Work on 2027-0
 Inspect the complete named vertex buffer segments for the disclosed drawing profile. Require matching unique view identities, finite complete blocks and distinct endpoints. Retain model coordinates independent of display order. Project a sole view using its stored transform. Compare published counts, leading points, scale and unsupported controls on both runtimes and require shared integration. No new layout, rendering, drawing conversion or catalogue acceptance.
 Use the [published vertex buffer observations](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/re/solidworks/records/RecentOracleRuns.md#recovered-model-edges) and [pinned inventory](../../re/solidworks/SheetInventory/README.md). No discovery, reserved data or native resource. Keep #1027, #1028 and #121 front-view construction separate.
 
+[Edge evidence](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingSegments.md#evidence) Windows SDK 089cc2affb6c8760a9f8c1b5e52e400fec070c79 read 125 stored model segments in 18 views on 10 of 12 original #108 drawings. The large and minimal controls were refused. All nine published counts and first points matched exactly. Five sole views projected 36 segments with endpoint differences below 1.4e-17 m against a separate calculation using #1038 frames. Python 3.13.0 and 3.14.6 exports agreed. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+
 ### B08-ViewOrientation
 
 Status is checking. [Task 366055263](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366055263) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
