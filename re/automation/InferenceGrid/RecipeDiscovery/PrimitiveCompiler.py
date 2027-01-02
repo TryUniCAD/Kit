@@ -87,8 +87,10 @@ def compile_primitive(draft):
         if not any([i for i in range(len(names)) if a[i] != b[i]] == [axis] for a, b in combinations(training, 2)):
             raise ValueError("missing independent variation for " + names[axis])
     methods = constructors()
+    solid = "signed_depth_mm" in examples[0]
+    keys = {"controls", "entities", "signed_depth_mm"} if solid else {"controls", "entities"}
     count = len(examples[0]["entities"])
-    if not 1 <= count <= 64 or any(set(row) != {"controls", "entities"} or
+    if not 1 <= count <= 64 or any(set(row) != keys or
             not isinstance(row["entities"], list) or len(row["entities"]) != count for row in examples):
         raise ValueError("unmatched sketch topology")
     candidates = {}
@@ -111,9 +113,18 @@ def compile_primitive(draft):
             args.append(matches[0])
             used.update(i for i, _ in matches[0])
         operations.append({"method": method, "args": args})
+    if solid:
+        depths = tuple(number(row["signed_depth_mm"]) for row in examples)
+        matches = candidates.get(depths, [])
+        if len(matches) != 1 or not all(depths) or len(set(depths)) < 2:
+            raise ValueError("ambiguous or degenerate solid extent")
+        extent = matches[0]
+        used.update(i for i, _ in extent)
     if used != set(range(len(names))):
         raise ValueError("unused model control")
     program = dict(scope=scope, axes=names, operations=operations, api_sha256=API_PIN, training_sha256=digest(examples))
+    if solid:
+        program["signed_extent"] = extent
     cases, expected = [], []
     seen = set(training)
     for row in probes:
@@ -129,6 +140,19 @@ def compile_primitive(draft):
                 if abs(value) > 10000 or (field == "Radius" and value <= 0):
                     raise ValueError("probe leaves the supported domain")
         m = row["measurement"]
+        body = {}
+        if solid:
+            depth = predict(extent, values)
+            if not 0 < abs(depth) <= 10000:
+                raise ValueError("invalid predicted solid extent")
+            m = dict(m)
+            volume, center = m.pop("volume_mm3"), m.pop("body_center_mm")
+            if (type(volume) not in (int, float) or not 0 < volume <= 4e12
+                    or not isinstance(center, list) or len(center) != 3):
+                raise ValueError("expected independent solid measurements")
+            for value in center:
+                number(value)
+            body = dict(volume_mm3=volume, body_center_mm=center)
         if (set(m) != {"lengths_mm", "area_mm2", "center_mm", "regions"}
                 or type(m["regions"]) is not int or not 1 <= m["regions"] <= 256
                 or type(m["area_mm2"]) not in (float, int) or not 0 < m["area_mm2"] <= 4e8
@@ -139,7 +163,7 @@ def compile_primitive(draft):
         for value in m["center_mm"]:
             number(value)
         cases.append([row["controls"][k] for k in names])
-        expected.append({**m, "lengths_mm": sorted(m["lengths_mm"])})
+        expected.append({**m, **body, "lengths_mm": sorted(m["lengths_mm"])})
     if len({digest(m) for m in expected}) < 2:
         raise ValueError("probes need distinguishable measured geometry")
     return program, cases, expected
@@ -162,4 +186,8 @@ def native_source(program):
             args.append(f"({expression}) * 0.001")
         lines.append(f'        Check((object)manager.{method}({", ".join(args)}) != null, "Build sketch entity");')
     template = Path(__file__).with_name("PrimitiveCollector.cs.in").read_text(encoding="utf-8")
+    extent = "0.0"
+    if "signed_extent" in program:
+        extent = " + ".join(f"inputs[{int(i)}] * {float(scale)}" for i, scale in program["signed_extent"])
+    template = template.replace("/* EXTENT */", extent)
     return template.replace("/* GENERATED */", "\n".join(lines)).replace("/* AXES */", str(len(program["axes"])))

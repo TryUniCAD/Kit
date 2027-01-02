@@ -49,6 +49,8 @@ def inspect_program(program, cases, expected):
                 raise ValueError("degenerate circle")
             actual = dict(area_mm2=pi*r*r, lengths_mm=[2*pi*r], center_mm=list(map(float,args[:3])), regions=1)
         else:
+            if "signed_extent" in program:
+                raise ValueError("solid requires an independently measurable profile")
             return {"status": "native_readback_required"}
         observed = [actual["area_mm2"], *actual["center_mm"], *actual["lengths_mm"]]
         wanted = [target["area_mm2"], *target["center_mm"], *target["lengths_mm"]]
@@ -56,5 +58,13 @@ def inspect_program(program, cases, expected):
                 or not all(isclose(a,b,abs_tol=1e-4 if k == 0 else 1e-6,rel_tol=1e-9)
                            for k,(a,b) in enumerate(zip(observed,wanted,strict=True)))):
             raise ValueError("generated probe disagrees with independent measurements")
+        if "signed_extent" in program:
+            depth = sum(float(values[i]) * scale for i, scale in program["signed_extent"])
+            volume = actual["area_mm2"] * abs(depth)
+            center = actual["center_mm"][:2] + [depth / 2]
+            if (not isclose(volume, target["volume_mm3"], abs_tol=1e-6)
+                    or not all(isclose(a,b,abs_tol=1e-6) for a,b in zip(center,target["body_center_mm"],strict=True))):
+                raise ValueError("solid disagrees with independent measurements")
+            actual.update(volume_mm3=volume, body_center_mm=center)
         results.append(actual)
     return {"status": "predicted", "measurements": results}

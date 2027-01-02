@@ -33,18 +33,29 @@ public sealed partial class SolidWorksCapture
         var doc = create ? (IModelDoc2)app.INewDocument2(template,0,0,0) : Open(file,out status,true);
         Check(doc != null, "Open primitive document");
         try {
+            double extent = /* EXTENT */;
             if (create) {
                 Units(doc,5);
                 var sketch = BeginSketch(doc,"XY",null);
                 DrawPrimitive(doc.SketchManager,inputs);
-                EndSketch(doc,sketch,"GeneratedProfile");
+                var profile = EndSketch(doc,sketch,"GeneratedProfile");
+                if (extent != 0)
+                    Extrusion(doc,profile,"GeneratedBoss",extent < 0,Math.Abs(extent)*0.001,false,false);
             }
             if (phase != "second") Rebuild(doc);
             var feature = Features(doc).Single(f => f.Name == "GeneratedProfile" && f.GetTypeName2() == "ProfileFeature");
             var measurement = DescribeSketch(doc,feature,(ISketch)feature.GetSpecificFeature2());
+            object solid = null;
+            if (extent != 0) {
+                var boss = Features(doc).Single(f => f.Name == "GeneratedBoss" && !f.IsSuppressed());
+                var body = Array(((IPartDoc)doc).GetBodies2(0,false)).Cast<IBody2>().Single();
+                var mass = (double[])body.GetMassProperties(1.0);
+                solid = Row("volume_mm3", mass[3]*1e9, "body_center_mm", mass.Take(3).Select(x=>x*1000).ToArray(),
+                            "depth_mm", Dimensions(boss).Single(d=>d.Name=="depth_mm").SystemValue*1000);
+            }
             var saved = create ? Save(doc,file,false) : null;
             Write(Path.Combine(output,phase + "-" + index + ".json"),
-                  Row("measurement",measurement,"pid",app.GetProcessID(),"sha256",Hash(file),
+                  Row("solid",solid,"measurement",measurement,"pid",app.GetProcessID(),"sha256",Hash(file),
                       "save",saved,"open_status",status,"index",index,"phase",phase));
         } finally { Close(doc); }
     }
