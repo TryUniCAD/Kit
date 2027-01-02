@@ -3454,3 +3454,9 @@ replay in [PR #810](https://github.com/TryUniCAD/Kit/pull/810). Its exit require
 identical frozen replay output, cache integrity, bounded concurrency and
 current-head review and CI. The scoped project search found no matching card.
 See [reader repair baseline cache](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/ReaderBaselineCache.md).
+
+## Editable insert controls
+
+AUTO-3g extends the registry on #1065. See [display controls for editable
+inserts](../../Changes/Research/Capture/SolidWorks/InsertDisplayControls.md)
+for eligible recipes, the offline program digest and pending native evidence.
