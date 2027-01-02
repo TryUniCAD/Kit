@@ -1180,6 +1180,7 @@ On 2027-01-02, integrate [#987](https://github.com/TryUniCAD/Kit/pull/987) at `9
 On 2027-01-02, integrate [#987](https://github.com/TryUniCAD/Kit/pull/987) at `15ac4ec442bd4a44ba27d9f56ea6ccd55537b7ad`. Keep matching direct and typed input forms under both compression choices. Load the classic encoder before guarded writes. No change to native eligibility.
 [Matched exports](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md#matched-sdk-exports) at `27cd4f2bcefe24c9a515d66c3f6e7c55f41d2e34` cover 13 original archives, two SDK input forms and both Windows runtimes. All 52 native files are byte exact.
 Initialize the document validation modules and text codecs before guarding the first archive preparation. Both compressor selections remain under audit. Shared candidate execution is pending.
+On 2027-01-02, integrate [#987 at the refreshed base](https://github.com/TryUniCAD/Kit/commit/2f680eb7e159e7ef079fe4c7efc6c9586d091729) after its queue timeout. No compressor or product changes from this reconciliation.
 
 ### A12-PartWriterNative47
 

@@ -1,4 +1,5 @@
 from pathlib import Path as FilePath
+from tempfile import TemporaryDirectory
 
 from pytest import mark as MarkValue
 
@@ -12,7 +13,10 @@ from tests.CliResearch.ResearchRoot import ReadHead, ResearchRoot
 def CheckOldCompare(TmpPath: FilePath, HasComparator: bool) -> None:
     RootPath = ResearchRoot()
     Revision = ReadHead(RootPath) if HasComparator else KLegacyRevision
-    with OpenLegacy(RootPath, TmpPath, Revision) as Legacy:
+    with (
+        TemporaryDirectory() as Parent,
+        OpenLegacy(RootPath, FilePath(Parent), Revision) as Legacy,
+    ):
         Automation = Legacy / "re" / "automation"
         assert (Automation / "CompareDecoded.py").is_file() == HasComparator
         UnifiedScript = Automation / "UnifiedExports.py"

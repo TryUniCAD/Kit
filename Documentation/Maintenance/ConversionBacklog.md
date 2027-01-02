@@ -168,6 +168,8 @@ Integration after [#985](https://github.com/TryUniCAD/Kit/commit/0e34081d5f5e977
 
 Candidate `a29ed1623b136691c6d7afab410cbd09189faf6f` at head `f126fcf8baefbbce2b13ebb4dcf4bcda06501f2d` failed [six measured SDK comparisons](https://github.com/TryUniCAD/Kit/actions/runs/53293401174/job/165043203697). The driver now compares matching input forms and checks that only the source path differs across forms. Queue acceptance remains open.
 
+On 2027-01-02, integrate [#768](https://github.com/TryUniCAD/Kit/commit/b225efcc85427da087190ee8b5b7805795489cb6) after the [SDK queue timeout](../Changes/Commands/Parts/SolidworksGeneratedPartSdk.md#second-queue-attempt). Candidate `50d62ffa6e6c0bb4e284bb9a4afa24d289a48702` passed the 13 selected cases on Linux and in file compatibility. The board script scan was cancelled after the queue timeout. A fresh candidate remains necessary.
+
 ### B08-ColdProcess
 
 Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1040#pullrequestreview-6589673877) covered excerpts at `4b4aab7db494da144b90e785bed194b1e7fa0d47`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53289357947) passed at `53e56b29b792cbc13767d85360277bfab7985af1`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/53e56b29b792cbc13767d85360277bfab7985af1) is `53e56b29b792cbc13767d85360277bfab7985af1`.
