@@ -1,0 +1,1418 @@
+{
+  "epoch": 1794700000,
+  "files": [
+    {
+      "bytes": 8735,
+      "compression": "classic",
+      "design": "SdkPocketA-Original",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketA.SLDPRT",
+      "path": "classic/Original/SdkPocketA.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            0.004,
+            -0.003
+          ],
+          [
+            0.009600000000000001,
+            -0.003
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 27,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              18.0
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [
+              5.6
+            ],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              4.2
+            ],
+            "id": 27,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.018000000000000002
+          },
+          {
+            "id": 28,
+            "m": 0.004200000000000001
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "b19c5b17d7e85fdec319aa7d3b5d1e35672dd62d0c96131c7dfbad96c2ef0571",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "d108ea746a4b6e5fb561466b4ead103f59c816a3727bd7d8828c0dc904ea77b0",
+          "Contents/Config-0-ModelHeader": "3b19662ee1e1bcbe0eac85860bbda0325df028af1cc23433fce051f10e8c5a24",
+          "Contents/Config-0-ResolvedFeatures": "d3c3b954af76a722802eb884823072c8bc66277aa18e2b04ccb3f2e3f299dc9a",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "47cd72793dfbd4d68af63b3b8760a72263f39bb2c0c46de11928310047e4106d",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "96ee7e9a2078738271b1feb399c219298c483abf977e690956259274735b30c4"
+        }
+      },
+      "sha256": "ddc591a9482d51dfdc5c869a5c428e5d0e18c4ecd953ce323c6078a93871a85b",
+      "source": "29169f9b640dd767880d6463aa0d92b7a9c1de050c3a4808f6d9dffc418e2066"
+    },
+    {
+      "bytes": 10005,
+      "compression": "quick",
+      "design": "SdkPocketA-Original",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketA.SLDPRT",
+      "path": "quick/Original/SdkPocketA.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            0.004,
+            -0.003
+          ],
+          [
+            0.009600000000000001,
+            -0.003
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 27,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              18.0
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [
+              5.6
+            ],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              4.2
+            ],
+            "id": 27,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.018000000000000002
+          },
+          {
+            "id": 28,
+            "m": 0.004200000000000001
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "b19c5b17d7e85fdec319aa7d3b5d1e35672dd62d0c96131c7dfbad96c2ef0571",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "d108ea746a4b6e5fb561466b4ead103f59c816a3727bd7d8828c0dc904ea77b0",
+          "Contents/Config-0-ModelHeader": "3b19662ee1e1bcbe0eac85860bbda0325df028af1cc23433fce051f10e8c5a24",
+          "Contents/Config-0-ResolvedFeatures": "d3c3b954af76a722802eb884823072c8bc66277aa18e2b04ccb3f2e3f299dc9a",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "47cd72793dfbd4d68af63b3b8760a72263f39bb2c0c46de11928310047e4106d",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "96ee7e9a2078738271b1feb399c219298c483abf977e690956259274735b30c4"
+        }
+      },
+      "sha256": "c7b0adfa24f7a63de6e9e055aef8d6afa53adb2a00fff6f5a3436149e1778e30",
+      "source": "29169f9b640dd767880d6463aa0d92b7a9c1de050c3a4808f6d9dffc418e2066"
+    },
+    {
+      "bytes": 8730,
+      "compression": "classic",
+      "design": "SdkPocketA-Depth",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketA.SLDPRT",
+      "path": "classic/Depth/SdkPocketA.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            0.004,
+            -0.003
+          ],
+          [
+            0.009600000000000001,
+            -0.003
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 27,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              18.0
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [
+              5.6
+            ],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              6.8
+            ],
+            "id": 27,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.018000000000000002
+          },
+          {
+            "id": 28,
+            "m": 0.0068
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "b19c5b17d7e85fdec319aa7d3b5d1e35672dd62d0c96131c7dfbad96c2ef0571",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "d108ea746a4b6e5fb561466b4ead103f59c816a3727bd7d8828c0dc904ea77b0",
+          "Contents/Config-0-ModelHeader": "3b19662ee1e1bcbe0eac85860bbda0325df028af1cc23433fce051f10e8c5a24",
+          "Contents/Config-0-ResolvedFeatures": "149d23d7e415ffa9589d9520e0e590741611aad4146365f637225795e40af247",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "47cd72793dfbd4d68af63b3b8760a72263f39bb2c0c46de11928310047e4106d",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "95ca1fe6851f6dc3b85b687d430a9fc6993a48e67818c98730db67f429ffb233"
+        }
+      },
+      "sha256": "82163c8f52b999a29065a1074540fb04c10e038fd95e3adc128be53f04d10186",
+      "source": "148e845605bc5d0aa982c35e3443c74073d82759bf071d94057b907015c2db46"
+    },
+    {
+      "bytes": 9999,
+      "compression": "quick",
+      "design": "SdkPocketA-Depth",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketA.SLDPRT",
+      "path": "quick/Depth/SdkPocketA.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            0.004,
+            -0.003
+          ],
+          [
+            0.009600000000000001,
+            -0.003
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 27,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              18.0
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [
+              5.6
+            ],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              6.8
+            ],
+            "id": 27,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.018000000000000002
+          },
+          {
+            "id": 28,
+            "m": 0.0068
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "b19c5b17d7e85fdec319aa7d3b5d1e35672dd62d0c96131c7dfbad96c2ef0571",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "d108ea746a4b6e5fb561466b4ead103f59c816a3727bd7d8828c0dc904ea77b0",
+          "Contents/Config-0-ModelHeader": "3b19662ee1e1bcbe0eac85860bbda0325df028af1cc23433fce051f10e8c5a24",
+          "Contents/Config-0-ResolvedFeatures": "149d23d7e415ffa9589d9520e0e590741611aad4146365f637225795e40af247",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "47cd72793dfbd4d68af63b3b8760a72263f39bb2c0c46de11928310047e4106d",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "95ca1fe6851f6dc3b85b687d430a9fc6993a48e67818c98730db67f429ffb233"
+        }
+      },
+      "sha256": "fa9897196eaabdba64a42b06f123902fafade1ee9e34d619037f3f72ca90c0c8",
+      "source": "148e845605bc5d0aa982c35e3443c74073d82759bf071d94057b907015c2db46"
+    },
+    {
+      "bytes": 8785,
+      "compression": "classic",
+      "design": "SdkPocketWideBeta-Original",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketWideBeta.SLDPRT",
+      "path": "classic/Original/SdkPocketWideBeta.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            -0.007,
+            0.0014
+          ],
+          [
+            -0.0036000000000000003,
+            0.0014
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 27,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              11.7
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [
+              6.8
+            ],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              2.3
+            ],
+            "id": 27,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.0117
+          },
+          {
+            "id": 28,
+            "m": 0.0023
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "b19c5b17d7e85fdec319aa7d3b5d1e35672dd62d0c96131c7dfbad96c2ef0571",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "8a1e86b5ec96e484febf5a1c3e94da565bdd7add954c2d9718ac1fa183a54d21",
+          "Contents/Config-0-ModelHeader": "bb95474e193ae8e70c64c28b62c78c92f5c656d86641ca0eb24391fceffeb5b1",
+          "Contents/Config-0-ResolvedFeatures": "14db7d3edcd7812e95a44e7927f30f7e99c6c232331ee483266690f9f523ae5d",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "20ccfe49a0d0eaff31bee11daecf82df74ddfea535e64914b189d3bb641bbd22",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "839fbc9f506dd8854e191b6c8049fc9204a44c838990d586522d12004d0ebd30"
+        }
+      },
+      "sha256": "25394f005bed8e712fb2412127029115f2d4ace3dbc0b08e052ed8f422ba685c",
+      "source": "da86dfea23818c556a4b557d6f98316fff59a4fe66bf3522ef8239c39089f3f9"
+    },
+    {
+      "bytes": 10088,
+      "compression": "quick",
+      "design": "SdkPocketWideBeta-Original",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketWideBeta.SLDPRT",
+      "path": "quick/Original/SdkPocketWideBeta.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            -0.007,
+            0.0014
+          ],
+          [
+            -0.0036000000000000003,
+            0.0014
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 27,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              11.7
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [
+              6.8
+            ],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              2.3
+            ],
+            "id": 27,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.0117
+          },
+          {
+            "id": 28,
+            "m": 0.0023
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "b19c5b17d7e85fdec319aa7d3b5d1e35672dd62d0c96131c7dfbad96c2ef0571",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "8a1e86b5ec96e484febf5a1c3e94da565bdd7add954c2d9718ac1fa183a54d21",
+          "Contents/Config-0-ModelHeader": "bb95474e193ae8e70c64c28b62c78c92f5c656d86641ca0eb24391fceffeb5b1",
+          "Contents/Config-0-ResolvedFeatures": "14db7d3edcd7812e95a44e7927f30f7e99c6c232331ee483266690f9f523ae5d",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "20ccfe49a0d0eaff31bee11daecf82df74ddfea535e64914b189d3bb641bbd22",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "839fbc9f506dd8854e191b6c8049fc9204a44c838990d586522d12004d0ebd30"
+        }
+      },
+      "sha256": "5f66f79c5bc1eb04837bb7dba8deb4e99acef5a8ad52cd9b4cdada34a7ad7a32",
+      "source": "da86dfea23818c556a4b557d6f98316fff59a4fe66bf3522ef8239c39089f3f9"
+    },
+    {
+      "bytes": 8786,
+      "compression": "classic",
+      "design": "SdkPocketWideBeta-Depth",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketWideBeta.SLDPRT",
+      "path": "classic/Depth/SdkPocketWideBeta.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            -0.007,
+            0.0014
+          ],
+          [
+            -0.0036000000000000003,
+            0.0014
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 27,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              11.7
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [
+              6.8
+            ],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              5.3
+            ],
+            "id": 27,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.0117
+          },
+          {
+            "id": 28,
+            "m": 0.0053
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "b19c5b17d7e85fdec319aa7d3b5d1e35672dd62d0c96131c7dfbad96c2ef0571",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "8a1e86b5ec96e484febf5a1c3e94da565bdd7add954c2d9718ac1fa183a54d21",
+          "Contents/Config-0-ModelHeader": "bb95474e193ae8e70c64c28b62c78c92f5c656d86641ca0eb24391fceffeb5b1",
+          "Contents/Config-0-ResolvedFeatures": "d3da24bc7b20101459c768601ecf0869ad0fd293943f184009aeb6c14d1ece1e",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "20ccfe49a0d0eaff31bee11daecf82df74ddfea535e64914b189d3bb641bbd22",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "89f10801cafd9d27bb5e1f86a1854f9231d0c492f42182cc7c41eff39cf9f42b"
+        }
+      },
+      "sha256": "2cbd433325225535f8c217e24964a3ce66240b1b30f74d83a8307cab4764d60a",
+      "source": "5b21c4e6359c1ec9678ebf348084e252587d7d21b003bc5afef1f93348fc292b"
+    },
+    {
+      "bytes": 10088,
+      "compression": "quick",
+      "design": "SdkPocketWideBeta-Depth",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketWideBeta.SLDPRT",
+      "path": "quick/Depth/SdkPocketWideBeta.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            -0.007,
+            0.0014
+          ],
+          [
+            -0.0036000000000000003,
+            0.0014
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 27,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              11.7
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [
+              6.8
+            ],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              5.3
+            ],
+            "id": 27,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.0117
+          },
+          {
+            "id": 28,
+            "m": 0.0053
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "b19c5b17d7e85fdec319aa7d3b5d1e35672dd62d0c96131c7dfbad96c2ef0571",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "8a1e86b5ec96e484febf5a1c3e94da565bdd7add954c2d9718ac1fa183a54d21",
+          "Contents/Config-0-ModelHeader": "bb95474e193ae8e70c64c28b62c78c92f5c656d86641ca0eb24391fceffeb5b1",
+          "Contents/Config-0-ResolvedFeatures": "d3da24bc7b20101459c768601ecf0869ad0fd293943f184009aeb6c14d1ece1e",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "20ccfe49a0d0eaff31bee11daecf82df74ddfea535e64914b189d3bb641bbd22",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "89f10801cafd9d27bb5e1f86a1854f9231d0c492f42182cc7c41eff39cf9f42b"
+        }
+      },
+      "sha256": "c7f7032fa32f451fbc019913725db529c254b9eb2bb8c802b7969182bd855016",
+      "source": "5b21c4e6359c1ec9678ebf348084e252587d7d21b003bc5afef1f93348fc292b"
+    },
+    {
+      "bytes": 8441,
+      "compression": "classic",
+      "design": "SdkPocketFree-Original",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketFree.SLDPRT",
+      "path": "classic/Original/SdkPocketFree.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            0.0074,
+            0.004200000000000001
+          ],
+          [
+            0.0115,
+            0.004200000000000001
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 26,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              14.3
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              3.8
+            ],
+            "id": 26,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.0143
+          },
+          {
+            "id": 27,
+            "m": 0.0038
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "d9a0da49f70cc29861d3dae052e6a55781b233f43d2ff0831b72653c0095d03f",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "a87ec9e8377cf1080f2a76ee4db047cc68d91af9075774f7f4ba7c2ff35d5f11",
+          "Contents/Config-0-ModelHeader": "65d38d76fc237d0342c05e597093168298be6980df31346f097fa06adbec5a2c",
+          "Contents/Config-0-ResolvedFeatures": "76dff8e3da305b9b186373ef187d38c7f24af3405feb1094095d60597557c30e",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "dc2638063193a3988c129ffdedaec0e94039a4b2a3049382112c9f59ec6e2033",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "fa009e51d90b74feeac9e262f20e72b5889d201377d27bf818009d28596163dd"
+        }
+      },
+      "sha256": "1e864a6b439c4dd3aaea228f78cd6c5392c39ccd602f32ef531d1e940a114e8b",
+      "source": "26683dc886c92e7bdd6e46cac04c71766f1e693010f19959aaf8933ab245683f"
+    },
+    {
+      "bytes": 9693,
+      "compression": "quick",
+      "design": "SdkPocketFree-Original",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketFree.SLDPRT",
+      "path": "quick/Original/SdkPocketFree.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            0.0074,
+            0.004200000000000001
+          ],
+          [
+            0.0115,
+            0.004200000000000001
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 26,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              14.3
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              3.8
+            ],
+            "id": 26,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.0143
+          },
+          {
+            "id": 27,
+            "m": 0.0038
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "d9a0da49f70cc29861d3dae052e6a55781b233f43d2ff0831b72653c0095d03f",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "a87ec9e8377cf1080f2a76ee4db047cc68d91af9075774f7f4ba7c2ff35d5f11",
+          "Contents/Config-0-ModelHeader": "65d38d76fc237d0342c05e597093168298be6980df31346f097fa06adbec5a2c",
+          "Contents/Config-0-ResolvedFeatures": "76dff8e3da305b9b186373ef187d38c7f24af3405feb1094095d60597557c30e",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "dc2638063193a3988c129ffdedaec0e94039a4b2a3049382112c9f59ec6e2033",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "fa009e51d90b74feeac9e262f20e72b5889d201377d27bf818009d28596163dd"
+        }
+      },
+      "sha256": "93075e724d0d7c0de11e3d31f820037d340e9c5bfb51ca663413a63b3431e350",
+      "source": "26683dc886c92e7bdd6e46cac04c71766f1e693010f19959aaf8933ab245683f"
+    },
+    {
+      "bytes": 8441,
+      "compression": "classic",
+      "design": "SdkPocketFree-Depth",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketFree.SLDPRT",
+      "path": "classic/Depth/SdkPocketFree.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            0.0074,
+            0.004200000000000001
+          ],
+          [
+            0.0115,
+            0.004200000000000001
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 26,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              14.3
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              7.9
+            ],
+            "id": 26,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.0143
+          },
+          {
+            "id": 27,
+            "m": 0.0079
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "d9a0da49f70cc29861d3dae052e6a55781b233f43d2ff0831b72653c0095d03f",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "a87ec9e8377cf1080f2a76ee4db047cc68d91af9075774f7f4ba7c2ff35d5f11",
+          "Contents/Config-0-ModelHeader": "65d38d76fc237d0342c05e597093168298be6980df31346f097fa06adbec5a2c",
+          "Contents/Config-0-ResolvedFeatures": "f0d186709966d94850e1ec5d151f94fed211801ff1fa12e22281c98a644cf5b8",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "dc2638063193a3988c129ffdedaec0e94039a4b2a3049382112c9f59ec6e2033",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "6e35f5396a6c96e71bf8583d561ad6115f312550d27d14cde27af7b9a8ca97d5"
+        }
+      },
+      "sha256": "817c5efa74180df4ddd3c9f1e340b337dfc9fd036cf7f4f7f28528e71365f0bc",
+      "source": "eb196fe07349bd523e5fcb6dc4ca29028e2cddfbca5a766e41a2efc90ccce5d3"
+    },
+    {
+      "bytes": 9695,
+      "compression": "quick",
+      "design": "SdkPocketFree-Depth",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketFree.SLDPRT",
+      "path": "quick/Depth/SdkPocketFree.SLDPRT",
+      "readback": {
+        "circle_m": [
+          [
+            0.0074,
+            0.004200000000000001
+          ],
+          [
+            0.0115,
+            0.004200000000000001
+          ]
+        ],
+        "cut": {
+          "f538": null,
+          "f544": 0,
+          "f810": 1,
+          "has_f4c0": 0,
+          "has_f528": 0,
+          "has_f530": 0,
+          "has_f548": 0
+        },
+        "end": {
+          "f08": 1,
+          "f0c": 0,
+          "f20": null,
+          "f8c": 1,
+          "fc8": null,
+          "fd0": null
+        },
+        "features": [
+          {
+            "id": 18,
+            "name": "BossProfile",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 19,
+            "name": "BaseBoss",
+            "native_class": "moExtrusion_c"
+          },
+          {
+            "id": 25,
+            "name": "PocketCircle",
+            "native_class": "moProfileFeature_c"
+          },
+          {
+            "id": 26,
+            "name": "BlindPocket",
+            "native_class": "moICE_c"
+          }
+        ],
+        "keyword_rows": [
+          {
+            "child": null,
+            "dims": [],
+            "id": 18,
+            "name": "BossProfile",
+            "tag": "Sketch"
+          },
+          {
+            "child": null,
+            "dims": [
+              14.3
+            ],
+            "id": 19,
+            "name": "BaseBoss",
+            "tag": "Extrusion"
+          },
+          {
+            "child": null,
+            "dims": [],
+            "id": 25,
+            "name": "PocketCircle",
+            "tag": "Sketch"
+          },
+          {
+            "child": "25",
+            "dims": [
+              7.9
+            ],
+            "id": 26,
+            "name": "BlindPocket",
+            "tag": "Extrusion"
+          }
+        ],
+        "parameters": [
+          {
+            "id": 20,
+            "m": 0.0143
+          },
+          {
+            "id": 27,
+            "m": 0.0079
+          }
+        ],
+        "streams": {
+          "Contents/CMgr": "d9a0da49f70cc29861d3dae052e6a55781b233f43d2ff0831b72653c0095d03f",
+          "Contents/CMgrHdr2": "d9723e61adf858bd84064ed1d639ad31e51efa4f7814c8ff7fbdaf99c5aa1693",
+          "Contents/Config-0": "a87ec9e8377cf1080f2a76ee4db047cc68d91af9075774f7f4ba7c2ff35d5f11",
+          "Contents/Config-0-ModelHeader": "65d38d76fc237d0342c05e597093168298be6980df31346f097fa06adbec5a2c",
+          "Contents/Config-0-ResolvedFeatures": "f0d186709966d94850e1ec5d151f94fed211801ff1fa12e22281c98a644cf5b8",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "dc2638063193a3988c129ffdedaec0e94039a4b2a3049382112c9f59ec6e2033",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "6e35f5396a6c96e71bf8583d561ad6115f312550d27d14cde27af7b9a8ca97d5"
+        }
+      },
+      "sha256": "7664023b47fd3132b04b1eccf419bbc37653f7ce8ceb0168c28229ed72f26e03",
+      "source": "eb196fe07349bd523e5fcb6dc4ca29028e2cddfbca5a766e41a2efc90ccce5d3"
+    }
+  ],
+  "platform": "Windows",
+  "python": "3.14.6",
+  "revision": "34d31ed7f0a9042d993e313fd91fc7ca07e815aa",
+  "session": "offline",
+  "zlib": "1.3.1.zlib-ng"
+}

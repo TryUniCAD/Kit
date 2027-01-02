@@ -150,6 +150,7 @@ Status is active. [Task 365754606](https://github.com/orgs/TryUniCAD/projects/1?
 Branch `codex/sw-shared-pocket-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1015](https://github.com/TryUniCAD/Kit/pull/1015) at `b39496ede2e31e2ceac539919f725f363f7d4bef`.
 Construct a rectangular boss and interior blind circular cut with separate depths on the Front Plane. Support radius, diameter and free circles, refuse invalid or unowned cuts, verify typed results on the disclosed designs and pass shared checks. No native qualification.
 Use the disclosed [B04-SW2026-CUT research](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/SdkBlindPocket2026.md) for shared construction only. No sealed sources or native resource. The existing campaign, original source selection and measured publication remain separate.
+[Offline evidence](../Changes/Solidworks/Construction/SharedBlindPockets.md#evidence) at `34d31ed7f0a9042d993e313fd91fc7ca07e815aa` covers twelve Windows SDK archives, three designs and six depth comparisons across two compression modes. Geometry and native verification remain open.
 
 ### B08-CapsuleDepth
 
