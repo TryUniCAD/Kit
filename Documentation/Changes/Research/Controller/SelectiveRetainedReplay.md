@@ -126,5 +126,5 @@ oversized rejection remain unchanged. The live formatted planning file is no
 longer assumed to fit the fixture boundary.
 
 Repeat submission uses the same ledger and plan with a fresh receipt directory.
-The [receipt directory gotcha](../../../Gotchas/Research/Offline/CatalogueSubmissionReceiptDirectory.md)
+The [receipt directory gotcha](../../../Gotchas/Research/Controller/CatalogueSubmissionReceiptDirectory.md)
 explains why the first run's files stay in place.
