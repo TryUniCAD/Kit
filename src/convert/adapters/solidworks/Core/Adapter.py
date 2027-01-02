@@ -203,6 +203,7 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     ColdRectangle,
     KCacheStation,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Curves.ArcSketch import ArcSketch
 from convert.adapters.solidworks.Core.TypedResolved.Curves.CurveSketch import (
     CurveSketch,
 )
@@ -263,6 +264,7 @@ from convert.adapters.solidworks.Core.Scope.ScopeDocument import (
 from convert.adapters.solidworks.Core.TwoPad.PadDocument import ProjectPadDoc
 from convert.adapters.solidworks.Resolved.ResolvedHead import OpenResolved
 from convert.adapters.solidworks.Resolved.SystemPrefix import ReadSysPrefix
+from interchange.Features.SweepFeature import SweepFeature
 from interchange.geometry.Models.GeometryTypes import KGeometryTypes
 from convert.adapters.solidworks.Container.Parasolid import (
     ParasolidPayload,
@@ -423,7 +425,7 @@ def ReadNativePart(
     )
     ConfigValues = Configurations(Model, Settings.configuration)
     UnresolvedTargets: list[Mapping[str, object]] = []
-    ParamValues = Parameters(Model, UnresolvedTargets)
+    ParamValues = (*Parameters(Model, UnresolvedTargets), *DensityParams(Model))
     PlaneValues, SketchValues = PartSketchData(
         Model, {Param.id for Param in ParamValues}
     )
@@ -446,7 +448,11 @@ def ReadNativePart(
             for Operation in Model.operations
             if Operation.kind != "surface"
         )
-    )
+    ) | {
+        FeatureId(Feature.object_id)
+        for Feature in Model.features
+        if Feature.Sweep is not None
+    }
     FinalFeature = (
         FeatureId(LocalOwner.object_id)
         if LocalOwner is not None
@@ -2617,6 +2623,24 @@ def SettingParams(Feature: NativeFeature) -> tuple[Param, ...]:
     )
 
 
+# an authored density belongs to the body because no feature dimension stores it
+def DensityParams(Model: NativeModel) -> tuple[Param, ...]:
+    if Model.Density is None:
+        return ()
+    return (
+        Param(
+            id=f"{KPartBodyId}:density",
+            name=Model.Density.NameValue,
+            value=ParamValue(
+                Model.Density.Number, Model.Density.KindValue, Model.Density.UnitValue
+            ),
+            role=ParamRole.DRIVING,
+            owner_id=KPartBodyId,
+            provenance=TypedProvenance(Model.Density.Owner, f"{KPartBodyId}:density"),
+        ),
+    )
+
+
 # measured axis coordinates remain reference parameters with their saved byte spans
 def AxisParameter(
     Feature: NativeFeature, AxisName: str, AxisValue: AxisGeometry, Coordinate: int
@@ -3276,6 +3300,8 @@ def SketchA(Sketch: NativeSketch, ParamIds: set[str]) -> SketchData:
     )
     if Sketch.TypedCurve is not None:
         Neutral = CurveSketch(Neutral, Sketch.TypedCurve)
+    if Sketch.TypedArc is not None:
+        return ArcSketch(Neutral, Sketch.TypedArc)
     return ProjectRect(
         Neutral,
         Sketch.rectangle,
@@ -4067,7 +4093,60 @@ def Selections(Model: NativeModel) -> tuple[Selection, ...]:
                     ),
                 )
             )
-    return (*Result, *DirectionAxis(Model))
+    return (
+        *Result,
+        *(
+            PickValue
+            for Operation in Model.operations
+            for PickValue in (*EdgeSelections(Operation), *CapSelections(Operation))
+        ),
+        *DirectionAxis(Model),
+    )
+
+
+# a chamfer keeps its edge before the face that owns the first distance
+def EdgeSelections(Operation: NativeOperation) -> tuple[Selection, ...]:
+    Picks = Operation.Picks
+    if Picks is None:
+        return ()
+    return tuple(
+        Selection(
+            id=f"sldprt:selection:{Operation.object_id}:{RoleValue.replace(' ', '-')}",
+            name=f"{Picks.ProducerName} {RoleValue}",
+            path=(
+                SelectionPathElem(
+                    entity_kind="feature",
+                    entity_id=FeatureId(Picks.Producer),
+                    subelement=RoleValue,
+                ),
+            ),
+            point=VectorThree(*PointValue),
+        )
+        for RoleValue, PointValue in (
+            ("edge", Picks.EdgePoint),
+            ("distance face", Picks.FacePoint),
+        )
+    )
+
+
+# a removed end face needs its number because both ends share one producing boss
+def CapSelections(Operation: NativeOperation) -> tuple[Selection, ...]:
+    CapValue = Operation.Cap
+    if CapValue is None:
+        return ()
+    return (
+        Selection(
+            id=f"sldprt:selection:{Operation.object_id}:removed-face",
+            name=f"{CapValue.ProducerName} removed face",
+            path=(
+                SelectionPathElem(
+                    entity_kind="feature",
+                    entity_id=FeatureId(CapValue.Producer),
+                    subelement=f"face:{CapValue.EndNumber}",
+                ),
+            ),
+        ),
+    )
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -4388,6 +4467,10 @@ def TimelineOp(
             if SelectionId in SelectionIds
         )
     )
+    Selected += tuple(
+        PickValue.id
+        for PickValue in (*EdgeSelections(Operation), *CapSelections(Operation))
+    )
     return (OperationValue, Selected)
 
 
@@ -4418,6 +4501,8 @@ def TimelineStatus(
         Attributes.update(OperationAttrs(Operation))
         if Operation.kind != "surface":
             PreviousOperation = Operation.object_id
+    if Feature.Sweep is not None and Feature.Sweep.MakesFirstBody:
+        OperationValue = BoolOperation.CREATE
     return Attributes, OperationValue, Selected, PreviousOperation
 
 
@@ -4505,11 +4590,7 @@ def Timeline(
                 kind=FeatureKindA(Feature),
                 order=Order,
                 input_feature_ids=Dependencies,
-                sketch_id=(
-                    SketchId(Operation.profile_id)
-                    if Operation is not None and Operation.profile_id in SketchById
-                    else SketchId(Feature.object_id) if Sketch is not None else None
-                ),
+                sketch_id=TimelineSketch(Feature, Operation, SketchById),
                 parameter_ids=ParamIds,
                 operation=OperationValue,
                 definition=BuildFeature(Feature, Operation, SketchById, PlaneById),
@@ -4519,6 +4600,20 @@ def Timeline(
             )
         )
     return tuple(Result)
+
+
+# a sweep owns its section sketch while its definition keeps the separate path
+def TimelineSketch(
+    Feature: NativeFeature,
+    Operation: NativeOperation | None,
+    SketchById: Mapping[int, NativeSketch],
+) -> str | None:
+    if Feature.Sweep is not None:
+        return SketchId(Feature.Sweep.SectionId)
+    SketchKey = None if Operation is None else Operation.profile_id
+    if SketchKey is not None and SketchKey in SketchById:
+        return SketchId(SketchKey)
+    return SketchId(Feature.object_id) if Feature.object_id in SketchById else None
 
 
 # the timeline keeps observed native metadata alongside its optional typed owner proof
@@ -4691,14 +4786,14 @@ def BuildExtrude(Operation: NativeOperation | None) -> ExtrusionFeature | None:
         if (
             Operation.kind == "cut"
             and Operation.termination_code == 1
-            and Operation.direction_code == 0
+            and Operation.direction_code in (0, 1)
             and Operation.second_length_mm is None
             and Operation.profile_id is not None
         ):
             return ExtrusionFeature(
                 length=None,
                 end_condition=ExtrusionEndCondition.THROUGH_ALL,
-                reversed=True,
+                reversed=Operation.direction_code == 0,
             )
         return None
     return ExtrusionFeature(
@@ -4759,12 +4854,21 @@ def BuildDetail(
         Operation.kind == "chamfer"
         and Operation.length_mm is not None
         and Operation.mode is not None
-        and Operation.mode in {"equal_distance", "distance_angle"}
+        and (
+            Operation.mode in {"equal_distance", "distance_angle"}
+            or Operation.mode == "two_distances"
+            and Operation.second_length_mm is not None
+        )
     ):
         AngleValue = Operation.angle_degrees
         return ChamferFeature(
             distance=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm"),
             mode=Operation.mode,
+            second_distance=(
+                ParamValue(Operation.second_length_mm, ValueKind.LENGTH, "mm")
+                if Operation.second_length_mm is not None
+                else None
+            ),
             angle=(
                 ParamValue(AngleValue, ValueKind.ANGLE, "deg")
                 if AngleValue is not None
@@ -4773,7 +4877,8 @@ def BuildDetail(
         )
     if Operation.kind == "shell" and Operation.length_mm is not None:
         return ShellFeature(
-            thickness=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm")
+            thickness=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm"),
+            outward=None if Operation.Cap is None else False,
         )
     return None
 
@@ -4796,8 +4901,11 @@ def BuildFeature(
     | MoveBodyFeature
     | CombineFeature
     | ScaleFeature
+    | SweepFeature
     | NativeFeatureDefinition
 ):
+    if Feature.Sweep is not None:
+        return SweepFeature(SketchId(Feature.Sweep.PathId))
     Extrusion = BuildExtrude(Operation)
     if Extrusion is not None:
         return BindBossAxis(Extrusion, Operation, Sketches)

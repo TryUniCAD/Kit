@@ -131,6 +131,7 @@ from interchange.Features.FeatureKinds import (
 from interchange.Features.FeaturePlaneExt import PlaneExtrude
 from interchange.Features.FeaturePlaneRev import PlaneRevolve
 from interchange.Features.FeatureStep import FeatureCfgState, FeatureStep
+from interchange.Features.SweepFeature import SweepFeature
 from interchange.Features.ScopedExtrude import ScopedExtrude
 from interchange.geometry.Models.GeometryConics import (
     ArcEllipseGeom,
@@ -489,6 +490,7 @@ RegisterTypes(
     FaceOffset,
     PlaneExtrude,
     PlaneRevolve,
+    SweepFeature,
     *(
         # nosemgrep: python.lang.security.dangerous-globals-use.dangerous-globals-use
         globals()[NameValue]

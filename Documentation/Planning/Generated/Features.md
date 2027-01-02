@@ -136,7 +136,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-text | Sketch text | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-picture | Sketch picture | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127 |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | CadCampaign20261204 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | A12d-SharedPartFeatures, CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:thin-extrude | Thin extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:surface-extrude | Surface extrude | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:two-direction-extrude | Two direction extrude | CadCampaign20261204 |
@@ -153,7 +153,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:cut-sweep | Cut sweep | Unmapped — check current claims |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:surface-sweep | Surface sweep | Unmapped — check current claims |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:solid-profile-sweep | Solid profile sweep | Unmapped — check current claims |
-| SOLIDWORKS | Sweep family / solid | sw:family:sweep:circular-profile-sweep | Circular profile sweep | Unmapped — check current claims |
+| SOLIDWORKS | Sweep family / solid | sw:family:sweep:circular-profile-sweep | Circular profile sweep | A12d-SharedPartFeatures |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:thin-sweep | Thin sweep | Unmapped — check current claims |
 | SOLIDWORKS | Loft family / surface | sw:family:loft:boss-base-loft | Boss base loft | Unmapped — check current claims |
 | SOLIDWORKS | Loft family / surface | sw:family:loft:cut-loft | Cut loft | Unmapped — check current claims |
@@ -180,12 +180,12 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:setback-corner | Setback corner | Unmapped — check current claims |
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:filletxpert | FilletXpert | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:angle-distance-chamfer | Angle distance chamfer | A08c-FinishExtentOwnership |
-| SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:distance-distance-chamfer | Distance distance chamfer | PR240 |
+| SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:distance-distance-chamfer | Distance distance chamfer | A12d-SharedPartFeatures, PR240 |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:vertex-chamfer | Vertex chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:offset-face-chamfer | Offset face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:face-face-chamfer | Face face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:rib | Rib | Unmapped — check current claims |
-| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | PR255, A08c-FinishExtentOwnership |
+| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | A12d-SharedPartFeatures, PR255, A08c-FinishExtentOwnership |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:neutral-plane-draft | Neutral plane draft | A08c-NeutralDraft |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:parting-line-draft | Parting line draft | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:step-draft | Step draft | Unmapped — check current claims |

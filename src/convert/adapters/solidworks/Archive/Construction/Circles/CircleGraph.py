@@ -10,6 +10,7 @@ class CircleGraph:
     ArcValue: ArchiveNode
     CenterValue: ArchiveNode
     MarkerValue: ArchiveNode
+    RadiusValue: float
 
     # the shared sketch wrapper exposes its actual ordered position objects
     @property

@@ -1,32 +1,18 @@
 from typing import cast as CastValue
 
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.RequireExtrusion import (
+    RequireExtrude,
+)
 from convert.adapters.solidworks.Archive.Construction.System.PrincipalFrame import (
     PrincipalFrame,
 )
-from interchange.Enums.EnumFeatures import BooleanOp, FeatureKind
 from interchange.Features.FeatureExtrude import ExtrudeEnd, ExtrudeFeature
 from interchange.Features.FeatureStep import FeatureStep
 
 
 # blind preparation must retain explicit direction while publication separately requires exact native measurement
 def RequireBossDef(FeatureValue: FeatureStep, AxisValue: str = "z") -> ExtrudeFeature:
-    Definition = FeatureValue.definition
-    if (
-        FeatureValue.kind != FeatureKind.KExtrusion
-        or type(Definition) is not ExtrudeFeature
-        or FeatureValue.operation != BooleanOp.KCreate
-    ):
-        raise ValueError("plain boss requires an actual create extrusion definition")
-    if (
-        FeatureValue.suppressed
-        or FeatureValue.configuration_states
-        or FeatureValue.selection_ids
-        or FeatureValue.input_feature_ids
-        or FeatureValue.attributes
-    ):
-        raise ValueError(
-            "plain boss does not admit suppressed configured selected dependent or extended feature state"
-        )
+    Definition = RequireExtrude(FeatureValue)
     if (
         Definition.end_condition != ExtrudeEnd.KBlind
         or type(CastValue(object, Definition.reversed)) is not bool
@@ -46,21 +32,8 @@ def RequireBossDef(FeatureValue: FeatureStep, AxisValue: str = "z") -> ExtrudeFe
     ):
         raise ValueError("plain boss requires the canonical forward plane normal")
     if (
-        any(
-            ValueInput is not None
-            for ValueInput in (
-                Definition.second_length,
-                Definition.second_end_condition,
-                Definition.offset,
-                Definition.second_offset,
-                Definition.draft_angle,
-                Definition.second_draft_angle,
-            )
-        )
-        or Definition.up_to_reference
-        or Definition.second_up_to_reference
+        Definition.second_length is not None
+        or Definition.second_end_condition is not None
     ):
-        raise ValueError(
-            "plain boss does not admit second direction offset draft or target reference semantics"
-        )
+        raise ValueError("plain boss does not admit a second direction")
     return Definition

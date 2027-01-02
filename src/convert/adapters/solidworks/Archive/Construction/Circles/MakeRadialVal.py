@@ -1,4 +1,3 @@
-from math import hypot as RadiusDistance
 from typing import cast as CastValue
 
 from convert.adapters.solidworks.Archive.Construction.Profile.ProfileGraph import (
@@ -21,22 +20,14 @@ from convert.adapters.solidworks.Archive.Construction.SketchDimensions.DimBaseFi
 )
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
-from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
-from convert.adapters.solidworks.Assembly.PlanarMates.GraphValue import RequireRecord
 
 
-# the radial driver must refer to the actual full circle and derive its length from the modeled centre and seam
+# the radial driver must refer to the actual full circle and keep the authored radius because the rounded seam can lose its last bit
 def MakeRadialVal(GraphValue: ProfileGraph, IsDiameter: bool) -> ArchiveNode:
     if type(CastValue(object, IsDiameter)) is not bool:
         raise TypeError("radial mode requires an explicit diameter flag")
     Geometry = NeedCircle(GraphValue)
-    CenterValue = RequireRecord(Geometry.CenterValue.FieldsValue["pos"])
-    MarkerValue = RequireRecord(Geometry.MarkerValue.FieldsValue["pos"])
-    RadiusValue = RadiusDistance(
-        RequireScalar(MarkerValue["x"]) - RequireScalar(CenterValue["x"]),
-        RequireScalar(MarkerValue["y"]) - RequireScalar(CenterValue["y"]),
-    )
-    LengthValue = RadiusValue * (2 if IsDiameter else 1)
+    LengthValue = Geometry.RadiusValue * (2 if IsDiameter else 1)
     Parameter = MakeLengthParam(GraphValue.ProfileValue, LengthValue)
     FieldsValue = DimBaseFields()
     FieldsValue.update(
