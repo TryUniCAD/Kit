@@ -33,3 +33,7 @@ At [`586ebf7e29e8`](https://github.com/TryUniCAD/Kit/commit/586ebf7e29e848e0d35d
 The [Windows receipt](../../../../../../re/solidworks/measurements/2026/GeneratedOffsetSolids01.json) compares the derived bodies to the authored cylinder dimensions. Maximum relative error was 4.86 × 10⁻¹⁶ for volume and 2.95 × 10⁻¹⁶ for area. The largest centroid coordinate error was 3.56 × 10⁻¹⁵ mm. These comparisons use analytic geometry. No new SOLIDWORKS session ran.
 
 The [shared integration cases](../../../../../../tests/Convert/Solidworks/OffsetSolids) include altered stream order, a conflicting header epoch, a profile selecting the wrong support and a stale plane driver. Candidate execution is pending.
+
+## Round-trip guard
+
+Check the exact unrounded display during length recovery. Require distinct feature names and a complete set of generated streams during offset readback, including design-only reads. [Details](../../../../../Gotchas/Conversion/Solidworks/Archive/Configuration/UnroundedMillimetreCandidate.md). Shared execution of the new cases is pending.

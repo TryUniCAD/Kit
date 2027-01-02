@@ -1,0 +1,42 @@
+[
+  {
+    "refusal": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "row": [
+      "SubDSurfaceNodeBrowserEntry",
+      0,
+      "01CAE6B2-DF44-4569-A7E8-70486A17F4BD",
+      "Fusion"
+    ],
+    "reflection": {
+      "name": "SubDSurfaceNodeBrowserEntryMetaType",
+      "identifier": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+      "base_identifier": "01CAE6B2-DF44-4569-A7E8-70486A17F4BD",
+      "addin": "Fusion",
+      "version": 0,
+      "category": "entity",
+      "member_category": null,
+      "member_sets": [
+        {
+          "relation": "own",
+          "metatype_identifier": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+          "initialized": false,
+          "members": null
+        }
+      ]
+    },
+    "schema": {
+      "record": "convert.Formats.Fusion.EntityCodec.Schema.ClassSchema.ClassSchema",
+      "fields": {
+        "ClassGuid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+        "BaseGuid": "01CAE6B2-DF44-4569-A7E8-70486A17F4BD",
+        "SchemaVersion": 0,
+        "Members": {
+          "tuple": []
+        },
+        "IsValue": false,
+        "IsOpaque": false
+      }
+    }
+  }
+]

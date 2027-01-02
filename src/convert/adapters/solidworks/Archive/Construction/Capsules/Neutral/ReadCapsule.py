@@ -3,6 +3,9 @@ from typing import cast as CastValue
 from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.CheckCapsule import (
     CheckCapsule,
 )
+from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.ReadCapArcs import (
+    ReadCapArcs,
+)
 from convert.adapters.solidworks.Archive.Construction.Styles.ReadStyleNum import (
     ReadStyleNum,
 )
@@ -68,4 +71,5 @@ def ReadCapsule(Profile: Sketch, ScaleValue: float) -> tuple[tuple[float, float]
         )
     Values = tuple(Points)
     CheckCapsule(Values, RightArc, LeftArc, ScaleValue)
+    _ = ReadCapArcs(Values)
     return Values

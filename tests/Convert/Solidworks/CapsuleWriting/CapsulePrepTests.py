@@ -72,6 +72,17 @@ def TestFarJoins(Angle: float) -> None:
     VerifyCapsule(Archive, Document, KCapsuleInputs["Front"][-1])
 
 
+# a short translated centre line can round away a slope retained by the longer diameter
+@MarkTests.parametrize("Angle", (1e-12, -1e-12, 3.5e-14))
+def TestShortCap(Angle: float) -> None:
+    Source = MakeCapsuleDoc("Front")
+    Edges = CapsuleEdges(PlaneVector(0.0, 1.0), 0.02, 0.0001, Angle)
+    Profile = Replace(Source.sketches[0], entities=Edges)
+    Document = Replace(Source, sketches=(Profile,))
+    _, Archive = PrepareProfile(Document, False)
+    VerifyCapsule(Archive, Document, KCapsuleInputs["Front"][-1])
+
+
 # translating either positive sweep by a whole turn must preserve the identical native boundary
 @MarkTests.parametrize(("Index", "Shift"), ((1, FullTurn), (3, -FullTurn)))
 def TestArcTurn(Index: int, Shift: float) -> None:

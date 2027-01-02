@@ -7,6 +7,7 @@ from convert.adapters.base.AdapterProtocols import CadWriterAdapter
 from convert.adapters.base.ContractTypes import IsBinaryTarget
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.registry.RegistryErrors import RegistryError
+from convert.adapters.registry.ThroughProof import HasThroughProof
 from convert.adapters.base.WholeStreamWriter import WholeStreamWriter
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WritePolicy import RunCheckedMut
@@ -35,9 +36,10 @@ def WriteStreamMut(
     if ResultData.OutputPath is not None:
         raise RegistryError("stream writer returned a filesystem path")
     PayloadData = StagedStream.getvalue()
-    if isinstance(AdapterData, WholeStreamWriter) and AdapterData.IsWholeStream:
-        if not isinstance(PayloadData, bytes):
-            raise RegistryError("standalone stream writer returned nonbinary output")
+    IsNative = isinstance(AdapterData, WholeStreamWriter) and AdapterData.IsWholeStream
+    if IsNative and not isinstance(PayloadData, bytes):
+        raise RegistryError("standalone stream writer returned nonbinary output")
+    if IsNative or HasThroughProof(DocumentData, AdapterData):
         WriteWholeMut(TargetData, PayloadData)
         return ResultData
     WriterData = getattr(TargetData, "write", None)

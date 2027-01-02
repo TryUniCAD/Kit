@@ -78,6 +78,8 @@ python -B re/tooling/sw2026/RunPartRequests.py inspect-edit --candidate C:/KitPa
 
 This reads the request, response and part files without launching SOLIDWORKS. It checks the original and restored states, request identities, saved bytes and the fresh reopen against the measured edit. It returns a comparison and the raw record hashes. It cannot authenticate an unsigned archive, recreate missing older process observations or qualify the design, controls or batch.
 
+For current records, use the process creation and exit ticks from the same owned Windows handle. Require a zero exit code, confirmed exit, a new nonce and a later process start than the preceding exit. Keep each control PID separate and use a distinct PID for the editor and its verifier. Retained edit and restore observations after a failed save are diagnostic only. A truncated response cannot qualify a session. The [saved edit evidence notes](../../../Documentation/Gotchas/Research/Workers/SolidWorks/Verification/PartSaveEvidence.md) describe the checks.
+
 ## Checks so far
 
 - Both prepare commands made all 47 files with the requested hashes.
