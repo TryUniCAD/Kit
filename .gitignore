@@ -1160,3 +1160,4 @@ hs_err_pid*
 /re/automation/CaptureTools/PreflightApi.json
 /re/automation/CaptureTools/PreflightEnums.json
 /re/automation/CaptureTools/Preflight.json
+!/modules/PolicySentry/policy_sentry/bin/

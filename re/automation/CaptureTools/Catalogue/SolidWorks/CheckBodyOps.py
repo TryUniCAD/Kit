@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckControls
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Vector, Near
 
 
@@ -22,22 +23,22 @@ def CheckBodyOps(case, observed):
         raise ValueError("body operation feature tree differs or has diagnostics")
     feature=next(f for f in features if f["name"]=="RecipeFeature"); native=observed["body_operation"]
     if method=="split":
-        x=case["parameters"]["split_x_mm"]
+        x=case["parameters"]["split_x_mm"]; consumed=case["parameters"]["consume_bodies"]==1
         binding=observed["parameter_bindings"]["split_x_mm"]
         if (feature["type"]!="Split" or "SplitPlane" not in feature["parents"] or native["kind"]!="split"
-                or native["consume"] is not False or native["tool_count"]!=1 or native["tool_is_split_plane"] is not True
-                or native["result_count"]!=2 or binding["owner"]!="SplitPlane" or binding["field"]!="split_x_mm"
+                or native["consume"] is not consumed or native["tool_count"]!=1 or native["tool_is_split_plane"] is not True
+                or native["result_count"] not in ((0,2) if consumed else (2,)) or binding["owner"]!="SplitPlane" or binding["field"]!="split_x_mm"
                 or binding["driven_state"]!=2 or not Near(binding["value"],x)):
             raise ValueError("split feature tool, result or driver differs")
         left=[b for b in bodies if CheckBody(b,None,[0,0,0,x,20,10],[x/2,10,5],x*200)]
         right=[b for b in bodies if CheckBody(b,None,[x,0,0,40,20,10],[(x+40)/2,10,5],(40-x)*200)]
-        if len(left)!=1 or len(right)!=1 or left[0] is right[0]:
+        if not consumed and (len(left)!=1 or len(right)!=1 or left[0] is right[0]):
             raise ValueError("split body results differ")
     elif method=="delete":
         if (feature["type"]!="DeleteBody" or "SeedFeatureB" not in feature["parents"] or native["kind"]!="delete"
-                or native["keep_bodies"] is not False or len(native["sources"])!=1
+                or native["keep_bodies"] is not (case["parameters"]["keep_bodies"]==1) or len(native["sources"])!=1
                 or not CheckBody(native["sources"][0],"BodyB",[20,0,0,60,20,10],[40,10,5],8000)
-                or not CheckBody(bodies[0],None,[0,0,0,40,20,10],[20,10,5],8000)):
+                or not CheckBody(bodies[0],None,sum(expected["bounds_mm"],[]),expected["center_of_mass_mm"],8000)):
             raise ValueError("delete body source, mode or retained body differs")
     else:
         if (feature["type"]!="MoveCopyBody" or "SeedFeature" not in feature["parents"] or native["kind"]!="move_body"
@@ -50,5 +51,4 @@ def CheckBodyOps(case, observed):
         copied=[b for b in bodies if CheckBody(b,None,[0,30,0,40,50,10],[20,40,5],8000)]
         if len(original)!=1 or len(copied)!=1:
             raise ValueError("copy-body individual results differ")
-    if observed["units_code"]!=5:
-        raise ValueError("body operation display units differ")
+    CheckControls(case, observed)

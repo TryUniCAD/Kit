@@ -70,9 +70,9 @@ def extract(recipe, report):
         obs = {**obs, "fresh_reopen": obs["document_reopen"]}
     CheckSolidReads(case, obs)
     baseline = observation(obs["baseline"])
-    reopened = obs["reopened_files"]
+    reopened = {name: reading for name, reading in obs["reopened_files"].items() if "-baseline-" in name}
     expected = {f"{recipe}-solidworks-baseline-{suffix}.SLDPRT" for suffix in ("a", "b")}
-    archives = report["archives"]
+    archives = [archive for archive in report["archives"] if "-baseline-" in archive["file"]]
     if len(archives) != len(expected) or {a["file"] for a in archives} != expected or set(reopened) != expected:
         raise ValueError("reopened baseline roster differs from capture archives")
     for reading in (obs["fresh_reopen"]["measurements"], obs["unchanged_rebuild"], *reopened.values()):

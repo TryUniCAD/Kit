@@ -31,6 +31,7 @@ class NativeField:
         "GhostCount",
         "MassCaches",
         "BBoxCache",
+        "BodyBlock",
         "DirectNode",
         "Packed",
     ]

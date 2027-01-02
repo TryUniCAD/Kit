@@ -12,3 +12,6 @@ KPatchBuilders={name:{"applications":("solidworks",),"modes":("qualification",),
     "operation":"square_patch","extent":"none","effect":"none","seed":None,"defaults":{},"units":{},"domains":{},"native_fields":{},
     "basis":("XY",),"direction":(1,),"supported_variants":(),"unsupported_variants":(),
     "written_edit":None,"written_recipe_sha256":pin} for name,pin in PINS.items()}
+
+# SOLIDWORKS refuses to modify this feature through its definition even without a change, so it has no driving edit
+KPatchBuilders["boundary-surface"]["supported_variants"]=("units-inch",)

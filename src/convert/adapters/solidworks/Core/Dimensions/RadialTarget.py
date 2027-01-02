@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math as MathValue
+from interchange.geometry.Models.GeometryCurves import ArcGeometry as ArcGeom
 from interchange.geometry.Models.GeometryCurves import CircleGeometry as CircleGeom
 from typing import TYPE_CHECKING
 
@@ -34,7 +35,11 @@ def RadialTarget(
         Matches = [
             Entity
             for Entity in MarkerCircles
-            if isinstance(Entity.geometry, CircleGeom)
+            if (
+                isinstance(Entity.geometry, CircleGeom)
+                or isinstance(Entity.geometry, ArcGeom)
+                and Dimension.CircleOffset is not None
+            )
             and MathValue.isclose(
                 Entity.geometry.radius * Factor,
                 Dimension.value_mm,
@@ -42,12 +47,26 @@ def RadialTarget(
                 abs_tol=1e-9,
             )
         ]
+        if Dimension.CircleOffset is not None:
+            Bound = [
+                Entity
+                for Entity in Matches
+                if Entity.provenance is not None
+                and len(Entity.provenance.spans) == 1
+                and Entity.provenance.spans[0].offset == Dimension.CircleOffset
+            ]
+            if len(Bound) == 1 and RuleValue.references == (
+                f"native:{Operand.kind_code:04x}:{Operand.entity_index}",
+            ):
+                return Bound[0].id
+            return None
         if (
             len(Matches) == 1
             and Matches[0].attributes.get("object_index") == Operand.entity_index + 1
             and sum(
                 Entity.attributes.get("object_index") == Operand.entity_index + 1
                 for Entity in MarkerCircles
+                if isinstance(Entity.geometry, CircleGeom)
             )
             == 1
             and RuleValue.references

@@ -28,11 +28,9 @@ public sealed partial class SolidWorksCapture
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")==Pin
             && Seed.Count==2 && TextValue(Seed,"kind")=="block" && TextValue(Seed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd"
             && Profile.Count==2 && TextValue(Profile,"kind")=="face_seed" && TextValue(Profile,"recipe")==Recipe
-            && Op.Count==4 && TextValue(Op,"kind")=="face_delete" && TextValue(Op,"mode")== (Delete?"delete":Patch?"patch":"fill")
-            && TextValue(Op,"effect")== (Delete?"removes":"keeps") && TextValue(Op,"feature_name")=="RecipeFeature"
-            && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0
-            && MapValue(Case["parameters"]).Count==0 && Options.Count==4 && TextValue(Options,"basis")=="XY"
-            && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline","Invalid face delete contract");
+            && Op.Count==5 && TextValue(Op,"kind")=="face_delete" && TextValue(Op,"mode")== (Delete?"delete":Patch?"patch":"fill")
+            && TextValue(Op,"effect")== (Delete?"removes":"keeps") && TextValue(Op,"feature_name")=="RecipeFeature","Invalid face delete contract");
+        CheckControlCase(Case);
     }
     void FaceDeleteBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
@@ -52,8 +50,7 @@ public sealed partial class SolidWorksCapture
         } else Face=ReferenceFace(Document,new[]{0.0,0,1});
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
         Document.ClearSelection2(true); Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact face for deletion");
-        int Mode=(int)(Method=="delete"?swFaceDeleteOption_e.swFaceDelete_Default:
-            Method=="patch"?swFaceDeleteOption_e.swFaceDelete_Patch:swFaceDeleteOption_e.swFaceDelete_Fill);
+        int Mode=(int)NumberValue(MapValue(Program["operation"]),"face_option");
         bool Inserted=Document.Extension.InsertDeleteFace(Mode);
         var Created=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="DelFace").ToArray();
         Check(Inserted && Created.Length==1 && Created[0].GetDefinition() is IDeleteFaceFeatureData,"Create native delete face mode "+Mode+" via InsertDeleteFace returned "+Inserted+" created "+Created.Length);
@@ -63,7 +60,7 @@ public sealed partial class SolidWorksCapture
     {
         var Reading=Measure(Document,Label,false); var Part=NativeCast<IPartDoc>(Document);
         var Solids=Array(Part.GetBodies2(0,false)).Cast<IBody2>().ToArray(); var Surfaces=Array(Part.GetBodies2(1,false)).Cast<IBody2>().ToArray();
-        bool Delete=TextValue(MapValue(Program["operation"]),"mode")=="delete";
+        bool Delete=NumberValue(MapValue(Program["operation"]),"face_option").Equals((double)swFaceDeleteOption_e.swFaceDelete_Default);
         Check(Solids.Length==(Delete?0:1) && Surfaces.Length==(Delete?1:0),"Face delete body kind differs");
         var Body=Delete?Surfaces[0]:Solids[0]; var Faces=Array(Body.GetFaces()).Cast<IFace2>().ToArray(); var Edges=Array(Body.GetEdges()).Cast<IEdge>().ToArray();
         Reading["surface_body_count"]=Surfaces.Length;
@@ -78,6 +75,7 @@ public sealed partial class SolidWorksCapture
         var Data=NativeAs<IDeleteFaceFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access delete face source");
         try {
             var Sources=Array(Data.GetDeletedFaces()).Cast<IFace2>().ToArray(); Check(Sources.Length==Data.GetDeletedFacesCount(),"Delete face source count differs");
+            Reading["parameter_bindings"]=Row("face_option",Row("owner","RecipeFeature","field","delete_face.option","value",DeleteFaceOption(Data,Solids.Length==1)));
             Reading["face_delete"]=Row("options",Data.Options,"sources",Sources.Select(Face=>Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,
                 "plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Seed))).ToArray());
         } finally { Data.ReleaseSelectionAccess(); }

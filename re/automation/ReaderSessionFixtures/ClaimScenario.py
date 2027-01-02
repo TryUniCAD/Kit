@@ -144,7 +144,7 @@ def wait_worker(process, status):
 
 def scenario(directory):
     state, root, config = fixture_config(directory)
-    with CatalogueReader(directory, root, config, 0) as reader:
+    with CatalogueReader(directory, root, config, 0, parallel=False) as reader:
         slow, running = launch_worker(state, reader, "slow", "decode")
         wait_path(slow / "Started")
         queued, waiting = launch_worker(state, reader, "queued", "spare")
@@ -174,7 +174,7 @@ def scenario(directory):
         raise ValueError("pool cancellation did not stop the owned active reader")
     if cancelled["cancellations"][1]["reason"] != "resident runner session has ended":
         raise ValueError("runner cancellation evidence was not retained")
-    with CatalogueReader(directory, root, config, 0) as reader:
+    with CatalogueReader(directory, root, config, 0, parallel=False) as reader:
         held, holding = launch_worker(state, reader, "hold", "decode")
         wait_path(held / "Started")
         initial = wait_request(reader, 1)
@@ -197,7 +197,7 @@ def scenario(directory):
     if resumed["requests"] != 2 or list((Path(resumed["directory"]) / "Requests").iterdir()):
         raise ValueError("mailbox retained settled requests")
     try:
-        with CatalogueReader(directory, root, config, 0) as reader:
+        with CatalogueReader(directory, root, config, 0, parallel=False) as reader:
             drift, active = launch_worker(state, reader, "slow-drift", "decode")
             wait_path(drift / "Started")
             (root / "SourceIdentity").write_text("changed-source")

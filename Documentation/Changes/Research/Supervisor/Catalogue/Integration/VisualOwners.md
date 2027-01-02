@@ -10,7 +10,7 @@ The research reader recognizes a bounded VisualStates record signature with
 a little-endian feature id preceding the 0x800b string object and short
 Unicode name. It requires the complete feature multiset, at least two matching
 names and a unique root association. Unsupported layouts yield no aliases.
-[Collisions](../../../../../Gotchas/Research/Offline/VisualOwnerCollisions.md)
+[Collisions](../../../../../Gotchas/Research/Offline/Readback/VisualOwnerCollisions.md)
 and nested references are excluded. This does not prove geometry or solve mates.
 
 [Replay](../../../../../../re/automation/Acceptance/AssemblyCoverage/VisualOwners.json)

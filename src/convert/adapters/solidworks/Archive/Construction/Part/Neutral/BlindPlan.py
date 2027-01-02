@@ -18,3 +18,8 @@ class BlindPlan:
     WidthValue: float
     HeightValue: float
     IsReversed: bool = False
+
+    # the ordinary polygon path retains its existing canonical front support
+    @property
+    def AxisValue(self) -> str:
+        return "z"

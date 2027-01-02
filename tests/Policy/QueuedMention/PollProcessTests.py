@@ -12,7 +12,7 @@ from tests.Policy.QueuedMention.CheckReused import CheckReused
 
 # each case executes the real protected polling cli after the simulated account queue wait
 @Pytest.mark.parametrize(
-    "CaseName", ("valid", "edited", "deleted", "handled", "unauthorized")
+    "CaseName", ("valid", "author", "edited", "deleted", "handled", "unauthorized")
 )
 @Pytest.mark.parametrize("QueueMode", (False, True))
 def CheckQueued(TmpPath: Path, CaseName: str, QueueMode: bool) -> None:
@@ -58,7 +58,7 @@ def CheckQueued(TmpPath: Path, CaseName: str, QueueMode: bool) -> None:
         text=True,
         timeout=20,
     )
-    Accepted = CaseName == "valid" or (QueueMode and CaseName == "handled")
+    Accepted = CaseName in ("valid", "author") or (QueueMode and CaseName == "handled")
     assert (Result.returncode == 0) == Accepted, Result.stderr
     assert (TmpPath / "ReviewRequest/Event.json").exists() == Accepted
     if Accepted:
@@ -72,5 +72,7 @@ def CheckQueued(TmpPath: Path, CaseName: str, QueueMode: bool) -> None:
     else:
         assert not (TmpPath / "Output.txt").exists()
     assert not (TmpPath / "ReviewInput").exists()
+    if CaseName == "author":
+        assert "/collaborators/" not in (TmpPath / "Calls.jsonl").read_text()
     if QueueMode and CaseName == "handled":
         CheckReused(TmpPath, RootPath)

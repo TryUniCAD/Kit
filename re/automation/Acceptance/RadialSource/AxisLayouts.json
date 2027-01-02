@@ -1,0 +1,19 @@
+{
+  "implementation": "006d533da72975abeefe8d2abda5ed4226c2fb28",
+  "supervisor": "00975af0503833d031d0c862b0c08e8961f0d222",
+  "baseline": "827746b4d4128a72d62dfbded3d5cb5ad05a95f8",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Turbo Tube.SLDPRT",
+  "paired_hashes": {
+    "document.json": "cf6c77739e82e89448c1cee8d824f9cc517a432f538d62b69a17eefd269370f9",
+    "receipt.json": "18773191e4ebb62f3350dafffa69f9d39758e01c31ee1f6da00559bf8779d9f9"
+  },
+  "unresolved": 350,
+  "exit": 3,
+  "parts_compared": 58,
+  "layout_11000": 4,
+  "layout_13000": 1,
+  "additional_feature_links": 5,
+  "mutation_refusals": 9,
+  "native_acceptance": "not_established"
+}

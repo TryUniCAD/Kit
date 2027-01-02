@@ -211,14 +211,7 @@ public sealed partial class SolidWorksCapture
                 var Axis=SketchLine(Document,0,-10,0,20,true);
                 ISketchSegment Source;
                 if(Recipe=="sk-dynamic-mirror") {
-                    SetSketchDynamicMirror(Document,Axis,true);
-                    try { Source=SketchLine(Document,5,0,15,10); }
-                    catch {
-                        try { SetSketchDynamicMirror(Document,null,false); }
-                        catch(InvalidOperationException Error) { Console.Error.WriteLine("Dynamic mirror reset failed: "+Error.Message); }
-                        throw;
-                    }
-                    SetSketchDynamicMirror(Document,null,false);
+                    Source=DrawDynamicMirror(Document,Axis,()=>SketchLine(Document,5,0,15,10));
                 } else {
                     Source=SketchLine(Document,5,0,15,10);
                     Document.ClearSelection2(true);
@@ -232,19 +225,20 @@ public sealed partial class SolidWorksCapture
                 Manager.AddToDB=false;
                 var Edges=Rectangle(Document,Sketch,"XY",0,0,.030,.020,0);
                 if(Recipe=="sk-path") {
-                    MakeVerifiedSketchPath(Document,Edges);
+                    // a segment that already belongs to a sketch path silently refuses a fixed relation
                     foreach(var EdgeValue in Edges) SketchRelation(Document,"sgFIXED",EdgeValue);
+                    MakeVerifiedSketchPath(Document,Edges);
                 } else {
                     Document.ClearSelection2(true);
                     if(Recipe=="sk-chamfer") {
                         Select(Corner(Sketch,"XY",.030,.020,0));
-                        const int Equal=(int)swSketchChamferType_e.swSketchChamfer_DistanceEqual;
+                        // the DistanceEqual type disconnects SOLIDWORKS, so two equal distances define the same chamfer
+                        const int TwoDistances=(int)swSketchChamferType_e.swSketchChamfer_DistanceDistance;
                         const double Distance=.005;
-                        RunSketchCommand(Document,"CreateChamfer",()=>Manager.CreateChamfer(Equal,Distance,0),Result=>Result!=null,null,Equal,Distance,0.0);
-                        foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) SketchRelation(Document,"sgFIXED",Segment);
+                        RunSketchCommand(Document,"CreateChamfer",()=>Manager.CreateChamfer(TwoDistances,Distance,Distance),Result=>Result!=null,null,TwoDistances,Distance,Distance);
                     } else {
-                        Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.030,.018,0,false,0,null,0),"Select right corner edge");
-                        Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.028,.020,0,true,0,null,0),"Select top corner edge");
+                        // a coordinate pick has a tolerance in pixels, so a zoomed-out view would select every edge at once
+                        Select(Edge(Sketch,Edges,"XY",0,.030),true); Select(Edge(Sketch,Edges,"XY",1,.020),true);
                         double FilletRadius=Millimetres(Params,"radius_mm");
                         const int Corners=(int)swConstrainedCornerAction_e.swConstrainedCornerKeepGeometry;
                         var EditedCorner=RunSketchCommand(Document,"CreateFillet",()=>Manager.CreateFillet(FilletRadius,Corners),Result=>Result!=null,2,FilletRadius,Corners);

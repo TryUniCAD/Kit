@@ -15,4 +15,10 @@ def SaveDecode(Destination: FilePath, Content: str, Overwrite: bool) -> None:
                 TempPath.chmod(FileMode(Destination.stat().st_mode))
             ReplaceFile(TempPath, Destination)
         else:
-            LinkFile(TempPath, Destination)
+            try:
+                LinkFile(TempPath, Destination)
+            except FileExistsError as Error:
+                raise FileExistsError(
+                    f"Inspection output {Destination} already exists. "
+                    + "Choose an unused path with -o FILE."
+                ) from Error
