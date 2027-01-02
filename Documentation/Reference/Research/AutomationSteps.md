@@ -3265,3 +3265,6 @@ Independent native evidence is pending.
 
 AUTO-07 (Codex, after #1051) counts [verified original gaps](../../Changes/Research/Working/Status/VerifiedGapCounts.md)
 once across the accepted queue. Replayed repairs alone remain unverified.
+
+AUTO-08 (Codex, after #1052) adds [authorized effort selection](../../Changes/Research/Working/Offline/AutomaticRepairEffort.md).
+Provider escalation remains unverified.

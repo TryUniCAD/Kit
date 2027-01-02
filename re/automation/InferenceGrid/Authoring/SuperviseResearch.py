@@ -851,7 +851,7 @@ def GapRepairs(spec, gap, output, children, rechecks):
         rechecks["gap_repair_results"] = results[0]
     rechecks["gap_repairs"] = now + GAP_REPAIR_SECONDS
     rechecks["gap_repair_exit"] = "unobserved"
-    args = [sys.executable, "-B", str(Path(__file__).with_name("Independent") / "GapModelRepair.py"), "--config", str(config)]
+    args = [sys.executable, "-B", str(Path(__file__).with_name("Independent") / "GapModelRepair.py"), "--config", str(config), "--config-sha256", spec["sha256"]]
     with (output / "GapRepairs.log").open("ab") as log:
         process, gate = start_process(args, str(ROOT), dict(os.environ), log, log)
     process.started = process_start(process.pid, live=True)

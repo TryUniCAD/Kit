@@ -34,14 +34,52 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def settings(path):
-    cfg = read(path)
-    require(isinstance(cfg, dict) and FIELDS <= cfg.keys() <= FIELDS | {'timeout_seconds', 'registry_sha256'}, 'invalid gap repair configuration')
+LEVELS = ('low', 'medium', 'high')
+
+
+def effort_policy(cfg):
+    template = cfg['agent_command']
+    if 'effort_policy' not in cfg:
+        require(not any('{effort}' in arg for arg in template), 'effort placeholder requires authorization')
+        return
+    policy = cfg['effort_policy']
+    require(isinstance(policy, dict) and set(policy) == {'authorized', 'max_units', 'units'}
+            and policy['authorized'] is True, 'automatic effort requires explicit authorization')
+    units = policy['units']
+    require(type(policy['max_units']) is int and policy['max_units'] > 0
+            and isinstance(units, dict) and units and units.keys() <= set(LEVELS)
+            and all(type(cost) is int and cost > 0 for cost in units.values()), 'invalid effort budget')
+    require(template[1:].count('{effort}') == 1 and sum(arg.count('{effort}') for arg in template) == 1,
+            'provider must accept one standalone effort argument')
+
+
+def choose_effort(policy, item, failures, budget):
+    units = policy['units']
+    used = sum(spent([charge]) * charge.get('effort_units', max(units.values())) for charge in budget)
+    remaining = policy['max_units'] - used
+    sources = len(set(item['identity']['sources']))
+    complexity = int(item['decision'] == 'investigate_reader') + int(sources > 1)
+    minimum = min(2, complexity + failures)
+    eligible = [level for level in LEVELS[minimum:] if level in units
+                and units[level] * CALLS_PER_ATTEMPT <= remaining]
+    require(eligible, 'no authorized suitable effort fits the remaining unit budget')
+    chosen = min(eligible, key=units.get)
+    return dict(effort=chosen, effort_units=units[chosen], units_before=remaining,
+                minimum=LEVELS[minimum], prior_failures=failures, sources=sources)
+
+
+def settings(path, expected=None):
+    raw = path.read_bytes()
+    cfg = json.loads(raw)
+    if expected is not None or isinstance(cfg, dict) and 'effort_policy' in cfg:
+        require(hashlib.sha256(raw).hexdigest() == expected, 'missing or stale owner settings pin')
+    require(isinstance(cfg, dict) and FIELDS <= cfg.keys() <= FIELDS | {'timeout_seconds', 'registry_sha256', 'effort_policy'}, 'invalid gap repair configuration')
     require(all(isinstance(cfg[k], str) and Path(cfg[k]).is_absolute() for k in ('gap_config', 'registry_config', 'repo', 'worktrees', 'reserved')),
             'all configured paths must be absolute')
     require(all(isinstance(cfg[k], list) and cfg[k] and all(isinstance(v, str) and v for v in cfg[k])
                 and Path(cfg[k][0]).is_absolute() for k in ('dispatcher', 'agent_command')), 'each command must be a nonempty argv')
     require(type(cfg['max_calls']) is int and cfg['max_calls'] > 0, 'an explicit model call budget is required')
+    effort_policy(cfg)
     cfg.setdefault('timeout_seconds', 1800)
     require(type(cfg['timeout_seconds']) is int and cfg['timeout_seconds'] > 0, 'invalid timeout')
     if 'registry_sha256' in cfg:
@@ -202,6 +240,8 @@ def custody(cfg, gap, ranking, job):
 def dispatch(cfg, binding, runs, stop_marker, log, permitted):
     permitted()
     state = Read(Path(binding['output']) / 'Repairs' / 'DispatchState.json', {}).get(binding['id'], 0)
+    if 'effort_policy' in cfg:
+        require(state == cfg['selected_attempt'], 'attempt changed after effort selection')
     argv = [*cfg['dispatcher'], '--output', binding['output'], '--registry-config', binding['registry_config'], '--repo', cfg['repo'],
             '--worktrees', cfg['worktrees'], '--agents', '1', '--attempts', str(min(state + 1, ATTEMPTS)),
             '--recipe-runs', str(runs), '--timeout', str(cfg['timeout_seconds']), '--poll-seconds', '1', '--once',
@@ -311,6 +351,14 @@ def step(cfg):
                 target = Path(binding['output'])
                 row['ticket'] = binding['id']
                 own = own_runs(target, binding['recipe'])
+                choice, dispatch_cfg = {}, cfg
+                if 'effort_policy' in cfg:
+                    failures = Read(target / 'Repairs' / 'DispatchState.json', {}).get(binding['id'], 0)
+                    require(type(failures) is int and 0 <= failures < ATTEMPTS, 'invalid or exhausted attempt state')
+                    choice = choose_effort(cfg['effort_policy'], item, failures, budget)
+                    row.update(choice)
+                    dispatch_cfg = dict(cfg, selected_attempt=failures, agent_command=[choice['effort'] if arg == '{effort}' else arg
+                                                            for arg in cfg['agent_command']])
                 if not charge_recipe(registry, binding['recipe'], 1):
                     row.update(status='held', reason=f"recipe {binding['recipe']} reached its limit of {RECIPE_RUNS} repair runs")
                     continue
@@ -321,12 +369,12 @@ def step(cfg):
                     row.update(status='repair_pending', reason=wait)
                     continue
                 usage = {p.name for p in (target / 'Repairs' / 'Usage').glob('*.json')}
-                charge = dict(job=job, started=time.time(), reserved=CALLS_PER_ATTEMPT, calls=None)
+                charge = dict(job=job, started=time.time(), reserved=CALLS_PER_ATTEMPT, calls=None, **choice)
                 budget.append(charge)
                 atomic(budget_path, budget)
                 sent = True
                 try:
-                    dispatch(cfg, binding, own + 1, marker, store / 'GapRepairDispatch.log', permitted)
+                    dispatch(dispatch_cfg, binding, own + 1, marker, store / 'GapRepairDispatch.log', permitted)
                 except (OSError, ValueError, subprocess.SubprocessError) as error:
                     wait = str(error)
                     raise
@@ -357,9 +405,10 @@ def step(cfg):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--config-sha256')
     args = parser.parse_args()
     try:
-        print(json.dumps(step(settings(args.config))))
+        print(json.dumps(step(settings(args.config, args.config_sha256))))
         return 0
     except (Busy, OSError, ValueError, KeyError, TypeError, sqlite3.Error, subprocess.SubprocessError) as error:
         print('gap model repair refused: ' + str(error), file=sys.stderr)
