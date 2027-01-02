@@ -39,6 +39,7 @@ Each view reports its referenced configuration name in `Description` and its mod
 Each sheet's `FormatPath` is the saved external sheet format reference or `None`.
 For a [checked part directory](../../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md), pass the same bytes to `convert.adapters.solidworks.SheetInventory.InspectLinks.InspectLinks`.
 Its `Inventory` retains those sheets. Each entry in `Parts` lists its full saved path and all associated sheet and view owners. This additional check requires a native external part directory.
+Call [`InspectNotes`](../../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingNotes.md) from `convert.adapters.solidworks.SheetInventory.InspectNotes` for the inventory and the ordered plain keyword strings. These have no sheet attachments.
 Treat each indexed path as untrusted text. The reader opens no linked models. Drawing conversion remains unavailable.
 
 ## Conversion options

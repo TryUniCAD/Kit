@@ -85,6 +85,7 @@ NX and Creo both use `.prt`. Record the originating application and preserve any
 Standalone conversion remains unavailable for `.SLDDRW`, `.f3z`, `.f2d`, `.CATDrawing`, `.drw` and `.dxf`.
 The separate [SOLIDWORKS drawing inventory](../../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md) inspects saved sheet and view metadata in a bounded 2026 profile.
 [Drawing references](../../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md) additionally check saved external part paths and expose sheet format references. Both paths are read-only and open no referenced files.
+The [note text reader](../../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingNotes.md) recovers plain saved strings in document order without annotation placement.
 An [embedded drawing](../../Changes/Fusion/FusionDrawingPersistenceModel.md) supplies no standalone DWG evidence.
 
 ## File types, versions and feature boundaries

@@ -151,6 +151,8 @@ Branch `codex/sw-drawing-notes-01a2d14d`. Delivery PR pending. Work on 2027-01-0
 Provide opt-in read-only inspection of plain note text from validated drawing keyword records. Preserve sequence and whitespace, distinguish no keyword from empty text and reject ambiguous structure. Compare disclosed originals and independent edits through the shared suite. Exclude inferred sheet, placement, formatting, rendering, publication or native acceptance.
 Use the [saved drawing inventory](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md) and [authored note evidence](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/re/tooling/harness/AuthorDrawings.vbs). Keep #121 single-sheet layout research and construction independent. No reserved data or native resource.
 
+[Saved note evidence](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingNotes.md#evidence) records both runtimes. Windows SDK 71afa2e53d4ca121d900f29999b779827e691a91 exported 97 ordered note strings across 12 original drawings on Python 3.13.0 and 3.14.6. Both runtimes reproduced every observed string and order from the pinned keyword exports at 3c05335716e0b3706b49766f27e41eea138ee299. Six drawings contained no note keyword. All four disclosed authored captions were present. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+
 ### B08-JoinedBoss
 
 Status is checking. [Task 365823654](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365823654) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
