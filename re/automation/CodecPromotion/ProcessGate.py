@@ -20,10 +20,11 @@ sys.path.insert(0, str(ROOT / "re/automation"))
 from InferenceArchiveGate import GateStore
 from InferenceHoldoutGate import HOLDOUT_LINEAGE, SCOPE, submit
 from CodecPatch import revision
+from CodecPromotion.LearningGate import exercise_learning
 from GapRepair.ProcessSmoke import exercise_saved_reader
 
 
-def exercise(work, store, statuses, mode, image):
+def exercise(work, store, statuses, mode, image, learned):
     repo = work / mode
     subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "--detach", "--no-checkout", str(repo), "HEAD"], check=True)
 
@@ -87,6 +88,14 @@ def exercise(work, store, statuses, mode, image):
                "--store", str(store), "--request", str(spec), "--image", image, "--output", str(patch),
                "--candidate", str(candidate)]
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, (repo / "src", repo / "Cli")))}
+    if mode == "writer":
+        binding, rule = learned
+        spec.write_text(json.dumps({**request, "learn": binding, "rule": rule + " "}))
+        refusal = subprocess.run([*command, "--job", binding["job"], "--receipt", binding["receipt"]],
+                                 capture_output=True, text=True, cwd=repo, env=env, timeout=60)
+        if refusal.returncode != 1 or "learned encoder differs" not in refusal.stderr or patch.exists():
+            raise RuntimeError("changed encoder was not refused: " + refusal.stderr)
+        spec.write_text(json.dumps(request))
     for case in ("contradiction", "consistent"):
         job = SCOPE + ":" + case
         result = subprocess.run([*command, "--job", job, "--receipt", statuses[job]["receipt"]],
@@ -111,9 +120,10 @@ if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         gate = GateStore(work)
+        learned = exercise_learning(gate)
         submit(gate, "consistent", HOLDOUT_LINEAGE, 7.0)
         submit(gate, "contradiction", HOLDOUT_LINEAGE, 9.0)
         results = gate.run()
         for mode in ("reader", "writer"):
-            exercise(work, gate.store, results, mode, sys.argv[1])
+            exercise(work, gate.store, results, mode, sys.argv[1], learned)
         exercise_saved_reader(ROOT, work, sys.argv[1], revision())

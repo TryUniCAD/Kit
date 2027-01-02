@@ -208,6 +208,30 @@ The request carries the supplied expectations and references to existing measure
 Preparation checks input consistency only. Qualification still requires independent evidence, a settled inference receipt, and execution through `codec-patch`.
 The builder leaves job submission and qualification to the operator.
 
+## Learn a numeric field encoder
+
+For an `inference.fields` plan, set `encodings` to `{"learn":"m"}` if the authored quantity uses metres.
+Keep the stream pins, aligned spans, model inputs, independent lineages and controls.
+The search checks integer and floating layouts, byte order, sign, half, double and scale factors of 0.001, 1000 and 0.01.
+If independent evidence fixes the layout, use `{"learn":"m","wire":{"type":"f64","endian":"little"}}`.
+That search checks powers, products and ratios with one control axis and omits the 0.01 scale.
+The bounded search can leave a field ambiguous. Add distinguishing discovery samples and reserve new holdouts.
+
+To inspect the candidate or prepare a measured request, use the completed job and its current receipt.
+Replace both `rule` and `discovery_sha256` in the builder inputs with `"learn":{"job":"JOB","receipt":"RECEIPT_SHA256"}`.
+Keep the research note, modules and separate qualification cases.
+
+```sh
+python re/automation/LearnEncoder.py --store Store --scope SCOPE --job JOB --receipt RECEIPT_SHA256
+python re/automation/BuildWriterRequest.py --store Store --inputs WriterInputs.json --output WriterRequest.json
+```
+
+The generated `encode_field(model)` uses the quantity and control names as model keys.
+Each discovery, challenge and holdout prediction must match the field bytes exactly.
+At least one holdout must yield a new field value. A tolerance match alone cannot qualify.
+Use the same job and receipt with `codec-patch`. It regenerates and checks the rule before proposal.
+The [field learning change](../../../Changes/Research/Writers/Promotion/EncoderLearning.md) describes the limits.
+
 ## Qualify and replay a supplied candidate
 
 Pass the assembled request to `codec-patch` with the completed inference job

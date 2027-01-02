@@ -91,14 +91,25 @@ def evaluate(plan, streams, plan_sha256):
         }
         sample["data"] = streams[observation["role"]]
         groups[observation["split"]].append(sample)
+    encodings = plan["encodings"]
+    if isinstance(encodings, dict):
+        from InferenceEncoding import numeric_search
+
+        if set(encodings) not in ({"learn"}, {"learn", "wire"}):
+            raise ValueError("automatic search requires the model unit and optional wire layout")
+        if "wire" in encodings and not isinstance(encodings["wire"], dict):
+            raise ValueError("expected an explicit numeric wire layout")
+        encodings = numeric_search(label(encodings["learn"]), plan["confounds"], encodings.get("wire"))
     result = search_fields(
         groups["discovery"],
         groups["holdout"],
         challenges=groups["challenge"],
-        encodings=plan["encodings"],
+        encodings=encodings,
         tolerance=plan["tolerance"],
         confounds=plan["confounds"],
     )
+    if isinstance(plan["encodings"], dict):
+        result["automatic_search"] = plan["encodings"]
     return {
         "inference_version": 1,
         "kind": FIELD_KIND,
