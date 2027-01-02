@@ -84,6 +84,7 @@ The [CATIA and NX formats](https://help.solidworks.com/2024/English/SolidWorks/S
 NX and Creo both use `.prt`. Record the originating application and preserve any Creo save number separately from the product release.
 Standalone conversion remains unavailable for `.SLDDRW`, `.f3z`, `.f2d`, `.CATDrawing`, `.drw` and `.dxf`.
 The separate [SOLIDWORKS drawing inventory](../../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md) inspects saved sheet and view metadata in a bounded 2026 profile.
+[Drawing references](../../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md) additionally check saved external part paths and expose sheet format references. Both paths are read-only and open no referenced files.
 An [embedded drawing](../../Changes/Fusion/FusionDrawingPersistenceModel.md) supplies no standalone DWG evidence.
 
 ## File types, versions and feature boundaries

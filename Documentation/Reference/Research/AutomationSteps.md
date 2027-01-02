@@ -1165,6 +1165,21 @@ Done: the [ellipse boss](../../../re/solidworks/records/EllipseBossWriter2026.md
 Open: the native measurement of 47 generated files. The [batch](../../../re/solidworks/records/PartWriterNativeBatch2026.md) is ready and was not run.
 The live project item is not updated. This record is the only claim.
 
+### A12-PartWriterNative47
+
+[Task 365214042](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365214042) belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on `codex/sw-native47-01a2d14d`.
+Delivery is [PR #980](https://github.com/TryUniCAD/Kit/pull/980) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365229554)). This January 1 operator window covers only the [47 unmeasured files](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/solidworks/measurements/2026/PartWriterRequests.json) identified by [A12d](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/Documentation/Reference/Research/AutomationSteps.md#a12d-sharedpartfeatures).
+The original [worker](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/tooling/sw2026/RunPartRequests.py) used the pinned P03 control, exact compressor outputs and the 34.5.2.0604 installation on the primary Windows 11 desktop.
+The A03 lease and an idle desktop are required. The baseline and writer both include the [merged capture runtime](https://github.com/TryUniCAD/Kit/commit/ba0c2ef00e59043f91a51171409c0e91ecf2f8cf).
+The [batch estimate](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/solidworks/records/PartWriterNativeBatch2026.md) uses 143 serial sessions for one batch. Separate groups need additional controls.
+Exit requires revision-bound candidate hashes, healthy controls, fresh open, rebuild, measured dimensions and bodies, edit, restore and saved edit reopen observations for each file.
+Retain failures and pending cases. No implementation ownership transfer, feature completion or SDK release follows from an observation.
+Group 01 on Oracle 2 did not start a control session because its license server was unavailable. A03 recorded `ed67775f3a5572481d3669cfae2a08442de5b6d1b6d756f6bd95d926b406dd87`. The primary desktop has the same executable digest. All 47 generated files match the requested hashes. Group 02 on the primary desktop returned a license error before opening P03. A03 recorded `fa5099e22fe29604f8b628c4d644ae1e3edc11b8e776dd592f5ba5d573497f3f`.
+The [queue record](../../Changes/Research/Verification/SolidworksPartRequestObservations.md#delivery) for #980 at `30689962a87e804d6711ce49355c6bb71d547fde` covers the preparation and failure reports only.
+Status is blocked pending a valid seat. Both control runs were invalid, all 47 native observations remain pending and neither installation is reserved.
+[Packet digests, controls and controller receipts](../../Changes/Research/Verification/SolidworksPartRequestObservations.md)
+On 2027-01-02, the [retained worker](https://github.com/TryUniCAD/Kit/blob/3c8349c903987a9661df5bd717ccc87553ce9725/re/solidworks/records/PartWriterNativeBatch2026.md) reproduced both packet digests. The five plans cover 151 sessions with ten controls. Follow the [recovery steps](../../Changes/Research/Verification/SolidworksPartRequestObservations.md#resume) for the next licensed run. No new SOLIDWORKS session ran.
+
 ### Existing A12 evidence
 
 The [caller-supplied rectangular Boss candidate](../../Changes/Research/Writers/SolidWorks/Metadata/SolidWorksPortableBossCandidate.md) accepts a validated neutral document and explicit typed target state for the bounded Front/Right, signed blind-extrusion scope.

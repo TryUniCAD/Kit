@@ -254,7 +254,7 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#770](https://github.com/TryUniCAD/Kit/pull/770) | feat(research): recipe drafts and operations tools (part 5 of 8) | Stephen316 | codex/research-stack-part-5 → codex/research-stack-part-4 (stack parent #769) |
 | [#769](https://github.com/TryUniCAD/Kit/pull/769) | feat(research): inference grid, capture and round-trip tools (part 4 of 8) | Stephen316 | codex/research-stack-part-4 → codex/research-stack-part-3 (stack parent #768) |
 | [#768](https://github.com/TryUniCAD/Kit/pull/768) | feat(research): research gotchas and acceptance evidence (part 3 of 8) | Stephen316 | codex/research-stack-part-3 → codex/research-stack-part-2 (stack parent #767) |
-| [#767](https://github.com/TryUniCAD/Kit/pull/767) | feat(research): research change records and acceptance evidence (part 2 of 8) | Stephen316 | codex/research-stack-part-2 → codex/research-stack-part-1 (stack parent #766) |
+| [#767](https://github.com/TryUniCAD/Kit/pull/767) | feat(research): research change records and acceptance evidence (part 2 of 8) | Stephen316 | codex/research-stack-part-2 → main |
 | [#766](https://github.com/TryUniCAD/Kit/pull/766) | feat(research): reader, investigator and inference code (part 1 of 8) | Stephen316 | codex/research-stack-part-1 → main |
 | [#786](https://github.com/TryUniCAD/Kit/pull/786) | feat(review): prepare ten concurrent reviewers and flag failed assessments | jdharcourt | feat/review-capacity-ten-20261225-1314 → main |
 | [#939](https://github.com/TryUniCAD/Kit/pull/939) | fix(deps): bump actions/create-github-app-token from 3.4.0 to 3.5.0 | dependabot[bot] | dependabot/github_actions/actions/create-github-app-token-3.5.0 → main |
@@ -386,7 +386,7 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#972](https://github.com/TryUniCAD/Kit/pull/972) | Feat - Qualify composed designs and replay affected CAD cases | Stephen316 | codex/kit-selective-qualification → codex/supervisor-wake-retry (stack parent #789) |
 | [#974](https://github.com/TryUniCAD/Kit/pull/974) | Fix - Report supervisor state and check the full gap cycle | Stephen316 | codex/report-unattended-cycle → codex/supervisor-wake-retry (stack parent #789) |
 | [#975](https://github.com/TryUniCAD/Kit/pull/975) | feat(solidworks): write six more part features from the reader field definitions | Stephen316 | codex/solidworks-part-writer-2 → main |
-| [#976](https://github.com/TryUniCAD/Kit/pull/976) | feat(convert): round trip every generated solidworks part family through kit json | Stephen316 | codex/prove-parametric-conversion → codex/solidworks-part-writer-2 (stack parent #975) |
+| [#976](https://github.com/TryUniCAD/Kit/pull/976) | feat(convert): round trip every generated solidworks part family through kit json | Stephen316 | codex/prove-parametric-conversion → main |
 | [#978](https://github.com/TryUniCAD/Kit/pull/978) | Fix - Deliver offline sketch checks with their required helpers | Stephen316 | codex/sketch-evidence-766 → main |
 | [#979](https://github.com/TryUniCAD/Kit/pull/979) | feat(sdk): round trip measured solidworks parts through kit json | fyoz | codex/sw-interchange-01a2d14d → main |
 | [#980](https://github.com/TryUniCAD/Kit/pull/980) | docs(research): record solidworks part writer packets and failed startup controls | fyoz | codex/sw-native47-01a2d14d → main |
@@ -425,3 +425,23 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1013](https://github.com/TryUniCAD/Kit/pull/1013) | feat(solidworks): prepare capsule bosses with shared line and arc joins | fyoz | codex/sw-capsule-boss-01a2d14d → codex/sw-offset-preview-01a2d14d (stack parent #1011) |
 | [#1014](https://github.com/TryUniCAD/Kit/pull/1014) | feat(solidworks): read closed capsule sketches and analytic boss solids | fyoz | codex/sw-capsule-read-01a2d14d → codex/sw-capsule-boss-01a2d14d (stack parent #1013) |
 | [#1015](https://github.com/TryUniCAD/Kit/pull/1015) | feat(solidworks): edit and preview the driving depth on generated capsules | fyoz | codex/sw-capsule-edits-01a2d14d → codex/sw-capsule-read-01a2d14d (stack parent #1014) |
+| [#1016](https://github.com/TryUniCAD/Kit/pull/1016) | feat(solidworks): prepare blind circular pockets on a generated boss | fyoz | codex/sw-shared-pocket-01a2d14d → codex/sw-capsule-edits-01a2d14d (stack parent #1015) |
+| [#1017](https://github.com/TryUniCAD/Kit/pull/1017) | feat(solidworks): read blind pockets into editable designs and analytic solids | fyoz | codex/sw-pocket-solids-01a2d14d → codex/sw-shared-pocket-01a2d14d (stack parent #1016) |
+| [#1018](https://github.com/TryUniCAD/Kit/pull/1018) | feat(solidworks): edit and preview generated blind pocket dimensions | fyoz | codex/sw-pocket-edits-01a2d14d → codex/sw-pocket-solids-01a2d14d (stack parent #1017) |
+| [#1019](https://github.com/TryUniCAD/Kit/pull/1019) | feat(solidworks): verify drawing part references across views and sheets | fyoz | codex/sw-drawing-references-01a2d14d → main |
+| [#1020](https://github.com/TryUniCAD/Kit/pull/1020) | fix(solidworks): isolate ambiguous nested mate paths during partial assembly reads | fyoz | codex/sw-nested-mate-paths-01a2d14d → main |
+| [#1021](https://github.com/TryUniCAD/Kit/pull/1021) | feat(solidworks): prepare two joined rectangular bosses from editable sketches | fyoz | codex/sw-joined-boss-01a2d14d → main |
+| [#1022](https://github.com/TryUniCAD/Kit/pull/1022) | feat(solidworks): read joined bosses as editable profiles and a connected solid | fyoz | codex/sw-joined-solids-01a2d14d → main |
+| [#1023](https://github.com/TryUniCAD/Kit/pull/1023) | feat(solidworks): move and resize joined bosses with exact undo | fyoz | codex/sw-joined-edits-01a2d14d → main |
+| [#1024](https://github.com/TryUniCAD/Kit/pull/1024) | feat(solidworks): resolve expanded assembly placements in root space | fyoz | codex/sw-assembly-placement-01a2d14d → main |
+| [#1025](https://github.com/TryUniCAD/Kit/pull/1025) | feat(solidworks): prepare a finite Top and Right intersection axis on joined stock | fyoz | codex/sw-joined-axis-01a2d14d → main |
+| [#1026](https://github.com/TryUniCAD/Kit/pull/1026) | fix(solidworks): require a unique component definition for cached meshes | fyoz | codex/sw-assembly-mesh-owners-01a2d14d → main |
+| [#1027](https://github.com/TryUniCAD/Kit/pull/1027) | feat(solidworks): preserve drawing sheet indexes and saved property captions | fyoz | codex/sw-sheet-properties-01a2d14d → main |
+| [#1028](https://github.com/TryUniCAD/Kit/pull/1028) | feat(solidworks): read literal note text from saved drawing keywords | fyoz | codex/sw-drawing-notes-01a2d14d → main |
+| [#1029](https://github.com/TryUniCAD/Kit/pull/1029) | feat(solidworks): construct two named radii on one fixed sketch centre | fyoz | codex/sw-paired-radii-01a2d14d → main |
+| [#1030](https://github.com/TryUniCAD/Kit/pull/1030) | feat(solidworks): read finite axes and their two ordered plane selections | fyoz | codex/sw-joined-axis-read-01a2d14d → main |
+| [#1031](https://github.com/TryUniCAD/Kit/pull/1031) | feat(solidworks): prepare a fresh ring boss from two named radius drivers | fyoz | codex/sw-ring-boss-01a2d14d → codex/sw-paired-radii-01a2d14d (stack parent #1029) |
+| [#1032](https://github.com/TryUniCAD/Kit/pull/1032) | feat(solidworks): read generated two-loop rings and reconstruct their solids | fyoz | codex/sw-ring-solids-01a2d14d → codex/sw-ring-boss-01a2d14d (stack parent #1031) |
+| [#1033](https://github.com/TryUniCAD/Kit/pull/1033) | feat(solidworks): edit verified ring radii and blind depth with reversible solid previews | fyoz | codex/sw-ring-edits-01a2d14d → codex/sw-ring-solids-01a2d14d (stack parent #1032) |
+| [#1034](https://github.com/TryUniCAD/Kit/pull/1034) | feat(solidworks): reconstruct blind and through simple holes on a selected upper face | fyoz | codex/sw-hole-solids-01a2d14d → codex/sw-pocket-solids-01a2d14d (stack parent #1017) |
+| [#1035](https://github.com/TryUniCAD/Kit/pull/1035) | feat(solidworks): derive the angled display plane from a recovered finite axis | fyoz | codex/sw-hinge-plane-01a2d14d → codex/sw-joined-axis-read-01a2d14d (stack parent #1030) |
