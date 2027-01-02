@@ -42,9 +42,9 @@ def TestOffRadius(Quick: bool) -> None:
         assert isinstance(Actual, CircleGeometry)
         assert Actual.radius == Radius
         (Radial,) = (
-            Item
-            for Item in Reopened.parameters
-            if Item.attributes["dimension_kind"] == "radius"
+            Entry
+            for Entry in Reopened.parameters
+            if Entry.attributes["dimension_kind"] == "radius"
         )
         assert Radial.attributes["native_value"] == Native
         assert (Reopened.brep is not None) == Geometry
