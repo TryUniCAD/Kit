@@ -146,7 +146,10 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-DrawingReferences
 
-Status is checking. [Task 365805162](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365805162) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1019#pullrequestreview-6587628888) covered excerpts at `b070a1ea0f7afe663622d3099388f3617ad52d6b`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53238341191) passed at `35161155c67c413517117b371234fea93d06a098`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/35161155c67c413517117b371234fea93d06a098) is `35161155c67c413517117b371234fea93d06a098`.
+[Integration reports](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md#accepted-offline-delivery) record the exact limits. Matched saved external part paths across 12 drawings and 21 views. Three external sheet format references. All 79 drawing cases passed on the Linux candidate, including two synthetic same-name parts in different folders. No drawing conversion or new native acceptance.
+
+[Task 365805162](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365805162) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
 Branch `codex/sw-drawing-references-01a2d14d`. [PR #1019](https://github.com/TryUniCAD/Kit/pull/1019) opened at `97da98d3604702b4301938a40f011d9e75bef095` ([delivery 365812613](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365812613)). Work on 2027-01-02 builds on [#1002](https://github.com/TryUniCAD/Kit/pull/1002) at `68403906c4520947528b998bd7c09afed7898d0c`.
 Compare the native drawing directory with sheet and view ownership, retain explicit external format references, and reject inconsistent links. Exercise multi-sheet and multi-view controls, including malformed inputs, with integration coverage and shared candidate execution. Do not follow saved paths or infer positions, view scales or native qualification.
 Use the [saved drawing inventory](../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md) with its disclosed controls and the existing header directory reader. Keep #121 single-sheet layout research and construction independent. No reserved data or native resource.
@@ -191,6 +194,15 @@ Status is complete for this bounded offline task. [Scoped approval](https://gith
 Branch `codex/sw-planning-inputs-01a2d14d`. [PR #1012](https://github.com/TryUniCAD/Kit/pull/1012) opened at `68b6ae9082d7ae0e52dbec0a6a9b139a45935e2d` ([delivery 365628419](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365628419)). [Planning input evidence](../Changes/Planning/InterchangePlanningInputs.md#evidence) at `73b069d58828a4712283dacd2a089ac62748e7e2` retained 130 tasks, 124 links and all 5,463 board items. Shared candidate results are recorded above. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) and [#1001](https://github.com/TryUniCAD/Kit/pull/1001).
 Split the ordered planning records into tracked inputs. Retain every task, link, schedule, status and evidence field, validate the combined graph, protect schedule exports and pass the existing reconstruction and queue checks.
 Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md) for all subsequent SOLIDWORKS work. No CAD resource requested or catalogue status changed.
+
+### B08-NestedMatePaths
+
+Status is checking. [Task 365813973](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365813973) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-nested-mate-paths-01a2d14d`. [PR #1020](https://github.com/TryUniCAD/Kit/pull/1020) opened at `8bb991e22204d61d52d8632422dd688668b91495` ([delivery 365820520](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365820520)). Work on 2027-01-02 builds on [#1001](https://github.com/TryUniCAD/Kit/pull/1001) at `34ee9fc80b237a0bf35d7e9902976deee84c1e30`.
+Keep an ambiguous nested mate occurrence from aborting a partial import after definition and item mapping. Preserve strict refusal, valid parent mates, groups and payloads, and identify the failed child. Exercise the SDK, deferred loading, JSON, shared CI and the queue. No new interpretation of unmatched labels, reference decoding or assembly writing.
+Use the [pinned nested assembly sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md) and the existing occurrence mapper. Keep #236, #242 and #261 independent. No new reserved data or native resource. The disclosed #1001 pair remains regression-only.
+
+[Path resolution](../Changes/Solidworks/Inspection/Assemblies/NestedMatePaths.md#evidence) at `0c2f73c68444db74387fb53709a351fc70498e97` is ready for shared verification of partial and strict imports. Assembly writing and native verification remain outside this child.
 
 ### B08-NestedMateSources
 

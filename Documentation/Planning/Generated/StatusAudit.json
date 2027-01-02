@@ -240,16 +240,38 @@
     1016,
     1017,
     1018,
-    1019
+    1020
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:assembly:subassembly",
+      "TaskId": "B08-NestedMatePaths",
+      "Boundary": "Diagnostic isolation by child source, no alternate configuration selection.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-NestedMatePaths",
+      "Boundary": "Refuse ambiguous nested mate labels without retaining incomplete owners.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:drawing-document",
       "TaskId": "B08-DrawingReferences",
       "Boundary": "Verify saved model directory identity only.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53238341191",
+          "Revision": "35161155c67c413517117b371234fea93d06a098"
         }
       }
     },
@@ -259,7 +281,9 @@
       "Boundary": "Identify explicit saved external format paths. No template resolution.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53238341191",
+          "Revision": "35161155c67c413517117b371234fea93d06a098"
         }
       }
     },
@@ -269,7 +293,9 @@
       "Boundary": "Bind indexed model references to the saved directory, excluding geometry.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53238341191",
+          "Revision": "35161155c67c413517117b371234fea93d06a098"
         }
       }
     },
