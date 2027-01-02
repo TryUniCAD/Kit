@@ -2,6 +2,13 @@
 
 The [part plan](../../../Reference/Research/SolidWorksAutomation.md) and [Mermaid diagram](../../../Reference/Research/SolidWorksAutomation.mmd) distinguish implemented research steps from outcomes that still require measurement. Open the diagram in a Mermaid viewer. A green border includes tools delivered in open pull requests. A dashed amber border marks partial implementation.
 
+## Diagram refresh on 2 January 2027
+
+The [implementation snapshot](../../../Reference/Research/SolidWorksAutomation.md#implementation-on-2-january-2027) counts the whole-part decision and evidence report as scoped implementations in [PR #1044](https://github.com/TryUniCAD/Kit/pull/1044).
+The two nodes describe software behavior. A real part still needs independent acceptance.
+The controller process checks used simulated native receipts and a temporary ledger.
+The [hosted diagram](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) includes a dated PR inventory. Refresh both snapshots when the implementation changes.
+
 ## Evidence on 27 December 2026
 
 - [Readiness](https://github.com/TryUniCAD/Kit/pull/898) and [file checks](https://github.com/TryUniCAD/Kit/pull/901) checked synthetic cohort metadata against independently supplied hashes. They do not authorize a capture.
