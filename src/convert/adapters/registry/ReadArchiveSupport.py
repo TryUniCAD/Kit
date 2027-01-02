@@ -1,3 +1,4 @@
+from dataclasses import replace as ReplaceValue
 from hashlib import sha256 as HashBytes
 from struct import error as StructError
 
@@ -23,6 +24,8 @@ def ReadSupport(Document: CadDocument) -> NativeModel | None:
         NativePartModel,
     )
 
+    from convert.adapters.solidworks.Core.Properties.WithPartProps import WithPartProps
+
     Payload = Document.metadata.get(KSourceBytesKey)
     Digest = Document.source.sha256
     if (
@@ -46,9 +49,9 @@ def ReadSupport(Document: CadDocument) -> NativeModel | None:
         Model = NativePartModel(Archive, None)
     except (SldprtFormatError, StructError):
         return None
-    if (
-        not Model.configurations
-        or Configurations(Model, None) != Document.configurations
-    ):
+    if not Model.configurations:
+        return None
+    Fresh = ReplaceValue(Document, configurations=Configurations(Model, None))
+    if WithPartProps(Fresh, Archive).configurations != Document.configurations:
         return None
     return Model

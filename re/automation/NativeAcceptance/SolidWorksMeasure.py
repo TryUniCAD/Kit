@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 import math
 import random
 from pathlib import Path
@@ -83,11 +84,33 @@ def MeasurePart(document, app):
         props = body.GetMassProperties(1.0)
         if props is None or len(props) < 6:
             raise ValueError("native body has no measured mass properties")
-        bodies.append({"name": body.Name, "volume_mm3": float(props[3]) * 1e9, "center_mm": [float(item) * 1000 for item in props[:3]], "faces": int(Member(body, "GetFaceCount")), "edges": int(Member(body, "GetEdgeCount")), "vertices": len(Member(body, "GetVertices") or ()), "geometry": MeasureBrep(body, f"body:{index}", semantics["gaps"], document.Extension)})
-    return {"bodies": bodies, "features": features, "parameters": parameters, "sketches": sketches, "semantics": semantics, "configuration": str(document.ConfigurationManager.ActiveConfiguration.Name)}
+        bodies.append({"name": body.Name, "volume_mm3": float(props[3]) * 1e9, "area_mm2": float(props[4]) * 1e6, "center_mm": [float(item) * 1000 for item in props[:3]], "faces": int(Member(body, "GetFaceCount")), "edges": int(Member(body, "GetEdgeCount")), "vertices": len(Member(body, "GetVertices") or ()), "geometry": MeasureBrep(body, f"body:{index}", semantics["gaps"], document.Extension)})
+    return {"bodies": bodies, "features": features, "parameters": parameters, "sketches": sketches, "semantics": semantics, "configuration": str(document.ConfigurationManager.ActiveConfiguration.Name), "density_kg_m3": float(document.Extension.GetUserPreferenceDouble(7, 0))}
 
 
-def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edit-", save_campaign=None, fresh_reopen=False):
+def FailureMessage(error):
+    return f"{type(error).__name__}: {error}"[:2048]
+
+
+def RecordFailure(result, message, stage, *, preserve=True):
+    result["status"] = "failed"
+    if preserve and "error" in result:
+        result.setdefault("secondary_failures", []).append({"stage": stage, "error": message})
+    else:
+        result["error"] = message
+
+
+@contextmanager
+def Cleanup(observations, stage):
+    try:
+        yield
+    except Exception as error:
+        if observations is None:
+            raise
+        RecordFailure(observations, FailureMessage(error), stage)
+
+
+def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edit-", save_campaign=None, fresh_reopen=False, observations=None):
     import pythoncom
     from win32com.client import VARIANT
 
@@ -95,7 +118,9 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
     warnings = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
     document = app.OpenDoc6(str(work / request["source"]), 1, 3, request.get("configuration") or "", errors, warnings)
     sharing_violation = retain_document and int(warnings.value) & SharingViolationWarning
-    result = {"application": "solidworks", "build": str(Member(app, "RevisionNumber")), "load_errors": [int(errors.value)] if errors.value else [], "load_warnings": [int(warnings.value)] if warnings.value else [], "edits": []}
+    part_evidence = request.get("part_evidence") is True and save_campaign is None
+    result = observations if part_evidence and observations is not None else {}
+    result.update(application="solidworks", build=str(Member(app, "RevisionNumber")), load_errors=[int(errors.value)] if errors.value else [], load_warnings=[int(warnings.value)] if warnings.value else [], edits=[])
     if retain_document and int(errors.value) & RepairRequiredError:
         failure = NativeDesktopReopenFailure if fresh_reopen else NativeDesktopLoadFailure
         raise failure(request, int(errors.value), int(warnings.value))
@@ -109,7 +134,7 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
             raise NativeDesktopLoadFailure(request, int(errors.value), int(warnings.value))
         raise ValueError(f"SOLIDWORKS could not open the candidate: {errors.value}")
     try:
-        if (retain_document or request["role"] == "capture_sample") and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
+        if (retain_document or request.get("part_evidence") or request["role"] == "capture_sample") and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
             raise ValueError("owned batch opened a different document")
         if sharing_violation:
             raise NativeSharingViolation(request["source"], int(errors.value), int(warnings.value))
@@ -142,6 +167,9 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
                 handle = document.Parameter(parameter["name"])
                 original = float(handle.SystemValue)
                 value = original * factor if abs(original) > 1e-12 else (0.1 if parameter["unit"] == "rad" else 0.001)
+                edit = {"parameter": parameter["name"], "original_value": original, "edited_value": value, "unit": parameter["unit"]}
+                if part_evidence:
+                    result["edits"].append(edit)
                 edit_failure = None
                 try:
                     handle.SystemValue = value
@@ -149,39 +177,92 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
                         raise ValueError("SOLIDWORKS driving edit was not applied or did not rebuild")
                     measured = MeasurePart(document, app)
                     saved = work / f"{edit_prefix}{index}.SLDPRT"
-                    save_status = None
+                    edit.update(measured=measured, saved=saved.name)
                     if save_campaign is not None:
                         from EncoderRoundTrip.DesktopAuthorLock import save_desktop_edit
 
                         save_status = save_desktop_edit(document, saved, save_campaign)
+                        if save_status is not None:
+                            edit["save_status"] = save_status
+                    elif part_evidence:
+                        save_errors = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
+                        save_warnings = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
+                        returned = document.Extension.SaveAs(str(saved), 0, 1, export_data, save_errors, save_warnings)
+                        save_status = [bool(returned), int(save_errors.value), int(save_warnings.value)]
+                        edit["save_status"] = save_status
+                        WriteJson(work / f"save-{index}.json", {
+                            "nonce": request["nonce"], "parameter": parameter["name"], "saved": saved.name,
+                            "save_status": save_status,
+                        })
+                        if save_status != [True, 0, 0]:
+                            raise ValueError("SOLIDWORKS could not save the edited candidate without warnings")
                     elif not document.Extension.SaveAs(str(saved), 0, 1, export_data, errors, warnings) or errors.value or warnings.value:
                         raise ValueError("SOLIDWORKS could not save the edited candidate without warnings")
                     if sum(path.stat().st_size for path in work.glob(f"{edit_prefix}*.SLDPRT")) > 256 * 1024 * 1024:
                         raise ValueError("edited native output exceeds 256 MiB")
-                    result["edits"].append({"parameter": parameter["name"], "original_value": original, "edited_value": value, "unit": parameter["unit"], "measured": measured, "saved": saved.name})
-                    if save_status is not None:
-                        result["edits"][-1]["save_status"] = save_status
+                    if not part_evidence:
+                        result["edits"].append(edit)
                 except Exception as error:
-                    edit_failure = error
+                    edit_failure = True if part_evidence else error
                     raise
                 finally:
                     try:
                         handle.SystemValue = original
                         if not document.ForceRebuild3(False):
                             raise ValueError("SOLIDWORKS driving parameter restore did not rebuild")
+                        if part_evidence:
+                            edit["restored"] = MeasurePart(document, app)
                     except Exception as restore_error:
-                        if save_campaign is None or edit_failure is None:
+                        if part_evidence:
+                            edit["restore_failure"] = FailureMessage(restore_error)
+                            if edit_failure is None:
+                                raise
+                        elif save_campaign is None or edit_failure is None:
                             raise
-                        edit_failure.restore_failure = {
-                            "type": type(restore_error).__name__,
-                            "error": str(restore_error), "hresult": getattr(restore_error, "hresult", None),
-                        }
-                        edit_failure.add_note(f"Parameter restore also failed: {restore_error}")
-                result["edits"][-1]["restored"] = MeasurePart(document, app)
+                        else:
+                            edit_failure.restore_failure = {
+                                "type": type(restore_error).__name__,
+                                "error": str(restore_error), "hresult": getattr(restore_error, "hresult", None),
+                            }
+                            edit_failure.add_note(f"Parameter restore also failed: {restore_error}")
+                if not part_evidence:
+                    edit["restored"] = MeasurePart(document, app)
         return {**result, "status": "measured"}
+    except Exception as error:
+        if part_evidence:
+            result.update(status="failed", error=FailureMessage(error))
+        raise
     finally:
         if not retain_document:
-            app.QuitDoc(str(Member(document, "GetTitle")))
+            with Cleanup(result if part_evidence and result.get("status") == "failed" else None, "QuitDoc"):
+                app.QuitDoc(str(Member(document, "GetTitle")))
+
+
+def WriteResponse(path, result, part_evidence):
+    while True:
+        try:
+            WriteJson(path, result)
+            return
+        except (ValueError, TypeError, RecursionError, OverflowError) as error:
+            if not part_evidence:
+                raise
+            if not result.get("observations_truncated"):
+                RecordFailure(result, FailureMessage(error), "response")
+                result["observations_truncated"] = True
+            if result.get("edits"):
+                edit = result["edits"][-1]
+                if "restored" in edit:
+                    del edit["restored"]
+                elif "measured" in edit:
+                    del edit["measured"]
+                else:
+                    result["edits"].pop()
+            elif "rebuilt" in result:
+                del result["rebuilt"]
+            elif "opened" in result:
+                del result["opened"]
+            else:
+                raise
 
 
 def MainMeasure():
@@ -193,8 +274,10 @@ def MainMeasure():
     work = Path(sys.argv[1]).resolve(strict=True)
     request = ReadJson(work / "request.json")
     result = {"status": "unavailable", "nonce": request["nonce"], "source_sha256": request["source_sha256"]}
+    part_evidence = request.get("part_evidence") is True
+    observations = result if part_evidence else None
     app, handle = None, None
-    with HoldMutex(OracleMutex) as held:
+    with Cleanup(observations, "session"), HoldMutex(OracleMutex) as held:
         if not held or IsSolidWorksRunning():
             WriteJson(work / "response.json", {**result, "error": "close SOLIDWORKS before verification so Kit can start a fresh owned session"})
             return 4
@@ -204,10 +287,17 @@ def MainMeasure():
                 raise ValueError("native candidate changed before measurement")
             app = DispatchEx("SldWorks.Application")
             pid = int(Member(app, "GetProcessID"))
-            handle = win32api.OpenProcess(0x100000, False, pid)
             if Member(app, "GetDocumentCount"):
                 app = None
                 raise ValueError("new SOLIDWORKS process unexpectedly contains documents")
+            if part_evidence:
+                from WindowsIdentity import PROCESS_QUERY_LIMITED_INFORMATION, SYNCHRONIZE, creation_time
+                from WindowsProcessExit import ExitWatch, observe_exit
+
+                handle = win32api.OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+                result.update(pid=pid, process_start=creation_time(int(handle)), exit_observed=False)
+            else:
+                handle = win32api.OpenProcess(0x100000, False, pid)
             if request["role"] == "capture_sample":
                 from WindowsIdentity import process_start
 
@@ -216,25 +306,45 @@ def MainMeasure():
                     raise ValueError("verification process identity unavailable")
             app.UserControlBackground = True
             app.Visible = False
-            result.update(MeasureSource(app, work, request), pid=pid)
+            result.update(MeasureSource(app, work, request, observations=observations), pid=pid)
             if Member(app, "GetDocumentCount"):
                 raise ValueError("SOLIDWORKS retained a document after candidate cleanup")
             result["documents_after"] = 0
         except Exception as error:
-            result.update(status="failed", error=f"{type(error).__name__}: {error}"[:2048])
+            result.update(status="failed", error=FailureMessage(error))
         finally:
-            if app is not None:
-                if not Member(app, "GetDocumentCount"):
-                    Member(app, "ExitApp")
-                    del app
-                    if win32event.WaitForSingleObject(handle, 30000) != win32event.WAIT_OBJECT_0:
-                        result.update(status="failed", error="owned SOLIDWORKS process did not exit")
-                else:
-                    result.update(status="failed", error="SOLIDWORKS retained documents; session left open for recovery")
-            if handle is not None:
-                handle.Close()
-            pythoncom.CoUninitialize()
-    WriteJson(work / "response.json", result)
+            with Cleanup(observations, "shutdown"):
+                if app is not None:
+                    if not Member(app, "GetDocumentCount"):
+                        Member(app, "ExitApp")
+                        del app
+                        if handle is None or win32event.WaitForSingleObject(handle, 30000) != win32event.WAIT_OBJECT_0:
+                            RecordFailure(result, "owned SOLIDWORKS process did not exit", "shutdown", preserve=part_evidence)
+                        elif part_evidence:
+                            observed = observe_exit(ExitWatch(int(handle), result["pid"], result["process_start"]), 0)
+                            if observed is None:
+                                raise ValueError("owned SOLIDWORKS process exit was not observed")
+                            result.update(process_end=f"windows:{observed['exit_filetime']}", exit_code=observed["exit_code"], exit_observed=True)
+                            if observed["exit_code"] != 0:
+                                raise ValueError(f"owned SOLIDWORKS process exited with code {observed['exit_code']}")
+                    else:
+                        RecordFailure(result, "SOLIDWORKS retained documents; session left open for recovery", "shutdown", preserve=part_evidence)
+            with Cleanup(observations, "handle.Close"):
+                if handle is not None:
+                    handle.Close()
+            with Cleanup(observations, "CoUninitialize"):
+                pythoncom.CoUninitialize()
+    if part_evidence:
+        for edit in result.get("edits", []):
+            if "saved" not in edit or edit.get("save_status") != [True, 0, 0]:
+                if result["status"] == "measured":
+                    RecordFailure(result, "incomplete SOLIDWORKS save evidence", "save")
+                continue
+            try:
+                edit["saved_sha256"] = FileHash(work / edit["saved"])
+            except (OSError, ValueError) as error:
+                RecordFailure(result, f"saved file unavailable: {error}"[:2048], "hash")
+    WriteResponse(work / "response.json", result, part_evidence)
     return 0 if result["status"] == "measured" else 4
 
 

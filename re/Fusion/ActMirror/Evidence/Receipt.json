@@ -1,0 +1,51 @@
+{
+  "fusion_resources": {
+    "src/convert/Formats/Fusion/ContainerCodec/Assembly/ActClasses.json": "0c9f907572cc011f81d12fbab7af7b7d1e1a0e6231580606ea4ce53733aeb738",
+    "src/convert/Formats/Fusion/ContainerCodec/Browser/BrowserClasses.json": "d4bc057abbfd691c19c21a2a9f86d2ccf0f4c955d72c62f59089b41aec00d10b",
+    "src/convert/Formats/Fusion/DocumentCodec/Materials/Vocabulary/MaterialSchemas.json": "20a665a9ea4250d2a6d9b416dc8bc280a7d858bfc105377599be71305a8a80ff",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureClasses.json": "e89c4ca6175c890c4bf0d51a7750eab688a85fc2d344bd632a2c09ffd1f679ea",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/FeatureDefaults.json": "5ac26af8531e342f15a7435b9391747cead0b9d0db9731ba34652f38bfc26124",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/PasteClasses.json": "c20b82c417a096bb7257dd99852f93e5f56f555d34734b26b08b8a0ebf7a1d60",
+    "src/convert/Formats/Fusion/DocumentCodec/PartFeatures/Vocabulary/PasteDefaults.json": "b04767e7f56fb7778277cef2024382e3b15d1786fd1a1df1b23e72b006fc7e94",
+    "src/convert/Formats/Fusion/DocumentCodec/Rectangle/Dimensions/DimensionClasses.json": "6e8f7204ebc654a723229bef33a8011caa251f22c7442ae7849831da904acf75",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/ApiAttributeClasses.json": "cd3a1f1a0c116e13face00db37569dad6df86f055874941ef3b3b6d1ee104d0e",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/DesignClasses.json": "67e5e8667e736985ee2b25b556b7ea67f691980b61ad6f3d6112823fd8830dd1",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/FaceStyleClasses.json": "27abb0e5f333579815625c9aad25043f9b8b70214a70c7ecdbd8a4b4d08eee96",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/FormClasses.json": "71ec911ad1c308978a84bb1ecc36fe862b432c4b8bd54d7748d96595bc175dc9",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/HistoricClasses.json": "74d3aaefb40ae6365c21737d91ff1a22a36dee39eb4c682dae5eb6ec8f777d51",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/RectangleClasses.json": "160f9e827429ed67bc06cdd10e7678614f11748249a2266eabf9876a1c5119f5",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/SavedClasses.json": "d6813b909f254e28d6df613a6f5cc2aec265dfd8667043c9dbdd0a52e4ab09d3",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/SavedScaleClasses.json": "5ab85e259dbd9d76476ff536c2dbd2cb7c22d8fe2d54d2ad69165cd4a4976c60",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/TrackedClasses.json": "d5642cef34b9df973c326f2517437d279d02b6ac7079caef3df8334b880d7de7",
+    "src/convert/Formats/Fusion/DrawingCodec/Dwg/Author/Standard/SheetDefaults.json": "3b8ed9d60f9313f64cdbda83aa8d006ff85eb0255572969e86ceea55f6c6b7a8",
+    "src/convert/Formats/Fusion/DrawingCodec/Segments/DrawingClasses.json": "3456d8c7b4ec0c41036936b4f4ade2cb112c5eacce4973dcec777d92232c24d3",
+    "src/convert/Formats/Fusion/EntityCodec/Vocabulary/NativeClasses.xz": "294826c3f59ef31422e7bd94fbecb49db32b39cee6fbbe95eb3ede53898cf490",
+    "src/convert/adapters/Fusion/Native/Graph/DesignNames.json": "7d49f8142150b99a1ec138f2d8221eb9cf20c07bdcbcf8dfd68be8376dc6c213"
+  },
+  "python": "3.14.6",
+  "report_sha256": "e753030a6c56602be60c17ad773fca9b943af1314d6a0926b1ae2857388eb73a",
+  "revision": "3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1",
+  "sdk_sources_sha256": "08c0d957ac538640f43572a87b55185f6e8ffd41d8273a2ceb488a0e8e2ded52",
+  "study": {
+    "Corpus.json": "76e15fbfe1730d7cfd3c6ad1a5ab156bd4fd2bd9f07efb611186f53272fd13ec",
+    "Owners.py": "c97b47c9343336acba0244ff6a429903261f7c97bb79149a0a5917ccae191fe7",
+    "Predictions.json": "180a2d86795506111953a808fccc07409763ad10bf0cdc4720499fdd4f193705",
+    "Replay.py": "29732ed08fe7d037111349248d1c8bc1bb71756187e584310a18a41d29742ba9",
+    "Schemas.py": "45930d2076947ddb03ecf71c86e920b239d7222431ab16b273e71870a3edb14b",
+    "Storage.py": "758da400975d347b1423b7454f36003b99aa919fdb9e0f824b247457128a875e"
+  },
+  "tools": {
+    "re/CadCampaign20261204/FusionActTail/AuditAct.py": "38a819c225c12e9ee802cd6a69a31d8868be9236d1bec7cf5c1da323cb3519b7",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/VerifyOwners.py": "f4864685c4e17ebddf91251a43b30ca15c5e6706d1f703a2cfa4674e5bfcd763",
+    "re/Fusion/ActExtent/Compare.py": "b60cc2f2ebf9d3005b5505a9908f32b4c4db38e15d9ce78173bd02f044f9ad11",
+    "re/Fusion/ActExtent/Extents.py": "dda33d5b2bb7a1415f76fd004bd7c935b5a8dc43906afde47217d33983cad6b9",
+    "re/Fusion/ActExtent/Inputs.py": "d815512d96692bf6773f52b2976b5e6c75eb4da05d4a0eedd7b34e9c2625d58b",
+    "re/automation/Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+    "re/automation/Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29",
+    "re/automation/FusionReader.py": "3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf",
+    "re/automation/InferenceGrid/CountedText.py": "4dc39a568b6638e2310d24a97571fe85b05fcee3dba82e384cd7a9afe83670d2",
+    "re/automation/InferenceInputs.py": "39dfaab557d57cc3254b306c73c3efe9f07686e59a42ad9ccb416582e37ad87b",
+    "re/automation/ReaderEvidence.py": "e9b67191e8d23f96c39d429b9075191ec00f3a29dc149f5213f86bee65bade6a",
+    "re/automation/Records.py": "aceb91509339569db6a8bf06a688def338f2590ae87e30aaabb3cb407a03c311"
+  }
+}

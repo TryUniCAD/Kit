@@ -285,10 +285,10 @@ def seed_entry(run,mode,filename,host,receipt):
     worker=json.loads(exit_bytes)
     report_path=run/'CatalogueResult.json'
     report_bytes=ReadRegular(report_path)
-    report_pin=hashlib.sha256(report_bytes).hexdigest()
+    catalogue_pin=hashlib.sha256(report_bytes).hexdigest()
     exit_code=worker['exit_code']
     if type(exit_code) is not int or worker!=dict(run=run.name,mode=mode,source_pin=pin,
-        exit_code=exit_code,report=dict(path=str(report_path.absolute()),sha256=report_pin)):
+        exit_code=exit_code,report=dict(path=str(report_path.absolute()),sha256=catalogue_pin)):
         raise ValueError('seed worker receipt differs from cohort or catalogue report')
     report=json.loads(report_bytes)
     samples=report['samples']
@@ -346,7 +346,7 @@ def seed_entry(run,mode,filename,host,receipt):
     return dict(name=run.name,run=str(run),source_root=str(SOURCE),source_pin=pin,historical=True,
         acceptance_evidence=True,sealed=True,started=True,settled=True,launches=[],generated_host=host,
         seed_mode=mode,canary_result=receipt,captures=evidence,worker_exit_code=exit_code,
-        hashes={**{name:Record(run/name)['sha256'] for name in SEALED},'CatalogueResult.json':report_pin,
+        hashes={**{name:Record(run/name)['sha256'] for name in SEALED},'CatalogueResult.json':catalogue_pin,
                 'SeedWorkerExit.json':hashlib.sha256(exit_bytes).hexdigest()})
 
 

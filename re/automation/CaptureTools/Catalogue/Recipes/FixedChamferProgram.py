@@ -10,12 +10,12 @@ from hashlib import sha256
 from json import dumps, loads
 from pathlib import Path
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlBindings
+
 SEED_PIN="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd"
 
 
 def FixedChamferProgram(case, descriptor):
-    if case["options"]["variant"]!="baseline":
-        raise ValueError("fixed chamfer supports only its pinned baseline")
     path=Path(__file__).resolve().parents[3] / "FeatureRecipeSpecs.json"
     if path.is_symlink() or not path.is_file():
         raise ValueError("block seed source is not a regular file")
@@ -26,16 +26,11 @@ def FixedChamferProgram(case, descriptor):
     digest=sha256(dumps(seed,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
     if digest!=SEED_PIN:
         raise ValueError("written block seed changed")
-    face=case["recipe"] in ("chamfer-face-face","chamfer-offset-face")
     from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KChamferStudyPairs
     pair=KChamferStudyPairs.get(case["recipe"])
-    operation={"kind":"fixed_chamfer","method":"distance-distance" if pair else case["recipe"].removeprefix("chamfer-"),"effect":"removes","feature_name":"RecipeFeature"}
-    bindings={}
+    operation={"kind":"fixed_chamfer","method":"distance-distance" if pair else case["recipe"].removeprefix("chamfer-"),"effect":"removes","feature_name":"RecipeFeature",**case["parameters"]}
     if pair:
         operation.update(capture_only=True,study_distances_mm=pair)
-    if face:
-        operation["distance_mm"]=case["parameters"]["distance_mm"]
-        bindings={"distance_mm":{"owner":"RecipeFeature","field":"face_chamfer.distance"}}
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":digest},
             "profile":{"kind":"block_seed","recipe":case["recipe"]},
-            "operation":operation,"bindings":bindings}
+            "operation":operation,"bindings":ControlBindings(descriptor)}

@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -46,7 +47,20 @@ public sealed partial class SolidWorksCapture
         var End=Transform(new[]{.030,0.0,0.0},PathSketch.ModelToSketchTransform); var Line=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
         Check(Line!=null,"Create straight sweep path"); FixSegment(Document,Line); var Path=EndSketch(Document,PathSketch,"SweepPath");
         var Profile=ProgramProfile(Document,Row("kind","circle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"diameter_mm",NumberValue(MapValue(Program["profile"]),"diameter_mm")),"YZ","SweepProfile",false);
+        Check(NumberValue(MapValue(Program["operation"]),"twist_deg").Equals(0),"Sweep is built without twist");
         InsertSketchSweep(Document,Profile,Path,"SweepFeature",false,0);
+    }
+    static void WriteSweepTwist(ISweepFeatureData Data,double Angle)
+    {
+        Data.AlignWithEndFaces=false;
+        Data.TwistControlType=(short)swTwistControlType_e.swTwistControlConstantTwistAlongPath;
+        Data.SetTwistAngle(Angle);
+        if(Angle.Equals(0.0)) Data.TwistControlType=(short)swTwistControlType_e.swTwistControlFollowPath;
+    }
+    // the angle is only defined for a constant twist
+    static object SweepTwist(ISweepFeatureData Data)
+    {
+        return Data.TwistControlType==(int)swTwistControlType_e.swTwistControlConstantTwistAlongPath?Data.GetTwistAngle():0.0;
     }
     void BossSweepEdit(IModelDoc2 Document,string Parameter,double Diameter)
     {
@@ -68,14 +82,7 @@ public sealed partial class SolidWorksCapture
         var Driver=Dimensions(Profile).Single(Item=>Item.Name=="diameter_mm");
         Reading["sweep_profiles"]=Row("profile_fully_defined",ProfileSketch.GetConstrainedStatus()==3,"profile",ProfileSegments.Select(RelationEntity).ToArray(),
             "path_fully_defined",PathSketch.GetConstrainedStatus()==3,"path",PathSegments.Select(RelationEntity).ToArray(),"diameter_mm",Driver.SystemValue*1000,"diameter_driven_state",Driver.DrivenState);
-        var Faces=Array(Body.GetFaces()).Cast<IFace2>().ToArray();
-        Reading["sweep_faces"]=Faces.Select(Face=> {
-            var Surface=NativeCast<ISurface>(Face.GetSurface()); var Result=Row("area_mm2",Face.GetArea()*1e6,"owner_equality",app.IsSame(Face.GetFeature(),Owner));
-            if(Surface.IsCylinder()) { var P=(double[])Surface.CylinderParams; Result["kind"]="cylinder"; Result["axis_point_mm"]=P.Take(3).Select(Value=>Value*1000).ToArray(); Result["axis"]=P.Skip(3).Take(3).ToArray(); Result["radius_mm"]=P[6]*1000; }
-            else if(Surface.IsPlane()) { Result["kind"]="plane"; Result["normal"]=Face.Normal; Result["plane_params_m"]=Surface.PlaneParams; }
-            else Result["kind"]="other";
-            return Result;
-        }).ToArray();
+        Reading["sweep_faces"]=SweepFaces(Body,Owner);
         Reading["sweep"]=SweepDefinitionReading(Document,Owner,Profile,Path,false);
         return Reading;
     }

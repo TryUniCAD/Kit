@@ -1,0 +1,95 @@
+{
+  "observed_at": "2026-12-05T12:39:40.469925+00:00",
+  "project": "PVT_kwDOFJcHKs4BtfoK",
+  "delegations": [
+    {
+      "Id": "CadMirrorStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/mirror_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "Scope": "Checked strict projection of the existing bounded native profile; no new family claim",
+      "Branch": "feat/fusion-mirror-strict-20261205",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "source-bound composed readers e92c173601",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC resources",
+      "Exit": "Complete checked source intent, current geometry and auxiliary projection with deterministic public archive and contradiction evidence; no family completion without unused controls",
+      "DeliveryPR": null
+    },
+    {
+      "Id": "CadChamferStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/chamfer_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+      "Scope": "Checked strict projection of the existing bounded native profile; no new family claim",
+      "Branch": "feat/fusion-chamfer-strict-20261205",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "source-bound composed readers e92c173601",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC resources",
+      "Exit": "Complete checked source intent, current geometry and auxiliary projection with deterministic public archive and contradiction evidence; no family completion without unused controls",
+      "DeliveryPR": null
+    }
+  ],
+  "items": [
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhMchms",
+      "scope": {
+        "text": "fusion:api:adsk.fusion.ChamferFeature"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "agent": {
+        "text": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgL40V0",
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    },
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhMcidw",
+      "scope": {
+        "text": "fusion:api:adsk.fusion.MirrorFeature"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "agent": {
+        "text": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgL40Zs",
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    }
+  ],
+  "feature_done_updates": 0,
+  "stephen_item_updates": 0,
+  "native_calls": 0
+}

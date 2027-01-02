@@ -42,3 +42,55 @@ def TestRectGuard(Scenario: str, IncludeBrep: bool) -> None:
     assert Document.source.sha256 == HashBytes(Candidate).hexdigest()
     assert Document.metadata["solidworks_source_bytes"] == Candidate
     assert KSketchFile.read_bytes() == Original
+
+
+# an empty design history alone cannot qualify incomplete partition state
+@TestMark.parametrize("Scenario", ("unowned_tail", "missing_history"))
+@TestMark.parametrize("IncludeBrep", (False, True))
+def TestUnknownPart(Scenario: str, IncludeBrep: bool) -> None:
+    Candidate = DamageRectangle(KSketchFile.read_bytes(), KBossFile, Scenario)
+    Document = OpenDocument(
+        Candidate,
+        source_format="solidworks.sldprt",
+        strict=False,
+        include_brep=IncludeBrep,
+        include_tessellation=False,
+    )
+    assert not Document.bodies and Document.brep is None
+    assert any(
+        Value.code == "sldprt.rectangle_partition_unqualified"
+        for Value in Document.diagnostics
+    )
+    assert Document.metadata["solidworks_source_bytes"] == Candidate
+
+
+# an unaccounted owner or contradictory origin datum invalidates the standalone dependency proof
+@TestMark.parametrize("Scenario", ("extra_owner", "origin_support"))
+@TestMark.parametrize("IncludeBrep", (False, True))
+def TestOriginGuard(Scenario: str, IncludeBrep: bool) -> None:
+    Candidate = DamageRectangle(KSketchFile.read_bytes(), KBossFile, Scenario)
+    Document = OpenDocument(
+        Candidate,
+        source_format="solidworks.sldprt",
+        strict=False,
+        include_brep=IncludeBrep,
+        include_tessellation=False,
+    )
+    (Sketch,) = Document.sketches
+    Timeline = Document.feature_timeline
+    (Origin,) = (Value for Value in Timeline if Value.name == "Origin")
+    (Profile,) = (Value for Value in Timeline if Value.sketch_id == Sketch.id)
+    assert not Origin.input_feature_ids
+    assert Origin.id not in Profile.input_feature_ids
+    assert Origin.provenance is not None
+    assert "native_profile_state" not in Origin.provenance.attributes
+    assert not any(
+        SpanValue.record_kind in ("origin-support-reference", "origin-profile-state")
+        for SpanValue in Origin.provenance.spans
+    )
+    assert Profile.provenance is not None
+    assert not any(
+        SpanValue.record_kind == "sketch-origin-coincidence"
+        for SpanValue in Profile.provenance.spans
+    )
+    assert Document.metadata["solidworks_source_bytes"] == Candidate

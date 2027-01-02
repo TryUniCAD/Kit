@@ -1,0 +1,582 @@
+{
+  "reader_base": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+  "reader_sources_sha256": {
+    "Native.py": "608169394a18ca0220140e414b23d55055c574fe06fda4c0f5d55eb276dd99a2",
+    "ReadSketchLen.py": "c5b65e48291c0a50c4ee547c6e0db65bcfbbd3f3a9cc7d88291930a38f71f507"
+  },
+  "cases": {
+    "revolve-cut": {
+      "measurement_sha256": "ef8cd1badcf3803be9b958aaea58a1177a4e940d722e92b92e74edeb6581236d",
+      "application_build": "34.4.1",
+      "healthy_controls": true,
+      "files": [
+        {
+          "file": "revolve-cut-solidworks-baseline-a.SLDPRT",
+          "sha256": "219b60f6c93bf6897cf065ca6afa3c316a9358fb69678cf8eff8aa790560c310",
+          "brep": false,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-baseline-a.SLDPRT",
+          "sha256": "219b60f6c93bf6897cf065ca6afa3c316a9358fb69678cf8eff8aa790560c310",
+          "brep": true,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-baseline-b.SLDPRT",
+          "sha256": "e21c4a36b33611667b6a00d242b66f0448df00328d145fa1c7e61a927331de01",
+          "brep": false,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-baseline-b.SLDPRT",
+          "sha256": "e21c4a36b33611667b6a00d242b66f0448df00328d145fa1c7e61a927331de01",
+          "brep": true,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-edit-angle_deg-342.SLDPRT",
+          "sha256": "1226481b161c17db19d05b284e00cc9700aee38148dea733613e72da0f558ec5",
+          "brep": false,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-edit-angle_deg-342.SLDPRT",
+          "sha256": "1226481b161c17db19d05b284e00cc9700aee38148dea733613e72da0f558ec5",
+          "brep": true,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-edit-height_mm-2.8911749999999996.SLDPRT",
+          "sha256": "fed1d3435551fa0ac65d3531300d9a987d85dbe215d7f9370d2444dabd926a7e",
+          "brep": false,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0028911749999999997,
+              "reader_mm": 2.8911749999999996,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-edit-height_mm-2.8911749999999996.SLDPRT",
+          "sha256": "fed1d3435551fa0ac65d3531300d9a987d85dbe215d7f9370d2444dabd926a7e",
+          "brep": true,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0028911749999999997,
+              "reader_mm": 2.8911749999999996,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-edit-inner_radius_mm-8.4.SLDPRT",
+          "sha256": "1b23bdd10374e54c0efa4167de769e114126f87c385661368c5e95a7fc6aaaf7",
+          "brep": false,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008400000000000001,
+              "reader_mm": 8.4,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-edit-inner_radius_mm-8.4.SLDPRT",
+          "sha256": "1b23bdd10374e54c0efa4167de769e114126f87c385661368c5e95a7fc6aaaf7",
+          "brep": true,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008400000000000001,
+              "reader_mm": 8.4,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-edit-outer_radius_mm-9.975.SLDPRT",
+          "sha256": "ccb965aa3026d23a65bc392b0fcfa4f77cde333b73cefae80e4b1c7becb2ca2b",
+          "brep": false,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.009975,
+              "reader_mm": 9.975,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-edit-outer_radius_mm-9.975.SLDPRT",
+          "sha256": "ccb965aa3026d23a65bc392b0fcfa4f77cde333b73cefae80e4b1c7becb2ca2b",
+          "brep": true,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.009975,
+              "reader_mm": 9.975,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-units-inch.SLDPRT",
+          "sha256": "6de4ac7da52614fdeb3c19b5b4c1cf383bdad9ff086a8cc6ada9e12a65725aa6",
+          "brep": false,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-cut-solidworks-units-inch.SLDPRT",
+          "sha256": "6de4ac7da52614fdeb3c19b5b4c1cf383bdad9ff086a8cc6ada9e12a65725aa6",
+          "brep": true,
+          "comparisons": {
+            "inner_radius_mm": {
+              "native_metres": 0.008,
+              "reader_mm": 8.0,
+              "matched": true
+            },
+            "outer_radius_mm": {
+              "native_metres": 0.0095,
+              "reader_mm": 9.5,
+              "matched": true
+            },
+            "height_mm": {
+              "native_metres": 0.0027535,
+              "reader_mm": 2.7535,
+              "matched": true
+            }
+          }
+        }
+      ]
+    },
+    "revolve-thin": {
+      "measurement_sha256": "105c47382c481fe43979965d38577dc9e141a577eaedbcd5ff267ded36e205cc",
+      "application_build": "34.4.1",
+      "healthy_controls": true,
+      "files": [
+        {
+          "file": "revolve-thin-solidworks-baseline-a.SLDPRT",
+          "sha256": "03005c4905a060819d02562fab983626a026d63e246af5036e6f350eaaa3365f",
+          "brep": false,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-baseline-a.SLDPRT",
+          "sha256": "03005c4905a060819d02562fab983626a026d63e246af5036e6f350eaaa3365f",
+          "brep": true,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-baseline-b.SLDPRT",
+          "sha256": "0b630533e2e1739ea46270079500d2852e77b21032e037491ee55a99eacef0a1",
+          "brep": false,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-baseline-b.SLDPRT",
+          "sha256": "0b630533e2e1739ea46270079500d2852e77b21032e037491ee55a99eacef0a1",
+          "brep": true,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-edit-angle_deg-342.SLDPRT",
+          "sha256": "924b52d61ef3adbd1656fba8d06644f03fb16ab59330a66498149c9449a9e1a8",
+          "brep": false,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-edit-angle_deg-342.SLDPRT",
+          "sha256": "924b52d61ef3adbd1656fba8d06644f03fb16ab59330a66498149c9449a9e1a8",
+          "brep": true,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-edit-height_mm-10.837785.SLDPRT",
+          "sha256": "bf72c622029b6a9b3c1852da44663ef1e857e64269fba0254fbd08185082409d",
+          "brep": false,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.010837785,
+              "reader_mm": 10.837785,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-edit-height_mm-10.837785.SLDPRT",
+          "sha256": "bf72c622029b6a9b3c1852da44663ef1e857e64269fba0254fbd08185082409d",
+          "brep": true,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.010837785,
+              "reader_mm": 10.837785,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-edit-radius_mm-10.5.SLDPRT",
+          "sha256": "6925348c7589870f3a976ed762a0be4a98209c335b0c7ee2688a50d9490d3462",
+          "brep": false,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.0105,
+              "reader_mm": 10.5,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-edit-radius_mm-10.5.SLDPRT",
+          "sha256": "6925348c7589870f3a976ed762a0be4a98209c335b0c7ee2688a50d9490d3462",
+          "brep": true,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.0105,
+              "reader_mm": 10.5,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-edit-thickness_mm-3.SLDPRT",
+          "sha256": "44f2d2970d856418f7da39b517dc23d4852abf6d7e006085a02f76ac3bff4c4d",
+          "brep": false,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-edit-thickness_mm-3.SLDPRT",
+          "sha256": "44f2d2970d856418f7da39b517dc23d4852abf6d7e006085a02f76ac3bff4c4d",
+          "brep": true,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-units-inch.SLDPRT",
+          "sha256": "7cd7141372e15dfa67bbdefbda538bbeded79cf394e8776f97d3e8caaec77f5c",
+          "brep": false,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        },
+        {
+          "file": "revolve-thin-solidworks-units-inch.SLDPRT",
+          "sha256": "7cd7141372e15dfa67bbdefbda538bbeded79cf394e8776f97d3e8caaec77f5c",
+          "brep": true,
+          "comparisons": {
+            "radius_mm": {
+              "native_metres": 0.01,
+              "reader_mm": 10.0,
+              "matched": true
+            },
+            "length_mm": {
+              "native_metres": 0.0103217,
+              "reader_mm": 10.3217,
+              "matched": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "native_conversion_acceptance": "not_established",
+  "comparisons": {
+    "passed": 70,
+    "total": 70
+  },
+  "baseline": {
+    "reader_sha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "report_sha256": "f716dfb45ddb439ca2d4998c39996d78c9861f8d546ebcfabe4327a6fd107160",
+    "comparisons": {
+      "passed": 44,
+      "total": 70
+    }
+  }
+}

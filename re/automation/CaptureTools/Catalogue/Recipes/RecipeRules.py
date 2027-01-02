@@ -10,6 +10,7 @@ from math import isfinite
 from pathlib import PurePosixPath, PureWindowsPath
 import re
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlDomain
 from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders, KDocumentBuilders
 
 
@@ -43,6 +44,7 @@ def RecipeRules(CaseValue):
         "program",
         "seed_height_mm",
         "hole_depth_mm",
+        "pattern_direction_study",
     }:
         raise ValueError("unknown reusable recipe option")
     if "seed_height_mm" in Options:
@@ -59,11 +61,11 @@ def RecipeRules(CaseValue):
         raise ValueError("hole depth qualification requires an explicit blind depth")
     Parameters = {**Descriptor["defaults"], **Overrides}
     for ParamName, ParamValue in Parameters.items():
-        Lower, Upper = Descriptor["domains"][ParamName]
+        Domain = ControlDomain(Descriptor, ParamName)
         if (
             type(ParamValue) not in (int, float)
             or not isfinite(ParamValue)
-            or not Lower <= ParamValue <= Upper
+            or not (ParamValue in Domain if Descriptor["units"][ParamName] == "choice" else Domain[0] <= ParamValue <= Domain[1])
         ):
             raise ValueError(
                 f"recipe parameter {ParamName} is outside its finite numeric domain"
@@ -74,6 +76,12 @@ def RecipeRules(CaseValue):
     Basis = Options.get("basis", "XZ" if Descriptor["operation"] == "revolve" else "XY")
     Direction = Options.get("direction", 1)
     Variant = Options.get("variant", "baseline")
+    if "pattern_direction_study" in Options and (
+        RecipeKey != "pattern-curve"
+        or Variant != "baseline"
+        or Options["pattern_direction_study"] != "sketch"
+    ):
+        raise ValueError("pattern direction study requires the pattern-curve baseline and a sketch")
     if RecipeKey == "hole-depth-qualification" and Variant != "baseline":
         raise ValueError("hole depth qualification only supports blind baseline")
     if not isinstance(Basis, str) or Basis not in Descriptor["basis"]:
@@ -83,7 +91,7 @@ def RecipeRules(CaseValue):
     if (
         not isinstance(Variant, str)
         or Variant not in ("baseline", "units-inch", "midplane-wall", "tangent-chain-off", "through-all")
-        or (Descriptor["operation"] == "feature_insert" and Variant != "baseline")
+        or (Descriptor["operation"] == "feature_insert" and Variant not in ("baseline", "units-inch"))
         or (Variant == "midplane-wall" and RecipeKey != "extrude-thin")
         or (Variant == "tangent-chain-off" and RecipeKey != "fillet-constant")
         or (Variant == "through-all" and RecipeKey not in ("hole-simple", "hole-support-qualification"))
@@ -108,6 +116,8 @@ def RecipeRules(CaseValue):
         NormalOptions["seed_height_mm"] = float(Options["seed_height_mm"])
     if "hole_depth_mm" in Options:
         NormalOptions["hole_depth_mm"] = float(Options["hole_depth_mm"])
+    if "pattern_direction_study" in Options:
+        NormalOptions["pattern_direction_study"] = "sketch"
     return {
         "recipe": RecipeKey,
         "parameters": Parameters,

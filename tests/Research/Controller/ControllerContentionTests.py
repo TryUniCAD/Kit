@@ -7,7 +7,7 @@ from pytest import mark as TestMark
 
 # independent processes must preserve transactions and lease servicing through transient sqlite locks
 @TestMark.parametrize(
-    "ModeArgs", ((), ("--commit",), ("--supervisor",), ("--invalid",))
+    "ModeArgs", ((), ("--commit",), ("--supervisor",), ("--expiry",), ("--invalid",))
 )
 def CheckContention(TmpPath: FilePath, ModeArgs: tuple[str, ...]) -> None:
     RootPath = FilePath(__file__).resolve().parents[3]

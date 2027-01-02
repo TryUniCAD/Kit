@@ -9,11 +9,37 @@
 from math import pi
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.Recipes.GuidedPatternProgram import (
+    PATTERN_DIRECTION_SKETCH,
+    SKETCH_DIRECTION_ENDPOINTS_MM,
+)
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
+
+
+def CheckGuidedSketchDirection(native, owner):
+    direction = native["sketch_direction"]
+    segment = direction["segment"]
+    ends = [segment["start_mm"], segment["end_mm"]]
+    start, end = map(list, SKETCH_DIRECTION_ENDPOINTS_MM)
+    if (
+        PATTERN_DIRECTION_SKETCH not in owner["parents"]
+        or type(direction["parent_matches"]) is not int or direction["parent_matches"] != 1
+        or type(direction["segment_equality"]) is not int or direction["segment_equality"] != 1
+        or direction["on_front_plane"] is not True
+        or direction["fully_defined"] is not True
+        or segment["kind"] != "line"
+        or segment["owner"] != PATTERN_DIRECTION_SKETCH
+        or segment["construction"] is not False
+        or not ((Vector(ends[0], start) and Vector(ends[1], end))
+                or (Vector(ends[1], start) and Vector(ends[0], end)))
+    ):
+        raise ValueError("curve pattern sketch direction identity, parent or geometry differs")
+    return ends
 
 
 def CheckGuidedPattern(case, observed):
     expected=ExpectedRecipe(case); method=expected["semantic"]["method"]
+    sketch_direction = "instance_centers_mm" in expected
     if (observed["body_count"]!=1 or observed["surface_body_count"]!=0 or
             not CheckBody(observed["result_body"],None,sum(expected["bounds_mm"],[]),expected["center_of_mass_mm"],expected["volume_mm3"])):
         raise ValueError("guided pattern solid differs")
@@ -21,6 +47,7 @@ def CheckGuidedPattern(case, observed):
     required={"SeedProfile","SeedFeature","PatternSeedProfile","PatternSeedFeature","GuidedPatternFeature"}
     if method=="sketch": required.add("PatternLocations")
     if method=="table": required.add("PatternCoordinateSystem")
+    if sketch_direction: required.add(PATTERN_DIRECTION_SKETCH)
     if (len(names)!=len(set(names)) or not required<=set(names)
             or any(item["suppressed"] is not False or item["warning"] is not False or item["error_code"]!=0 for item in features)):
         raise ValueError("guided pattern feature tree differs")
@@ -38,14 +65,20 @@ def CheckGuidedPattern(case, observed):
             or profile[0]["construction"] is not False or not Vector(profile[0]["center_mm"],center) or not Near(profile[0]["radius_mm"],2)):
         raise ValueError("guided pattern seed profile or extent differs")
     if method=="curve":
-        ends=native["edge_endpoints_mm"]
-        if (native["edge_equality"]!=1 or len(ends)!=2 or not ((Vector(ends[0],[0,0,10]) and Vector(ends[1],[40,0,10])) or
-                (Vector(ends[1],[0,0,10]) and Vector(ends[0],[40,0,10]))) or native["count"]!=3 or not Near(native["spacing_m"],.015)
+        if sketch_direction:
+            ends = CheckGuidedSketchDirection(native, owner)
+            centers = expected["instance_centers_mm"]
+        else:
+            ends=native["edge_endpoints_mm"]
+            if (native["edge_equality"]!=1 or len(ends)!=2 or not ((Vector(ends[0],[0,0,10]) and Vector(ends[1],[40,0,10])) or
+                    (Vector(ends[1],[0,0,10]) and Vector(ends[0],[40,0,10])))):
+                raise ValueError("curve pattern direction edge differs")
+            centers=[(5,5),(20,5),(35,5)]
+        if (native["count"]!=3 or not Near(native["spacing_m"],.015)
                 or type(native["reverse"]) is not bool or native["reverse"]!=(ends[0][0]>ends[1][0]) or native["equal_spacing"] is not False
                 or native["curve_method"]!=0 or native["alignment"]!=1 or native["second_direction"] is not False or native["body_pattern"] is not False
                 or native["vary_sketch"] is not False or native["skipped_count"]!=0):
             raise ValueError("curve pattern direction or controls differ")
-        centers=[(5,5),(20,5),(35,5)]
     elif method=="sketch":
         support=native["support"]; plane=support["plane_params_m"]; points=native["points_mm"]
         if ("PatternLocations" not in owner["parents"] or 1 not in native["sketch_equalities"] or native["centroid"] is not True
