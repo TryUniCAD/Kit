@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-SheetProperties
+
+Status is active. [Task 365908341](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365908341) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-sheet-properties-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1019](https://github.com/TryUniCAD/Kit/pull/1019) at `35161155c67c413517117b371234fea93d06a098`.
+Expose each named sheet’s one-based index without disturbing keyword order. Preserve explicit stored property-view and template text independently of configuration and format links, with coverage for missing, repeated and nested owners. Check the original drawing controls and shared candidate suite. No current UI preference, following paths, geometric semantics or native acceptance.
+Use the [saved drawing inventory](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md) with its disclosed controls and the existing header directory reader. Keep #121 single-sheet layout research and construction independent. No reserved data or native resource.
+
 ### B08-JoinedBoss
 
 Status is checking. [Task 365823654](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365823654) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

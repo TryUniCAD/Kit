@@ -240,10 +240,43 @@
     1016,
     1017,
     1018,
-    1021,
-    1022
+    1022,
+    1023,
+    1024,
+    1025,
+    1026
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:drawing:sheet-properties",
+      "TaskId": "B08-SheetProperties",
+      "Boundary": "Read literal saved sheet property captions without inferring application preference or model configuration.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:drawing-sheet",
+      "TaskId": "B08-SheetProperties",
+      "Boundary": "Expose the saved name index and preserve keyword order.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-format",
+      "TaskId": "B08-SheetProperties",
+      "Boundary": "Read stored template text separately from the format path, without resolving either.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:extrude:boss-base-extrude",
       "TaskId": "B08-JoinedBoss",
