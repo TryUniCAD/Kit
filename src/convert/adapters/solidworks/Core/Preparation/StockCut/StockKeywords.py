@@ -24,6 +24,12 @@ from convert.adapters.solidworks.Assembly.PlanarMates.GraphValue import (
     FieldInt,
     ReadNodeName,
 )
+from convert.adapters.solidworks.Archive.Construction.System.PartSystem import (
+    PartSystem,
+)
+from convert.adapters.solidworks.Core.Preparation.StockCut.StockBossGraph import (
+    StockBossGraph,
+)
 from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockGraph import (
     TwoStockGraph,
 )
@@ -52,12 +58,47 @@ def StockKeyRow(
 def StockKeywords(
     GraphValue: TwoStockGraph, SettingsValue: PartBuildInput, NameValue: str
 ) -> bytes:
-    SystemValue = GraphValue.SystemValue
+    return BossKeywords(
+        GraphValue.SystemValue,
+        GraphValue.BossValues,
+        SettingsValue,
+        NameValue,
+        MakeCutKeys(GraphValue.CutValue, (), SettingsValue.DocumentUnits.LengthUnit),
+    )
+
+
+# a joined pair and two separate stocks share the same ordered sketch and depth records
+def BossKeywords(
+    SystemValue: PartSystem,
+    BossValues: tuple[StockBossGraph, StockBossGraph],
+    SettingsValue: PartBuildInput,
+    NameValue: str,
+    Following: tuple[KeywordFeature, ...] = (),
+) -> bytes:
+    RowsValue = BossRows(SystemValue, BossValues, SettingsValue)
+    RowsValue += Following
+    Configs = tuple(
+        KeywordConfig(
+            FieldInt(NodeValue.FieldsValue, "f08"), ReadNodeName(NodeValue), ""
+        )
+        for NodeValue in SystemValue.ConfigValues
+    )
+    return MakeKeywords(
+        NameValue, SettingsValue.HeaderValue.ModifiedAt, Configs, RowsValue
+    )
+
+
+# a datum can change keyword grouping while preserving each sketch and its exact parent extrusion
+def BossRows(
+    SystemValue: PartSystem,
+    BossValues: tuple[StockBossGraph, StockBossGraph],
+    SettingsValue: PartBuildInput,
+) -> tuple[KeywordFeature, ...]:
     UnitValue = SettingsValue.DocumentUnits.LengthUnit
     RowsValue = tuple(
         StockKeyRow(NodeValue, "Feature") for NodeValue in SystemValue.FeatureValues
     )
-    for StockValue in GraphValue.BossValues:
+    for StockValue in BossValues:
         Profile = StockValue.ProfileValue.ProfileValue
         RowsValue += (
             StockKeyRow(Profile, "Sketch"),
@@ -68,13 +109,4 @@ def StockKeywords(
                 (FieldInt(Profile.FieldsValue, "f08"),),
             ),
         )
-    RowsValue += MakeCutKeys(GraphValue.CutValue, (), UnitValue)
-    Configs = tuple(
-        KeywordConfig(
-            FieldInt(NodeValue.FieldsValue, "f08"), ReadNodeName(NodeValue), ""
-        )
-        for NodeValue in SystemValue.ConfigValues
-    )
-    return MakeKeywords(
-        NameValue, SettingsValue.HeaderValue.ModifiedAt, Configs, RowsValue
-    )
+    return RowsValue

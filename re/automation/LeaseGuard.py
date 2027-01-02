@@ -120,7 +120,10 @@ class LeaseGuard:
         delay = self.session.renew_every
         while not self.done.is_set():
             remaining = self.remaining()
-            if remaining <= 0 or self.done.wait(min(delay, max(0.05, remaining / 2))):
+            # Keep polling for cancellation at the normal cadence when no extension is possible.
+            covered = self.session.lease_until >= self.session.deadline
+            interval = remaining if covered else max(0.05, remaining / 2)
+            if remaining <= 0 or self.done.wait(min(delay, interval)):
                 break
             budget = self.remaining()
             if budget <= 0:
