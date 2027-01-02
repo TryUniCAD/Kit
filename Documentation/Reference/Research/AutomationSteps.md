@@ -1178,6 +1178,7 @@ After the adapter selection change the [Windows export](../../Changes/Solidworks
 No exclusive CAD resource requested. Candidate integration and native acceptance remain outstanding.
 On 2027-01-02, integrate [#987](https://github.com/TryUniCAD/Kit/pull/987) at `94ba05d4f4d391c44eae1f532ba8d5e9947e2de6`. The accepted planning split now accompanies the SDK integration. No earlier receipt is transferred to a different file.
 On 2027-01-02, integrate [#987](https://github.com/TryUniCAD/Kit/pull/987) at `15ac4ec442bd4a44ba27d9f56ea6ccd55537b7ad`. Keep matching direct and typed input forms under both compression choices. Load the classic encoder before guarded writes. No change to native eligibility.
+[Matched exports](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md#matched-sdk-exports) at `27cd4f2bcefe24c9a515d66c3f6e7c55f41d2e34` cover 13 original archives, two SDK input forms and both Windows runtimes. All 52 native files are byte exact.
 
 ### A12-PartWriterNative47
 
