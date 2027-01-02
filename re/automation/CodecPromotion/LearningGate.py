@@ -39,6 +39,8 @@ def schedule(gate, case):
     plan = {"inference_version": 1, "scope": SCOPE, "quantity": "length",
             "provenance": {"inputs": provenance}, "observations": rows,
             "encodings": {"learn": "m"}, "confounds": [], "tolerance": 1e-6 if case == "near" else 0}
+    if case == "supplied":
+        plan["encodings"] = [{"type": "f64", "endian": "little", "unit": "m", "scale": 1000, "offset": 0}]
     if case == "power":
         plan["encodings"]["wire"] = {"type": "f64", "endian": "little"}
     inputs["plan"] = gate.bind(case + "-plan", canonical(plan).encode())
@@ -48,7 +50,7 @@ def schedule(gate, case):
 
 
 def exercise_learning(gate):
-    cases = {"power": "", "automatic": "", "ambiguous": "refuted inference", "refuted": "refuted inference",
+    cases = {"supplied": "requires automatic search", "power": "", "automatic": "", "ambiguous": "refuted inference", "refuted": "refuted inference",
              "repeat": "new held-out", "near": "exact field predictions"}
     for case in cases:
         schedule(gate, case)

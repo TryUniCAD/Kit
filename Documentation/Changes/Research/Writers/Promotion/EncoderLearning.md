@@ -2,6 +2,7 @@
 
 The [writer guide](../../../../Reference/Research/Writers/CodecWriterQualification.md#learn-a-numeric-field-encoder) explains how to search without a supplied formula and assemble a measured request.
 Existing explicit encoding lists and manual writer rules remain supported.
+Only receipts from automatic searches can produce learned requests. Run a fresh search for older receipts or supplied formulas.
 
 The learner converts a single supported field hypothesis into a Python function.
 It uses exact rational arithmetic before packing the numeric result.

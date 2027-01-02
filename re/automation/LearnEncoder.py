@@ -69,6 +69,8 @@ def learn(records):
     if finding["kind"] != "inference.fields":
         raise ValueError("encoder learning requires a field receipt")
     report = records["assessment"]
+    if "automatic_search" not in report:
+        raise ValueError("encoder learning requires automatic search, not supplied encodings")
     candidate, = report["hypotheses"]
     quantity = label(records["quantity"])
     controls = {label(key) for key in report["discrimination"]["control_pairs"]}
