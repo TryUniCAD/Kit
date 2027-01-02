@@ -1175,6 +1175,7 @@ A03 and the P03 control remain required for desktop work. This task reserves no 
 [Windows preparation](../../Changes/Research/Automation/SolidworksPartSessionEvidence.md#windows-preparation-on-2027-01-01) at `d4559065caba662ad41649429f85d03906f213bd` reproduced 19 stock zlib and 28 zlib-ng archives. Both packet manifests match the prior pins. [PR checks](https://github.com/TryUniCAD/Kit/actions/runs/53155844179) and [scoped review](https://github.com/TryUniCAD/Kit/pull/985#pullrequestreview-6584121474) passed at that revision. This stage did not run SOLIDWORKS.
 [PR #980](https://github.com/TryUniCAD/Kit/pull/980) records blocked startup separately. No SDK publication, new measurements or family qualification are inferred.
 On 2027-01-02, integrate #976 at `4bb792280cd6473fb119f0064cd9c0549d6658d4`. The [second Windows preparation](../../Changes/Research/Automation/SolidworksPartSessionEvidence.md#grouped-preparation-on-2027-01-02) at `3c8349c903987a9661df5bd717ccc87553ce9725` reproduced all 47 requested outputs and partitioned them into five independently controlled groups. No native session ran.
+On 2027-01-02, integrate [#976](https://github.com/TryUniCAD/Kit/pull/976) at `885ef384017f68c8483f0f8f031ab89ea7e121cf`. All observation runner sources and integration cases are unchanged relative to the prior stack. Main integration requires a conflict-free #976. The retained Windows preparation remains bound to its recorded revision and both desktops still lack a healthy control.
 
 ### Existing A12 evidence
 

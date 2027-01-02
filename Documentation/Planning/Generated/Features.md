@@ -6,7 +6,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | --- | --- | --- | --- | --- |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | A12-PartObservationEvidence, B10-GeneratedPartJson, B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | Unmapped — check current claims |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | B08-DrawingInspection |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | B04-SW2026-SOURCE-DISPLAY |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:origin-and-primary-planes | Origin and primary planes | B04-SW2026-SKETCH-ORIGIN |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-tolerances | Document tolerances | Unmapped — check current claims |
@@ -437,17 +437,17 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Presentation state / strict | sw:family:appearance:color | Color | Unmapped — check current claims |
 | SOLIDWORKS | Presentation state / strict | sw:family:appearance:transparency | Transparency | Unmapped — check current claims |
 | SOLIDWORKS | Presentation state / strict | sw:family:appearance:named-view | Named view | Unmapped — check current claims |
-| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:drawing-sheet | Drawing sheet | Unmapped — check current claims |
+| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:drawing-sheet | Drawing sheet | B08-DrawingInspection |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-format | Sheet format | Unmapped — check current claims |
-| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-size | Sheet size | Unmapped — check current claims |
-| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-scale | Sheet scale | Unmapped — check current claims |
+| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-size | Sheet size | B08-DrawingInspection |
+| SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-scale | Sheet scale | B08-DrawingInspection |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:projection-convention | Projection convention | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:sheet-properties | Sheet properties | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:layers | Layers | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:drawing-blocks | Drawing blocks | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:detached-drawing | Detached drawing | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:detailing-mode | Detailing mode | Unmapped — check current claims |
-| SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:model-view | Model view | Unmapped — check current claims |
+| SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:model-view | Model view | B08-DrawingInspection |
 | SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:standard-three-view | Standard three view | Unmapped — check current claims |
 | SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:relative-view | Relative view | Unmapped — check current claims |
 | SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:predefined-view | Predefined view | Unmapped — check current claims |
