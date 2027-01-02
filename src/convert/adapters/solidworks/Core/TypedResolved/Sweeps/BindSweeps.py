@@ -97,8 +97,7 @@ def BindSweepCurve(
     try:
         return ReplaceValue(Sketch, TypedCurve=ReadTypedCurve(SketchNode, LinkValue))
     except (KeyError, TypeError, ValueError):
-        pass
-    try:
-        return ReplaceValue(Sketch, TypedArc=ReadTypedArc(SketchNode, LinkValue))
-    except (KeyError, TypeError, ValueError):
-        return Sketch
+        try:
+            return ReplaceValue(Sketch, TypedArc=ReadTypedArc(SketchNode, LinkValue))
+        except (KeyError, TypeError, ValueError):
+            return Sketch

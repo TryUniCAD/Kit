@@ -1,5 +1,7 @@
 from pytest import mark as MarkTests
 
+from convert.adapters.base.ReadOptions import ReadOptions
+from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
 from tests.Convert.Solidworks.PartConversion.BlockSolids.AssertBlock import ReadBlock
 from tests.Convert.Solidworks.PocketReading.CheckPocketBody import CheckPocketBody
 from tests.Convert.Solidworks.PocketReading.CheckPocketPlan import CheckPocketPlan
@@ -20,3 +22,9 @@ def TestPocketRead(Label: str, Quick: bool) -> None:
         Document = ReadBlock(Payload)
         CheckPocketPlan(Document, Model, Depth)
         CheckPocketBody(Document, Model, Depth)
+        Settings = ReadOptions(include_brep=False, extract_raw_brep=True)
+        Design = SldprtAdapter().read(Payload, Settings)
+        assert Design.brep is None and not Design.brep_payloads
+        assert Design.sketches == Document.sketches
+        assert Design.feature_timeline == Document.feature_timeline
+        CheckPocketPlan(Design, Model, Depth)

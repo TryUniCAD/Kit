@@ -1,0 +1,7 @@
+# A second chamfer distance changes more than the length list
+
+The two [disclosed chamfers](../../../../../re/solidworks/records/ChamferWriter2026.md) share their block and physical edge. A change to the mode and length list alone leaves stale owners. The [writer](../../../../../src/convert/adapters/solidworks/Archive/Construction/Chamfers/MakeChmfGraph.py) allocates each distance before its feature from the common stock frontier. The same edge therefore has a different feature owner after adding D3. The direction of D1 is a separate choice.
+
+Compute the frontier from the current feature and its driver count. Reassign the feature, driver owners, both selections and the final body reference together. Record a face switch independently of the original sizes. This lets a second edit restore the original number of drivers without losing a changed face. Confirm the full regenerated source and output projections before publication.
+
+A first export at [166555ee3cfa](https://github.com/TryUniCAD/Kit/commit/166555ee3cfae748900b6220e4b459bff655f86d) also exposed a scope mismatch. The portable sketch retains its support source. The plain rectangle constructor rejects extended attributes. Verify the precise support source first, then calculate the signed face centre on an unextended copy of that sketch. Keep the original attributes in the editable model. [Both directions](../../../../Changes/Commands/Parts/SolidworksChamferPairs.md#evidence) reproduced the disclosed hashes after this correction.

@@ -2,6 +2,9 @@ from dataclasses import replace as ReplaceValue
 from math import pi as HalfTurn, tau as FullTurn
 from typing import cast as CastValue
 
+from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.ProjectCapsule import (
+    ProjectCapsule,
+)
 from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.ReadCapArcs import (
     ReadCapArcs,
 )
@@ -55,11 +58,24 @@ def CapCoordinates(Values: object) -> tuple[tuple[float, float], ...]:
 def SourceProfile(Profile: Sketch, Values: object, Units: UnitSystem) -> Sketch:
     Points = CapCoordinates(Values)
     Radius, Start = ReadCapArcs(Points)
-    First, Second, Third, Fourth, LeftCenter, RightCenter = tuple(
-        PlaneVector(SourceLength(Along, Units), SourceLength(Across, Units))
+    Coordinates = tuple(
+        (SourceLength(Along, Units), SourceLength(Across, Units))
         for Along, Across in Points
     )
     SizeValue = Radius if Units == UnitSystem.KMeter else Radius / 0.001
+    return CapSketch(Profile, Coordinates, SizeValue, Start)
+
+
+# the native and displayed profiles must preserve the same endpoint order and arc directions
+def CapSketch(
+    Profile: Sketch,
+    Points: tuple[tuple[float, float], ...],
+    SizeValue: float,
+    Start: float,
+) -> Sketch:
+    First, Second, Third, Fourth, LeftCenter, RightCenter = tuple(
+        PlaneVector(Along, Across) for Along, Across in Points
+    )
     Lower, Right, Upper, LeftEnd = Profile.entities
     Edges = (
         ReplaceValue(Lower, geometry=LineGeometry(First, Second)),
@@ -75,6 +91,23 @@ def SourceProfile(Profile: Sketch, Values: object, Units: UnitSystem) -> Sketch:
         ),
     )
     return ReplaceValue(Profile, entities=Edges)
+
+
+# verify every displayed join before checking tangent precision in the original metre frame
+def CheckCapScale(Design: CadDocument, Values: object) -> None:
+    Design.assert_valid()
+    (Profile,) = Design.sketches
+    Points = CapCoordinates(Values)
+    Radius, Start = ReadCapArcs(Points)
+    Display = tuple((Along / 0.001, Across / 0.001) for Along, Across in Points)
+    if Design.units != UnitSystem.KMillimeter or Profile != CapSketch(
+        Profile, Display, Radius / 0.001, Start
+    ):
+        raise ValueError("Capsule sketch differs from the original metre coordinates")
+    Native = CapSketch(Profile, Points, Radius, Start)
+    _ = ProjectCapsule(
+        ReplaceValue(Design, units=UnitSystem.KMeter, sketches=(Native,))
+    )
 
 
 # the edited length remains public millimetres while the regenerated baseline uses the original metre driver
