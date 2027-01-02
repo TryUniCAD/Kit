@@ -105,7 +105,7 @@ def Replay(run, identity, sample, history):
         if before["source_sha256"] != sha256(source).hexdigest():
             raise ValueError("original decoder bytes differ")
         measured = {}
-        report, neutral = DecodeCapture(source, "solidworks", name, measured)
+        report, neutral = DecodeCapture(source, "solidworks", name, Timings=measured)
         for stage, seconds in measured.items():
             timings[stage] += seconds
         report["previous"] = {k: before.get(k) for k in ("neutral_sha256","status","counts")}

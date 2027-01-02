@@ -54,8 +54,12 @@ def main(directory, mode):
         assert status[child_id]['state']=='waiting_evidence' and status[child_id]['attempts']==0
         assert status[blocked_id]['attempts']==(3 if mode=='exhausted' else 1)
         assert len(status)==len(identities_before)
-    repeated, failures = SubmitCatalogue(directory, plan, store, revision)
-    assert not failures
+    receipts = {path: path.read_bytes() for path in directory.glob('Submission*.json')}
+    repeated_directory = directory / 'RepeatedSubmission'
+    repeated_directory.mkdir()
+    repeated, failures = SubmitCatalogue(repeated_directory, plan, store, revision)
+    assert not failures and repeated.keys() == submissions.keys()
+    assert {path: path.read_bytes() for path in receipts} == receipts
     with Ledger(store) as ledger:
         assert {job['id']:job for job in ledger.status()['jobs']} == status
     print(json.dumps(dict(independent_jobs_completed=len(submissions[independent]['jobs']),blocked_dependents_untouched=True,attempts_preserved=True,claims=count)))

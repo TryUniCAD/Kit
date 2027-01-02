@@ -112,16 +112,19 @@ the complete suite; this benchmark does not establish those boundaries or native
 acceptance. Full candidate acceptance runs through the existing queue/audit workflow.
 
 Initial ownership, native In Progress and project write access were verified. The
-latest project progress readback returned `graphql_rate_limit`; synchronization
-readback remains blocked. No remote Done transition is claimed.
+initial progress readback returned `graphql_rate_limit`. A later live readback
+confirmed that the project item remains In Progress.
 
 Delivery: [PR #1005](https://github.com/TryUniCAD/Kit/pull/1005), opening code head
 `0445983f6a6b8ddefdbe07147bc8aa94987a8890`. Static checks and source-bound
-benchmarks are recorded above; process CI, configured review and native project
-readback remain pending. No merge is authorized.
+benchmarks are recorded above. Process CI and configured review remain pending.
 
 The bounded CI repair retains all real planning inputs while constructing a compact,
 rebuilt fixture base and candidate for the existing reviewer budget process test.
 The 200 KB source and 900 KB context limits, complete-source assertions and
 oversized rejection remain unchanged. The live formatted planning file is no
 longer assumed to fit the fixture boundary.
+
+Repeat submission uses the same ledger and plan with a fresh receipt directory.
+The [receipt directory gotcha](../../../Gotchas/Research/Offline/CatalogueSubmissionReceiptDirectory.md)
+explains why the first run's files stay in place.
