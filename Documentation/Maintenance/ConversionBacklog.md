@@ -151,6 +151,8 @@ Branch `codex/sw-sheet-properties-01a2d14d`. Delivery PR pending. Work on 2027-0
 Expose each named sheet’s one-based index without disturbing keyword order. Preserve explicit stored property-view and template text independently of configuration and format links, with coverage for missing, repeated and nested owners. Check the original drawing controls and shared candidate suite. No current UI preference, following paths, geometric semantics or native acceptance.
 Use the [saved drawing inventory](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md) with its disclosed controls and the existing header directory reader. Keep #121 single-sheet layout research and construction independent. No reserved data or native resource.
 
+[Saved sheet evidence](../Changes/Solidworks/Inspection/Drawings/SolidworksSheetProperties.md#evidence) records both runtimes. Windows SDK ccdb465c3bc8f63585bfaf26e0dee8655cf0df5c exported 12 saved drawings with 14 sheets and 21 views on Python 3.13.0 and 3.14.6. Both runtimes produced identical JSON digests for every drawing. Removing only the four new fields reproduced all 12 prior #1019 JSON digests. Both multi-sheet drawings retained index 2 before 1. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+
 ### B08-JoinedBoss
 
 Status is checking. [Task 365823654](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365823654) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

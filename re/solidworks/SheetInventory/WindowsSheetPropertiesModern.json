@@ -1,0 +1,287 @@
+{
+  "sdk": "ccdb465c3bc8f63585bfaf26e0dee8655cf0df5c",
+  "runtime": "Windows 3.14.6",
+  "corpus": "354e443f662586f8104da3589f4f95f2d28275e7",
+  "stage": "saved sheet names and property captions",
+  "native_accepted": false,
+  "results": [
+    {
+      "name": "angled.SLDDRW",
+      "source": "6589374b33a1cd22adfa220868724e8129bc004ed7dc44a437924c54e200b278",
+      "header": "79d873356b89fcf7a7201b3bc9825a8f2f651b34f8882736699b7e48bae3ded5",
+      "linked_json": "a2a30f756e9fd216b57e5a6f1e3bac50785d936a4d658594a850d07c4128e431",
+      "prior_fields": "faf138ef2a75e3148276e16803b47257ca352a2e66ce5f4f577e1005a0479a3d",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        3
+      ],
+      "positions": [
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    },
+    {
+      "name": "coincident.SLDDRW",
+      "source": "4fec078b7a8a3a896f049f1e91d50e1419101c8990b4c64bf7fe0193821e948b",
+      "header": "61966d458d70fd8cae30ff7ae3a61f7154325abcb5b6968c2195591b46ec070a",
+      "linked_json": "55323649a865880124f3a5354025faf19d8f3d838f2c523bc96319a48433e260",
+      "prior_fields": "3b74bf0b59750c63c1dec42b217178c9c20f82d6ed8b0d2988f0f14101001a19",
+      "sheets": 2,
+      "external_formats": 1,
+      "parts": 1,
+      "views": [
+        2
+      ],
+      "positions": [
+        {
+          "name": "Sheet2",
+          "index": 2,
+          "caption": "",
+          "template_digest": "6156c4e503c266da4ad7e12ebd54b0430c453bd1c68fd0753e3d8d49a0dc2721",
+          "paper": "USER_SIZE"
+        },
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    },
+    {
+      "name": "large.SLDDRW",
+      "source": "352b2fa5c195f42b7436195fc8566937de85353cfb7645de150bc28383d72f8a",
+      "header": "4fcf0972f3488908fa0c3f5d6d7d50a91fd8971b9acf32509fdaeaf049e74f29",
+      "linked_json": "957d6ea3727bd28cde6eac8bd55280c95b81829f216b5d654c762d4c97627abc",
+      "prior_fields": "207cb5881bc5755af42b4d4f047fdb52dacc8a0a9257014b5795d870eba60d44",
+      "sheets": 1,
+      "external_formats": 1,
+      "parts": 1,
+      "views": [
+        1
+      ],
+      "positions": [
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "",
+          "template_digest": "6156c4e503c266da4ad7e12ebd54b0430c453bd1c68fd0753e3d8d49a0dc2721",
+          "paper": "USER_SIZE"
+        }
+      ]
+    },
+    {
+      "name": "minimal.SLDDRW",
+      "source": "0ee3050574c37cea9e09fdf9ed5c9c463bd89608f325098ec1cb58d5bd8fcd91",
+      "header": "3395cacf91c65aa8fd32da7f4a270aafb867db85b95c79b43a13abaae866afc6",
+      "linked_json": "c5809e8f900e6fa7237d8c7a0b72c9db09ad2c1ef75afaef193ebc526ad588f5",
+      "prior_fields": "ea36e914f674402b2564550b306b8589a37f0ec799720b6ea8215a47c1574a35",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        2
+      ],
+      "positions": [
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    },
+    {
+      "name": "multisheet.SLDDRW",
+      "source": "75069d8d44d2ade72431dba0930d2bd8fbe7c657543221dd53c549570e00186f",
+      "header": "ddfff8798daff0d321a42420731d0cd36084e714c5104ec74f41934b7ad27462",
+      "linked_json": "1d77427d8c073abe2cb4a9e0acfa6aa5744edbb6cc56a22c897b977282af4601",
+      "prior_fields": "10c0a9174b62fc813f42a0674b25bb01a6c6ac6870359e2f7ad2e2cc2ec16b88",
+      "sheets": 2,
+      "external_formats": 1,
+      "parts": 1,
+      "views": [
+        2
+      ],
+      "positions": [
+        {
+          "name": "Sheet2",
+          "index": 2,
+          "caption": "",
+          "template_digest": "6156c4e503c266da4ad7e12ebd54b0430c453bd1c68fd0753e3d8d49a0dc2721",
+          "paper": "USER_SIZE"
+        },
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    },
+    {
+      "name": "orient-front.SLDDRW",
+      "source": "265d43ab8e9afcf2a9468f2ae7284ba77621b400498c634a2a5f0a5203395404",
+      "header": "0685a26b7946ab2833396621883b0f9693eb3a9a6e612b023b980e5b5032b538",
+      "linked_json": "7f926ad00089b70de8ed47739e39394422b2788ae91e07abbb671efcad7e6710",
+      "prior_fields": "b5f31edb6c4c63c52983635742af1b736054a31437ad8d3240fbb8e9ed64ed3e",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        1
+      ],
+      "positions": [
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    },
+    {
+      "name": "orient-iso.SLDDRW",
+      "source": "6817e4c4add13e20b376f9a3a66d9ced6f38a596d5e083630e10a20d1991e29d",
+      "header": "82cb278ec1eb5a50cf181562233e29e8a6f2cea900c8fcc3d63fe838e940bc25",
+      "linked_json": "98ce434005f0311fa6ffadfcc5119940edd6f2a0f4d0a307975c615161afdd1e",
+      "prior_fields": "b8bfb66c1767a4534fc50a45275c164ee7caf3dc68ab8e08afdc3235b8aa0ea1",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        1
+      ],
+      "positions": [
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    },
+    {
+      "name": "orient-right.SLDDRW",
+      "source": "037c941d72e024dbd14db9b95c9524803f8699ed5978ba0fed1d9960af3aad81",
+      "header": "7f439f530435be48d9715f8ce15635e2a7be42446754578e22d25d196069c809",
+      "linked_json": "e6876e5a11da78801a29972c8c912d8a6f7ea24f0c860a44e5ae824a9cbee1fd",
+      "prior_fields": "3fa2b2044a8664daf1fc9a8ae6ae2496bf4445f1f2891a3c72e11968024a0de8",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        1
+      ],
+      "positions": [
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    },
+    {
+      "name": "orient-top.SLDDRW",
+      "source": "46f81a8a3dea768bbb589ffe79cabe77f15f37e618f05fc16a65f6d174a9a01a",
+      "header": "c00f356c9f84816e19f3c98d3bf5c00c09b11e9058d9bbe66578771c646f3702",
+      "linked_json": "30d384c2da6cc08b1fed10c0906a9f6a1563c8aa45ad0890709c452be5e2d12c",
+      "prior_fields": "40a8a102ff982a7a03b3aa2264f28c0e4324088e1d4b65c940a5b2dd1554a37f",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        1
+      ],
+      "positions": [
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    },
+    {
+      "name": "projected.SLDDRW",
+      "source": "15dfd01ea6f1070db57e6cc570acd2ebfc73b62bfa1fe916b7469a9674da3bbd",
+      "header": "d6c9b1527ace4908854c9e2d4a93ae06db39e5f8bc8d6066f47e77d712b98d3f",
+      "linked_json": "62119e7f057ad773498bb6406fa09396c6b0b5664b6e56483332f5e79b210af5",
+      "prior_fields": "53a5c5c7633c309ec4c36dcb3daa81e14dc5fc0793b4fbcdefbd6b121805a114",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        2
+      ],
+      "positions": [
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    },
+    {
+      "name": "scale3.SLDDRW",
+      "source": "cc74500c995489fb3979d28374778a3a5635032e7447dfa189adf9b697ce2432",
+      "header": "75c0e1e933c627c82401297a0a8fa3f24e6c6fe3e72e70673efa4a3f28e680e8",
+      "linked_json": "35e274aa08657ac503ee7748b47ce0906610d1496ac1ba4c94208f4f01273588",
+      "prior_fields": "85558787ea6cf077fb0b9cafbe7543064873f734984f4fc2571a8862893a62ae",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        1
+      ],
+      "positions": [
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    },
+    {
+      "name": "standard.SLDDRW",
+      "source": "83f1d2ffa2b4cd3002fcf8072997b6ebfb2faaf8482338b8a462331d5e87e173",
+      "header": "08ca0e65b89bff7435bfcd3240ff28d2ed2774b17e88d07b44798ce8ffd8316a",
+      "linked_json": "429a65ddaa99e76b88b8c997dd6f2e981fd57b3195745e1efe514357ce141074",
+      "prior_fields": "b9537d95d16c7b9bb90d40101426205850e751efefdd322d1a2536e96cb9f916",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        4
+      ],
+      "positions": [
+        {
+          "name": "Sheet1",
+          "index": 1,
+          "caption": "Default",
+          "template_digest": "86d123401850ec87dcd71166f1a3c31e0415a81b0cb605eacec5bbe8f2ab7c7f",
+          "paper": "A_H"
+        }
+      ]
+    }
+  ]
+}
