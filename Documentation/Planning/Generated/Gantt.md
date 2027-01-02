@@ -90,6 +90,8 @@ flowchart LR
   B08-JoinedAxisRead["B08-JoinedAxisRead: Recover the generated finite axis and its support planes on joined stock"]
   B08-JoinedAxis --> B08-JoinedAxisRead
   B08-JoinedSolids --> B08-JoinedAxisRead
+  B08-JoinedEdits["B08-JoinedEdits: Edit joined boss placement and independent depths with an analytic solid preview"]
+  B08-JoinedSolids --> B08-JoinedEdits
   B08-JoinedAxis["B08-JoinedAxis: Prepare the finite Top and Right intersection axis on two joined rectangular bosses"]
   B08-JoinedBoss --> B08-JoinedAxis
   B08-JoinedSolids["B08-JoinedSolids: Read generated SOLIDWORKS joined bosses as editable designs and analytic solids"]

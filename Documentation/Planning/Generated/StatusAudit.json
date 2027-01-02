@@ -240,14 +240,17 @@
     1016,
     1017,
     1018,
-    1023,
     1024,
-    1025,
     1026,
     1027,
     1028,
     1029,
-    1030
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -261,12 +264,26 @@
       }
     },
     {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-JoinedEdits",
+      "Boundary": "Depth and sketch placement edits on one generated joined plate and boss. No vendor saves, public writing or generic booleans.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53268946099",
+          "Revision": "b915be6391cdb79542501131fd113bdfd0a12bd4"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:reference:reference-axis",
       "TaskId": "B08-JoinedAxis",
       "Boundary": "Internal generation of the finite Top then Right axis on the origin plate and raised boss. Preserve the campaign owner and #243. No pattern, source qualification, native claim or publication.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53264442783",
+          "Revision": "3b7a7dba5c5bc7eb4837e00fad5440e662ae55a5"
         }
       }
     },
