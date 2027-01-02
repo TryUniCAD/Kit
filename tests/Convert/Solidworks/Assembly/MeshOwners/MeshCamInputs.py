@@ -113,7 +113,7 @@ def MakeMeshPair(
 
 # a separator in the second label exposes any triangles assigned to the preceding record by mistake
 def MakeSlashPair(
-    Payload: bytes, Second: MeshValue, Contrast: str
+    Payload: bytes, Second: MeshValue, Contrast: str, Historical: bool = False
 ) -> tuple[bytes, str]:
     Streams = SldprtArchive.from_bytes(Payload).streams
     TreeValue = XmlRoot(Streams[KComponentTreeStream])
@@ -137,7 +137,8 @@ def MakeSlashPair(
         Owner.remove(Latest)
     elif Contrast == "alias":
         Latest.set("swName", "a/b-1")
-    Changed = f"A/B-1@{Caption}"
+    DisplayName = "X" * len(Caption) if Historical else Caption
+    Changed = f"A/B-1@{DisplayName}"
     Streams[KComponentTreeStream] = EncodeNativeXml(TreeValue)
     PatchLabelMut(Streams, Second, Changed)
     return BuildSldprt(Streams, Template=Payload), Changed

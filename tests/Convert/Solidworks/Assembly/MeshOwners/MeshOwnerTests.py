@@ -149,12 +149,13 @@ def TestMeshOwners(Direct: bool, Order: str) -> None:
 
 # exact names containing a slash must separate the records even when competing aliases invalidate the second mesh
 @TestMark.parametrize("Contrast", ("unique", "same", "conflict", "alias"))
-def TestMeshSlash(Contrast: str) -> None:
+@TestMark.parametrize("Historical", (False, True))
+def TestMeshSlash(Contrast: str, Historical: bool) -> None:
     Source, Baseline = ReadCamSource()
     Original = Baseline.assembly
     assert Original is not None
     First, Second = Baseline.meshes
-    Payload, Changed = MakeSlashPair(Source, Second, Contrast)
+    Payload, Changed = MakeSlashPair(Source, Second, Contrast, Historical)
     Target = MeshOwner(Original, Second)
     Missing = (
         Original.definition(Target).name if Contrast in ("conflict", "alias") else ""
@@ -172,7 +173,8 @@ def TestMeshSlash(Contrast: str) -> None:
         RootId = Assembly.root_definition_id
         Added = Assembly.children(RootId)[2:]
         assert Added[0].definition_id == Target
-        assert Changed == f"{Added[0].name}@{Assembly.definition(RootId).name}"
+        Actual = f"{Added[0].name}@{Assembly.definition(RootId).name}"
+        assert (Changed != Actual) is Historical
         if Contrast == "alias":
             assert Added[1].name == "a/b-1-1" and Added[1].definition_id != Target
         assert CadDocument.from_json(Result.to_json()) == Result
@@ -187,6 +189,11 @@ def TestBareDisplay() -> None:
     Plain = DecodeDisplay(Display)
     assert Plain == DecodeDisplay(Display, Expanded=frozenset())
     assert Plain[0].occurrence_path == First.attributes["occurrence_path"]
-    assert all(Record.occurrence_path != Changed for Record in Plain)
+    assert (
+        Plain[0].faces
+        == DecodeDisplay(SldprtArchive.from_bytes(Source).streams[KDisplayListsStream])[
+            0
+        ].faces
+    )
     Bound = DecodeDisplay(Display, Expanded=frozenset((Changed.casefold(),)))
-    assert Bound[-1].occurrence_path == Changed
+    assert Bound == Plain and Bound[-1].occurrence_path == Changed

@@ -4,7 +4,7 @@ An assembly can load from bytes while its component files are unavailable. The [
 
 Repeated occurrences of one part can use the same mesh. Distinct part definitions with a shared case-insensitive label cannot. An [old display caption](../../../../Gotchas/Conversion/Solidworks/Readers/Assemblies/DisplayOwnerCaptions.md) can still resolve through the local hierarchy. This rule leaves the stricter mate occurrence lookup intact.
 
-The reader recognizes an exact expanded label even when the instance name contains a slash. Each such label starts a [separate display record](../../../../Gotchas/Conversion/Solidworks/Readers/Assemblies/DisplayRecordBoundaries.md). The reader checks the local aliases on the original tree edges before it assigns the mesh. A historical caption still requires a path with ordinary segment delimiters.
+The reader recognizes an exact expanded label even when the instance name contains a slash. Each such label starts a [separate display record](../../../../Gotchas/Conversion/Solidworks/Readers/Assemblies/DisplayRecordBoundaries.md). The reader checks the local aliases on the original tree edges before it assigns the mesh. For a historical caption, only a slash after the caption starts the next instance. Slashes inside a local name remain intact.
 
 ## Reading an assembly
 
@@ -23,4 +23,4 @@ The [input](../../../../../tests/Convert/Solidworks/Assembly/NestedInputs.py) is
 
 [Six integration cases](../../../../../tests/Convert/Solidworks/Assembly/MeshOwners/MeshOwnerTests.py) contrast matching and historical captions. Two references to the same definition remain valid. Conflicting definitions appear in both orders. The cases exercise strict, partial, filtered and deferred imports, mate identities and neutral JSON. The fixture changes a digit in one stored label without changing face data. These contrasts use the disclosed regression source.
 
-Four additional cases replace the second display label with an exact path for `A/B`. They cover a unique owner, repeated links, conflicting definitions and a sibling named `a/b-1`. Each case checks that the first mesh retains its original faces. Candidate execution of these cases is pending.
+Eight additional cases replace the second display label with current and historical paths for `A/B`. They cover a unique owner, repeated links, conflicting definitions and a sibling named `a/b-1`. Each case checks that the first mesh retains its original faces. Candidate execution of these cases is pending.

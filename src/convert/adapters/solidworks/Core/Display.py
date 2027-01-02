@@ -77,16 +77,37 @@ def DecodeFaces(DataValue: bytes) -> tuple[NativeFace, ...]:
     return tuple(Result)
 
 
+# the path delimiter follows a caption so slashes before an instance separator belong to that instance
+def DisplayNames(Value: str) -> tuple[str, ...]:
+    Parts = Value.split("@")
+    if (
+        len(Parts) < 2
+        or not Parts[0].strip()
+        or not Parts[-1].strip()
+        or "/" in Parts[-1]
+    ):
+        return ()
+    Names = [Parts[0].strip().casefold()]
+    for Middle in Parts[1:-1]:
+        Caption, Marker, Instance = Middle.partition("/")
+        if not Marker or not Caption.strip() or not Instance.strip():
+            return ()
+        Names.append(Instance.strip().casefold())
+    return tuple(Names)
+
+
 # even an ambiguous expanded label starts a new record before its triangles can reach another component
 def IsDisplayLabel(Value: str, Expanded: frozenset[str] | None) -> bool:
     if IsComponentPath(Value):
         return True
     return (
         ("/" in Value or Value.count("@") > 1)
-        and Expanded is not None
-        and Value.casefold() in Expanded
         and "^" not in Value
         and not IsCadPath(Value)
+        and (
+            (Expanded is not None and Value.casefold() in Expanded)
+            or bool(DisplayNames(Value))
+        )
     )
 
 

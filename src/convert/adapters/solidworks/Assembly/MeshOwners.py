@@ -1,6 +1,6 @@
 from convert.adapters.solidworks.Assembly.Assembly import NativeAsm
 from convert.adapters.solidworks.Assembly.MatePaths import IndexMateNames
-from convert.adapters.solidworks.Container.Format import IsComponentPath
+from convert.adapters.solidworks.Core.Display import DisplayNames
 
 
 # local names can contain separators so exact paths must check aliases against their original tree edges
@@ -33,12 +33,12 @@ def DisplayTarget(
     Label: str,
 ) -> int | None:
     KeyValue = Label.casefold()
-    if not IsComponentPath(Label):
+    Names = DisplayNames(Label)
+    if not Names:
         return Expanded.get(KeyValue)
     Owner = RootId
-    for Segment in Label.split("/"):
-        Instance = Segment.partition("@")[0]
-        Matches = Aliases.get((Owner, Instance.strip().casefold()))
+    for Instance in Names:
+        Matches = Aliases.get((Owner, Instance))
         if not Matches:
             return Expanded.get(KeyValue)
         if len(Matches) != 1:

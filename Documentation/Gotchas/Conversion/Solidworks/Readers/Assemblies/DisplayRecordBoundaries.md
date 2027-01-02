@@ -16,3 +16,5 @@ Reject the mesh if the matches identify different definitions.
 The [SDK cases](../../../../../../tests/Convert/Solidworks/Assembly/MeshOwners/MeshOwnerTests.py) change the second label and compare the entire first mesh with the original.
 The [fixture](../../../../../../tests/Convert/Solidworks/Assembly/MeshOwners/MeshCamInputs.py) preserves the length of the label and every face offset.
 See the [source and verification limits](../../../../../Changes/Solidworks/Inspection/Assemblies/AssemblyMeshOwners.md#evidence).
+
+A renamed assembly can retain `A/B-1@OldRoot` in the display cache while the expanded tree has `A/B-1@NewRoot`. Checking only the exact path misses that boundary. In an assembly read, split between the owner caption and the next instance. Keep the slash before the first `@` inside the instance name and apply the same local ambiguity checks.
