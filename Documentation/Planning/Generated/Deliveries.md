@@ -397,7 +397,7 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#985](https://github.com/TryUniCAD/Kit/pull/985) | fix(research): retain SOLIDWORKS part edits and verify reopened bytes | fyoz | codex/sw-retain-measurements-01a2d14d → main |
 | [#986](https://github.com/TryUniCAD/Kit/pull/986) | fix(solidworks): resolve nested mate owners across duplicate component names | fyoz | codex/sw-nested-mates-01a2d14d → main |
 | [#987](https://github.com/TryUniCAD/Kit/pull/987) | Extend measured SOLIDWORKS part interchange and driving edits to the Python SDK | fyoz | codex/sw-generated-sdk-01a2d14d → main |
-| [#988](https://github.com/TryUniCAD/Kit/pull/988) | Reproduce classic compression for measured SOLIDWORKS part interchange | fyoz | codex/sw-classic-deflate-01a2d14d → codex/sw-generated-sdk-01a2d14d (stack parent #987) |
+| [#988](https://github.com/TryUniCAD/Kit/pull/988) | Reproduce classic compression for measured SOLIDWORKS part interchange | fyoz | codex/sw-classic-deflate-01a2d14d → main |
 | [#989](https://github.com/TryUniCAD/Kit/pull/989) | Reproduce measured SOLIDWORKS quick compression on stock zlib | fyoz | codex/sw-quick-deflate-01a2d14d → codex/sw-classic-deflate-01a2d14d (stack parent #988) |
 | [#990](https://github.com/TryUniCAD/Kit/pull/990) | Link and release measured SOLIDWORKS boss depth equations | fyoz | codex/sw-depth-equation-01a2d14d → codex/sw-quick-deflate-01a2d14d (stack parent #989) |
 | [#991](https://github.com/TryUniCAD/Kit/pull/991) | Edit generated SOLIDWORKS distance chamfers through the SDK | fyoz | codex/sw-chamfer-edit-01a2d14d → codex/sw-depth-equation-01a2d14d (stack parent #990) |
@@ -467,3 +467,7 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1056](https://github.com/TryUniCAD/Kit/pull/1056) | Feat - Run the trusted completion assessment when the gap queue drains | Stephen316 | codex/assess-queue-drain → codex/gap-model-effort (stack parent #1053) |
 | [#1057](https://github.com/TryUniCAD/Kit/pull/1057) | Feat - Isolate interrupted sources across offline intake restarts | Stephen316 | codex/isolate-gap-intake → codex/assess-queue-drain (stack parent #1056) |
 | [#1058](https://github.com/TryUniCAD/Kit/pull/1058) | Feat - Generate editable composed candidates in the SOLIDWORKS encoder | Stephen316 | codex/composed-writer-candidates → codex/solidworks-2026-native (stack parent #121) |
+| [#1060](https://github.com/TryUniCAD/Kit/pull/1060) | Feat - Compile unfamiliar sections into signed solid captures | Stephen316 | codex/primitive-feature-captures → codex/isolate-gap-intake (stack parent #1057) |
+| [#1061](https://github.com/TryUniCAD/Kit/pull/1061) | Docs - Show encoder learning and roadmap evidence on the automator diagram | Stephen316 | codex/automator-roadmap-map → codex/automator-status-jan02 (stack parent #1042) |
+| [#1063](https://github.com/TryUniCAD/Kit/pull/1063) | Fix - Preserve experiments across unused builder changes | Stephen316 | codex/gap-route-custody → codex/primitive-feature-captures (stack parent #1060) |
+| [#1064](https://github.com/TryUniCAD/Kit/pull/1064) | Test - Exercise both gap routes in the shared process suite | Stephen316 | codex/queue-route-suite → codex/gap-route-custody (stack parent #1063) |

@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-HoleSolids
+
+Status is checking. [Task 365964394](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365964394) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-hole-solids-01a2d14d`. [PR #1034](https://github.com/TryUniCAD/Kit/pull/1034) opened at `77717fdc42d0bbee18c594e5cb82877de03fefaa` ([delivery 365969621](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365969621)). Work on 2027-01-02 depends on [#1017](https://github.com/TryUniCAD/Kit/pull/1017) at `75c08242753fa23778b82b1a56ee2128aa34e6f1` for development and its acceptance for integration.
+Given explicit rectangular seed and upper-face hole inputs, build a neutral design with owned dimensions and reconstruct a closed blind or through solid. Compare topology, mass, centroid and edited dimensions with documented measurements and additional authored designs. Exclude native identity inference, saved data extraction, publication and native measurements.
+Use only the disclosed [simple-hole witness dimensions and formula](https://github.com/TryUniCAD/Kit/blob/4ce3123081e39790a0d4ac098aeb236d9d4b3d4f/re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md) from [#498](https://github.com/TryUniCAD/Kit/pull/498). Keep the saved-source ownership in #923 and #925, the original catalogue window and all native controller work separate. No saved records, reserved data or native resource.
+
+[Simple hole evidence](../Changes/Commands/Parts/SolidworksSimpleHoleSolids.md#evidence) records both views. Windows SDK ad8e6072f26a36e0fcc70e7439476c9ce3f2e16d produced design-only and full JSON for 15 explicit simple-hole designs. All 30 pairs matched byte for byte across Python 3.13.0 and 3.14.6. Eleven designs matched 48 published witnesses from four #498 research cases at ed83013c87bf275976ed322ebdebd0b246dad37e within 2.73e-12 mm³ volume and 3.56e-15 mm per centroid coordinate. Four further designs have offline geometry only. After moving the adapter calls behind the qualified API boundary, 071e956fbb2c40ff1ae9ed317457ed555b69927e reproduced all 60 simple hole JSON files with unchanged hashes on both runtimes. Shared candidate execution is pending. No new SOLIDWORKS session, native file read, publication or catalogue qualification.
+On 2027-01-02, integrate [#1017](https://github.com/TryUniCAD/Kit/commit/4fc113db68dd0a9d36f7efb5f5e69c42fae1a5f2). Keep upper-face hole evidence separate from joined axis and blind pocket coverage. Earlier Windows observations apply to the original revision only. Native acceptance remains open.
+On 2027-01-02, integrate [#1017](https://github.com/TryUniCAD/Kit/commit/3fa5ee9e66b72288d7c176db2d3f811bf711b14c). Keep hole design reconstruction separate while integrating the updated pocket reader proof. Prior offline receipts retain their original revisions. No native qualification.
+
 ### B08-PocketSolids
 
 Status is checking. [Task 365767818](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365767818) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

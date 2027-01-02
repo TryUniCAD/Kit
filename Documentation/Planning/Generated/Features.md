@@ -164,7 +164,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Boundary family / surface | sw:family:boundary:boundary-boss-base | Boundary boss base | Unmapped — check current claims |
 | SOLIDWORKS | Boundary family / surface | sw:family:boundary:boundary-cut | Boundary cut | Unmapped — check current claims |
 | SOLIDWORKS | Boundary family / surface | sw:family:boundary:boundary-surface | Boundary surface | Unmapped — check current claims |
-| SOLIDWORKS | Holes and threads / solid | sw:family:holes:simple-hole | Simple hole | Unmapped — check current claims |
+| SOLIDWORKS | Holes and threads / solid | sw:family:holes:simple-hole | Simple hole | B08-HoleSolids |
 | SOLIDWORKS | Holes and threads / solid | sw:family:holes:hole-wizard | Hole Wizard | Unmapped — check current claims |
 | SOLIDWORKS | Holes and threads / solid | sw:family:holes:advanced-hole | Advanced hole | Unmapped — check current claims |
 | SOLIDWORKS | Holes and threads / solid | sw:family:holes:hole-series | Hole Series | Unmapped — check current claims |
