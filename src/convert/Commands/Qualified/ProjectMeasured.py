@@ -6,7 +6,6 @@ from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.json.Adapter import JsonAdapter
 from convert.adapters.solidworks.Container.Format import KPartFormatId
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
-from convert.api.ApiContext import GetRegistry
 from convert.Commands.CheckPortable import CheckPortable
 from convert.Commands.Qualified.ExportPartJson import ExportPartJson
 from convert.Commands.Qualified.RestorePart import RestorePart
@@ -20,6 +19,8 @@ def ProjectMeasured(
     Writer: CadWriterAdapter,
     Options: WriteOptions,
 ) -> CadDocument:
+    from convert.api.ApiContext import GetRegistry
+
     if Options.validate is not True:
         raise ValueError("Measured part interchange requires validation")
     Document.assert_valid()

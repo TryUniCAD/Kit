@@ -2,8 +2,6 @@ from hashlib import sha256 as CalcSha
 from io import BytesIO
 
 from convert.adapters.base.WriteOptions import WriteOptions
-from convert.api.ApiContext import GetRegistry
-from convert.api.ApiValues import BuildWriteVals
 from convert.adapters.solidworks.Archive.Header.HeaderFields import KHeaderVersion
 from convert.adapters.solidworks.Archive.Header.ReadNativeHeader import ReadHeader
 from convert.adapters.solidworks.Container.Archive import ContainerMo
@@ -23,6 +21,9 @@ from interchange.document.Models.DocumentModel import CadDocument
 def ExportPartJson(
     Document: CadDocument, Values: dict[str, object], Configuration: str | None = None
 ) -> CadDocument:
+    from convert.api.ApiContext import GetRegistry
+    from convert.api.ApiValues import BuildWriteVals
+
     Original = Document.metadata.get(KSourceBytesKey)
     if (
         not IsColdRead(Document)
