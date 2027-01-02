@@ -447,7 +447,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:drawing-blocks | Drawing blocks | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:detached-drawing | Detached drawing | Unmapped — check current claims |
 | SOLIDWORKS | Drawing document and sheets / drawing | sw:family:drawing:detailing-mode | Detailing mode | Unmapped — check current claims |
-| SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:model-view | Model view | B08-ViewPlacements, B08-DrawingReferences, B08-DrawingInspection |
+| SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:model-view | Model view | B08-ViewOrientation, B08-ViewPlacements, B08-DrawingReferences, B08-DrawingInspection |
 | SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:standard-three-view | Standard three view | Unmapped — check current claims |
 | SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:relative-view | Relative view | Unmapped — check current claims |
 | SOLIDWORKS | Drawing base views / drawing | sw:family:baseview:predefined-view | Predefined view | Unmapped — check current claims |

@@ -256,6 +256,16 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:baseview:model-view",
+      "TaskId": "B08-ViewOrientation",
+      "Boundary": "Inspect only a unique centre-matched definition transform for one positioned model view. No construction, named orientation recovery or independent qualification.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:baseview:model-view",
       "TaskId": "B08-ViewPlacements",
       "Boundary": "Inspect paired display positions and view scales on validated drawing inventories. No placement authoring, view type inference or native claim.",
       "Stages": {

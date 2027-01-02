@@ -6196,13 +6196,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/976",
       "author": "Stephen316",
       "headBranch": "codex/prove-parametric-conversion",
-      "headSha": "82e5cfd193cae8f35d25a83f3df87d41dd4a213e",
+      "headSha": "6e1d2b00a2e4c1eb9721cd77fc10e0715fa78d13",
       "baseBranch": "main",
       "baseSha": "1677557428696a4228b22fe91c8dba2a2febe67f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T09:10:15Z"
+      "updatedAt": "2027-01-02T09:24:19Z"
     },
     {
       "number": 978,
@@ -6312,7 +6312,7 @@
       "headBranch": "codex/sw-retain-measurements-01a2d14d",
       "headSha": "f66184a9c6e39a93d35a4e5362d89ddbf7d181f3",
       "baseBranch": "codex/prove-parametric-conversion",
-      "baseSha": "82e5cfd193cae8f35d25a83f3df87d41dd4a213e",
+      "baseSha": "6e1d2b00a2e4c1eb9721cd77fc10e0715fa78d13",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7038,16 +7038,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1037",
       "author": "fyoz",
       "headBranch": "codex/sw-view-placements-01a2d14d",
-      "headSha": "e201914087cd8c2055f333c04f1b15e5fb050ae2",
+      "headSha": "51fd7bd96a13a0a3b413107069dd66461c0c6a89",
       "baseBranch": "main",
       "baseSha": "1677557428696a4228b22fe91c8dba2a2febe67f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T09:12:28Z"
+      "updatedAt": "2027-01-02T09:25:33Z"
     }
   ],
-  "ObservedAt": "2027-01-02T09:12:40Z",
+  "ObservedAt": "2027-01-02T09:30:04Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
