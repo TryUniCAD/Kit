@@ -239,7 +239,8 @@
     1014,
     1015,
     1016,
-    1017
+    1017,
+    1018
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -248,7 +249,7 @@
       "Boundary": "Independent depth and circle size edits on one generated blind pocket. No vendor saves, public writing or generic cuts.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

@@ -18,16 +18,11 @@ KPocketMetres = "solidworks.pocket_dimensions_m"
 def HasPocket(Document: CadDocument) -> bool:
     if KPocketMetres in Document.metadata:
         return True
-    Operations = tuple(
-        Entry
-        for Entry in Document.feature_timeline
-        if isinstance(Entry.definition, ExtrudeFeature)
-    )
-    return len(Operations) == 2 or any(
+    return any(
         Entry.operation == BooleanOp.KCutOperation
         and isinstance(Entry.definition, ExtrudeFeature)
         and Entry.definition.end_condition == ExtrudeEnd.KBlind
-        for Entry in Operations
+        for Entry in Document.feature_timeline
     )
 
 

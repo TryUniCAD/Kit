@@ -45,7 +45,8 @@ def TestPocketHost() -> None:
             allow_carrier=False,
             values=Options.values,
         )
-    Envelope = {"written_at": 1794700000, "receipt": {}}
+    Receipt: dict[str, object] = {}
+    Envelope: dict[str, object] = {"written_at": 1794700000, "receipt": Receipt}
     with ExpectError(ValueError):
         _ = WriteDocument(
             Edited,
