@@ -85,10 +85,28 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
-  A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
-  A12c-SharedCircleWriter --> A12d-SharedPartFeatures
   B08-DrawingNotes["B08-DrawingNotes: Expose the exact saved note text in SOLIDWORKS drawing keywords"]
   B08-DrawingReferences --> B08-DrawingNotes
+  B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
+  B10-MeasuredPartJson --> B10-GeneratedPartJson
+  A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-ColdProcess["B08-ColdProcess: Reconstruct measured SOLIDWORKS parts from JSON in a fresh guarded process"]
+  B08-MeasuredDocumentWrite --> B08-ColdProcess
+  B08-ConfigGrammar["B08-ConfigGrammar: Keep the SOLIDWORKS part layout grammar available during guarded readback"]
+  B08-MeasuredDocumentWrite --> B08-ConfigGrammar
+  A12-PartObservationEvidence["A12-PartObservationEvidence: Preserve SOLIDWORKS part batch edit and reopen evidence"]
+  A03 --> A12-PartObservationEvidence
+  A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
+  A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-JoinedAxisRead["B08-JoinedAxisRead: Recover the generated finite axis and its support planes on joined stock"]
+  B08-JoinedAxis --> B08-JoinedAxisRead
+  B08-JoinedSolids --> B08-JoinedAxisRead
+  B08-JoinedEdits["B08-JoinedEdits: Edit joined boss placement and independent depths with an analytic solid preview"]
+  B08-JoinedSolids --> B08-JoinedEdits
+  B08-JoinedAxis["B08-JoinedAxis: Prepare the finite Top and Right intersection axis on two joined rectangular bosses"]
+  B08-JoinedBoss --> B08-JoinedAxis
+  B08-JoinedSolids["B08-JoinedSolids: Read generated SOLIDWORKS joined bosses as editable designs and analytic solids"]
+  B08-JoinedBoss --> B08-JoinedSolids
   B08-JoinedBoss["B08-JoinedBoss: Prepare standalone joined rectangular bosses from editable Front sketches"]
   B08-NestedMatePaths["B08-NestedMatePaths: Isolate ambiguous SOLIDWORKS mate occurrence paths during nested imports"]
   B08-NestedMateSources --> B08-NestedMatePaths
