@@ -146,8 +146,8 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-DrawingReferences
 
-Status is active. [Task 365805162](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365805162) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-drawing-references-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1002](https://github.com/TryUniCAD/Kit/pull/1002) at `68403906c4520947528b998bd7c09afed7898d0c`.
+Status is checking. [Task 365805162](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365805162) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-drawing-references-01a2d14d`. [PR #1019](https://github.com/TryUniCAD/Kit/pull/1019) opened at `97da98d3604702b4301938a40f011d9e75bef095` ([delivery 365812613](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365812613)). Work on 2027-01-02 builds on [#1002](https://github.com/TryUniCAD/Kit/pull/1002) at `68403906c4520947528b998bd7c09afed7898d0c`.
 Compare the native drawing directory with sheet and view ownership, retain explicit external format references, and reject inconsistent links. Exercise multi-sheet and multi-view controls, including malformed inputs, with integration coverage and shared candidate execution. Do not follow saved paths or infer positions, view scales or native qualification.
 Use the [saved drawing inventory](../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md) with its disclosed controls and the existing header directory reader. Keep #121 single-sheet layout research and construction independent. No reserved data or native resource.
 

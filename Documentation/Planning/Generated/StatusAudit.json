@@ -239,7 +239,8 @@
     1015,
     1016,
     1017,
-    1018
+    1018,
+    1019
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -248,7 +249,7 @@
       "Boundary": "Verify saved model directory identity only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -258,7 +259,7 @@
       "Boundary": "Identify explicit saved external format paths. No template resolution.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -268,7 +269,7 @@
       "Boundary": "Bind indexed model references to the saved directory, excluding geometry.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

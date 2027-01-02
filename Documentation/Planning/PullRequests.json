@@ -6778,10 +6778,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T02:29:31Z"
+      "updatedAt": "2027-01-02T02:32:28Z"
+    },
+    {
+      "number": 1019,
+      "title": "feat(solidworks): verify drawing part references across views and sheets",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1019",
+      "author": "fyoz",
+      "headBranch": "codex/sw-drawing-references-01a2d14d",
+      "headSha": "97da98d3604702b4301938a40f011d9e75bef095",
+      "baseBranch": "main",
+      "baseSha": "30689962a87e804d6711ce49355c6bb71d547fde",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T02:41:03Z"
     }
   ],
-  "ObservedAt": "2027-01-02T02:30:43Z",
+  "ObservedAt": "2027-01-02T02:41:16Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6794,7 +6808,7 @@
     931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942, 944, 945, 946, 948,
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 985,
     987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004, 1005,
-    1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018
+    1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018, 1019
   ],
   "CurrentMainRevision": "30689962a87e804d6711ce49355c6bb71d547fde",
   "IntegrationBase": "30689962a87e804d6711ce49355c6bb71d547fde",
