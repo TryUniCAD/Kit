@@ -212,7 +212,6 @@
     972,
     974,
     976,
-    980,
     985,
     987,
     988,
@@ -238,9 +237,23 @@
     1013,
     1014,
     1015,
-    1016
+    1016,
+    1017,
+    1018,
+    1019,
+    1020
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-JoinedBoss",
+      "Boundary": "Internal joined pair from two independent rectangular Front sketches. Excludes pattern, measured qualification, public writing and other end types.",
+      "Stages": {
+        "write": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A12-PartWriterNative47",

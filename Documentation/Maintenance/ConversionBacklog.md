@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-JoinedBoss
+
+Status is active. [Task 365823654](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365823654) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-boss-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#975](https://github.com/TryUniCAD/Kit/pull/975) at `49091ef8a1a7747d4ad4fc2b1665fab5ddb2d890`.
+Generate an internal SOLIDWORKS part candidate with two independent forward blind depths from one Front plane. The second rectangle stays strictly inside the first footprint and extends above it. Keep the actual consumed stock reference and result atom, independent dimensions, translated bounds and creation history. Require before and after comparisons for the disclosed standalone stock cases, refusal coverage and shared queue acceptance. Exclude patterns, saved body imports, publication and native qualification.
+Use the [raised stock ownership](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternRaisedSeed2026.md) and [translated placements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternPlacedStock2026.md). Keep #243 pattern work and A12d measurements independent. No reserved data or native resource.
+
 ### B08-DrawingInspection
 
 Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1002#pullrequestreview-6586912608) covered excerpts at `017a8353c20347ca31ec1e077961a3cb54a46bc2`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53221750391) passed at `68403906c4520947528b998bd7c09afed7898d0c`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/68403906c4520947528b998bd7c09afed7898d0c) is `68403906c4520947528b998bd7c09afed7898d0c`.
