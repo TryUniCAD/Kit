@@ -5,7 +5,16 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-ConfigGrammar :B08-ConfigGrammar, 2027-01-02, 2027-01-02
   A12-PartObservationEvidence :A12-PartObservationEvidence, 2027-01-01, 2027-01-02
+  B08-JoinedAxisRead :B08-JoinedAxisRead, 2027-01-02, 2027-01-02
+  B08-JoinedEdits :B08-JoinedEdits, 2027-01-02, 2027-01-02
+  B08-JoinedAxis :B08-JoinedAxis, 2027-01-02, 2027-01-02
+  B08-JoinedSolids :B08-JoinedSolids, 2027-01-02, 2027-01-02
+  B08-JoinedBoss :B08-JoinedBoss, 2027-01-02, 2027-01-02
+  B08-NestedMatePaths :B08-NestedMatePaths, 2027-01-02, 2027-01-02
+  B08-DrawingReferences :B08-DrawingReferences, 2027-01-02, 2027-01-02
+  A12-PartWriterNative47 :A12-PartWriterNative47, 2027-01-01, 2027-01-02
   B08-DrawingInspection :B08-DrawingInspection, 2027-01-01, 2027-01-02
   B08-PlanningInputs :B08-PlanningInputs, 2027-01-01, 2027-01-01
   B08-NestedMateSources :B08-NestedMateSources, 2027-01-01, 2027-01-01

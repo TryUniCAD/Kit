@@ -394,7 +394,7 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#982](https://github.com/TryUniCAD/Kit/pull/982) | feat(sdk): write measured solidworks parts from typed documents | fyoz | codex/sw-document-write-01a2d14d → main |
 | [#983](https://github.com/TryUniCAD/Kit/pull/983) | feat(solidworks): preserve standalone rectangle origin dependencies | fyoz | codex/sw-sketch-origin-01a2d14d → main |
 | [#984](https://github.com/TryUniCAD/Kit/pull/984) | fix(solidworks): resolve assembly parts by referenced configuration | fyoz | codex/sw-assembly-config-01a2d14d → main |
-| [#985](https://github.com/TryUniCAD/Kit/pull/985) | fix(research): retain SOLIDWORKS part edits and verify reopened bytes | fyoz | codex/sw-retain-measurements-01a2d14d → codex/prove-parametric-conversion (stack parent #976) |
+| [#985](https://github.com/TryUniCAD/Kit/pull/985) | fix(research): retain SOLIDWORKS part edits and verify reopened bytes | fyoz | codex/sw-retain-measurements-01a2d14d → main |
 | [#986](https://github.com/TryUniCAD/Kit/pull/986) | fix(solidworks): resolve nested mate owners across duplicate component names | fyoz | codex/sw-nested-mates-01a2d14d → main |
 | [#987](https://github.com/TryUniCAD/Kit/pull/987) | Extend measured SOLIDWORKS part interchange and driving edits to the Python SDK | fyoz | codex/sw-generated-sdk-01a2d14d → codex/sw-retain-measurements-01a2d14d (stack parent #985) |
 | [#988](https://github.com/TryUniCAD/Kit/pull/988) | Reproduce classic compression for measured SOLIDWORKS part interchange | fyoz | codex/sw-classic-deflate-01a2d14d → codex/sw-generated-sdk-01a2d14d (stack parent #987) |
@@ -427,3 +427,25 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1015](https://github.com/TryUniCAD/Kit/pull/1015) | feat(solidworks): edit and preview the driving depth on generated capsules | fyoz | codex/sw-capsule-edits-01a2d14d → codex/sw-capsule-read-01a2d14d (stack parent #1014) |
 | [#1016](https://github.com/TryUniCAD/Kit/pull/1016) | feat(solidworks): prepare blind circular pockets on a generated boss | fyoz | codex/sw-shared-pocket-01a2d14d → codex/sw-capsule-edits-01a2d14d (stack parent #1015) |
 | [#1017](https://github.com/TryUniCAD/Kit/pull/1017) | feat(solidworks): read blind pockets into editable designs and analytic solids | fyoz | codex/sw-pocket-solids-01a2d14d → codex/sw-shared-pocket-01a2d14d (stack parent #1016) |
+| [#1018](https://github.com/TryUniCAD/Kit/pull/1018) | feat(solidworks): edit and preview generated blind pocket dimensions | fyoz | codex/sw-pocket-edits-01a2d14d → codex/sw-pocket-solids-01a2d14d (stack parent #1017) |
+| [#1019](https://github.com/TryUniCAD/Kit/pull/1019) | feat(solidworks): verify drawing part references across views and sheets | fyoz | codex/sw-drawing-references-01a2d14d → main |
+| [#1020](https://github.com/TryUniCAD/Kit/pull/1020) | fix(solidworks): isolate ambiguous nested mate paths during partial assembly reads | fyoz | codex/sw-nested-mate-paths-01a2d14d → main |
+| [#1021](https://github.com/TryUniCAD/Kit/pull/1021) | feat(solidworks): prepare two joined rectangular bosses from editable sketches | fyoz | codex/sw-joined-boss-01a2d14d → main |
+| [#1022](https://github.com/TryUniCAD/Kit/pull/1022) | feat(solidworks): read joined bosses as editable profiles and a connected solid | fyoz | codex/sw-joined-solids-01a2d14d → main |
+| [#1023](https://github.com/TryUniCAD/Kit/pull/1023) | feat(solidworks): move and resize joined bosses with exact undo | fyoz | codex/sw-joined-edits-01a2d14d → main |
+| [#1024](https://github.com/TryUniCAD/Kit/pull/1024) | feat(solidworks): resolve expanded assembly placements in root space | fyoz | codex/sw-assembly-placement-01a2d14d → main |
+| [#1025](https://github.com/TryUniCAD/Kit/pull/1025) | feat(solidworks): prepare a finite Top and Right intersection axis on joined stock | fyoz | codex/sw-joined-axis-01a2d14d → main |
+| [#1026](https://github.com/TryUniCAD/Kit/pull/1026) | fix(solidworks): require a unique component definition for cached meshes | fyoz | codex/sw-assembly-mesh-owners-01a2d14d → main |
+| [#1027](https://github.com/TryUniCAD/Kit/pull/1027) | feat(solidworks): preserve drawing sheet indexes and saved property captions | fyoz | codex/sw-sheet-properties-01a2d14d → main |
+| [#1028](https://github.com/TryUniCAD/Kit/pull/1028) | feat(solidworks): read literal note text from saved drawing keywords | fyoz | codex/sw-drawing-notes-01a2d14d → main |
+| [#1029](https://github.com/TryUniCAD/Kit/pull/1029) | feat(solidworks): construct two named radii on one fixed sketch centre | fyoz | codex/sw-paired-radii-01a2d14d → main |
+| [#1030](https://github.com/TryUniCAD/Kit/pull/1030) | feat(solidworks): read finite axes and their two ordered plane selections | fyoz | codex/sw-joined-axis-read-01a2d14d → main |
+| [#1031](https://github.com/TryUniCAD/Kit/pull/1031) | feat(solidworks): prepare a fresh ring boss from two named radius drivers | fyoz | codex/sw-ring-boss-01a2d14d → codex/sw-paired-radii-01a2d14d (stack parent #1029) |
+| [#1032](https://github.com/TryUniCAD/Kit/pull/1032) | feat(solidworks): read generated two-loop rings and reconstruct their solids | fyoz | codex/sw-ring-solids-01a2d14d → codex/sw-ring-boss-01a2d14d (stack parent #1031) |
+| [#1033](https://github.com/TryUniCAD/Kit/pull/1033) | feat(solidworks): edit verified ring radii and blind depth with reversible solid previews | fyoz | codex/sw-ring-edits-01a2d14d → codex/sw-ring-solids-01a2d14d (stack parent #1032) |
+| [#1034](https://github.com/TryUniCAD/Kit/pull/1034) | feat(solidworks): reconstruct blind and through simple holes on a selected upper face | fyoz | codex/sw-hole-solids-01a2d14d → codex/sw-pocket-solids-01a2d14d (stack parent #1017) |
+| [#1035](https://github.com/TryUniCAD/Kit/pull/1035) | feat(solidworks): derive the angled display plane from a recovered finite axis | fyoz | codex/sw-hinge-plane-01a2d14d → main |
+| [#1036](https://github.com/TryUniCAD/Kit/pull/1036) | feat(solidworks): keep finite reference axes attached when resizing joined bosses | fyoz | codex/sw-axis-edits-01a2d14d → main |
+| [#1037](https://github.com/TryUniCAD/Kit/pull/1037) | feat(solidworks): read drawing view centres and independent saved scales | fyoz | codex/sw-view-placements-01a2d14d → main |
+| [#1038](https://github.com/TryUniCAD/Kit/pull/1038) | feat(solidworks): inspect a saved drawing rotation and project model points | fyoz | codex/sw-single-view-orientation-01a2d14d → codex/sw-view-placements-01a2d14d (stack parent #1037) |
+| [#1039](https://github.com/TryUniCAD/Kit/pull/1039) | feat(solidworks): read named drawing segments and project a single saved view | fyoz | codex/sw-saved-view-edges-01a2d14d → codex/sw-single-view-orientation-01a2d14d (stack parent #1038) |
