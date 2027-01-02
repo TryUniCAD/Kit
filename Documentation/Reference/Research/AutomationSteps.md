@@ -3229,3 +3229,7 @@ Guided-pattern owner selection reports same-name typed candidates on ambiguity; 
 ## SW-AUTO-PIPELINE capture readback
 
 The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749) under the existing registry guard and pinned reader. [Capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) covers boundary cuts, sweep cuts, reference curves and partial ellipses. Exit requires fresh controlled captures and independent verification on unseen inputs. The project remains In Progress.
+
+### SW-AUTO-PIPELINE independent report publication
+
+Codex owns `codex/independent-rules-publication` above [PR #843](https://github.com/TryUniCAD/Kit/pull/843). The scope is exclusive, staged publication of independent-rule reports. It depends on the existing exposure store and gate. Delivery is the scoped PR from this branch. Exit requires process-boundary verification and current-head review and CI; unseen-case validation and complete CAD acceptance remain open. The [change entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/IndependentRuleReportPublication.md) records the synthetic smoke and limitations.

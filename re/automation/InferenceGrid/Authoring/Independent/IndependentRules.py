@@ -9,6 +9,8 @@
 from argparse import ArgumentParser
 from contextlib import closing
 import json
+import os
+import tempfile
 from pathlib import Path
 import sys
 
@@ -35,12 +37,45 @@ def Main():
     args = parser.parse_args()
     if not args.store.is_dir() or args.output.exists() or args.output.is_symlink():
         parser.error("use an existing evidence store and an unused report path")
-    with closing(ExposureStore(args.store.resolve() / "Exposure.sqlite3")) as store:
-        result = (FreezeRules(args.config, store) if args.command == "freeze" else
-                  VerifyRules(store, args.baseline, args.snapshot, args.store.resolve()))
-    with args.output.open("x", encoding="utf-8") as target:
-        json.dump(result, target, indent=2, sort_keys=True, allow_nan=False)
-        target.write("\n")
+    output = args.output.absolute()
+    if not output.name or (hasattr(os.path, "isreserved") and os.path.isreserved(output.name)):
+        parser.error("use a valid unused report path")
+    store_dir = args.store.resolve(strict=True)
+    if output.parent.samefile(store_dir) and output.name.casefold() in {
+        "exposure.sqlite3" + suffix for suffix in ("", "-wal", "-shm", "-journal")
+    }:
+        parser.error("report path is reserved for the exposure database")
+    temporary = None
+    probe = None
+    try:
+        fd, name = tempfile.mkstemp(prefix="." + output.name + ".", suffix=".tmp", dir=output.parent)
+        temporary = Path(name)
+        try:
+            probe_path = temporary.with_name(temporary.name + ".link")
+            os.link(temporary, probe_path)
+            probe = probe_path
+            probe.unlink()
+            probe = None
+            if output.exists() or output.is_symlink():
+                raise FileExistsError(str(output))
+            with closing(ExposureStore(store_dir / "Exposure.sqlite3")) as store:
+                result = (FreezeRules(args.config, store) if args.command == "freeze" else
+                          VerifyRules(store, args.baseline, args.snapshot, store_dir))
+            with os.fdopen(fd, "w", encoding="utf-8") as target:
+                fd = None
+                json.dump(result, target, indent=2, sort_keys=True, allow_nan=False)
+                target.write("\n")
+                target.flush()
+                os.fsync(target.fileno())
+            os.link(temporary, output)
+        finally:
+            if fd is not None:
+                os.close(fd)
+    finally:
+        if probe is not None:
+            probe.unlink(missing_ok=True)
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
     print(json.dumps(dict(status=result["status"], baseline=result["baseline"])))
     return 3 if result["status"] == "held" else 0
 
