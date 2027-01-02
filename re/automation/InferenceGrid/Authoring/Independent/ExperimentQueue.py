@@ -337,25 +337,62 @@ def explanations(report):
     return [f"integer at {selector['offset']} bytes from the {selector['anchor']}"]
 
 
-def compiled(chosen, recipes):
+def selection_history(paths, pins):
+    """Use the exact exposure inventory and outstanding batches of this ranked selection."""
+    raw = pinned(paths['selection'], pins['selection'])
+    selection = json.loads(raw)
+    history = selection.get('exposure')
+    if not isinstance(history, dict) or history.get('status') != 'complete':
+        return set(), (history.get('reason') if isinstance(history, dict) else None) or 'complete exposure history required'
+    tokens = history.get('tokens')
+    if (history.get('capture_authorized') is not False
+            or any(not isinstance(history.get(key), str) or not re.fullmatch('[a-f0-9]{64}', history[key])
+                   for key in ('baseline', 'snapshot_sha256'))
+            or not isinstance(tokens, list) or not all(isinstance(t, str) and t and
+                (not t.startswith('case:') or re.fullmatch(r'case:[0-9a-f]{64}', t)) for t in tokens)):
+        return set(), 'malformed exposure history'
+    if selection.get('batches') == {}:
+        return {t for t in tokens if t.startswith('case:')}, None
+    for folder in (HERE.parent, HERE.parents[4] / 'src'):
+        if str(folder) not in sys.path:
+            sys.path.append(str(folder))
+    from GapExposure import _selection
+    try:
+        selected = _selection(selection)
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        return set(), 'invalid selection controls: ' + str(error)[:240]
+    return selected | {t for t in tokens if t.startswith('case:')}, None
+
+
+def request_controls(request):
+    for experiment in request['experiments']:
+        for role in ('training', 'reserved'):
+            yield experiment[role]
+
+
+def compiled(chosen, recipes, excluded_tokens, prior):
     """Compile the candidate cases with the exact tools of the registry that would capture them."""
     registry = chosen['registry']
     result = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()), '--root', registry['root'], '--revision', registry['revision'],
                              '--registry-output', registry['output'], '--recipes', *recipes],
+                            input=json.dumps(dict(tokens=sorted(excluded_tokens),
+                                cases=[case for case in prior if case['recipe'] in recipes])),
                             env=dict(os.environ, PYTHONUTF8='1'), capture_output=True, text=True, encoding='utf-8', timeout=300)
     if result.returncode:
         raise OSError('the registry checkout could not compile the experiment: ' + result.stderr.strip()[-600:])
     return json.loads(result.stdout)
 
 
-def design(chosen, report, open_, basis):
+def design(chosen, report, open_, basis, excluded_tokens, prior, unsettled):
     """Choose the fewest cases that test every open explanation where a contrast is missing."""
     from ReaderStopWorker import NAMES
     excluded = set(json.loads(content(chosen['reserved'])))
     lacking = [c for c in report['finding']['controls'] if c['status'] != 'complete']
     held = sorted(c['recipe'] for c in lacking if c['recipe'] in excluded or NAMES.search(c['recipe']))
     require(not held, f"{', '.join(held)} is reserved")
-    cases = compiled(chosen, [c['recipe'] for c in lacking])
+    if (basis['root'], basis['report_sha256'], basis.get('primitive_route')) in unsettled:
+        return None
+    cases = compiled(chosen, [c['recipe'] for c in lacking], excluded_tokens, prior)
     experiments, reasons = [], {}
     for control in lacking:
         recipe, case = control['recipe'], cases[control['recipe']]
@@ -378,11 +415,11 @@ def design(chosen, report, open_, basis):
     return dict(body, id=digest(body))
 
 
-def cases_of(recipe, planned):
+def cases_of(recipe, planned, excluded_tokens, prior):
     """Return the training and reserved case of one recipe, compiled and checked, in the registry checkout."""
     from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
-    from CaseEvidence import CaseToken, ControlTokens
+    from CaseEvidence import ControlTokens
     from RegistryQualification import Digest, Value
 
     def checked(case):
@@ -410,21 +447,33 @@ def cases_of(recipe, planned):
 
     builder = KRecipeBuilders.get(recipe)
     require(builder is not None and 'solidworks' in builder.get('applications', ('solidworks',)), 'the registry cannot author this recipe')
-    training = checked({'recipe': recipe, 'parameters': {}})
     require(builder.get('domains'), 'the recipe has no parameter domain, so no independent case can be reserved')
-    seen = ControlTokens(training['case'])
-    for case in planned.get('cases', {}).values():
-        seen |= ControlTokens(case)
-    # The registry plans its own cases with seeds below 256.
-    for seed in range(256, 512):
-        case = {'recipe': recipe, 'parameters': {n: Value(builder, n, seed, 0, i) for i, n in enumerate(sorted(builder['domains']))}}
+    seen = set(excluded_tokens)
+    for case in [*planned.get('cases', {}).values(), *prior]:
+        if case['recipe'] == recipe:
+            seen.update(ControlTokens(case))
+
+    def candidates():
+        yield {'recipe': recipe, 'parameters': {}}
+        # The registry plans its own cases with seeds below 256.
+        for seed in range(256, 512):
+            yield {'recipe': recipe, 'parameters': {n: Value(builder, n, seed, 0, i)
+                      for i, n in enumerate(sorted(builder['domains']))}}
+
+    pair = {}
+    for case in candidates():
         try:
-            fresh = not ControlTokens(case) & seen and CaseToken(case) not in seen
+            tokens = ControlTokens(case)
         except ValueError:
             continue
-        if fresh:
-            return {'training': training, 'reserved': checked(case)}
-    raise Refused('its parameter domain holds no case that the training and registry cases leave unused')
+        if not tokens.isdisjoint(seen):
+            continue
+        role = 'reserved' if pair else 'training'
+        pair[role] = dict(checked(case), tokens=sorted(tokens))
+        seen.update(tokens)
+        if role == 'reserved':
+            return pair
+    raise Refused('no unexposed training and reserved pair remains in the parameter domain')
 
 
 # ---- results
@@ -532,7 +581,7 @@ def collect(cfg):
 def advance(config_path, report, outcomes, checkpoint=None):
     """Bring the requests in line with the gaps that wait now, and publish why each gap has a request or none."""
     from GapProgress import atomic, inputs
-    cfg, _, items, _, _ = inputs(config_path)
+    cfg, paths, items, source_pins, _ = inputs(config_path)
     chosen = settings(cfg)
     if chosen is None:
         return None
@@ -543,6 +592,7 @@ def advance(config_path, report, outcomes, checkpoint=None):
     except (FileNotFoundError, json.JSONDecodeError):
         previous = {}
     pins = pins_of(chosen)
+    exposure, hold = selection_history(paths, source_pins)
     requests, waiting = records(queue / 'Requests'), {row['id']: row for row in report['blocked'] if row['state'] == 'waiting_evidence'}
     waiting.update({entry['id']: entry for entry in report.get('experiment_reports', [])})
     keep, rows, fresh = set(), [], []
@@ -556,6 +606,13 @@ def advance(config_path, report, outcomes, checkpoint=None):
             keep.update(own)
             rows.append(dict(row, state='returned', request=own[0] if own else None, reason='the gap was given its captures' if entry is None or entry['state'] == 'completed' else
                              'the returned captures did not settle the gap, and one gap state gets one experiment: ' + entry.get('reason', 'no evidence attached')[:600]))
+            continue
+        if hold and (entry is not None or own):
+            rows.append(dict(row, state='exposure_held', reason=hold))
+            continue
+        if any(not exposure.isdisjoint(control.get('tokens', []))
+               for name in own for control in request_controls(requests[name])):
+            rows.append(dict(row, state='exposure_held', reason='queued controls overlap the current exposure inventory'))
             continue
         if entry is None:
             # The attempt has not finished, so nothing says that its evidence changed.
@@ -583,7 +640,8 @@ def advance(config_path, report, outcomes, checkpoint=None):
             keep.add(current)
             state, reason = outcomes.get(current, ('queued', 'the registry has not reported on this request'))
             rows.append(dict(row, request=current, state=state, reason=reason))
-        elif previous.get(root, {}).get('basis') == row['basis'] and previous[root]['state'] == 'refused':
+        elif (previous.get(root, {}).get('basis') == row['basis'] and previous[root]['state'] == 'refused'
+              and previous[root].get('selection_sha256') == source_pins['selection']):
             rows.append(previous[root])
         else:
             rows.append(row)
@@ -592,7 +650,12 @@ def advance(config_path, report, outcomes, checkpoint=None):
         (queue / 'Stale').mkdir(exist_ok=True)
         move(queue / 'Requests' / (name + '.json'), queue / 'Stale' / (name + '.json'))
     # A withdrawn request can still be running, so it keeps its full budget until the registry reports what it was charged.
+    prior = [control['case'] for name in sorted(keep) for control in request_controls(requests[name])]
+    for name in keep:
+        for control in request_controls(requests[name]):
+            exposure.update(control.get('tokens', []))
     used = sum(requests[name]['planned_captures'] for name in keep)
+    unsettled, released = set(), {}
     for name, request in records(queue / 'Stale').items():
         if name in keep:
             continue
@@ -606,6 +669,13 @@ def advance(config_path, report, outcomes, checkpoint=None):
         valid = (isinstance(told, dict) and told.get('state') == 'withdrawn' and told.get('request') == name
                  and type(charged) is int and 0 <= charged <= planned)
         used += charged if valid else planned
+        if valid and not charged:
+            released.setdefault(request['root'], []).append(name)
+        else:
+            unsettled.add((request['root'], request['report_sha256'], request.get('primitive_route')))
+            for control in request_controls(request):
+                prior.append(control['case'])
+                exposure.update(control.get('tokens', []))
     for row, evidence, basis in fresh:
         left, known = chosen['capture_budget'] - used, previous.get(row['root'], {})
         if known.get('basis') == row['basis'] and known.get('planned', 0) > left:
@@ -616,16 +686,27 @@ def advance(config_path, report, outcomes, checkpoint=None):
             plan = targets(decision, row, basis.get('primitive_route'))
             if plan is None:
                 continue
-            request = design(chosen, *plan, basis)
+            issuance = dict(basis, selection_sha256=source_pins['selection'])
+            if row['root'] in released:
+                issuance['withdrawals_sha256'] = digest(sorted(released[row['root']]))
+            request = design(chosen, *plan, issuance, exposure, prior, unsettled)
+            if request is None:
+                row.update(state='withdrawal_held', reason='the previous request may have spent charges for this decision')
+                continue
         except (Refused, KeyError, TypeError, AttributeError, json.JSONDecodeError, FileNotFoundError) as error:
-            row.update(state='refused', reason=str(error) if isinstance(error, Refused) else 'malformed decision report: ' + repr(error))
+            row.update(state='refused', selection_sha256=source_pins['selection'], reason=str(error) if isinstance(error, Refused) else 'malformed decision report: ' + repr(error))
             continue
         if request['planned_captures'] > left:
             row.update(state='over_budget', planned=request['planned_captures'], reason=short(request['planned_captures'], left, chosen))
             continue
         if checkpoint:
             checkpoint('design')
+        pinned(config_path, source_pins['config'])
+        pinned(paths['selection'], source_pins['selection'])
+        pinned(paths['ranking'], source_pins['ranking'])
+        pinned(chosen['reserved'], pins['reserved_sha256'])
         atomic(queue / 'Requests' / (request['id'] + '.json'), request)
+        prior.extend(control['case'] for control in request_controls(request))
         if checkpoint:
             checkpoint('request')
         used += request['planned_captures']
@@ -661,11 +742,15 @@ def main():
     sys.modules.pop('Records')
     from RegistryQualification import Clean
     Clean(args.root, args.revision)
+    try:
+        history = json.load(sys.stdin)
+    except ValueError:
+        parser.error('the queue must supply the pinned exclusion inventory on stdin')
     result = {}
     for recipe in args.recipes:
         plan = args.registry_output / 'Plans' / (recipe + '.json')
         try:
-            result[recipe] = cases_of(recipe, json.loads(content(plan)) if plan.is_file() else {})
+            result[recipe] = cases_of(recipe, json.loads(content(plan)) if plan.is_file() else {}, history['tokens'], history['cases'])
         except ValueError as error:
             result[recipe] = {'error': str(error)}
     print(json.dumps(result, sort_keys=True))
