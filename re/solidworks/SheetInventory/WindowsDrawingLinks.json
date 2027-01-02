@@ -1,0 +1,165 @@
+{
+  "sdk": "5daa38dafef2db5975abb448950b6022fb716590",
+  "runtime": "Windows 3.14.6",
+  "corpus": "354e443f662586f8104da3589f4f95f2d28275e7",
+  "stage": "saved part directory and sheet format inspection",
+  "native_accepted": false,
+  "results": [
+    {
+      "name": "angled.SLDDRW",
+      "source": "6589374b33a1cd22adfa220868724e8129bc004ed7dc44a437924c54e200b278",
+      "header": "79d873356b89fcf7a7201b3bc9825a8f2f651b34f8882736699b7e48bae3ded5",
+      "linked_json": "faf138ef2a75e3148276e16803b47257ca352a2e66ce5f4f577e1005a0479a3d",
+      "prior_fields": "0c99d21b7ddaf9cfcf0631416e63a8ca48a3847b55c88c17574825524a75d54d",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        3
+      ]
+    },
+    {
+      "name": "coincident.SLDDRW",
+      "source": "4fec078b7a8a3a896f049f1e91d50e1419101c8990b4c64bf7fe0193821e948b",
+      "header": "61966d458d70fd8cae30ff7ae3a61f7154325abcb5b6968c2195591b46ec070a",
+      "linked_json": "3b74bf0b59750c63c1dec42b217178c9c20f82d6ed8b0d2988f0f14101001a19",
+      "prior_fields": "d82d88feb1dbd2798f88531eca87bd0d4194d86f989286225a2db52ed744af42",
+      "sheets": 2,
+      "external_formats": 1,
+      "parts": 1,
+      "views": [
+        2
+      ]
+    },
+    {
+      "name": "large.SLDDRW",
+      "source": "352b2fa5c195f42b7436195fc8566937de85353cfb7645de150bc28383d72f8a",
+      "header": "4fcf0972f3488908fa0c3f5d6d7d50a91fd8971b9acf32509fdaeaf049e74f29",
+      "linked_json": "207cb5881bc5755af42b4d4f047fdb52dacc8a0a9257014b5795d870eba60d44",
+      "prior_fields": "d842e1355615054ada69fe9e16f8e2c03d3bf791d6481eab1145e6f389115434",
+      "sheets": 1,
+      "external_formats": 1,
+      "parts": 1,
+      "views": [
+        1
+      ]
+    },
+    {
+      "name": "minimal.SLDDRW",
+      "source": "0ee3050574c37cea9e09fdf9ed5c9c463bd89608f325098ec1cb58d5bd8fcd91",
+      "header": "3395cacf91c65aa8fd32da7f4a270aafb867db85b95c79b43a13abaae866afc6",
+      "linked_json": "ea36e914f674402b2564550b306b8589a37f0ec799720b6ea8215a47c1574a35",
+      "prior_fields": "7dde94ebe22b692df82f53017c77cb5f6fe6c90f7585efa4831a4e66e23b57d4",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        2
+      ]
+    },
+    {
+      "name": "multisheet.SLDDRW",
+      "source": "75069d8d44d2ade72431dba0930d2bd8fbe7c657543221dd53c549570e00186f",
+      "header": "ddfff8798daff0d321a42420731d0cd36084e714c5104ec74f41934b7ad27462",
+      "linked_json": "10c0a9174b62fc813f42a0674b25bb01a6c6ac6870359e2f7ad2e2cc2ec16b88",
+      "prior_fields": "e833c5a3a6ed77fd4b3924eff7382322d4ae1620ca37c38e93734a44c5abf427",
+      "sheets": 2,
+      "external_formats": 1,
+      "parts": 1,
+      "views": [
+        2
+      ]
+    },
+    {
+      "name": "orient-front.SLDDRW",
+      "source": "265d43ab8e9afcf2a9468f2ae7284ba77621b400498c634a2a5f0a5203395404",
+      "header": "0685a26b7946ab2833396621883b0f9693eb3a9a6e612b023b980e5b5032b538",
+      "linked_json": "b5f31edb6c4c63c52983635742af1b736054a31437ad8d3240fbb8e9ed64ed3e",
+      "prior_fields": "f776007a61cdadaadd80516e19a11e5e76bbaba10e6ef842e1cb3b8623230209",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        1
+      ]
+    },
+    {
+      "name": "orient-iso.SLDDRW",
+      "source": "6817e4c4add13e20b376f9a3a66d9ced6f38a596d5e083630e10a20d1991e29d",
+      "header": "82cb278ec1eb5a50cf181562233e29e8a6f2cea900c8fcc3d63fe838e940bc25",
+      "linked_json": "b8bfb66c1767a4534fc50a45275c164ee7caf3dc68ab8e08afdc3235b8aa0ea1",
+      "prior_fields": "b74057bd1dcc6507009a9ee140809046d3bf309f916da5e922f3dce83e5cd066",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        1
+      ]
+    },
+    {
+      "name": "orient-right.SLDDRW",
+      "source": "037c941d72e024dbd14db9b95c9524803f8699ed5978ba0fed1d9960af3aad81",
+      "header": "7f439f530435be48d9715f8ce15635e2a7be42446754578e22d25d196069c809",
+      "linked_json": "3fa2b2044a8664daf1fc9a8ae6ae2496bf4445f1f2891a3c72e11968024a0de8",
+      "prior_fields": "0727b32e266148098b3ab117a681ce8c08c6de8bab3800edcd0c3aa099f0e4d2",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        1
+      ]
+    },
+    {
+      "name": "orient-top.SLDDRW",
+      "source": "46f81a8a3dea768bbb589ffe79cabe77f15f37e618f05fc16a65f6d174a9a01a",
+      "header": "c00f356c9f84816e19f3c98d3bf5c00c09b11e9058d9bbe66578771c646f3702",
+      "linked_json": "40a8a102ff982a7a03b3aa2264f28c0e4324088e1d4b65c940a5b2dd1554a37f",
+      "prior_fields": "860c5591f3130d73e99321caaf1ddc1f15ad655f90a329539ab03eb509a81e35",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        1
+      ]
+    },
+    {
+      "name": "projected.SLDDRW",
+      "source": "15dfd01ea6f1070db57e6cc570acd2ebfc73b62bfa1fe916b7469a9674da3bbd",
+      "header": "d6c9b1527ace4908854c9e2d4a93ae06db39e5f8bc8d6066f47e77d712b98d3f",
+      "linked_json": "53a5c5c7633c309ec4c36dcb3daa81e14dc5fc0793b4fbcdefbd6b121805a114",
+      "prior_fields": "7ccc20d0791a6f200ce2e1c80fc6e6159a519a5369f654e5f81609ad237c4ce1",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        2
+      ]
+    },
+    {
+      "name": "scale3.SLDDRW",
+      "source": "cc74500c995489fb3979d28374778a3a5635032e7447dfa189adf9b697ce2432",
+      "header": "75c0e1e933c627c82401297a0a8fa3f24e6c6fe3e72e70673efa4a3f28e680e8",
+      "linked_json": "85558787ea6cf077fb0b9cafbe7543064873f734984f4fc2571a8862893a62ae",
+      "prior_fields": "6aec44b1659011ddfd69c59ba5cec43e3b79bc769c9a5668bb3a8b8122fd119b",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        1
+      ]
+    },
+    {
+      "name": "standard.SLDDRW",
+      "source": "83f1d2ffa2b4cd3002fcf8072997b6ebfb2faaf8482338b8a462331d5e87e173",
+      "header": "08ca0e65b89bff7435bfcd3240ff28d2ed2774b17e88d07b44798ce8ffd8316a",
+      "linked_json": "b9537d95d16c7b9bb90d40101426205850e751efefdd322d1a2536e96cb9f916",
+      "prior_fields": "994824a449f4d8488cdd1500b4dc0558226534a07026a50162259897223fbe60",
+      "sheets": 1,
+      "external_formats": 0,
+      "parts": 1,
+      "views": [
+        4
+      ]
+    }
+  ]
+}

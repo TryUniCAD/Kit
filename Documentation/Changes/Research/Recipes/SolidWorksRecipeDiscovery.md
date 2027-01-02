@@ -8,7 +8,7 @@ Generation uses the existing paired validators, reusable compiler, and parameter
 Aliases share canonical sample identities.
 Explicit seen identities and exclusions support repeated unattended planning without duplicate cases.
 
-The [guide](../../../Reference/Research/SolidWorksRecipeDiscovery.md) defines the command, callable interfaces, report fields, ownership, and scheduling limits.
+The [guide](../../../Reference/Research/Planner/SolidWorksRecipeDiscovery.md) defines the command, callable interfaces, report fields, ownership, and scheduling limits.
 No live vendor or supervisor behavior changes in this delivery.
 
 ## Verification evidence

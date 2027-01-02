@@ -31,6 +31,16 @@ Use explicit format identifiers for streams without a usable filename.
 Match text or binary stream behavior to the selected adapter.
 The [type contract](../../../src/convert/adapters/base/ContractTypes.py) defines the accepted interfaces.
 
+## Inspect saved SOLIDWORKS drawing sheets
+
+Pass immutable drawing bytes to `convert.adapters.solidworks.SheetInventory.InspectSheets.InspectSheets`.
+The [drawing inventory](../../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md) returns the source digest, current sheet, named sheets, paper sizes, sheet scales and model references for the documented 2026 profile.
+Each view reports its referenced configuration name in `Description` and its model-local number in `ConfigId`. Several views can share that number.
+Each sheet's `FormatPath` is the saved external sheet format reference or `None`.
+For a [checked part directory](../../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md), pass the same bytes to `convert.adapters.solidworks.SheetInventory.InspectLinks.InspectLinks`.
+Its `Inventory` retains those sheets. Each entry in `Parts` lists its full saved path and all associated sheet and view owners. This additional check requires a native external part directory.
+Treat each indexed path as untrusted text. The reader opens no linked models. Drawing conversion remains unavailable.
+
 ## Conversion options
 
 | Keyword                | Default | Meaning                                           |
@@ -50,6 +60,12 @@ Reader strictness and writer usability policy are independent.
 The public API translates `allow_carrier` into writer values.
 `WriteOptions` does not have an `allow_carrier` constructor field.
 
+For a [generated rectangular join](../../Changes/Commands/Parts/SolidworksJoinedEdits.md),
+use `ProjectJoined`, `EditJoinedPart`, `PreviewJoined` and `RestoreJoined` from
+`convert.api.EditJoinedPart`. Pass absolute depths by parameter ID and optional
+four-coordinate bounds by sketch ID, in millimetres. This edits the portable
+design and previews its solid. It does not publish an edited part.
+
 For [measured SOLIDWORKS part interchange](../../Changes/Solidworks/Construction/MeasuredPartSdk.md), pass the exact envelope in `write_values["solidworks_native_measurement"]`.
 The SDK uses strict reads for this route. Specify `destination_format` for streams.
 The export result contains the portable model. The return result contains the regenerated native readback.
@@ -64,6 +80,17 @@ When multiple components have the same filename and configuration,
 also depends on the parent's occurrence records. Strict reads reject
 ambiguous mappings. With `strict=False`, check for
 `sldasm.nested_mates_unmapped` before using the returned mate set.
+
+Use the [expanded instance paths](../../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md)
+in `flattened_occurrences` and `flattened_mate_occurrences` to distinguish
+placements when component names overlap numbered display labels.
+
+The [nested mate reader](../../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md)
+uses the linked assembly revision. An explicit configuration must match the
+saved root. On partial reads, inspect `sldasm.nested_mates_missing` and
+`sldasm.nested_mates_unmapped` before using the parent mate list.
+An [ambiguous child occurrence](../../Changes/Solidworks/Inspection/Assemblies/NestedMatePaths.md) omits that child's complete mate set from a partial read. The diagnostic can also include `sldasm.component_decode_failed` when the child loads as a linked document.
+A strict read still rejects the collision.
 
 ## Options by operation
 

@@ -37,10 +37,16 @@ def ReadNativeLink(
     HeaderValue = ReadHeaderGraph(
         Archive.require(ConfigName + "-ModelHeader"), VersionValue
     )
-    ConfigValue = ReadConfigMut(Archive.require(ConfigName), VersionValue, HeaderValue)
     ManagerValue = ReadCmgrMut(Archive.require("Contents/CMgr"), VersionValue)
+    SourceValue = (
+        ManagerValue.RootValue.FieldsValue["f658"] == 1
+        if ReadSource is None
+        else ReadSource
+    )
+    ConfigValue = ReadConfigMut(
+        Archive.require(ConfigName), VersionValue, HeaderValue, ReadSource=SourceValue
+    )
     ContextValue = MakeLinkContext(ConfigValue, ManagerValue)
-    SourceValue = ContextValue["cmgr_f658"] == 1 if ReadSource is None else ReadSource
     ResolvedValue = ReadResolvedMut(
         Archive.require(StreamName),
         VersionValue,
