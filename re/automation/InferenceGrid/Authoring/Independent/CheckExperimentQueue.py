@@ -183,6 +183,8 @@ def fixture(root, args, budget=8, revision='a' * 40, reports=REPORTS, **changes)
     write(root / 'Ranking.json', {'schema_version': 1, 'capture_authorized': False, 'reader_revision': revision, 'rule_sha256': 'b' * 64, 'parts': {},
                                   'ranked': [dict(row, sources={row['usable_sources'][0]: {}}) for row in common]})
     write(root / 'Selection.json', {'schema_version': 1, 'capture_authorized': False, 'experiments': {}, 'batches': {},
+                                    'exposure': dict(status='complete', tokens=[], capture_authorized=False,
+                                                     baseline=digest('synthetic baseline'), snapshot_sha256=digest('synthetic snapshot')),
                                     'ranking_sha256': sha256((root / 'Ranking.json').read_bytes()).hexdigest(),
                                     'decisions': [dict(row, sources=row['usable_sources'], decision='design_decision', next='decide', capture_authorized=False)
                                                   for row in common]})
@@ -287,6 +289,41 @@ def over_budget(base, args):
     return 'over budget: ' + queue(root)['1']['reason']
 
 
+def exposure_routes(base, args):
+    root = base / 'exposure'
+    reports = [dict(gap=k*16, decision='incomplete_controls', status='request', summary='need controls',
+                    finding=dict(recipe='move-body', status='request', missing=BOTH), capture_authorized=False)
+               for k in ('8', '9')]
+    config = fixture(root, args, 8, reports=reports)
+    drain(config)
+    original = [read(path) for path in requests(root)]
+    require(len(original) == 2, 'distinct gaps did not receive two requests')
+    used = [{token for control in ExperimentQueue.request_controls(request) for token in control['tokens']}
+            for request in original]
+    require(used[0] and used[1] and used[0].isdisjoint(used[1]), 'two roots shared a baseline, edit or variant')
+    selection = read(root / 'Selection.json')
+    selection['exposure']['tokens'] = sorted(used[0])
+    write(root / 'Selection.json', selection)
+    drain(config)
+    require([path.stem for path in requests(root)] == [original[1]['id']], 'exposure did not isolate the affected request')
+    drain(config)
+    require(queue(root)[original[0]['gap'][0]]['state'] == 'withdrawal_held' and len(requests(root)) == 1,
+            'an unsettled request was repeated')
+    status = root / 'registry/Experiments' / (original[0]['id'] + '.json')
+    status.parent.mkdir(parents=True, exist_ok=True)
+    write(status, dict(request=original[0]['id'], state='withdrawn', charged=0))
+    drain(config)
+    fresh = [read(path) for path in requests(root) if path.stem != original[1]['id']]
+    require(len(fresh) == 1 and fresh[0]['root'] == original[0]['root']
+            and all((used[0] | used[1]).isdisjoint(row['tokens']) for row in ExperimentQueue.request_controls(fresh[0])),
+            'replacement reused exposed or previously reserved controls')
+    selection.pop('exposure')
+    write(root / 'Selection.json', selection)
+    drain(config)
+    require(not requests(root), 'missing exposure history left work eligible')
+    return 'same-recipe gaps reserve disjoint controls and a changed exposure withdraws only the affected request'
+
+
 def outstanding(base, args):
     root = base / 'outstanding'
     reports = [
@@ -296,6 +333,13 @@ def outstanding(base, args):
              finding=dict(draft={}), capture_authorized=False),
     ]
     config = fixture(root, args, 3, reports=reports)
+    selection_path = root / 'Selection.json'
+    selection = read(selection_path)
+    write(selection_path, dict(selection, exposure=dict(status='held', reason='history unavailable')))
+    drain(config)
+    require(not requests(root) and all(row['state'] == 'exposure_held' for row in queue(root).values()),
+            'held history admitted a request')
+    write(selection_path, selection)
     drain(config)
     initial = queue(root)
     require(initial['6']['state'] == 'queued' and initial['7']['state'] == 'needs_builder',
@@ -326,8 +370,9 @@ def outstanding(base, args):
         require(returned['gap'] == gap and returned['root'] == row['root'] and returned['request'] == request['id']
                 and returned['training_only'] is True and returned['qualification'] is False,
                 'the return did not belong to its original gap')
-        require(experiment['training']['case_sha256'] != experiment['reserved']['case_sha256'],
-                'a training case was reserved again')
+        require(experiment['training']['case_sha256'] != experiment['reserved']['case_sha256']
+                and set(experiment['training']['tokens']).isdisjoint(experiment['reserved']['tokens']),
+                'a training case or edited control was reserved again')
         wanted = [expected[gap] + '-training:' + item['save'] for item in experiment['training']['saves']]
         require(saves == wanted and saves, 'partial, reserved or unrelated saves reached a gap')
     del routes[initial['6']['root']]
@@ -607,6 +652,7 @@ def main():
         print(message, flush=True)
 
     if args.outstanding_only:
+        ok(exposure_routes(base, args))
         ok(outstanding(base, args))
         root = base / 'outstanding'
         print(json.dumps(dict(registry_revision=args.registry_revision, registry=read(root / 'RegistryMode.json')['mode'],
@@ -614,7 +660,7 @@ def main():
                               captures='synthetic', native_acceptance='not_established'), sort_keys=True))
         return
     with ThreadPoolExecutor(2) as pool:
-        others = [pool.submit(section, base, args) for section in (switched_off, interrupted, outdated, over_budget, withdrawn, outstanding)]
+        others = [pool.submit(section, base, args) for section in (switched_off, interrupted, outdated, over_budget, withdrawn, outstanding, exposure_routes)]
         returned(base / 'main', args, ok)
         for section in others:
             ok(section.result())

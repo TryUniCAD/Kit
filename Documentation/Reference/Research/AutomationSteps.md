@@ -3293,3 +3293,9 @@ The [shared suite scenario](../../Changes/Research/Working/Offline/Experiments/O
 covers budget exhaustion, training-only returns and duplicate suppression.
 Check the recorded registry mode before interpreting a result. Synthetic
 captures cannot establish native acceptance.
+
+## Experiment exposure
+
+[Queue reservations](../../Changes/Research/Working/Offline/Experiments/ExperimentExposure.md)
+require complete exposure history and exclude controls already reserved for
+other gaps. The owner must refresh history after external work.

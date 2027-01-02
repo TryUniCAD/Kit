@@ -18,8 +18,9 @@ results back to the same gap. It starts no capture and calls no model.
 
 - After each wake, every `design_decision` gap in `waiting_evidence` gets one request
   or one refusal in `Queue.json`. The refusal names the missing capability.
-- The design covers every recipe that lacks a control. It uses the default case for
-  training and one other case from the recipe's domain, which is reserved. Each case
+- The design covers every recipe that lacks a control. It uses the default case
+  for training only if unexposed. It chooses fresh training and reserved cases
+  from the domain under [the exposure rules](Experiments/ExperimentExposure.md). Each case
   has two baseline saves, edits of one input, and an inch save as negative control.
   Recipes that test the most open fields for each save come first.
 - The registry's own checkout compiles the cases, so the request holds exactly what
@@ -51,6 +52,10 @@ results back to the same gap. It starts no capture and calls no model.
   of a newer recipe was not counted as an edit.
 
 ## Configuration
+
+Supply a [complete exposure history](../GapExposureHistory.md) when ranking.
+Missing, held or preview-only history blocks new requests. A selection made
+before history was recorded needs a fresh ranking.
 
 Add `experiments` to the gap configuration. Without it, or with `enabled` false,
 nothing changes. `capture_budget` counts cases, not files, over the life of the queue.
@@ -87,7 +92,7 @@ remaining integer needs a third recipe. No SOLIDWORKS process was started.
 - A recipe without a parameter domain is refused, because no independent case can be
   reserved.
 - Nothing evaluates the reserved cases yet.
-- `RegistryQualification.py` exits when it has no work left. Someone must start it
-  again after a request arrives.
+- The default registry exits on drain. [Owner follow mode](https://github.com/TryUniCAD/Kit/pull/1065)
+  handles subsequent requests and withdrawals when enabled on the registry checkout.
 
 See [training return custody](Experiments/TrainingReturnCustody.md) for reuse after publication.
