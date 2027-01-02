@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-PocketEdits["B08-PocketEdits: Edit generated SOLIDWORKS pocket diameters, radii and depths with a solid preview"]
+  B08-PocketSolids --> B08-PocketEdits
   B08-PocketSolids["B08-PocketSolids: Read generated SOLIDWORKS blind pockets as editable designs and analytic solids"]
   B08-SharedPocket --> B08-PocketSolids
   B08-SharedPocket["B08-SharedPocket: Prepare a circular blind pocket on a generated SOLIDWORKS boss"]

@@ -1,6 +1,9 @@
 from collections.abc import Mapping
 from math import isfinite as IsFinite
 
+from convert.Commands.Qualified.Pockets.PocketInput import HasPocket
+from convert.Commands.Qualified.Pockets.CheckPocketEdit import CheckPocketEdit
+from convert.Commands.Qualified.Pockets.SetPocketSizes import SetPocketSizes
 from convert.Commands.Qualified.Capsules.CapInput import HasCapsule
 from convert.Commands.Qualified.Capsules.CheckCapEdit import CheckCapEdit
 from convert.Commands.Qualified.Capsules.SetCapDepth import SetCapDepth
@@ -23,6 +26,8 @@ from interchange.document.Models.DocumentModel import CadDocument
 # a partial edit must preserve the baseline evidence and every dimension outside the requested set
 def EditPartSizes(Document: CadDocument, Changes: Mapping[str, float]) -> CadDocument:
     Document.assert_valid()
+    if HasPocket(Document):
+        return SetPocketSizes(CheckPocketEdit(Document), Changes)
     if HasCapsule(Document):
         return SetCapDepth(CheckCapEdit(Document), Changes)
     if HasOffset(Document):

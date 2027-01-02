@@ -1,0 +1,1502 @@
+{
+  "files": [
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 18.0,
+        "sldprt:parameter:25:D1": 5.6,
+        "sldprt:parameter:27:D1": 4.2
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 5.6,
+            "sldprt:parameter:27:D1": 4.2
+          },
+          "area": 6529.780518424864,
+          "centroid": [
+            -0.05274223636841777,
+            0.03955667727631333,
+            10.35746230660065
+          ],
+          "change": "Stock",
+          "json": "dfae6b8fb210edc4b14a9b5c23d04ada4636c64d8fc4385f703370d7b8b6392d",
+          "requested": {
+            "sldprt:parameter:19:D1": 20.5
+          },
+          "solid": "4f4002c67a406182775dbab6fd052faefed9f9a9645a49b2ee6e8c670789163d",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "16c9fe6e59758552bf5d4b1122745bb953fe73f9f2535438b796a0150574b388",
+          "volume": 31381.714548410382
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 18.0,
+            "sldprt:parameter:25:D1": 5.6,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "area": 6221.263696497399,
+          "centroid": [
+            -0.09834656993995083,
+            0.07375992745496313,
+            9.137685197915932
+          ],
+          "change": "Depth",
+          "json": "04cee0e4bd698d6451fb5ac4701fa5ec8c06b7c18cba0337ef2b01f82a902351",
+          "requested": {
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "solid": "e560e86dcb1ccbbff89c6518edf8f0c82a9e48cd62e8f3b13ed0f67db3fec8ee",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "16c9fe6e59758552bf5d4b1122745bb953fe73f9f2535438b796a0150574b388",
+          "volume": 27248.061649807285
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 18.0,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 4.2
+          },
+          "area": 6148.253083227972,
+          "centroid": [
+            -0.07646804756801173,
+            0.0573510356760088,
+            9.13190738205482
+          ],
+          "change": "Circle",
+          "json": "d5229bebc95a7c286bf68dd095c1d436cfd78afe6cde7f19f510e452f2ca82cc",
+          "requested": {
+            "sldprt:parameter:25:D1": 6.3
+          },
+          "solid": "5a5e867bf259933d45168a838dea611461d8e3b6b027ec0fa3882291d46cdbd4",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "16c9fe6e59758552bf5d4b1122745bb953fe73f9f2535438b796a0150574b388",
+          "volume": 27394.30278783189
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "area": 6651.171658559573,
+          "centroid": [
+            -0.10959046521669445,
+            0.08219284891252084,
+            10.437673671683589
+          ],
+          "change": "Combined",
+          "json": "d2335abbdc2a823d3a6db0a90c7f8147798abe7819e503c7a2683360dabdd207",
+          "requested": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "solid": "020864a95ddb5f1e5cbe81deaa09717374f7b4c7a60a292d56baa3407cd2041d",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "16c9fe6e59758552bf5d4b1122745bb953fe73f9f2535438b796a0150574b388",
+          "volume": 30947.609275537343
+        }
+      ],
+      "mode": "Design",
+      "name": "SdkPocketA",
+      "path": "classic/Original/SdkPocketA.SLDPRT",
+      "projection": "16c9fe6e59758552bf5d4b1122745bb953fe73f9f2535438b796a0150574b388",
+      "sha256": "ddc591a9482d51dfdc5c869a5c428e5d0e18c4ecd953ce323c6078a93871a85b"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 18.0,
+        "sldprt:parameter:25:D1": 5.6,
+        "sldprt:parameter:27:D1": 4.2
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 5.6,
+            "sldprt:parameter:27:D1": 4.2
+          },
+          "area": 6529.780518424864,
+          "centroid": [
+            -0.05274223636841777,
+            0.03955667727631333,
+            10.35746230660065
+          ],
+          "change": "Stock",
+          "json": "dfae6b8fb210edc4b14a9b5c23d04ada4636c64d8fc4385f703370d7b8b6392d",
+          "requested": {
+            "sldprt:parameter:19:D1": 20.5
+          },
+          "solid": "4f4002c67a406182775dbab6fd052faefed9f9a9645a49b2ee6e8c670789163d",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "16c9fe6e59758552bf5d4b1122745bb953fe73f9f2535438b796a0150574b388",
+          "volume": 31381.714548410382
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 18.0,
+            "sldprt:parameter:25:D1": 5.6,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "area": 6221.263696497399,
+          "centroid": [
+            -0.09834656993995083,
+            0.07375992745496313,
+            9.137685197915932
+          ],
+          "change": "Depth",
+          "json": "04cee0e4bd698d6451fb5ac4701fa5ec8c06b7c18cba0337ef2b01f82a902351",
+          "requested": {
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "solid": "e560e86dcb1ccbbff89c6518edf8f0c82a9e48cd62e8f3b13ed0f67db3fec8ee",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "16c9fe6e59758552bf5d4b1122745bb953fe73f9f2535438b796a0150574b388",
+          "volume": 27248.061649807285
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 18.0,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 4.2
+          },
+          "area": 6148.253083227972,
+          "centroid": [
+            -0.07646804756801173,
+            0.0573510356760088,
+            9.13190738205482
+          ],
+          "change": "Circle",
+          "json": "d5229bebc95a7c286bf68dd095c1d436cfd78afe6cde7f19f510e452f2ca82cc",
+          "requested": {
+            "sldprt:parameter:25:D1": 6.3
+          },
+          "solid": "5a5e867bf259933d45168a838dea611461d8e3b6b027ec0fa3882291d46cdbd4",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "16c9fe6e59758552bf5d4b1122745bb953fe73f9f2535438b796a0150574b388",
+          "volume": 27394.30278783189
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "area": 6651.171658559573,
+          "centroid": [
+            -0.10959046521669445,
+            0.08219284891252084,
+            10.437673671683589
+          ],
+          "change": "Combined",
+          "json": "d2335abbdc2a823d3a6db0a90c7f8147798abe7819e503c7a2683360dabdd207",
+          "requested": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "solid": "020864a95ddb5f1e5cbe81deaa09717374f7b4c7a60a292d56baa3407cd2041d",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "16c9fe6e59758552bf5d4b1122745bb953fe73f9f2535438b796a0150574b388",
+          "volume": 30947.609275537343
+        }
+      ],
+      "mode": "Full",
+      "name": "SdkPocketA",
+      "path": "classic/Original/SdkPocketA.SLDPRT",
+      "projection": "16c9fe6e59758552bf5d4b1122745bb953fe73f9f2535438b796a0150574b388",
+      "sha256": "ddc591a9482d51dfdc5c869a5c428e5d0e18c4ecd953ce323c6078a93871a85b"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 18.0,
+        "sldprt:parameter:25:D1": 5.6,
+        "sldprt:parameter:27:D1": 4.2
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 5.6,
+            "sldprt:parameter:27:D1": 4.2
+          },
+          "area": 6529.780518424864,
+          "centroid": [
+            -0.05274223636841777,
+            0.03955667727631333,
+            10.35746230660065
+          ],
+          "change": "Stock",
+          "json": "6b40925558cc10b0a88bfd1fc3e543aa7f502d57746f0e106898fbb03b29b2e8",
+          "requested": {
+            "sldprt:parameter:19:D1": 20.5
+          },
+          "solid": "76d7e39c5e9e069106795afd2e45cf5b18f23ed6a99c453bc2b3842ec7695980",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+          "volume": 31381.714548410382
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 18.0,
+            "sldprt:parameter:25:D1": 5.6,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "area": 6221.263696497399,
+          "centroid": [
+            -0.09834656993995083,
+            0.07375992745496313,
+            9.137685197915932
+          ],
+          "change": "Depth",
+          "json": "c6c89eadc2984cca89eb9b603a913b5ec509fc7d95698d6fec2d1247bbcba69e",
+          "requested": {
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "solid": "7bb114f3b9332076197fd23c48e96b885d80c0c929c5c5e3a65f05bfb7c6e986",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+          "volume": 27248.061649807285
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 18.0,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 4.2
+          },
+          "area": 6148.253083227972,
+          "centroid": [
+            -0.07646804756801173,
+            0.0573510356760088,
+            9.13190738205482
+          ],
+          "change": "Circle",
+          "json": "6188d0e15d0438ead156bf91543752666b21befc4c494318c8c1f3978e10fd82",
+          "requested": {
+            "sldprt:parameter:25:D1": 6.3
+          },
+          "solid": "bd7b9837c9174138b7dd8f858edf018e9bbcc0e9ec6d54679f4a98626e4f84e5",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+          "volume": 27394.30278783189
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "area": 6651.171658559573,
+          "centroid": [
+            -0.10959046521669445,
+            0.08219284891252084,
+            10.437673671683589
+          ],
+          "change": "Combined",
+          "json": "daa63fa8f2fc62976696b6f8ae2455680cabe0602aa136a83e8149af0d9c11c4",
+          "requested": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "solid": "fc1d455b04e287a575b1c9294de107326411329aaea4447340ff99476dbd25e2",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+          "volume": 30947.609275537343
+        }
+      ],
+      "mode": "Design",
+      "name": "SdkPocketA",
+      "path": "quick/Original/SdkPocketA.SLDPRT",
+      "projection": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+      "sha256": "c7b0adfa24f7a63de6e9e055aef8d6afa53adb2a00fff6f5a3436149e1778e30"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 18.0,
+        "sldprt:parameter:25:D1": 5.6,
+        "sldprt:parameter:27:D1": 4.2
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 5.6,
+            "sldprt:parameter:27:D1": 4.2
+          },
+          "area": 6529.780518424864,
+          "centroid": [
+            -0.05274223636841777,
+            0.03955667727631333,
+            10.35746230660065
+          ],
+          "change": "Stock",
+          "json": "6b40925558cc10b0a88bfd1fc3e543aa7f502d57746f0e106898fbb03b29b2e8",
+          "requested": {
+            "sldprt:parameter:19:D1": 20.5
+          },
+          "solid": "76d7e39c5e9e069106795afd2e45cf5b18f23ed6a99c453bc2b3842ec7695980",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+          "volume": 31381.714548410382
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 18.0,
+            "sldprt:parameter:25:D1": 5.6,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "area": 6221.263696497399,
+          "centroid": [
+            -0.09834656993995083,
+            0.07375992745496313,
+            9.137685197915932
+          ],
+          "change": "Depth",
+          "json": "c6c89eadc2984cca89eb9b603a913b5ec509fc7d95698d6fec2d1247bbcba69e",
+          "requested": {
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "solid": "7bb114f3b9332076197fd23c48e96b885d80c0c929c5c5e3a65f05bfb7c6e986",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+          "volume": 27248.061649807285
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 18.0,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 4.2
+          },
+          "area": 6148.253083227972,
+          "centroid": [
+            -0.07646804756801173,
+            0.0573510356760088,
+            9.13190738205482
+          ],
+          "change": "Circle",
+          "json": "6188d0e15d0438ead156bf91543752666b21befc4c494318c8c1f3978e10fd82",
+          "requested": {
+            "sldprt:parameter:25:D1": 6.3
+          },
+          "solid": "bd7b9837c9174138b7dd8f858edf018e9bbcc0e9ec6d54679f4a98626e4f84e5",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+          "volume": 27394.30278783189
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "area": 6651.171658559573,
+          "centroid": [
+            -0.10959046521669445,
+            0.08219284891252084,
+            10.437673671683589
+          ],
+          "change": "Combined",
+          "json": "daa63fa8f2fc62976696b6f8ae2455680cabe0602aa136a83e8149af0d9c11c4",
+          "requested": {
+            "sldprt:parameter:19:D1": 20.5,
+            "sldprt:parameter:25:D1": 6.3,
+            "sldprt:parameter:27:D1": 6.8
+          },
+          "solid": "fc1d455b04e287a575b1c9294de107326411329aaea4447340ff99476dbd25e2",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+          "volume": 30947.609275537343
+        }
+      ],
+      "mode": "Full",
+      "name": "SdkPocketA",
+      "path": "quick/Original/SdkPocketA.SLDPRT",
+      "projection": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+      "sha256": "c7b0adfa24f7a63de6e9e055aef8d6afa53adb2a00fff6f5a3436149e1778e30"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 11.7,
+        "sldprt:parameter:25:D1": 6.8,
+        "sldprt:parameter:27:D1": 2.3
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 6.8,
+            "sldprt:parameter:27:D1": 2.3
+          },
+          "area": 7157.054509102144,
+          "centroid": [
+            0.019906861447144077,
+            -0.003981372289428815,
+            7.116920832230072
+          ],
+          "change": "Stock",
+          "json": "887ebcd1b708aa4bc49b12cf4e65a5a6ea29f8f404a9bbd80e4e57f7ce3f9bbd",
+          "requested": {
+            "sldprt:parameter:19:D1": 14.2
+          },
+          "solid": "be6c0a007641ed39120aed50bf66f1829cf4ee2958f9f078ab201f7b476ef12c",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "d11c50b7d22c11dbb7ef882563b0f1211d9021f10bd4c4d9490812f3c10c7395",
+          "volume": 29371.815334526356
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 11.7,
+            "sldprt:parameter:25:D1": 6.8,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "area": 6700.142999235376,
+          "centroid": [
+            0.05596004730743719,
+            -0.011192009461487438,
+            5.875581735911971
+          ],
+          "change": "Depth",
+          "json": "9041efac2264dd42dac2142a37cd754dd8a42f7d5cb6e97cc7cfa92a4550ed3c",
+          "requested": {
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "solid": "e1c2f470a7ceecdcc94ba6764abbfab5415e82241c7e8db5649ab338c662676b",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "d11c50b7d22c11dbb7ef882563b0f1211d9021f10bd4c4d9490812f3c10c7395",
+          "volume": 24077.064901299862
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 11.7,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 2.3
+          },
+          "area": 6648.338136377681,
+          "centroid": [
+            0.03784720269210533,
+            -0.007569440538421065,
+            5.875411693236128
+          ],
+          "change": "Circle",
+          "json": "21e5241e8acfed6ca31d38b70c0bb9b5b1714c1fee3c64e901d57790dfd168c4",
+          "requested": {
+            "sldprt:parameter:25:D1": 8.5
+          },
+          "solid": "8c269685bf25e31cabdfc3ebf5bfe6a7b7f18134f984527a779fd8cd29d740f8",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "d11c50b7d22c11dbb7ef882563b0f1211d9021f10bd4c4d9490812f3c10c7395",
+          "volume": 24139.03046019743
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "area": 7249.448749044221,
+          "centroid": [
+            0.07220954750189416,
+            -0.014441909500378833,
+            7.145904640911918
+          ],
+          "change": "Combined",
+          "json": "d62e834bb75c54c2112ecb0fe712d8bbf12e43a0cedad5cfb28d4ab01fba9018",
+          "requested": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "solid": "48b34804d64dadeef1a822bc275596ae75ceeefb2112c651669f0965cd589609",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "d11c50b7d22c11dbb7ef882563b0f1211d9021f10bd4c4d9490812f3c10c7395",
+          "volume": 29154.595408281035
+        }
+      ],
+      "mode": "Design",
+      "name": "SdkPocketWideBeta",
+      "path": "classic/Original/SdkPocketWideBeta.SLDPRT",
+      "projection": "d11c50b7d22c11dbb7ef882563b0f1211d9021f10bd4c4d9490812f3c10c7395",
+      "sha256": "25394f005bed8e712fb2412127029115f2d4ace3dbc0b08e052ed8f422ba685c"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 11.7,
+        "sldprt:parameter:25:D1": 6.8,
+        "sldprt:parameter:27:D1": 2.3
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 6.8,
+            "sldprt:parameter:27:D1": 2.3
+          },
+          "area": 7157.054509102144,
+          "centroid": [
+            0.019906861447144077,
+            -0.003981372289428815,
+            7.116920832230072
+          ],
+          "change": "Stock",
+          "json": "887ebcd1b708aa4bc49b12cf4e65a5a6ea29f8f404a9bbd80e4e57f7ce3f9bbd",
+          "requested": {
+            "sldprt:parameter:19:D1": 14.2
+          },
+          "solid": "be6c0a007641ed39120aed50bf66f1829cf4ee2958f9f078ab201f7b476ef12c",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "d11c50b7d22c11dbb7ef882563b0f1211d9021f10bd4c4d9490812f3c10c7395",
+          "volume": 29371.815334526356
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 11.7,
+            "sldprt:parameter:25:D1": 6.8,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "area": 6700.142999235376,
+          "centroid": [
+            0.05596004730743719,
+            -0.011192009461487438,
+            5.875581735911971
+          ],
+          "change": "Depth",
+          "json": "9041efac2264dd42dac2142a37cd754dd8a42f7d5cb6e97cc7cfa92a4550ed3c",
+          "requested": {
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "solid": "e1c2f470a7ceecdcc94ba6764abbfab5415e82241c7e8db5649ab338c662676b",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "d11c50b7d22c11dbb7ef882563b0f1211d9021f10bd4c4d9490812f3c10c7395",
+          "volume": 24077.064901299862
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 11.7,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 2.3
+          },
+          "area": 6648.338136377681,
+          "centroid": [
+            0.03784720269210533,
+            -0.007569440538421065,
+            5.875411693236128
+          ],
+          "change": "Circle",
+          "json": "21e5241e8acfed6ca31d38b70c0bb9b5b1714c1fee3c64e901d57790dfd168c4",
+          "requested": {
+            "sldprt:parameter:25:D1": 8.5
+          },
+          "solid": "8c269685bf25e31cabdfc3ebf5bfe6a7b7f18134f984527a779fd8cd29d740f8",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "d11c50b7d22c11dbb7ef882563b0f1211d9021f10bd4c4d9490812f3c10c7395",
+          "volume": 24139.03046019743
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "area": 7249.448749044221,
+          "centroid": [
+            0.07220954750189416,
+            -0.014441909500378833,
+            7.145904640911918
+          ],
+          "change": "Combined",
+          "json": "d62e834bb75c54c2112ecb0fe712d8bbf12e43a0cedad5cfb28d4ab01fba9018",
+          "requested": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "solid": "48b34804d64dadeef1a822bc275596ae75ceeefb2112c651669f0965cd589609",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "d11c50b7d22c11dbb7ef882563b0f1211d9021f10bd4c4d9490812f3c10c7395",
+          "volume": 29154.595408281035
+        }
+      ],
+      "mode": "Full",
+      "name": "SdkPocketWideBeta",
+      "path": "classic/Original/SdkPocketWideBeta.SLDPRT",
+      "projection": "d11c50b7d22c11dbb7ef882563b0f1211d9021f10bd4c4d9490812f3c10c7395",
+      "sha256": "25394f005bed8e712fb2412127029115f2d4ace3dbc0b08e052ed8f422ba685c"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 11.7,
+        "sldprt:parameter:25:D1": 6.8,
+        "sldprt:parameter:27:D1": 2.3
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 6.8,
+            "sldprt:parameter:27:D1": 2.3
+          },
+          "area": 7157.054509102144,
+          "centroid": [
+            0.019906861447144077,
+            -0.003981372289428815,
+            7.116920832230072
+          ],
+          "change": "Stock",
+          "json": "517d9a750acb4a2f0f7f1c334fc3ed099a6c3a9e5232c43d32b260a803fc6c05",
+          "requested": {
+            "sldprt:parameter:19:D1": 14.2
+          },
+          "solid": "83ae97b6e417922614fa8c5ab2260a022494767e4d005cb8b004fa7633804779",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+          "volume": 29371.815334526356
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 11.7,
+            "sldprt:parameter:25:D1": 6.8,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "area": 6700.142999235376,
+          "centroid": [
+            0.05596004730743719,
+            -0.011192009461487438,
+            5.875581735911971
+          ],
+          "change": "Depth",
+          "json": "9d4853539d9e8cc0f8d3fc9db9b5ab19a3a21239d5eddea180e397853e4de56d",
+          "requested": {
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "solid": "f780a567c6e8ce5aa467ac9e580fa76a513856ed8c8dda98bb97b1a691eddad9",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+          "volume": 24077.064901299862
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 11.7,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 2.3
+          },
+          "area": 6648.338136377681,
+          "centroid": [
+            0.03784720269210533,
+            -0.007569440538421065,
+            5.875411693236128
+          ],
+          "change": "Circle",
+          "json": "8e20c3296789e3143ea8c79847f4ed86918cdda491a9818fa40abe8a827622ea",
+          "requested": {
+            "sldprt:parameter:25:D1": 8.5
+          },
+          "solid": "0516f2357e1f7818b27023682bd993e8e5a886129687bd184cf4772237399839",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+          "volume": 24139.03046019743
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "area": 7249.448749044221,
+          "centroid": [
+            0.07220954750189416,
+            -0.014441909500378833,
+            7.145904640911918
+          ],
+          "change": "Combined",
+          "json": "c31d8c7cc45381f4a4b59d4619653dfb960a0cb5818e6f513b378f05e88416bc",
+          "requested": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "solid": "8fd44ab84e16e5ecddf9d0c15c6efd26f0dbb1e7c3b3f8a514d0f528670c926a",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+          "volume": 29154.595408281035
+        }
+      ],
+      "mode": "Design",
+      "name": "SdkPocketWideBeta",
+      "path": "quick/Original/SdkPocketWideBeta.SLDPRT",
+      "projection": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+      "sha256": "5f66f79c5bc1eb04837bb7dba8deb4e99acef5a8ad52cd9b4cdada34a7ad7a32"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 11.7,
+        "sldprt:parameter:25:D1": 6.8,
+        "sldprt:parameter:27:D1": 2.3
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 6.8,
+            "sldprt:parameter:27:D1": 2.3
+          },
+          "area": 7157.054509102144,
+          "centroid": [
+            0.019906861447144077,
+            -0.003981372289428815,
+            7.116920832230072
+          ],
+          "change": "Stock",
+          "json": "517d9a750acb4a2f0f7f1c334fc3ed099a6c3a9e5232c43d32b260a803fc6c05",
+          "requested": {
+            "sldprt:parameter:19:D1": 14.2
+          },
+          "solid": "83ae97b6e417922614fa8c5ab2260a022494767e4d005cb8b004fa7633804779",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+          "volume": 29371.815334526356
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 11.7,
+            "sldprt:parameter:25:D1": 6.8,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "area": 6700.142999235376,
+          "centroid": [
+            0.05596004730743719,
+            -0.011192009461487438,
+            5.875581735911971
+          ],
+          "change": "Depth",
+          "json": "9d4853539d9e8cc0f8d3fc9db9b5ab19a3a21239d5eddea180e397853e4de56d",
+          "requested": {
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "solid": "f780a567c6e8ce5aa467ac9e580fa76a513856ed8c8dda98bb97b1a691eddad9",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+          "volume": 24077.064901299862
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 11.7,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 2.3
+          },
+          "area": 6648.338136377681,
+          "centroid": [
+            0.03784720269210533,
+            -0.007569440538421065,
+            5.875411693236128
+          ],
+          "change": "Circle",
+          "json": "8e20c3296789e3143ea8c79847f4ed86918cdda491a9818fa40abe8a827622ea",
+          "requested": {
+            "sldprt:parameter:25:D1": 8.5
+          },
+          "solid": "0516f2357e1f7818b27023682bd993e8e5a886129687bd184cf4772237399839",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+          "volume": 24139.03046019743
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "area": 7249.448749044221,
+          "centroid": [
+            0.07220954750189416,
+            -0.014441909500378833,
+            7.145904640911918
+          ],
+          "change": "Combined",
+          "json": "c31d8c7cc45381f4a4b59d4619653dfb960a0cb5818e6f513b378f05e88416bc",
+          "requested": {
+            "sldprt:parameter:19:D1": 14.2,
+            "sldprt:parameter:25:D1": 8.5,
+            "sldprt:parameter:27:D1": 5.3
+          },
+          "solid": "8fd44ab84e16e5ecddf9d0c15c6efd26f0dbb1e7c3b3f8a514d0f528670c926a",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+          "volume": 29154.595408281035
+        }
+      ],
+      "mode": "Full",
+      "name": "SdkPocketWideBeta",
+      "path": "quick/Original/SdkPocketWideBeta.SLDPRT",
+      "projection": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+      "sha256": "5f66f79c5bc1eb04837bb7dba8deb4e99acef5a8ad52cd9b4cdada34a7ad7a32"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 14.3,
+        "sldprt:parameter:26:D1": 3.8
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 3.8
+          },
+          "area": 9017.712027085858,
+          "centroid": [
+            -0.029935204660641927,
+            -0.01699025129387785,
+            10.685396356862245
+          ],
+          "change": "Stock",
+          "json": "487e94e466a0410238b4afb4caf4da83b02bcd19c33b17980dcb925bd52207cf",
+          "requested": {
+            "sldprt:parameter:19:D1": 21.3
+          },
+          "solid": "af4021a36bea57daf15b92039ce9b58c72ffba7edb301172b013bd242254a114",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "a7fcda7ce494ea9402ff725399502b9bfebac667c523e752050a373f386a97a7",
+          "volume": 49607.88034447399
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "area": 7728.932372099547,
+          "centroid": [
+            -0.09349070590553486,
+            -0.053062292540979245,
+            7.190428413364556
+          ],
+          "change": "Depth",
+          "json": "e550fb10e6d37f060d9a9628e0b86415e15299776cb7db586932ab99621ca890",
+          "requested": {
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "solid": "7a1f47d9e85b0d15f3f2d3152047844ceb324a963a6b1bcc9f88a685f472cb9d",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "a7fcda7ce494ea9402ff725399502b9bfebac667c523e752050a373f386a97a7",
+          "volume": 33022.34863719593
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "area": 9123.332372099547,
+          "centroid": [
+            -0.0625065349472921,
+            -0.03547668199711173,
+            10.70659375461444
+          ],
+          "change": "Combined",
+          "json": "d77c421d4ffcadca693e012b33a5c02739a5b16233433148db45ebb2a7738648",
+          "requested": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "solid": "6d432a7f5b287e9f444a38aee64c4e0bc29e040e6f1105a186c09218b0c233ba",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "a7fcda7ce494ea9402ff725399502b9bfebac667c523e752050a373f386a97a7",
+          "volume": 49391.35863719593
+        }
+      ],
+      "mode": "Design",
+      "name": "SdkPocketFree",
+      "path": "classic/Original/SdkPocketFree.SLDPRT",
+      "projection": "a7fcda7ce494ea9402ff725399502b9bfebac667c523e752050a373f386a97a7",
+      "sha256": "1e864a6b439c4dd3aaea228f78cd6c5392c39ccd602f32ef531d1e940a114e8b"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 14.3,
+        "sldprt:parameter:26:D1": 3.8
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 3.8
+          },
+          "area": 9017.712027085858,
+          "centroid": [
+            -0.029935204660641927,
+            -0.01699025129387785,
+            10.685396356862245
+          ],
+          "change": "Stock",
+          "json": "487e94e466a0410238b4afb4caf4da83b02bcd19c33b17980dcb925bd52207cf",
+          "requested": {
+            "sldprt:parameter:19:D1": 21.3
+          },
+          "solid": "af4021a36bea57daf15b92039ce9b58c72ffba7edb301172b013bd242254a114",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "a7fcda7ce494ea9402ff725399502b9bfebac667c523e752050a373f386a97a7",
+          "volume": 49607.88034447399
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "area": 7728.932372099547,
+          "centroid": [
+            -0.09349070590553486,
+            -0.053062292540979245,
+            7.190428413364556
+          ],
+          "change": "Depth",
+          "json": "e550fb10e6d37f060d9a9628e0b86415e15299776cb7db586932ab99621ca890",
+          "requested": {
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "solid": "7a1f47d9e85b0d15f3f2d3152047844ceb324a963a6b1bcc9f88a685f472cb9d",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "a7fcda7ce494ea9402ff725399502b9bfebac667c523e752050a373f386a97a7",
+          "volume": 33022.34863719593
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "area": 9123.332372099547,
+          "centroid": [
+            -0.0625065349472921,
+            -0.03547668199711173,
+            10.70659375461444
+          ],
+          "change": "Combined",
+          "json": "d77c421d4ffcadca693e012b33a5c02739a5b16233433148db45ebb2a7738648",
+          "requested": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "solid": "6d432a7f5b287e9f444a38aee64c4e0bc29e040e6f1105a186c09218b0c233ba",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "a7fcda7ce494ea9402ff725399502b9bfebac667c523e752050a373f386a97a7",
+          "volume": 49391.35863719593
+        }
+      ],
+      "mode": "Full",
+      "name": "SdkPocketFree",
+      "path": "classic/Original/SdkPocketFree.SLDPRT",
+      "projection": "a7fcda7ce494ea9402ff725399502b9bfebac667c523e752050a373f386a97a7",
+      "sha256": "1e864a6b439c4dd3aaea228f78cd6c5392c39ccd602f32ef531d1e940a114e8b"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 14.3,
+        "sldprt:parameter:26:D1": 3.8
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 3.8
+          },
+          "area": 9017.712027085858,
+          "centroid": [
+            -0.029935204660641927,
+            -0.01699025129387785,
+            10.685396356862245
+          ],
+          "change": "Stock",
+          "json": "c15707edcf90c8a74ad2f519a0edad02d4a41fadcfd42f2ebfd046abb2a070b3",
+          "requested": {
+            "sldprt:parameter:19:D1": 21.3
+          },
+          "solid": "e61c1e107e4a32b854cb796ac2607f97b6391ed9f7647e9b2a4f30d9f8f40085",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5d75be14cd0e8eea1d90d8a15ec75797a143d50ea22b899c403d6bdf74f847b4",
+          "volume": 49607.88034447399
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "area": 7728.932372099547,
+          "centroid": [
+            -0.09349070590553486,
+            -0.053062292540979245,
+            7.190428413364556
+          ],
+          "change": "Depth",
+          "json": "ae4a7bd9aa9b3a3bd86fa83da5d3f5c53894c0a519615fb3891fcccde8b618f5",
+          "requested": {
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "solid": "7244f05736043fef69d273ae3389e5d5d00f419e958ad7b4ad29e163b635d603",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5d75be14cd0e8eea1d90d8a15ec75797a143d50ea22b899c403d6bdf74f847b4",
+          "volume": 33022.34863719593
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "area": 9123.332372099547,
+          "centroid": [
+            -0.0625065349472921,
+            -0.03547668199711173,
+            10.70659375461444
+          ],
+          "change": "Combined",
+          "json": "ea93bd6801751150d350c5250e56fa2d9b761384ce47d6af84c4d24fc2a28de8",
+          "requested": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "solid": "a924065a12e4c2c03a8c2834d192be2dce9c74ae36558e5582e6cc35babd1b49",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5d75be14cd0e8eea1d90d8a15ec75797a143d50ea22b899c403d6bdf74f847b4",
+          "volume": 49391.35863719593
+        }
+      ],
+      "mode": "Design",
+      "name": "SdkPocketFree",
+      "path": "quick/Original/SdkPocketFree.SLDPRT",
+      "projection": "5d75be14cd0e8eea1d90d8a15ec75797a143d50ea22b899c403d6bdf74f847b4",
+      "sha256": "93075e724d0d7c0de11e3d31f820037d340e9c5bfb51ca663413a63b3431e350"
+    },
+    {
+      "baseline": {
+        "sldprt:parameter:19:D1": 14.3,
+        "sldprt:parameter:26:D1": 3.8
+      },
+      "edits": [
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 3.8
+          },
+          "area": 9017.712027085858,
+          "centroid": [
+            -0.029935204660641927,
+            -0.01699025129387785,
+            10.685396356862245
+          ],
+          "change": "Stock",
+          "json": "c15707edcf90c8a74ad2f519a0edad02d4a41fadcfd42f2ebfd046abb2a070b3",
+          "requested": {
+            "sldprt:parameter:19:D1": 21.3
+          },
+          "solid": "e61c1e107e4a32b854cb796ac2607f97b6391ed9f7647e9b2a4f30d9f8f40085",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5d75be14cd0e8eea1d90d8a15ec75797a143d50ea22b899c403d6bdf74f847b4",
+          "volume": 49607.88034447399
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 14.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "area": 7728.932372099547,
+          "centroid": [
+            -0.09349070590553486,
+            -0.053062292540979245,
+            7.190428413364556
+          ],
+          "change": "Depth",
+          "json": "ae4a7bd9aa9b3a3bd86fa83da5d3f5c53894c0a519615fb3891fcccde8b618f5",
+          "requested": {
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "solid": "7244f05736043fef69d273ae3389e5d5d00f419e958ad7b4ad29e163b635d603",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5d75be14cd0e8eea1d90d8a15ec75797a143d50ea22b899c403d6bdf74f847b4",
+          "volume": 33022.34863719593
+        },
+        {
+          "actual": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "area": 9123.332372099547,
+          "centroid": [
+            -0.0625065349472921,
+            -0.03547668199711173,
+            10.70659375461444
+          ],
+          "change": "Combined",
+          "json": "ea93bd6801751150d350c5250e56fa2d9b761384ce47d6af84c4d24fc2a28de8",
+          "requested": {
+            "sldprt:parameter:19:D1": 21.3,
+            "sldprt:parameter:26:D1": 7.9
+          },
+          "solid": "a924065a12e4c2c03a8c2834d192be2dce9c74ae36558e5582e6cc35babd1b49",
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "undo": "5d75be14cd0e8eea1d90d8a15ec75797a143d50ea22b899c403d6bdf74f847b4",
+          "volume": 49391.35863719593
+        }
+      ],
+      "mode": "Full",
+      "name": "SdkPocketFree",
+      "path": "quick/Original/SdkPocketFree.SLDPRT",
+      "projection": "5d75be14cd0e8eea1d90d8a15ec75797a143d50ea22b899c403d6bdf74f847b4",
+      "sha256": "93075e724d0d7c0de11e3d31f820037d340e9c5bfb51ca663413a63b3431e350"
+    }
+  ],
+  "platform": "Windows",
+  "python": "3.14.6",
+  "revision": "0789e37ec509888a02aedfbd213fe8e5febd2731",
+  "session": "offline",
+  "source_revision": "d7d403652906601d466349571b20e3cfb14ff4ce",
+  "zlib": "1.3.1.zlib-ng"
+}

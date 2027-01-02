@@ -18,6 +18,9 @@ from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
     TwoStockPlan,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.BossSolid import PlanSolid
+from convert.Commands.Qualified.Pockets.PocketInput import HasPocket
+from convert.Commands.Qualified.Pockets.CheckPocketEdit import CheckPocketEdit
+from convert.Commands.Qualified.Pockets.PocketPreview import PocketPreview
 from convert.Commands.Qualified.Capsules.CapInput import HasCapsule
 from convert.Commands.Qualified.Capsules.CapPreview import CapPreview
 from convert.Commands.Qualified.Capsules.CheckCapEdit import CheckCapEdit
@@ -48,6 +51,8 @@ class PartGeometry:
 
 # both portable encoders can identify an original archive while the complete projection guards fields outside the digest
 def PreviewDesign(Document: CadDocument) -> CadDocument:
+    if HasPocket(Document):
+        return CheckPocketEdit(Document)
     if HasCapsule(Document):
         return CheckCapEdit(Document)
     if HasOffset(Document):
@@ -77,7 +82,9 @@ def PreviewDesign(Document: CadDocument) -> CadDocument:
 
 # the rebuilt boundary must retain the owning features and the original construction order
 def PartSolids(Design: CadDocument) -> PartGeometry:
-    if HasCapsule(Design):
+    if HasPocket(Design):
+        Result = PocketPreview(Design)
+    elif HasCapsule(Design):
         Result = CapPreview(Design)
     elif HasOffset(Design):
         Result = WithOffSolid(Design, Design)
