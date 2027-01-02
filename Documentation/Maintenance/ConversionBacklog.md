@@ -154,6 +154,7 @@ No native session reserved. Prior native measurements apply only to their exact 
 On 2027-01-02, integrate [#993](https://github.com/TryUniCAD/Kit/pull/993) at `3487c4bc5b5e96cb4e581247c4b200a58467b4a5`. Use the conic proof and the current encoder choices for generated sized and single-edge chamfered blocks. The body counts still require the stock and cut evidence.
 On 2027-01-02, integrate [#993](https://github.com/TryUniCAD/Kit/commit/78b92369df45b95e78b077f86cbfafb2e1ad7f4f). Keep joined stock and exact coordinate recovery alongside the generated block reader. The original measured blocks and their guards are unchanged. Earlier Windows results remain bound to the measured revision.
 Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/2fd26c2760a3c6de150e1771d5186e61fe2a98b5) after the [chamfer note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53302296880/job/165070636147). The product and integration source are unchanged.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/160a73e00d7e89f7488d7dda6993e3d313eab097) after the [archive note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53303210605/job/165073499530). The product and integration source are unchanged.
 
 ### B08-GeneratedConicSolids
 
