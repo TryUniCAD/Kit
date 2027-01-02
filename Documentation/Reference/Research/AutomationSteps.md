@@ -3337,7 +3337,7 @@ The `sm-break-corner` qualification route records the pinned sheet seed, typed s
 
 The `sm-sketched-bend` qualification route records the pinned sheet, its bend line and fixed-side reference, the typed bend settings, and formed geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/SheetSketchedBendQualification.md).
 
-The `sm-jog` qualification route records its pinned sheet, bend line, fixed-side reference, typed jog settings and predicted two-bend geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SheetMetal/SheetJogQualification.md).
+The `sm-jog` qualification route records its pinned sheet, bend line, fixed-side reference, typed jog settings and predicted two-bend geometry. Native creation, saving and fresh-process reopening passed in SOLIDWORKS 34.4.1; owner qualification has not been rerun. See [the change entry](../../Changes/Research/Inference/SheetMetal/SheetJogQualification.md).
 
 The `sketch-on-face` qualification route records a pinned block, the circle and its typed top-face support and transform. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/FaceSupportedSketchQualification.md).
 
@@ -3361,9 +3361,9 @@ The `sweep-boss` qualification route records its native profile and path, result
 
 The `sweep-surface` qualification route records its native profile and path and the resulting sheet boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/SurfaceSweepQualification.md).
 
-The `sweep-thin` qualification route records its native profile and path, thin-wall settings and resulting one-sided solid. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ThinSweepQualification.md).
+The `sweep-thin` qualification route records its native profile and path, thin-wall settings and resulting tube. Native creation, saving and fresh-process reopening passed in SOLIDWORKS 34.4.1; owner qualification has not been rerun. See [the change entry](../../Changes/Research/Inference/Surfaces/ThinSweepQualification.md).
 
-The `sweep-cut` qualification route records its pinned block, face-supported path, native profile and semicylindrical cut. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/CutSweepQualification.md).
+The `sweep-cut` qualification route records its pinned block, face-supported path, native profile and semicylindrical cut. Native creation, saving and fresh-process reopening passed in SOLIDWORKS 34.4.1; owner qualification has not been rerun. See [the change entry](../../Changes/Research/Inference/Surfaces/CutSweepQualification.md).
 
 The `sk-block-definition` and `sk-block-instance` qualification routes record a shared native block definition and, where requested, instance transforms and ownership. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/SketchBlockQualification.md).
 
@@ -3379,7 +3379,7 @@ The `loft-boss`, `loft-cut` and `loft-surface` qualification routes compare thei
 
 The `surface-filled` and `boundary-surface` qualification routes bind their square source sketches and contact or direction controls, then independently check the reopened planar patch. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/SquarePatchQualification.md).
 
-The `boundary-boss` and `boundary-cut` qualification routes bind direction one to the reviewed paired profiles and check the resulting solid against independent mass and vertex predictions. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/BoundarySolidQualification.md).
+The `boundary-boss` and `boundary-cut` qualification routes bind direction one to the reviewed paired profiles and check the resulting solid against independent mass and vertex predictions. Native creation, saving and fresh-process reopening passed in SOLIDWORKS 34.4.1; owner qualification has not been rerun. See [the change entry](../../Changes/Research/Inference/Surfaces/BoundarySolidQualification.md).
 
 The `loft-thin` and `loft-centerline` qualification routes bind circular source profiles and native wall or centerline controls to independent solid geometry checks. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/CircularLoftQualification.md).
 
@@ -3392,6 +3392,9 @@ It uses the retained registry measurements, Windows capture compilation and
 a writable owner remote. Its exit condition is a failing recipe ticket that
 passes isolated agent dispatch, compilation, checker replay, integration and
 one-time retry selection. Native feature acceptance remains in the owner loop.
+
+For per-call accounting, see [structured repair usage](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/StructuredRepairUsage.md).
+A selected model alone does not establish a billable model or cost.
 
 See [Registry repair dispatch](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryRepairDispatch.md)
 for operation and the verification boundary.
@@ -3439,3 +3442,15 @@ After integration with main, 19 CLI, assembly, serialization and Fusion cases pa
 The [Windows job](https://github.com/TryUniCAD/Kit/actions/runs/52374639482/job/161999539740) passed `CheckNestedLink` in 217.79 seconds under the unchanged 300-second limit.
 The [merged revision](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) verified 61 linked documents and 772 mates. Assembly writing and native conversion acceptance remain open.
 This offline repair reserves no CAD session and adds no assembly semantics. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505484) records completion of this offline check only.
+
+## Repair admission follow-up
+
+Task `SW-RepairFailsafes` is owned by this audit on `codex/repair-failsafes`, based on `codex/repair-usage-records`. It depends on the existing dispatcher, integrator and Windows resource checks. Delivery is [PR #810](https://github.com/TryUniCAD/Kit/pull/810). Temporary-folder Windows process verification passed on the code at `b08cf5d5e44a157861e204f25487c81d9f80a98f`. Current-head review and CI remain pending. The audit does not establish native capture or conversion acceptance. See [repair admission and deferral reporting](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RepairFailsafes.md).
+
+
+Task `SW-RepairBaselineCache` is owned by the isolated implementation agent on
+`codex/repair-baseline-cache`. It depends on the dispatcher and pinned offline
+replay in [PR #810](https://github.com/TryUniCAD/Kit/pull/810). Its exit requires
+identical frozen replay output, cache integrity, bounded concurrency and
+current-head review and CI. The scoped project search found no matching card.
+See [reader repair baseline cache](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/ReaderBaselineCache.md).
