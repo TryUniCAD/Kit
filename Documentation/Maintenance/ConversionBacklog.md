@@ -153,6 +153,7 @@ Return geometry and body summaries from typed plans after source regeneration. N
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#998](https://github.com/TryUniCAD/Kit/pull/998) at `90deade9151bbd3912dab766817c749f248718ab`. Preview and publication share the verified source projection. Only publication regenerates the canonical edited archive and requires a matching measurement.
 On 2027-01-02, integrate [#998](https://github.com/TryUniCAD/Kit/commit/343af1dbde0e05649dc02552219cf6aad055e1b4). Preserve the editable source projection and the exact geometry comparison across the shell and two-stock reads. Windows preview observations remain limited to their recorded revision. Native acceptance remains open.
+[Collection at 2d020e37](https://github.com/TryUniCAD/Kit/actions/runs/53304549987/job/165077756616) found two modules named `ProfileTests.py`. Use `PreviewProfileTests.py` for the SOLIDWORKS preview cases. Both suites retain their original cases and assertions.
 
 ### B08-GeneratedShellSolid
 
