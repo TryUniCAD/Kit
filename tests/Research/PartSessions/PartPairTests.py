@@ -8,19 +8,7 @@ from tests.Research.PartSessions.RunPartBatch import RunPartBatch
 
 # the reopened file must match both the saved bytes and the measurement before any new batch is trusted
 def CheckSavedPair(TmpPath: FilePath) -> None:
-    RetainPair(TmpPath)
-    Options = (
-        "inspect-edit",
-        "--candidate",
-        str(TmpPath / "Case02"),
-        "--index",
-        "0",
-        "--source-sha256",
-        "bb457171029fd821667fcc036088cda6ddc5590cb3ff8caef14ee1324a3f2aac",
-        "--edit-sha256",
-        "0a586ffa0954d8fbf01d820246e9f17957c35752beea8543fed547da72165846",
-        "--reopen",
-    )
+    Options = RetainPair(TmpPath)
     Target = TmpPath / "Case03"
     Matched = RunPartBatch(*Options, str(Target))
     assert Matched.returncode == 0, Matched.stderr

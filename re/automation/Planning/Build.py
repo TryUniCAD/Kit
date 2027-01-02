@@ -162,9 +162,38 @@ def make_svg(tasks, levels):
     return "\n".join(result) + "\n"
 
 
+def unique_fields(pairs):
+    values = {}
+    for key, value in pairs:
+        if key in values:
+            raise ValueError("Duplicate planning field " + key)
+        values[key] = value
+    return values
+
+
+def planning_links(source):
+    primary = json.loads((source / "Links.json").read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+    more = json.loads((source / "SupplementalLinks.json").read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+    keys = ("ScopeLinks", "ExtraTasks")
+    if not isinstance(more, dict) or set(more) != set(keys):
+        raise ValueError("SupplementalLinks.json requires only ScopeLinks and ExtraTasks")
+    if not isinstance(primary, dict):
+        raise ValueError("Links.json requires a planning object")
+    combined = primary.copy()
+    for key in keys:
+        if not isinstance(more[key], list) or not more[key] or not isinstance(primary.get(key), list):
+            raise ValueError("Missing or invalid planning records for " + key)
+        combined[key] = primary[key] + more[key]
+        if not all(isinstance(item, dict) for item in combined[key]):
+            raise ValueError("Invalid planning record in " + key)
+    if not any(item.get("Id") == "PlanningViews" and item.get("Branch") for item in primary["ExtraTasks"]):
+        raise ValueError("Links.json requires the PlanningViews branch for board links")
+    return primary, combined
+
+
 def make_outputs(root):
     source = root / "Documentation/Planning"
-    links = json.loads((source / "Links.json").read_text())
+    primary, links = planning_links(source)
     snapshot = json.loads((source / "PullRequests.json").read_text())
     rows = read_tables(root, "Documentation/Maintenance/ConversionBacklog.md") + read_tables(root, "Documentation/Reference/Research/AutomationSteps.md")
     rows = identify_rows(rows, json.loads((source / "TaskIdentities.json").read_text()))
@@ -175,7 +204,8 @@ def make_outputs(root):
     levels = validate(tasks, scopes, links, snapshot, rows, claims, sdk_tasks)
     for scope in scopes:
         scope["TaskLinks"] = [claim for claim in links["ScopeLinks"] if claim["ScopeId"] == scope["Id"]]
-    sources = ["Documentation/Planning/Links.json", "Documentation/Planning/PullRequests.json", "Documentation/Planning/SdkScopes.json", "Documentation/Planning/TaskIdentities.json",
+    sources = ["Documentation/Planning/Links.json", "Documentation/Planning/SupplementalLinks.json",
+               "Documentation/Planning/PullRequests.json", "Documentation/Planning/SdkScopes.json", "Documentation/Planning/TaskIdentities.json",
                "Documentation/Maintenance/ConversionBacklog.md", "Documentation/Reference/Research/AutomationSteps.md",
                "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json", "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
                "re/automation/Planning/Board/Board.jsx", "re/automation/Planning/Board/Board.css"]
@@ -224,7 +254,7 @@ def make_outputs(root):
         schedules.append(f'  {item["TaskId"]} :{item["TaskId"]}, {item["Start"]}, {item["Finish"]}')
     outputs["Calendar.md"] = "# Calendar windows\n\n" + ("```mermaid\n" + "\n".join(schedules) + "\n```\n" if links["Schedules"] else "No dated engineering windows have been supplied. Research completion dates are unknown; use the dependency Gantt.\n")
     outputs["Gantt.html"] = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'self\' data:; base-uri \'none\'"><title>Kit planning</title><style>body{font:14px system-ui;color:var(--foreground,#242321)}svg{width:100%;height:auto}a{color:inherit}p{line-height:1.5}</style></head><body><p>Dependency tiers, not dates or durations · snapshot ' + html.escape(links["ObservedOn"]) + '</p>' + outputs["Gantt.svg"] + '<p>Full task gates, catalogue coverage and delivery contacts are in the adjacent Markdown and JSONL files. Missing scope links mean ownership must be checked, not that work is available.</p></body></html>\n'
-    board = {"ObservedOn": links["ObservedOn"], "MainRevision": links["MainRevision"], "Links": links,
+    board = {"ObservedOn": links["ObservedOn"], "MainRevision": links["MainRevision"], "Links": primary,
              "Items": build_schedule(tasks, scopes, rows, snapshot, links, claims, sdk_tasks)}
     outputs["DependencyTiers.svg"] = outputs["Gantt.svg"]
     outputs["Gantt.svg"] = calendar_svg(board["Items"])

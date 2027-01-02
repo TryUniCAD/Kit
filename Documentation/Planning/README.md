@@ -47,6 +47,7 @@ exist. Add new inventories as they become available instead of declaring univers
 | [SOLIDWORKS catalogue](../Reference/Research/SolidworksPlannerCatalog.md) | Families, subfeatures, option axes and dependency inventory                                | Extend the existing catalogue, not a parallel taxonomy                          |
 | [Fusion catalogue](../Reference/Research/FusionPlannerCatalog.md)         | Build-bound declarations, feature inheritance and native schemas                           | Preserve declaration versus qualified-decoding distinctions                     |
 | [Links.json](Links.json)                                                  | Planning cross-links, parent dependency edges, additional task claims and optional windows | Edit only explicit relationships and evidence; do not override owning registers |
+| [SupplementalLinks.json](SupplementalLinks.json)                          | Further ordered task claims and scope links                                                | Update existing rows in their original file. Add new claims in Links.json        |
 | [PullRequests.json](PullRequests.json)                                    | Dated open-PR collision snapshot                                                           | Refresh from the forge; author means contact, not inferred feature owner        |
 
 `Generated/Tasks.jsonl` preserves each parsed table row, source path, line and section.
@@ -70,7 +71,8 @@ head/base and evidence before relying on any such row. No new CAD acceptance is 
    Use the existing controller's exclusive native-host leases; this chart is not a lock.
    Keep task claims concise and link the complete owning register through `Source`.
    Use `Details` for preserved supplemental history outside `Links.json`.
-   Read both records before treating a scope as available.
+   Search both [planning inputs](../Changes/Planning/InterchangePlanningInputs.md)
+   and read the owning register and any linked history before treating a scope as available.
 3. Add an explicit `ScopeLinks` entry for each relevant catalogue scope. Use the IDs
    printed in the feature index. Link the owning task; never move ownership merely
    by editing this file. Parent edges belong in `Dependencies`; detailed child and
@@ -115,6 +117,9 @@ Add a scope link using this structure; substitute real IDs and evidence:
 Supply a window only with an explicit scheduling basis. Unscheduled backlog remains
 visible without an invented investigation duration or delivery date. Shared changes belong in the GitHub Project; repo schedule
 edits are exported as a draft `Links.json` and require review and regeneration.
+The draft contains only the primary input. Keep `SupplementalLinks.json` beside
+it. Applying a window to a task in the second file changes `Schedules` in the
+first file. [Do not copy the task back](../Gotchas/Research/Planning/BoardExportRepeatsSupplementalRecords.md).
 `Schedules` entries contain `TaskId`, ISO `Start`, ISO `Finish` and a nonempty `Basis`.
 They are estimates, not acceptance dates. Label research windows as investigations and retain unknown completion dates. Inspect the dependency chart and task
 exit conditions when estimating dependent work.
