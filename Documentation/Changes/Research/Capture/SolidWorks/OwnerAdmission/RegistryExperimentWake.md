@@ -27,6 +27,10 @@ It leaves the desktop untouched. The external scheduler must still
 opt in, and an owner start must repeat the usual checks including
 [the desktop handoff](RegistryExperimentAdmission.md).
 
+An authorized owner can instead use [follow mode](FollowRegistryExperiments.md)
+after a normal drain. This mode handles withdrawals while idle and runs
+eligible experiments through the normal owner checks.
+
 ## Verification
 
 A private Windows process smoke at `e4f78805cb` used an isolated ledger

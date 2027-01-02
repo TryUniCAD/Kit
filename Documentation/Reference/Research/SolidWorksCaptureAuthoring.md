@@ -157,6 +157,14 @@ Its incident script refuses changed identities and must not serve as a later gen
 The deployed procedure lives in `D:/Cg27A/RuntimeGuard/README.Combined.txt`.
 The [status-reader gotcha](../../Gotchas/Research/Supervisor/CaptureGuard/StatusReadersCanStopCaptureGuard.md) explains publication contention and recovery.
 
+## Follow queued experiments
+
+After a normal drain, an authorized registry owner can opt into
+[`--follow-experiments`](../../Changes/Research/Capture/SolidWorks/OwnerAdmission/FollowRegistryExperiments.md)
+to process new requests and settle withdrawals under the same allowance.
+The separate `--experiment-wake` probe remains read-only. Neither option
+grants native access.
+
 ## Offline API preflight
 
 Run the static scan against the extracted SOLIDWORKS API help and installed

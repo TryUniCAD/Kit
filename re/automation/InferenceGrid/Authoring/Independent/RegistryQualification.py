@@ -120,6 +120,8 @@ def Scope(config, *, existing=False):
 def Check(scope):
     Require(scope["config"].read_bytes() == scope["config_raw"], "owner config changed")
     Load(scope["guard_path"], scope["settings"]["guard_sha256"])
+    if scope.get("following"):
+        Load(Path(scope["guard"]["host"]).resolve(strict=True), scope["guard"]["host_sha256"])
     Admitted(scope["guard_path"].parent, scope["status_raw"])
     Clean(scope["root"], scope["revision"])
     Clean(scope["reader"], scope["settings"]["reader_revision"])
@@ -678,6 +680,8 @@ def Capture(db, scope, batch, selected):
     folder.mkdir(parents=True, exist_ok=True)
     # the desktop oracle calls this while waiting and again under its mutex before launch
     def check_admission():
+        if (scope["output"] / "Stop.json").exists() or (scope["guard_path"].parent / "Stop.json").exists():
+            raise ExperimentAdmissionHold({name for name, _, _ in batch})
         Check(scope)
         if missing := UnwantedExperiments(scope, batch, selected):
             raise ExperimentAdmissionHold(missing)
@@ -1788,8 +1792,13 @@ def DrainBoundary(db, scope, held):
 
 def ExperimentWake(config):
     """Advise a scheduler only. Every launch must still enter Run through the normal owner."""
-    scope = Scope(config, existing=True)
-    idle = dict(wake=False, capture_authorized=False)
+    pending = PendingExperiment(Scope(config, existing=True))
+    return dict(wake=True, capture_authorized=False, key=pending[0]) if pending else dict(wake=False, capture_authorized=False)
+
+
+def PendingExperiment(scope, *, publish=False, following=False):
+    """Select one batch from an unchanged drain without granting permission to run it."""
+    idle = None
     if scope["settings"].get("experiments") is None:
         return idle
     stop = scope["output"] / "Stop.json"
@@ -1801,7 +1810,7 @@ def ExperimentWake(config):
     boundary = state["experiment_drain"]
     scope["tools"] = Tools()
     scope["preflight_held"] = dict.fromkeys(boundary["preflight_held"], "held at registry drain")
-    held = dict.fromkeys(boundary["held"])
+    held = dict.fromkeys(boundary["held"], "held at registry drain")
     path = scope["guard_path"].parent / "ProgressCapture" / "RegistryQualification.sqlite3"
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
         db.execute("begin")
@@ -1809,45 +1818,111 @@ def ExperimentWake(config):
         Require(not db.execute("select 1 from charge where status='charged' limit 1").fetchone()
                 and not db.execute("select 1 from pending_receipt limit 1").fetchone(), "registry settlement pending")
         requests = Experiments(scope)
-        batch = NextExperiments(db, scope, requests, held)
+        while True:
+            batch = NextExperiments(db, scope, requests, held)
+            if not batch:
+                break
+            labels = {label for label, _, _ in batch}
+            selected = sorted(name for name in requests if Label(name) in labels)
+            cases = {name: Digest(requests[name]['cases']) for name in selected}
+            key = Digest([boundary, cases, [(name, role) for name, role, _ in batch]])
+            marker = path.parent / "RegistryWakes" / (key + ".json")
+            if not marker.exists():
+                break
+            held.update(dict.fromkeys(labels, "unchanged experiment wake already attempted"))
+        if publish:
+            Check(scope)
+            Require(Load(summary) == state, "registry changed during experiment selection")
+            if stop.exists():
+                return idle
+            ReportExperiments(scope, requests, held)
+            ReportWithdrawn(db, scope, requests)
         if not batch:
             return idle
-        labels = {label for label, _, _ in batch}
-        selected = sorted(name for name in requests if Label(name) in labels)
-        Require(not UnwantedExperiments(scope, batch, selected), "request changed during experiment wake check")
+        if UnwantedExperiments(scope, batch, selected):
+            if following:
+                return idle
+            raise ValueError("request changed during experiment wake check")
         Check(scope)
         Require(not stop.exists() and Load(summary) == state, "registry changed during experiment wake check")
-        cases = {name: Digest(requests[name]['cases']) for name in selected}
-        return dict(wake=True, capture_authorized=False,
-                    key=Digest([boundary, cases, [(name, role) for name, role, _ in batch]]))
+        return key, boundary, held, requests, batch, marker, selected
 
 
 # batches run until the plan or allowance is exhausted then results are learned
-def Run(config, preflight=None, api_docs=None, swconst=None):
-    scope = Scope(config)
+def Run(config, preflight=None, api_docs=None, swconst=None, *, follow=False):
+    scope = Scope(config, existing=follow)
+    claims = scope["guard_path"].parent / "ProgressCapture"
+    claims.mkdir(exist_ok=True)
+    with closing(sqlite3.connect(claims / "RegistryOwner.sqlite3", timeout=0)) as owner:
+        owner.execute("BEGIN EXCLUSIVE")
+        Check(scope)
+        if not follow:
+            return RunBatches(scope, preflight, api_docs, swconst)
+        Require(scope["settings"].get("experiments") is not None, "following requires experiment settings")
+        scope["following"] = True
+        stop = scope["output"] / "Stop.json"
+        while not stop.exists():
+            Check(scope)
+            Require(Load(scope["output"] / "Summary.json")["state"] == "drained",
+                    "follow requires a completed owner drain")
+            pending = PendingExperiment(scope, publish=True, following=True)
+            if pending:
+                turn = scope.copy()
+                RunBatches(turn, preflight, api_docs, swconst, pending)
+                scope["infrastructure_streak"] = turn.get("infrastructure_streak", 0)
+            for _ in range(30):
+                if stop.exists() or (scope["guard_path"].parent / "Stop.json").exists():
+                    return
+                time.sleep(1)
+
+
+def RunBatches(scope, preflight, api_docs, swconst, pending=None):
     docs = scope["output"].parent.parent / "SwApiHelp"
     if preflight is None and api_docs is None and docs.is_dir():
         preflight, api_docs = "hold", docs
     scope["preflight_held"] = PreflightHolds(scope, preflight, api_docs, swconst)
-    sys.path.insert(0, str(scope["reader"] / "src"))
+    if pending:
+        key, boundary, held, experiments, batch, marker, selected = pending
+        Require(set(scope["preflight_held"]) <= set(boundary["preflight_held"]), "new preflight holds require a normal drain")
+        scope["preflight_held"] = dict.fromkeys(boundary["preflight_held"], "held at registry drain")
+    reader_source = str(scope["reader"] / "src")
+    if sys.path[0] != reader_source:
+        sys.path.insert(0, reader_source)
     import convert
     Require(Path(convert.__file__).resolve().is_relative_to(scope["reader"] / "src"), "unexpected reader")
     scope["tools"] = Tools()
     plans = Plans(scope)
-    Summary(scope, plans, {}, "planning")
+    if not pending:
+        Summary(scope, plans, {}, "planning")
     scope["result_sources"] = ResultSources()
     scope["futures"], scope["result_lock"] = {}, RLock()
     with ThreadPoolExecutor(max_workers=1) as executor, closing(Ledger(scope)) as db:
         scope["executor"] = executor
-        RecoverReceipts(db, scope)
-        retry = Retire(db, scope, plans)
-        plans = dict(sorted(plans.items(), key=lambda row: row[0] not in retry))
-        held, crashes = Orphans(db, scope), {}
-        Progress(db, scope, plans, held, crashes, "capturing", tickets=False)
         stop = scope["output"] / "Stop.json"
+        crashes = {}
+        if pending:
+            Check(scope)
+            current = PendingExperiment(scope.copy(), following=True)
+            if not current or current[0] != key or stop.exists():
+                return
+            marker.parent.mkdir(exist_ok=True)
+            with marker.open("x", encoding="utf-8") as stream:
+                json.dump(dict(key=key, revision=scope["revision"], requests=selected), stream)
+                stream.flush()
+                os.fsync(stream.fileno())
+        else:
+            RecoverReceipts(db, scope)
+            retry = Retire(db, scope, plans)
+            plans = dict(sorted(plans.items(), key=lambda row: row[0] not in retry))
+            held = Orphans(db, scope)
+        Progress(db, scope, plans, held, crashes, "capturing", tickets=False)
+        selected_batch = pending
         while not stop.exists():
-            experiments = Experiments(scope)
-            batch = Next(db, scope, plans, held) or NextExperiments(db, scope, experiments, held)
+            if selected_batch is not None:
+                selected_batch = None
+            else:
+                experiments = Experiments(scope)
+                batch = [] if pending else (Next(db, scope, plans, held) or NextExperiments(db, scope, experiments, held))
             ReportExperiments(scope, experiments, held)
             ReportWithdrawn(db, scope, experiments)
             if not batch:
@@ -1901,10 +1976,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     parser.add_argument("--preflight", nargs="?", const="warn", choices=("warn", "hold"))
-    parser.add_argument("--experiment-wake", action="store_true", help="report pending experiment work without capturing")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--follow-experiments", action="store_true", help="serve queued experiments after an authorized registry drain")
+    modes.add_argument("--experiment-wake", action="store_true", help="report pending experiment work without capturing")
     add_reference_options(parser)
     args = parser.parse_args()
     if args.experiment_wake:
         print(json.dumps(ExperimentWake(args.config.resolve(strict=True)), sort_keys=True))
     else:
-        Run(args.config.resolve(strict=True), args.preflight, args.api_docs, args.swconst)
+        Run(args.config.resolve(strict=True), args.preflight, args.api_docs, args.swconst, follow=args.follow_experiments)
