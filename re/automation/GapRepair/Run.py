@@ -319,7 +319,35 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
               "offline_finished": not any(status in {"provider_failed", "provider_unavailable", "offline_runtime_unavailable",
                   "offline_runtime_provision_failed", "image_mismatch", "call_budget_exhausted",
                   "interrupted_provider_request", "host_holdout_plan_required"} for status in counts.values())}
-    pinned_file(catalogue, report_hash)
+    descriptor = None
+    announced = False
+    try:
+        while descriptor is None:
+            try:
+                descriptor = lock(CheckComponents(scope / "EvidencePublication.lock"))
+            except Busy:
+                if waiting is not None and not announced:
+                    announced = True
+                    waiting(True)
+                if stop():
+                    raise InterruptedError("repair paused while waiting to publish evidence")
+                sleep(0.25)
+        if check_revision is not None:
+            check_revision()
+        if stop():
+            raise InterruptedError("repair paused before evidence publication")
+        pinned_file(catalogue, report_hash)
+        publish_evidence(scope, profile, catalogue, store, report_hash, counts, result)
+        write_private(directory / "Result.json", result)
+        return result
+    finally:
+        if descriptor is not None:
+            os.close(descriptor)
+        if announced:
+            waiting(False)
+
+
+def publish_evidence(scope, profile, catalogue, store, report_hash, counts, result):
     prior_intake = scope / "EvidenceRequests.json"
     if prior_intake.is_file():
         from GapRepair.EvidenceRequests import read as read_intake, digest as intake_digest, record as record_intake
@@ -352,5 +380,3 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         if missing:
             result["offline_finished"] = False
             result["supplemental_blocker"] = "original pinned evidence handoff unavailable for some rules; preserve requests and await their original catalogue bindings"
-    write_private(directory / "Result.json", result)
-    return result
