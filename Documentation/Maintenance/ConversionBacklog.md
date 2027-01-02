@@ -169,6 +169,7 @@ Integration after [#985](https://github.com/TryUniCAD/Kit/commit/0e34081d5f5e977
 Candidate `a29ed1623b136691c6d7afab410cbd09189faf6f` at head `f126fcf8baefbbce2b13ebb4dcf4bcda06501f2d` failed [six measured SDK comparisons](https://github.com/TryUniCAD/Kit/actions/runs/53293401174/job/165043203697). The driver now compares matching input forms and checks that only the source path differs across forms. Queue acceptance remains open.
 
 On 2027-01-02, integrate [#768](https://github.com/TryUniCAD/Kit/commit/b225efcc85427da087190ee8b5b7805795489cb6) after the [SDK queue timeout](../Changes/Commands/Parts/SolidworksGeneratedPartSdk.md#second-queue-attempt). Candidate `50d62ffa6e6c0bb4e284bb9a4afa24d289a48702` passed the 13 selected cases on Linux and in file compatibility. The board script scan was cancelled after the queue timeout. A fresh candidate remains necessary.
+At head `2f680eb7e159e7ef079fe4c7efc6c9586d091729`, [candidate `bd4d21699cdf7d0bdb0ac909b0e26087b72c6f2c`](https://github.com/TryUniCAD/Kit/actions/runs/53302109692) again passed all 13 selected cases on Linux and all 13 in [file compatibility](https://github.com/TryUniCAD/Kit/actions/runs/53302109671). The queue timed out on 2027-01-02 at 13:42 UTC with the [board script scan](https://github.com/TryUniCAD/Kit/actions/runs/53302109692/job/165070092793) still active. The candidate did not merge. No new SOLIDWORKS session ran.
 
 ### B08-ColdProcess
 

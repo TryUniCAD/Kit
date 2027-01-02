@@ -71,3 +71,11 @@ Candidate `a29ed1623b136691c6d7afab410cbd09189faf6f` at head `f126fcf8baefbbce2b
 The [ordinary writer import boundary](../../../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md) also applies to the measured through-cut route. Load the dispatch and projection modules with the public write API. Delaying the dispatch import until the first request with values would open a Python source file under the write guard. Look up the already loaded registry and write-value builder inside the qualified functions so a CLI-first import can finish before the SDK is used.
 
 Keep the [guarded public paths](../../../../re/solidworks/EncoderBoundary/CheckQualifiedPublication.py) and the [plain writer worker](../../../../re/tooling/sw2026/CheckMeasuredPartWriter.py) in queue acceptance. Earlier Windows exports predate the integration of these import changes.
+
+## Second queue attempt
+
+At head `15ac4ec442bd4a44ba27d9f56ea6ccd55537b7ad`, [candidate `50d62ffa6e6c0bb4e284bb9a4afa24d289a48702`](https://github.com/TryUniCAD/Kit/actions/runs/53297868271) passed all 13 SDK, field and stream cases on Linux and all 13 in [file compatibility](https://github.com/TryUniCAD/Kit/actions/runs/53297868334). The queue timed out while the [board script scan](https://github.com/TryUniCAD/Kit/actions/runs/53297868271/job/165056825638) remained active. No queue acceptance is claimed. Windows Python 3.13.0 with the host compressor restored 13 existing measured archives from both bytes and anonymous streams. All 26 direct and typed JSON pairs matched and all 26 regenerated files matched their original bytes. Only `source.path` differed between transports. There was no new SOLIDWORKS session.
+
+## Third queue attempt
+
+At head `2f680eb7e159e7ef079fe4c7efc6c9586d091729`, [candidate `bd4d21699cdf7d0bdb0ac909b0e26087b72c6f2c`](https://github.com/TryUniCAD/Kit/actions/runs/53302109692) again passed all 13 selected cases on Linux and all 13 in [file compatibility](https://github.com/TryUniCAD/Kit/actions/runs/53302109671). The queue timed out on 2027-01-02 at 13:42 UTC with the [board script scan](https://github.com/TryUniCAD/Kit/actions/runs/53302109692/job/165070092793) still active. The candidate did not merge. No new SOLIDWORKS session ran.
