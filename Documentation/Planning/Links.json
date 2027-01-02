@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2027-01-02",
-  "MainRevision": "3c05335716e0b3706b49766f27e41eea138ee299",
+  "MainRevision": "8003be1ec9f402eeefdad8566120e729de18196b",
   "ScopeLinks": [
     {"ScopeId":"sw:family:sketch:closed-contour","TaskId":"B08-RingBoss","Boundary":"Explicitly closed circular loops sharing one fixed centre. No profile discovery or general contour qualification.","Stages":{"write":{"Status":"active"}}},
     {"ScopeId":"sw:family:sketch:multiple-contours","TaskId":"B08-RingBoss","Boundary":"Only the two one-circle loops of a fresh Front sketch as input to a forward blind boss. No saved selection or native claim.","Stages":{"write":{"Status":"active"}}},

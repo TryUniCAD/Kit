@@ -151,6 +151,8 @@ Branch `codex/sw-ring-boss-01a2d14d`. Delivery PR pending. Work on 2027-01-02 de
 Admit one fixed centre, two circles and separately owned radius and depth drivers. Serialize the generated first-body blind graph and recover the actual stream owners, exercising coherent edits and refusals. Exclude inferred region selections, exact saved caches, publication and native acceptance.
 Use [the published annular model](../../re/solidworks/WriterResearch/AnnularBoss/AnnularModel.py) from [#440](https://github.com/TryUniCAD/Kit/pull/440). Keep the explicit Merge request separate from the first-body effect. Preserve Stephen316’s measured writer scope, SwarmSolidworksClosure, saved partitions, #749 and #239. No discovery, reserved data or native resource.
 
+[Blind ring evidence](../Changes/Solidworks/Construction/BlindRingPreparation.md#evidence) records both encoders. Windows SDK aea33d6014ce24e44ebaf40e990926c81761e150 generated 16 unpublished SLDPRT candidates from eight authored models on Python 3.13.0 and 3.14.6. All 16 linked reads reached 19 roots with the original support, sketch parent, fixed centre, three distinct length drivers and matching keyword owners. All 80 paired stream hashes agreed. Compressed file digests differed. Shared candidate execution is pending. No new SOLIDWORKS session, region qualification or publication.
+
 ### B08-PairedRadii
 
 Status is checking. [Task 365920137](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365920137) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

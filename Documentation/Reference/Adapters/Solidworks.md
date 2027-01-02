@@ -492,7 +492,8 @@ Read a generated circle part with `include_brep=False`.
 
 The internal [paired radius constructor](../../Changes/Solidworks/Construction/PairedRadiusSketch.md)
 builds one fixed centre and two named, independently driven circles on the Front Plane.
-It stops at the sketch. Selection of the annular region and generation of its solid remain open.
+[Blind ring preparation](../../Changes/Solidworks/Construction/BlindRingPreparation.md) adds a forward boss
+and returns an unpublished candidate. Region selection and a native solid rebuild remain open.
 
 It also writes one free ellipse boss on the Front Plane, forward and blind.
 Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json) in the same option. It covers two exact parts.
