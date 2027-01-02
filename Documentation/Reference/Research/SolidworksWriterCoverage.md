@@ -43,7 +43,7 @@ The field lists on those branches are separate from the reader lists. They were 
 | 9 | Open shell | 1 | [yes][written] | [yes][shell-doc] | [yes][shell-doc] | [yes][shell-doc] | [pending][shell-doc], five parts prepared |
 | 10 | Offset plane | 1 | [yes][plane-layout] | [yes][offset-intent] | [yes][offset-ids] | [yes][offset-geometry], centred circular boss | [pending][offset-report] |
 | 11 | Ring boss from two circles with one centre | 2 | [yes][written] | [yes][annular-geometry] | [yes][annular-values] | [part][annular-display], some display points differ in the last bits | unresolved |
-| 12 | Simple sketch hole | 3 | [yes][holes] | [yes][holes] | unresolved | unresolved | unresolved |
+| 12 | Simple sketch hole | 3 | [yes][holes] | [yes][holes] | unresolved | [part][hole-solids], explicit upper-face blind and through solids only | unresolved |
 | 13 | Axis, coordinate system, point and three-point plane | 3 | [yes][datums] | [yes][datums] | unresolved | unresolved | unresolved |
 | 14 | Closed loop of lines and arcs | 4 | [yes][written] | [part][capsule-doc], two lines and two semicircles | [part][capsule-doc], four shared joins and two centres | [part][capsule-solid], analytic capsule only | unresolved |
 | 15 | Boss that joins or cuts an existing body, other end types | 4 | [yes][extrudes] | [part][extrudes], some values were not detected when changed, [blind pocket depths][pocket-doc] | [part][cut-doc], plus [single-stock blind pockets][pocket-doc] | [part][pocket-solids], rectangular stock with one blind circular pocket | unresolved |
@@ -136,6 +136,7 @@ The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) t
 [offset-report]: ../../../re/solidworks/measurements/2026/SharedOffsetPlanes01.json
 [plane-doc]: ../../Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md
 [tools]: ../../Changes/Solidworks/Archive/Features/SavedFeatureTools.md
+[hole-solids]: ../../Changes/Commands/Parts/SolidworksSimpleHoleSolids.md
 [holes]: ../../Changes/Solidworks/Archive/Features/SavedHoleRecords.md
 [extrudes]: ../../Changes/Solidworks/Archive/Features/SavedExtrudeRecords.md
 [choices]: ../../Changes/Solidworks/Archive/Features/SavedFeatureChoices.md

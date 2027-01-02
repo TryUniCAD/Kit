@@ -21,6 +21,10 @@ See [format selection](../../Tasks/SelectFormat.md) for a discovery example.
 Registration is not evidence of complete feature-family support.
 Inspect the exact source, target, and capability results for each conversion.
 
+[Simple-hole previews](../../Changes/Commands/Parts/SolidworksSimpleHoleSolids.md)
+build neutral editable designs and analytic solids from explicit block and upper-face hole dimensions.
+Use a positive blind depth or select through-all. This offline operation has no file input or native output.
+
 Historical [controlled decode records](../../../re/solidworks/measurements/VerifiedDecodeEvidence/README.md) describe a separate research build and do not qualify current adapter behavior. Their [provenance](../../../re/solidworks/measurements/VerifiedDecodeEvidence/ImportProvenance.md) records the source revision and import checks.
 
 ## Try the measured part writer

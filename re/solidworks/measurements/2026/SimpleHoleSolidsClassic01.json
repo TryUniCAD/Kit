@@ -1,0 +1,1197 @@
+{
+  "revision": "ad8e6072f26a36e0fcc70e7439476c9ce3f2e16d",
+  "runtime": "3.13.0",
+  "zlib": "1.3.1",
+  "mode": "offline authored neutral design",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "SimpleHole01",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        4.0,
+        5.0
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "04318c66d78107fdc246802e4fe77eafb8102f0d5ddf001994662ce436094910",
+          "size": 27394,
+          "identity": "a96025fc5cd364a5b73a692b29628f01c4ce22680ee1a2d213f6ea952633514f",
+          "termination": "blind",
+          "diameter": 4.0,
+          "depth": 5.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 4.0,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "11522bc6d4c97168be2e3a1970f1c1a0fef67d2df8a036904180a9789b9fa14a",
+          "size": 67612,
+          "identity": "a96025fc5cd364a5b73a692b29628f01c4ce22680ee1a2d213f6ea952633514f",
+          "termination": "blind",
+          "diameter": 4.0,
+          "depth": 5.0,
+          "area": 2862.8318530717956,
+          "volume": 7937.168146928204,
+          "centroid": [
+            20.079161549697183,
+            10.0,
+            4.980209612575704
+          ],
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 4.0,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole02",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        4.0,
+        null
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "ed03844b040a528125d44474bacb95c19262df466f6bbda98add50cf7a986797",
+          "size": 26837,
+          "identity": "38b9323dcbd68a495e35bb78870f14dcce5cca744eb08bb239633f15f37aed9d",
+          "termination": "through_all",
+          "diameter": 4.0,
+          "depth": 0.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 4.0,
+            "Thickness": 10.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "54cb79c47a02e7a0c9228e3371a47bb3851178204daa56ab6a974087c42f2614",
+          "size": 65794,
+          "identity": "38b9323dcbd68a495e35bb78870f14dcce5cca744eb08bb239633f15f37aed9d",
+          "termination": "through_all",
+          "diameter": 4.0,
+          "depth": 0.0,
+          "area": 2900.5309649148735,
+          "volume": 7874.336293856409,
+          "centroid": [
+            20.15958641014816,
+            10.0,
+            5.0
+          ],
+          "topology": [
+            1,
+            1,
+            7,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 4.0,
+            "Thickness": 10.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole03",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        6.0,
+        5.0
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "401995e8fc5c1cd9fde8cb9c12df0c55c3ffeb86eb374fd8f86e02737a4df748",
+          "size": 27394,
+          "identity": "54164bad9fe8659d858ccf35296f31ee432d62ac7e3dabf4d2ff3984164e5b43",
+          "termination": "blind",
+          "diameter": 6.0,
+          "depth": 5.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 6.0,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "61db4943dd2f0275748d9e7b677df55b0ed0b13f2c2aa25358f8919cbe8ad39a",
+          "size": 67612,
+          "identity": "54164bad9fe8659d858ccf35296f31ee432d62ac7e3dabf4d2ff3984164e5b43",
+          "termination": "blind",
+          "diameter": 6.0,
+          "depth": 5.0,
+          "area": 2894.2477796076937,
+          "volume": 7858.628330588459,
+          "centroid": [
+            20.179893568526804,
+            10.0,
+            4.955026607868299
+          ],
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 6.0,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole04",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        6.0,
+        null
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "ec435bd27608971f5999e67298ef52d564d6e0c45eec02c74347fbd48b791d80",
+          "size": 26837,
+          "identity": "8802cb2d2c0e02b802c244b0110e126d20fdeb316a48af15a2cad352af3b5987",
+          "termination": "through_all",
+          "diameter": 6.0,
+          "depth": 0.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 6.0,
+            "Thickness": 10.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "d92afb8a0e2908bc70d71ad0eae0541d644f7887fb7616ecd696f4db66aa829a",
+          "size": 65795,
+          "identity": "8802cb2d2c0e02b802c244b0110e126d20fdeb316a48af15a2cad352af3b5987",
+          "termination": "through_all",
+          "diameter": 6.0,
+          "depth": 0.0,
+          "area": 2931.9468914507715,
+          "volume": 7717.256661176919,
+          "centroid": [
+            20.366378042401355,
+            10.0,
+            5.0
+          ],
+          "topology": [
+            1,
+            1,
+            7,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 6.0,
+            "Thickness": 10.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole05",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        7.25,
+        5.0
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "52b4feb20fe4f16e78ebcdcd91dacdac11b52a243497ecf7d95b0ac25be543fe",
+          "size": 27398,
+          "identity": "2087410d9ac3868d4239129becd613ba89d2987e32e6e4c0e2eb393ae11a69bc",
+          "termination": "blind",
+          "diameter": 7.25,
+          "depth": 5.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 7.25,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "5e51540cba5dd7ab54c518d3166d8bf473233b2785dcf3daa6528da98fc37e5c",
+          "size": 67623,
+          "identity": "2087410d9ac3868d4239129becd613ba89d2987e32e6e4c0e2eb393ae11a69bc",
+          "termination": "blind",
+          "diameter": 7.25,
+          "depth": 5.0,
+          "area": 2913.88273369263,
+          "volume": 7793.587545182108,
+          "centroid": [
+            20.26484908730575,
+            10.0,
+            4.933787728173563
+          ],
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 7.25,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole06",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        7.25,
+        null
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "0bdfd0f22babce48c8c589442249fe6e50ca1bc6eb28954d3415eb12ab7c7871",
+          "size": 26841,
+          "identity": "79a85df19b3407f7bb4f45194f369bc330939eefbc2b8914f9f99168e5460d77",
+          "termination": "through_all",
+          "diameter": 7.25,
+          "depth": 0.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 7.25,
+            "Thickness": 10.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "26b007a41ee0995637f7d2f5931a18da0e07f63df858f6c73fb7bb047ccb61cd",
+          "size": 65809,
+          "identity": "79a85df19b3407f7bb4f45194f369bc330939eefbc2b8914f9f99168e5460d77",
+          "termination": "through_all",
+          "diameter": 7.25,
+          "depth": 0.0,
+          "area": 2945.2004854581032,
+          "volume": 7587.175090364216,
+          "centroid": [
+            20.544108847784567,
+            10.0,
+            5.0
+          ],
+          "topology": [
+            1,
+            1,
+            7,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 7.25,
+            "Thickness": 10.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole07",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        8.0,
+        5.0
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "1e2f926e55152c910213bfc97533cd6e913095b87d3a31bb9afffbf313491af7",
+          "size": 27394,
+          "identity": "e9b18dc51970f0fd5f0ba6fbc5bf0a1b6826033b028e77b3053b1f4d32d176ee",
+          "termination": "blind",
+          "diameter": 8.0,
+          "depth": 5.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 8.0,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "de3a639c5fbd5c5282538a7c48e0584790b88a6ee28129cbdc3f16984130b7a6",
+          "size": 67613,
+          "identity": "e9b18dc51970f0fd5f0ba6fbc5bf0a1b6826033b028e77b3053b1f4d32d176ee",
+          "termination": "blind",
+          "diameter": 8.0,
+          "depth": 5.0,
+          "area": 2925.6637061435918,
+          "volume": 7748.6725877128165,
+          "centroid": [
+            20.324348989381377,
+            10.0,
+            4.918912752654656
+          ],
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 8.0,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole08",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        8.0,
+        null
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "eac372e5683bc827318db00b7bd814aabcacdf02d978ef8e99686d59fb588816",
+          "size": 26837,
+          "identity": "aae46ce6bc249cb2da9d84dbfa7e9a80972c56ec109b3287c0be5d81654176e3",
+          "termination": "through_all",
+          "diameter": 8.0,
+          "depth": 0.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 8.0,
+            "Thickness": 10.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "757b3a8453b12d00a4bbdc63e3746e1d9ec6b9bf69e0a52df0cf77c8a96f585a",
+          "size": 65793,
+          "identity": "aae46ce6bc249cb2da9d84dbfa7e9a80972c56ec109b3287c0be5d81654176e3",
+          "termination": "through_all",
+          "diameter": 8.0,
+          "depth": 0.0,
+          "area": 2950.79644737231,
+          "volume": 7497.345175425633,
+          "centroid": [
+            20.670443754173064,
+            10.0,
+            5.0
+          ],
+          "topology": [
+            1,
+            1,
+            7,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 8.0,
+            "Thickness": 10.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole09",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        4.2,
+        5.0
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "c2afb974e40d64cbbf0588c84059b47d34b20147d715a849a43a1a4c11699d2e",
+          "size": 27394,
+          "identity": "9d00488dd68025a70986651a3814249d1273684bf96faf7f860119ed1b23d6b0",
+          "termination": "blind",
+          "diameter": 4.2,
+          "depth": 5.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 4.2,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "88fee842b9222c9f0cb869469216b32b03dd5c5b265c935bdb0dbb61776b2a52",
+          "size": 67611,
+          "identity": "9d00488dd68025a70986651a3814249d1273684bf96faf7f860119ed1b23d6b0",
+          "termination": "blind",
+          "diameter": 4.2,
+          "depth": 5.0,
+          "area": 2865.973445725386,
+          "volume": 7930.727881988345,
+          "centroid": [
+            20.087346481990615,
+            10.0,
+            4.978163379502346
+          ],
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 4.2,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole10",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        7.6125,
+        5.0
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "4a26bd23c41e85e8813c8f7d4ce29127faab4f67350b9ed488ef04febf8c9f65",
+          "size": 27404,
+          "identity": "1d8768864838e220f18e53f959b6a20215ee0de72e29a38e48434129563f490d",
+          "termination": "blind",
+          "diameter": 7.6125,
+          "depth": 5.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 7.6125,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "3f17d74a9bee53d8540c76388da12ab5e6bf3f204cb3988a35b196a4f71c4bb5",
+          "size": 67641,
+          "identity": "1d8768864838e220f18e53f959b6a20215ee0de72e29a38e48434129563f490d",
+          "termination": "blind",
+          "diameter": 7.6125,
+          "depth": 5.0,
+          "area": 2919.5768703772615,
+          "volume": 7772.430268563274,
+          "centroid": [
+            20.29279095929257,
+            10.0,
+            4.926802260176857
+          ],
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 7.6125,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole11",
+      "sizes_mm": [
+        40.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0,
+        7.6,
+        5.0
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "dee71911beab938c3d9c30573586d1148822c64d02848f613bee0b70dc92e325",
+          "size": 27394,
+          "identity": "faf65ee1c2be8ee05b160d8ce8187d55f71651b53a06ffdaae5b748f3a8bccaf",
+          "termination": "blind",
+          "diameter": 7.6,
+          "depth": 5.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 7.6,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "0ce96f4a66b5639b97bff7c7e72e50053fb21b968f712e0c0084e304ca49e1ad",
+          "size": 67611,
+          "identity": "faf65ee1c2be8ee05b160d8ce8187d55f71651b53a06ffdaae5b748f3a8bccaf",
+          "termination": "blind",
+          "diameter": 7.6,
+          "depth": 5.0,
+          "area": 2919.380520836412,
+          "volume": 7773.177010410817,
+          "centroid": [
+            20.291802166971618,
+            10.0,
+            4.927049458257096
+          ],
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 40.0,
+            "Height": 20.0,
+            "CenterX": 10.0,
+            "CenterY": 10.0,
+            "Diameter": 7.6,
+            "Thickness": 10.0,
+            "BlindDepth": 5.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole12",
+      "sizes_mm": [
+        62.25,
+        28.125,
+        7.5,
+        31.0,
+        6.0,
+        9.0,
+        5.275
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "5b0f79460e34d301cf1e75ce7f520f0390cc1fc6838a225a54711c6391fd03f0",
+          "size": 27406,
+          "identity": "6734a4705437898e826504808f6bcaa7adeff3e4357754cef5476feef1c3943e",
+          "termination": "blind",
+          "diameter": 9.0,
+          "depth": 5.275,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 62.25,
+            "Height": 28.125,
+            "CenterX": 31.0,
+            "CenterY": 6.0,
+            "Diameter": 9.0,
+            "Thickness": 7.5,
+            "BlindDepth": 5.275
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "c135339ce0e59ba4614b99aa70cc0d7c58a169054a3ea110273eef1786b6a729",
+          "size": 67726,
+          "identity": "6734a4705437898e826504808f6bcaa7adeff3e4357754cef5476feef1c3943e",
+          "termination": "blind",
+          "diameter": 9.0,
+          "depth": 5.275,
+          "area": 5006.334611229176,
+          "volume": 12795.278374734355,
+          "centroid": [
+            31.12827836752001,
+            14.273954705040595,
+            3.720822529071918
+          ],
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 62.25,
+            "Height": 28.125,
+            "CenterX": 31.0,
+            "CenterY": 6.0,
+            "Diameter": 9.0,
+            "Thickness": 7.5,
+            "BlindDepth": 5.275
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole13",
+      "sizes_mm": [
+        24.0,
+        72.0,
+        11.0,
+        6.5,
+        36.0,
+        10.5,
+        null
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "e50d6474efb792dcf1895b7d697541068e2e7ef83f07c0cd5e7b265dc1d6ba43",
+          "size": 26837,
+          "identity": "bc5d85f4fcfb312e06ba43daef636e217cf56b358ea987a259568d77fc8e0fa1",
+          "termination": "through_all",
+          "diameter": 10.5,
+          "depth": 0.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 24.0,
+            "Height": 72.0,
+            "CenterX": 6.5,
+            "CenterY": 36.0,
+            "Diameter": 10.5,
+            "Thickness": 11.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "360ae867a2535236d0c6670b06e85c43dc006d97b7eba2bcf92971cf57538eee",
+          "size": 65798,
+          "identity": "bc5d85f4fcfb312e06ba43daef636e217cf56b358ea987a259568d77fc8e0fa1",
+          "termination": "through_all",
+          "diameter": 10.5,
+          "depth": 0.0,
+          "area": 5757.6736564604835,
+          "volume": 18055.508377339745,
+          "centroid": [
+            12.290144360111519,
+            36.0,
+            5.5
+          ],
+          "topology": [
+            1,
+            1,
+            7,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 24.0,
+            "Height": 72.0,
+            "CenterX": 6.5,
+            "CenterY": 36.0,
+            "Diameter": 10.5,
+            "Thickness": 11.0
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole14",
+      "sizes_mm": [
+        12.0,
+        17.0,
+        1.5,
+        4.0,
+        5.5,
+        6.25,
+        null
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "1a6780d1e377fe748e51b516ad792cceb69b5c93611b512770169f69141903e8",
+          "size": 26831,
+          "identity": "1113d1b3565c20138d2d47e3ce2895ea48f79d1753bb66bba8d7db641b857f3d",
+          "termination": "through_all",
+          "diameter": 6.25,
+          "depth": 0.0,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 12.0,
+            "Height": 17.0,
+            "CenterX": 4.0,
+            "CenterY": 5.5,
+            "Diameter": 6.25,
+            "Thickness": 1.5
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "eec0a5afb546804f59be5903e7905d51473c1c556bb6bd679ee1c7b32eb33d26",
+          "size": 65787,
+          "identity": "1113d1b3565c20138d2d47e3ce2895ea48f79d1753bb66bba8d7db641b857f3d",
+          "termination": "through_all",
+          "diameter": 6.25,
+          "depth": 0.0,
+          "area": 463.09319961197866,
+          "volume": 259.98057636343077,
+          "centroid": [
+            6.354022014107993,
+            9.031033021161988,
+            0.75
+          ],
+          "topology": [
+            1,
+            1,
+            7,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 12.0,
+            "Height": 17.0,
+            "CenterX": 4.0,
+            "CenterY": 5.5,
+            "Diameter": 6.25,
+            "Thickness": 1.5
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    },
+    {
+      "name": "SimpleHole15",
+      "sizes_mm": [
+        20.0,
+        26.0,
+        28.0,
+        14.0,
+        21.0,
+        3.25,
+        23.5
+      ],
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "be19e1fff32fd8419b1ac2a54dfb732d224807eef93576bcd26626f33f1cfb96",
+          "size": 27400,
+          "identity": "4e43ae8f7d364f60a2232efee2117f8c512501b18bebce48bdb9ca9109fb2060",
+          "termination": "blind",
+          "diameter": 3.25,
+          "depth": 23.5,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "drivers": {
+            "Width": 20.0,
+            "Height": 26.0,
+            "CenterX": 14.0,
+            "CenterY": 21.0,
+            "Diameter": 3.25,
+            "Thickness": 28.0,
+            "BlindDepth": 23.5
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        },
+        {
+          "mode": "Full",
+          "sha256": "c8fd704af81647f3dc698bef0fcf5547c665af5b28bb23d5f31f2c55e18caee7",
+          "size": 67642,
+          "identity": "4e43ae8f7d364f60a2232efee2117f8c512501b18bebce48bdb9ca9109fb2060",
+          "termination": "blind",
+          "diameter": 3.25,
+          "depth": 23.5,
+          "area": 3855.9391389179204,
+          "volume": 14365.04944962919,
+          "centroid": [
+            9.945715313809563,
+            12.891430627619124,
+            13.969464864017878
+          ],
+          "topology": [
+            1,
+            1,
+            8,
+            10,
+            14,
+            10,
+            28
+          ],
+          "drivers": {
+            "Width": 20.0,
+            "Height": 26.0,
+            "CenterX": 14.0,
+            "CenterY": 21.0,
+            "Diameter": 3.25,
+            "Thickness": 28.0,
+            "BlindDepth": 23.5
+          },
+          "profiles": [
+            "seed:profile",
+            "hole:profile"
+          ],
+          "diagnostics": []
+        }
+      ]
+    }
+  ]
+}

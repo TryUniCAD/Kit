@@ -1,0 +1,502 @@
+{
+  "revision": "ad8e6072f26a36e0fcc70e7439476c9ce3f2e16d",
+  "control_commit": "4ce3123081e39790a0d4ac098aeb236d9d4b3d4f",
+  "control_path": "re/automation/Acceptance/CatalogueSimpleHole/NativeAudit.json",
+  "control_revision": "ed83013c87bf275976ed322ebdebd0b246dad37e",
+  "stage": "Explicit designs against published measurements from four cases. No new native session or saved-file read.",
+  "native_accepted": false,
+  "summary": {
+    "records": 48,
+    "designs": 11,
+    "same": 30,
+    "maximum": {
+      "volume_delta_mm3": 2.7284841053187847e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 1.7763568394002505e-15,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 3.552713678800501e-14
+    }
+  },
+  "comparisons": [
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "baseline",
+      "design": "SimpleHole03",
+      "volume_delta_mm3": 2.7284841053187847e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 1.7763568394002505e-15,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 2.1316282072803006e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "fresh_reopen",
+      "design": "SimpleHole03",
+      "volume_delta_mm3": 2.7284841053187847e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 1.7763568394002505e-15,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 2.1316282072803006e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "unchanged_rebuild",
+      "design": "SimpleHole03",
+      "volume_delta_mm3": 2.7284841053187847e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 1.7763568394002505e-15,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 2.1316282072803006e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "edited",
+      "design": "SimpleHole07",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "restored",
+      "design": "SimpleHole03",
+      "volume_delta_mm3": 2.7284841053187847e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 2.1316282072803006e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "variant:units-inch",
+      "design": "SimpleHole03",
+      "volume_delta_mm3": 2.7284841053187847e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 1.7763568394002505e-15,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 2.1316282072803006e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "variant:through-all",
+      "design": "SimpleHole04",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 1.7763568394002505e-15,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 2.1316282072803006e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "saved:hole-simple-solidworks-baseline-a.SLDPRT",
+      "design": "SimpleHole03",
+      "volume_delta_mm3": 2.7284841053187847e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 1.7763568394002505e-15,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 2.1316282072803006e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "saved:hole-simple-solidworks-baseline-b.SLDPRT",
+      "design": "SimpleHole03",
+      "volume_delta_mm3": 2.7284841053187847e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 1.7763568394002505e-15,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 2.1316282072803006e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "saved:hole-simple-solidworks-edit-diameter_mm-8.SLDPRT",
+      "design": "SimpleHole07",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "saved:hole-simple-solidworks-units-inch.SLDPRT",
+      "design": "SimpleHole03",
+      "volume_delta_mm3": 2.7284841053187847e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 1.7763568394002505e-15,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 2.1316282072803006e-14
+    },
+    {
+      "case": "solidworks:54baa3c3f6a592a7",
+      "label": "saved:hole-simple-solidworks-through-all.SLDPRT",
+      "design": "SimpleHole04",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 1.7763568394002505e-15,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 2.1316282072803006e-14
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "baseline",
+      "design": "SimpleHole07",
+      "volume_delta_mm3": 1.8189894035458565e-12,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "fresh_reopen",
+      "design": "SimpleHole07",
+      "volume_delta_mm3": 1.8189894035458565e-12,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "unchanged_rebuild",
+      "design": "SimpleHole07",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "edited",
+      "design": "SimpleHole11",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 8.881784197001252e-16,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 7.105427357601002e-15
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "restored",
+      "design": "SimpleHole07",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "variant:units-inch",
+      "design": "SimpleHole07",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "variant:through-all",
+      "design": "SimpleHole08",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "saved:hole-simple-solidworks-baseline-a.SLDPRT",
+      "design": "SimpleHole07",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "saved:hole-simple-solidworks-baseline-b.SLDPRT",
+      "design": "SimpleHole07",
+      "volume_delta_mm3": 1.8189894035458565e-12,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "saved:hole-simple-solidworks-edit-diameter_mm-7.6.SLDPRT",
+      "design": "SimpleHole11",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 8.881784197001252e-16,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 7.105427357601002e-15
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "saved:hole-simple-solidworks-units-inch.SLDPRT",
+      "design": "SimpleHole07",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:56c018c876f0e30c",
+      "label": "saved:hole-simple-solidworks-through-all.SLDPRT",
+      "design": "SimpleHole08",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "baseline",
+      "design": "SimpleHole05",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "fresh_reopen",
+      "design": "SimpleHole05",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "unchanged_rebuild",
+      "design": "SimpleHole05",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "edited",
+      "design": "SimpleHole10",
+      "volume_delta_mm3": 1.8189894035458565e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 3.552713678800501e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "restored",
+      "design": "SimpleHole05",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "variant:units-inch",
+      "design": "SimpleHole05",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "variant:through-all",
+      "design": "SimpleHole06",
+      "volume_delta_mm3": 2.7284841053187847e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "saved:hole-simple-solidworks-baseline-a.SLDPRT",
+      "design": "SimpleHole05",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "saved:hole-simple-solidworks-baseline-b.SLDPRT",
+      "design": "SimpleHole05",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "saved:hole-simple-solidworks-edit-diameter_mm-7.6125.SLDPRT",
+      "design": "SimpleHole10",
+      "volume_delta_mm3": 1.8189894035458565e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 3.552713678800501e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "saved:hole-simple-solidworks-units-inch.SLDPRT",
+      "design": "SimpleHole05",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 0,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:adcace132108183e",
+      "label": "saved:hole-simple-solidworks-through-all.SLDPRT",
+      "design": "SimpleHole06",
+      "volume_delta_mm3": 1.8189894035458565e-12,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 8.881784197001252e-16,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.4210854715202004e-14
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "baseline",
+      "design": "SimpleHole01",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "fresh_reopen",
+      "design": "SimpleHole01",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "unchanged_rebuild",
+      "design": "SimpleHole01",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "edited",
+      "design": "SimpleHole09",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 1.7763568394002505e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.9539925233402755e-14
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "restored",
+      "design": "SimpleHole01",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 7.105427357601002e-15
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "variant:units-inch",
+      "design": "SimpleHole01",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "variant:through-all",
+      "design": "SimpleHole02",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "saved:hole-simple-solidworks-baseline-a.SLDPRT",
+      "design": "SimpleHole01",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "saved:hole-simple-solidworks-baseline-b.SLDPRT",
+      "design": "SimpleHole01",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "saved:hole-simple-solidworks-edit-diameter_mm-4.2.SLDPRT",
+      "design": "SimpleHole09",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 1.7763568394002505e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 1.9539925233402755e-14
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "saved:hole-simple-solidworks-units-inch.SLDPRT",
+      "design": "SimpleHole01",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    },
+    {
+      "case": "solidworks:da6ab4a5b7f39de2",
+      "label": "saved:hole-simple-solidworks-through-all.SLDPRT",
+      "design": "SimpleHole02",
+      "volume_delta_mm3": 9.094947017729282e-13,
+      "centroid_delta_mm": 3.552713678800501e-15,
+      "drive_delta_mm": 0,
+      "depth_delta_mm": 0,
+      "region_delta_mm2": 0
+    }
+  ]
+}

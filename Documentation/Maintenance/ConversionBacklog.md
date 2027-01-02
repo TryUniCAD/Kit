@@ -151,6 +151,8 @@ Branch `codex/sw-hole-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-02 
 Given explicit rectangular seed and upper-face hole inputs, build a neutral design with owned dimensions and reconstruct a closed blind or through solid. Compare topology, mass, centroid and edited dimensions with documented measurements and additional authored designs. Exclude native identity inference, saved data extraction, publication and native measurements.
 Use only the disclosed [simple-hole witness dimensions and formula](https://github.com/TryUniCAD/Kit/blob/4ce3123081e39790a0d4ac098aeb236d9d4b3d4f/re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md) from [#498](https://github.com/TryUniCAD/Kit/pull/498). Keep the saved-source ownership in #923 and #925, the original catalogue window and all native controller work separate. No saved records, reserved data or native resource.
 
+[Simple hole evidence](../Changes/Commands/Parts/SolidworksSimpleHoleSolids.md#evidence) records both views. Windows SDK ad8e6072f26a36e0fcc70e7439476c9ce3f2e16d produced design-only and full JSON for 15 explicit simple-hole designs. All 30 pairs matched byte for byte across Python 3.13.0 and 3.14.6. Eleven designs matched 48 published witnesses from four #498 research cases at ed83013c87bf275976ed322ebdebd0b246dad37e within 2.73e-12 mm³ volume and 3.56e-15 mm per centroid coordinate. Four further designs have offline geometry only. Shared candidate execution is pending. No new SOLIDWORKS session, native file read, publication or catalogue qualification.
+
 ### B08-PocketSolids
 
 Status is checking. [Task 365767818](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365767818) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
