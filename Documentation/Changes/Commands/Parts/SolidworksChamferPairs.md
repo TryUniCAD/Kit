@@ -31,7 +31,7 @@ result = write_document(
 )
 ```
 
-Choose `SwapFace=False` to retain the first distance face. Set the second distance to `None` to return to a single setback. The operation must change the number of drivers. Both values must be finite, positive and smaller than their respective stock spans. Two distances must be distinct. To edit existing sizes without changing the mode, pass the current driver IDs from the returned feature to `EditPartSizes`. [The feature and driver IDs change](../../../Gotchas/Conversion/Solidworks/ChangingChamferOwners.md) when a driver is allocated or released.
+Choose `SwapFace=False` to retain the first distance face. Set the second distance to `None` to return to a single setback. The operation must change the number of drivers. Both values must be finite, positive and smaller than their respective stock spans. Two distances must be distinct. To edit existing sizes without changing the mode, pass the current driver IDs from the returned feature to `EditPartSizes`. [The feature and driver IDs change](../../../Gotchas/Conversion/Solidworks/Dimensions/ChangingChamferOwners.md) when a driver is allocated or released.
 
 The supported projection has one Front Plane rectangle, one forward blind boss and one distance chamfer with a single straight edge and a signed face selection. The SDK checks both models and preserves the original measurements and source identity for regeneration. A successful edit alone does not permit publication. The requested result must have a separate exact [measurement](../../../../re/solidworks/measurements/2026/ChamferDistancePairDisclosedNative01.json) for its full archive and locator.
 

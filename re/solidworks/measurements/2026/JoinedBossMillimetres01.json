@@ -1,0 +1,505 @@
+{
+  "revision": "ee8b2d149e1c6f87a2196f0bbf6b2b35fd2d977f",
+  "runtime": "3.13.0",
+  "zlib": "1.3.1",
+  "mode": "offline generated archives",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "D01X",
+      "epoch": 1795259000,
+      "path": "C:\\KitPatternPlacedStock\\D01X.SLDPRT",
+      "plate_mm": [
+        -53.17,
+        -63.91,
+        186.82999999999998,
+        126.09,
+        6.369999999999999
+      ],
+      "raised_mm": [
+        61.83,
+        16.090000000000007,
+        71.54,
+        23.220000000000006,
+        10.659999999999998
+      ],
+      "variant": "Original",
+      "sha256": "ec68076a89f7a13cd1e6d5878e667881f37164ca3f0754e99cdee7f624171c40",
+      "model": "e1303e93df8dc57704f7caea8db44b380f8cdf61fdc92dac013c75f14a33e694",
+      "byte_count": 8353,
+      "maps": [
+        90,
+        221
+      ],
+      "roots": 21,
+      "features": [
+        19,
+        22
+      ],
+      "logs": [
+        0,
+        19,
+        22
+      ],
+      "atoms": [
+        [
+          101,
+          1
+        ],
+        [
+          102,
+          0
+        ]
+      ],
+      "consumed": true,
+      "stock_reference": 101,
+      "active": true,
+      "streams": {
+        "Header2": "8aa724b643cdb3adc2af4ece49ba8a90510c38253dad4c7a1ea2852b794f4fed",
+        "Contents/Config-0-ModelHeader": "1d89a16f5839bdcd4383b0634a248fd11f534035a9d3565ea25402fd185cd782",
+        "Contents/Config-0": "3818a9b6f8d21bdf1406ba2fb4ecadf737088d0abd28c8641d95ad7b1d3b3c3f",
+        "Contents/CMgr": "f1479b3bcaf9bd03e437cbc752e4887dbc7946b6703c1ec1d56aa40417768680",
+        "Contents/CMgrHdr2": "ccf9d81c8f6cda440a04d630407210bb1ded0f4dc1e88aabc96ce48279f93ab6",
+        "Contents/Config-0-ResolvedFeatures": "fdfb98b9a207d612fede328db9c38dea2ad99ff5e7e4e975d7b1adc5254fc8e3",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "40ba19f3dbd9f0f9a3664ca4b78a518a71288f1ad9faa34f38a762d0064f3bac",
+        "swXmlContents/KeyWords": "d14c594b61aaf9cb848fcfbac17818d9ce5bd4d85441b80e13514edc85106502"
+      }
+    },
+    {
+      "name": "D01X",
+      "epoch": 1795259000,
+      "path": "C:\\KitPatternPlacedStock\\D01X.SLDPRT",
+      "plate_mm": [
+        -53.17,
+        -63.91,
+        186.82999999999998,
+        126.09,
+        6.369999999999999
+      ],
+      "raised_mm": [
+        61.83,
+        16.090000000000007,
+        71.54,
+        23.220000000000006,
+        13.784999999999998
+      ],
+      "variant": "Taller",
+      "sha256": "8833e3ed576d923d4debcc46a5e92e0697c743ac30fe0d45a00766caec17f6fe",
+      "model": "7480da76e6ced4b883716d849c7bcc3d40cf79ecedeeff1fcc9e0e0257bed219",
+      "byte_count": 8353,
+      "maps": [
+        90,
+        221
+      ],
+      "roots": 21,
+      "features": [
+        19,
+        22
+      ],
+      "logs": [
+        0,
+        19,
+        22
+      ],
+      "atoms": [
+        [
+          101,
+          1
+        ],
+        [
+          102,
+          0
+        ]
+      ],
+      "consumed": true,
+      "stock_reference": 101,
+      "active": true,
+      "streams": {
+        "Header2": "8aa724b643cdb3adc2af4ece49ba8a90510c38253dad4c7a1ea2852b794f4fed",
+        "Contents/Config-0-ModelHeader": "1d89a16f5839bdcd4383b0634a248fd11f534035a9d3565ea25402fd185cd782",
+        "Contents/Config-0": "3818a9b6f8d21bdf1406ba2fb4ecadf737088d0abd28c8641d95ad7b1d3b3c3f",
+        "Contents/CMgr": "f1479b3bcaf9bd03e437cbc752e4887dbc7946b6703c1ec1d56aa40417768680",
+        "Contents/CMgrHdr2": "ccf9d81c8f6cda440a04d630407210bb1ded0f4dc1e88aabc96ce48279f93ab6",
+        "Contents/Config-0-ResolvedFeatures": "a969a6e862b7eac71a042b73d94501d2019cf113c7bff83e17719c92d10b2ff7",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "40ba19f3dbd9f0f9a3664ca4b78a518a71288f1ad9faa34f38a762d0064f3bac",
+        "swXmlContents/KeyWords": "f2b48c8beca4be9b76d47025f93b5bf0d1d7f96163a01a27c4f31e9aa100bc86"
+      }
+    },
+    {
+      "name": "D02Y",
+      "epoch": 1795259000,
+      "path": "C:\\KitPatternPlacedStock\\D02Y.SLDPRT",
+      "plate_mm": [
+        -18.259999999999998,
+        -83.28,
+        211.74,
+        206.71999999999994,
+        4.13
+      ],
+      "raised_mm": [
+        67.74,
+        53.720000000000006,
+        76.11,
+        65.00999999999999,
+        10.839999999999998
+      ],
+      "variant": "Original",
+      "sha256": "16cc610af4fd2e7a012ba662656a48c5edddd1e952ccb3d0b5276bee6ad3a234",
+      "model": "72dddb4c7284bf6a318f3aaa95b7fe72cdd35631c214d9c2ce386c61ba2358ae",
+      "byte_count": 8350,
+      "maps": [
+        90,
+        221
+      ],
+      "roots": 21,
+      "features": [
+        19,
+        22
+      ],
+      "logs": [
+        0,
+        19,
+        22
+      ],
+      "atoms": [
+        [
+          101,
+          1
+        ],
+        [
+          102,
+          0
+        ]
+      ],
+      "consumed": true,
+      "stock_reference": 101,
+      "active": true,
+      "streams": {
+        "Header2": "1f44a58b2873a0e9cce80589acc9739777df6c10d20cdc2911c129931595df02",
+        "Contents/Config-0-ModelHeader": "367cd6a864459268fe945fbaf95ec0b0726f8701945a5e70f98df7e5cbb5f77b",
+        "Contents/Config-0": "180ff1b05a1af2f03db972d7ae8f0592dca3b9b5b836cc9f89b7df9ff9ba950e",
+        "Contents/CMgr": "f1479b3bcaf9bd03e437cbc752e4887dbc7946b6703c1ec1d56aa40417768680",
+        "Contents/CMgrHdr2": "ccf9d81c8f6cda440a04d630407210bb1ded0f4dc1e88aabc96ce48279f93ab6",
+        "Contents/Config-0-ResolvedFeatures": "c50d48635243e4555d68ce55af6e47123aa4a6f42e306d78102d90738f716764",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "40ba19f3dbd9f0f9a3664ca4b78a518a71288f1ad9faa34f38a762d0064f3bac",
+        "swXmlContents/KeyWords": "af69242ae36db63331b93d093ba2fe325808ae80db77207a96058940e6dae66c"
+      }
+    },
+    {
+      "name": "D02Y",
+      "epoch": 1795259000,
+      "path": "C:\\KitPatternPlacedStock\\D02Y.SLDPRT",
+      "plate_mm": [
+        -18.259999999999998,
+        -83.28,
+        211.74,
+        206.71999999999994,
+        4.13
+      ],
+      "raised_mm": [
+        67.74,
+        53.720000000000006,
+        76.11,
+        65.00999999999999,
+        13.964999999999998
+      ],
+      "variant": "Taller",
+      "sha256": "a8350f62dd04948f1784bf79eec8eb8237555312b8a096f42cfc30aa7c2f8300",
+      "model": "e44db04eb47cdd30dec50d0e6e4bc50c867d545a395377ec7026d2d8bbaaa67b",
+      "byte_count": 8351,
+      "maps": [
+        90,
+        221
+      ],
+      "roots": 21,
+      "features": [
+        19,
+        22
+      ],
+      "logs": [
+        0,
+        19,
+        22
+      ],
+      "atoms": [
+        [
+          101,
+          1
+        ],
+        [
+          102,
+          0
+        ]
+      ],
+      "consumed": true,
+      "stock_reference": 101,
+      "active": true,
+      "streams": {
+        "Header2": "1f44a58b2873a0e9cce80589acc9739777df6c10d20cdc2911c129931595df02",
+        "Contents/Config-0-ModelHeader": "367cd6a864459268fe945fbaf95ec0b0726f8701945a5e70f98df7e5cbb5f77b",
+        "Contents/Config-0": "180ff1b05a1af2f03db972d7ae8f0592dca3b9b5b836cc9f89b7df9ff9ba950e",
+        "Contents/CMgr": "f1479b3bcaf9bd03e437cbc752e4887dbc7946b6703c1ec1d56aa40417768680",
+        "Contents/CMgrHdr2": "ccf9d81c8f6cda440a04d630407210bb1ded0f4dc1e88aabc96ce48279f93ab6",
+        "Contents/Config-0-ResolvedFeatures": "d4431bf3fbecdf140e7865826b53ef5d7fafab414d4148e968ff4deb0426bfeb",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "40ba19f3dbd9f0f9a3664ca4b78a518a71288f1ad9faa34f38a762d0064f3bac",
+        "swXmlContents/KeyWords": "da06eeb907a7e332f4ece2ffa94fe0fb3910731992f77422aa0b24eb6e40c9fe"
+      }
+    },
+    {
+      "name": "JoinedIsland",
+      "epoch": 1796270000,
+      "path": "C:\\Kit\\JoinedIsland.SLDPRT",
+      "plate_mm": [
+        -42.0,
+        -40.0,
+        81.5,
+        52.0,
+        14.5
+      ],
+      "raised_mm": [
+        -35.0,
+        -19.0,
+        2.25,
+        44.0,
+        31.875
+      ],
+      "variant": "Original",
+      "sha256": "540f2fe412f20b94c555b33ac6e546557dff8f2c39b2544fd0b18ca64a963525",
+      "model": "b5eefaee606feb20322977c26d356c060c7d7a30bb24f598642ef93909363683",
+      "byte_count": 8356,
+      "maps": [
+        90,
+        221
+      ],
+      "roots": 21,
+      "features": [
+        19,
+        22
+      ],
+      "logs": [
+        0,
+        19,
+        22
+      ],
+      "atoms": [
+        [
+          101,
+          1
+        ],
+        [
+          102,
+          0
+        ]
+      ],
+      "consumed": true,
+      "stock_reference": 101,
+      "active": true,
+      "streams": {
+        "Header2": "f158c6a4c0f3695a1d218e756ecb146c2318c2bf9a076690fe2fb0652ce3c36c",
+        "Contents/Config-0-ModelHeader": "315e7e8696920c0efb588291efae2faf1590f1a11ad0d8c5128ca52e66c48318",
+        "Contents/Config-0": "2ef5a86cfd74b031f37f4fe01b545177d0a039bb82c653d97a6ca4b8db5d1174",
+        "Contents/CMgr": "4eb905f9d3719ec99eb25e30b8bf41077169c66790ae6a183e22e561f1b17a0d",
+        "Contents/CMgrHdr2": "3e98e7c2ab190980eb1998e5b925914781c41f20b12704f80c3400e7ee247938",
+        "Contents/Config-0-ResolvedFeatures": "4a28cd1225d642421f098b82b6b9da1a710bd7cbe3b17e5fac48a2d806a8e6da",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "f8b7b4a71429b9fa041135bee6433f0d9d82e9714358540bec02afb737be1693",
+        "swXmlContents/KeyWords": "434d868cc6bfe7457546e6c2f4f1c3d48ad649745e87fba4ad59c0fc384e6276"
+      }
+    },
+    {
+      "name": "JoinedIsland",
+      "epoch": 1796270000,
+      "path": "C:\\Kit\\JoinedIsland.SLDPRT",
+      "plate_mm": [
+        -42.0,
+        -40.0,
+        81.5,
+        52.0,
+        14.5
+      ],
+      "raised_mm": [
+        -35.0,
+        -19.0,
+        2.25,
+        44.0,
+        35.0
+      ],
+      "variant": "Taller",
+      "sha256": "0339c6fb116b21be9f8798801630e936fcd948e7e26c66857d8f4fb3b23c184b",
+      "model": "04e6387109bc261355075792f24d5e2de12e91ce63481b50b00918a8981e845b",
+      "byte_count": 8349,
+      "maps": [
+        90,
+        221
+      ],
+      "roots": 21,
+      "features": [
+        19,
+        22
+      ],
+      "logs": [
+        0,
+        19,
+        22
+      ],
+      "atoms": [
+        [
+          101,
+          1
+        ],
+        [
+          102,
+          0
+        ]
+      ],
+      "consumed": true,
+      "stock_reference": 101,
+      "active": true,
+      "streams": {
+        "Header2": "f158c6a4c0f3695a1d218e756ecb146c2318c2bf9a076690fe2fb0652ce3c36c",
+        "Contents/Config-0-ModelHeader": "315e7e8696920c0efb588291efae2faf1590f1a11ad0d8c5128ca52e66c48318",
+        "Contents/Config-0": "2ef5a86cfd74b031f37f4fe01b545177d0a039bb82c653d97a6ca4b8db5d1174",
+        "Contents/CMgr": "4eb905f9d3719ec99eb25e30b8bf41077169c66790ae6a183e22e561f1b17a0d",
+        "Contents/CMgrHdr2": "3e98e7c2ab190980eb1998e5b925914781c41f20b12704f80c3400e7ee247938",
+        "Contents/Config-0-ResolvedFeatures": "f1b6ef2ff806914f1c3c4e327f42a37fa128be9d57a41d227cd99fe21ca5672d",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "f8b7b4a71429b9fa041135bee6433f0d9d82e9714358540bec02afb737be1693",
+        "swXmlContents/KeyWords": "acd4706a572ce434f1036dbf292ada47e9ab1fccb3efa66cffd90f0bdb1ba76d"
+      }
+    },
+    {
+      "name": "ThinRise",
+      "epoch": 1796271200,
+      "path": "C:\\Kit\\ThinRise.SLDPRT",
+      "plate_mm": [
+        0.0,
+        0.0,
+        75.0,
+        40.0,
+        1.25
+      ],
+      "raised_mm": [
+        0.5,
+        1.5,
+        74.0,
+        38.0,
+        1.75
+      ],
+      "variant": "Original",
+      "sha256": "ff7fc56009ad3be2a3f25248e55c408252362b4632b2c8fc0384b308099608b3",
+      "model": "c6ae90676e3f62ce349c223b260d35396fc31460fffb87b33cfd84476f609831",
+      "byte_count": 8253,
+      "maps": [
+        90,
+        221
+      ],
+      "roots": 21,
+      "features": [
+        19,
+        22
+      ],
+      "logs": [
+        0,
+        19,
+        22
+      ],
+      "atoms": [
+        [
+          101,
+          1
+        ],
+        [
+          102,
+          0
+        ]
+      ],
+      "consumed": true,
+      "stock_reference": 101,
+      "active": true,
+      "streams": {
+        "Header2": "e9eebc071c049f0a2a3be711a7d3f563600e1954efcdaabd055e1d147c6d8573",
+        "Contents/Config-0-ModelHeader": "8251cac1721517c5db38a48ddc629d4983806558d2951e27d8caf09b530ef50a",
+        "Contents/Config-0": "1d4afb00b7b2fecfe952db31df16609b15aa807e966dd743e564620292b6604a",
+        "Contents/CMgr": "e94e7658b746a127c06983120c477035ac2c9e7f31e4a2888cb6ab58f7595e02",
+        "Contents/CMgrHdr2": "0937d9c8e6b31b032d3ec9c460849f204368a05a94ceb2d4402867b30ec915c1",
+        "Contents/Config-0-ResolvedFeatures": "45dff616e5297c0349bde03969bfd608a446fac7336e94cc1989e24625c36cd2",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "a6967535c1c149fb3caa1f14238a31b03ff9b4c5343eaf40bfb423d48b63993b",
+        "swXmlContents/KeyWords": "a4b5c7ef828158d918ad23f85aa7c0c02b4b4e5373a621c1708addd873c63f96"
+      }
+    },
+    {
+      "name": "ThinRise",
+      "epoch": 1796271200,
+      "path": "C:\\Kit\\ThinRise.SLDPRT",
+      "plate_mm": [
+        0.0,
+        0.0,
+        75.0,
+        40.0,
+        1.25
+      ],
+      "raised_mm": [
+        0.5,
+        1.5,
+        74.0,
+        38.0,
+        4.875
+      ],
+      "variant": "Taller",
+      "sha256": "d4b402c7a459ecf1cf635a762772ba0bf2ea3313c5806a380e691bce92e629cb",
+      "model": "3b7487db6d505b814b95c29631ffb0dc2fa94491b1fa676cd1bd8e04f8840d4c",
+      "byte_count": 8257,
+      "maps": [
+        90,
+        221
+      ],
+      "roots": 21,
+      "features": [
+        19,
+        22
+      ],
+      "logs": [
+        0,
+        19,
+        22
+      ],
+      "atoms": [
+        [
+          101,
+          1
+        ],
+        [
+          102,
+          0
+        ]
+      ],
+      "consumed": true,
+      "stock_reference": 101,
+      "active": true,
+      "streams": {
+        "Header2": "e9eebc071c049f0a2a3be711a7d3f563600e1954efcdaabd055e1d147c6d8573",
+        "Contents/Config-0-ModelHeader": "8251cac1721517c5db38a48ddc629d4983806558d2951e27d8caf09b530ef50a",
+        "Contents/Config-0": "1d4afb00b7b2fecfe952db31df16609b15aa807e966dd743e564620292b6604a",
+        "Contents/CMgr": "e94e7658b746a127c06983120c477035ac2c9e7f31e4a2888cb6ab58f7595e02",
+        "Contents/CMgrHdr2": "0937d9c8e6b31b032d3ec9c460849f204368a05a94ceb2d4402867b30ec915c1",
+        "Contents/Config-0-ResolvedFeatures": "052fdb92d41e2ff939d9254ff05b0a6d3b9717367b614221b6ef6572e37f8f9d",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "a6967535c1c149fb3caa1f14238a31b03ff9b4c5343eaf40bfb423d48b63993b",
+        "swXmlContents/KeyWords": "25258ef10733c7b130d173ad35525c97e4ce1ca78003eea3fa1f0ff04264c05a"
+      }
+    }
+  ]
+}
