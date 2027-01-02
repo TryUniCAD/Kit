@@ -57,7 +57,7 @@ def ReadSweep(Payload: bytes, Index: int) -> CadDocument:
 
 
 # exact reconstruction must preserve the encoder while only measured bytes may reach the destination
-def CheckSweepWrite(
+def AssertSweepFile(
     Document: CadDocument, Payload: bytes, Options: WriteOptions, Index: int
 ) -> None:
     Request = KSweepCases[Index]
@@ -113,4 +113,4 @@ def TestSweepSolid(Quick: bool, Index: int) -> None:
     assert Solid.attributes["solidworks.body_mass_kg"] == Approx(
         Volume * Request.DensityValue / 1e9, rel=1e-10
     )
-    CheckSweepWrite(Document, Payload, Options, Index)
+    AssertSweepFile(Document, Payload, Options, Index)

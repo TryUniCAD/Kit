@@ -1,14 +1,14 @@
 from dataclasses import replace as ReplaceValue
 
-from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.ProjectCapsule import (
-    ProjectCapsule,
-)
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Capsules.CapsuleBody import (
     CapsuleBody,
 )
 from convert.Commands.Qualified.Capsules.CapInput import KCapPoints
-from convert.Commands.Qualified.Capsules.NativeCapInput import CapCoordinates
+from convert.Commands.Qualified.Capsules.NativeCapInput import (
+    CapCoordinates,
+    CheckCapScale,
+)
 from convert.Commands.Qualified.PartDesign import PartDesign
 from convert.Commands.Qualified.ProjectPartJson import KPartLocator
 from interchange.Core.Common import FreezeMapping
@@ -25,7 +25,7 @@ def CapPreview(Document: CadDocument) -> CadDocument:
             "Capsule preview requires the original locator and millimetre projection"
         )
     Design = PartDesign(Document, Locator)
-    _ = ProjectCapsule(Design)
+    CheckCapScale(Design, Document.metadata.get(KCapPoints))
     (Profile,) = Design.sketches
     (Support,) = Design.support_planes
     (Driver,) = Design.parameters

@@ -8,13 +8,14 @@ from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
     KPartMeasureOpt,
 )
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
-from convert.api.ApiContext import GetRegistry
 
 
 # the portable sketch needs its native scaffold restored before ordinary writer selection can inspect it
 def MeasureTarget(
     Target: KTargetType, DestFormat: str | None, Options: WriteOptions
 ) -> CadWriterAdapter | None:
+    from convert.api.ApiContext import GetRegistry
+
     if KPartMeasureOpt not in Options.values:
         return None
     Registry = GetRegistry()

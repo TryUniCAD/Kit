@@ -3,6 +3,7 @@ from io import BytesIO
 from pytest import mark as MarkTests, raises as ExpectError
 
 from convert import open_document as OpenDocument
+from convert.adapters.base.ReadOptions import ReadOptions
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.solidworks.Container.Classic.PartCompression import (
     KClassicMode,
@@ -17,6 +18,7 @@ from convert.adapters.solidworks.Container.Format import (
     KeywordsStream,
     KResolvedFeaturesStream,
 )
+from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
 from convert.adapters.solidworks.Core.Preparation.Pockets.PreparePocket import (
     PreparePocket,
 )
@@ -71,6 +73,9 @@ def DamagePocket(Change: str, Quick: bool) -> bytes:
 @MarkTests.parametrize("Quick", (False, True), ids=("classic", "quick"))
 def TestPocketProof(Change: str, Quick: bool) -> None:
     Changed = DamagePocket(Change, Quick)
+    DesignOnly = ReadOptions(include_brep=False, extract_raw_brep=True)
+    with ExpectError(SldprtFormatError):
+        _ = SldprtAdapter().read(Changed, DesignOnly)
     for Geometry in (False, True):
         with ExpectError(SldprtFormatError):
             _ = OpenDocument(

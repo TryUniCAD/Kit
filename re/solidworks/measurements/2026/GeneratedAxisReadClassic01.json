@@ -1,0 +1,1906 @@
+{
+  "revision": "7b99aaeb5b82c65f2f5897211e5a213321f90f86",
+  "origin": "3e3b67478207ffbbd5b283fc3da87de161d519ce",
+  "runtime": "3.13.0",
+  "zlib": "1.3.1",
+  "mode": "offline generated archives",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "sha256": "c5d1eb4efeb6859fbe9be85d1201a55612971a57c9b86e6c06c66fbc58ad90d4",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "d79f561106f4b0e7b5549fb8d3cba7218286e0b2589b57460ce2af0b36bf57f7",
+          "size": 37907,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.01225,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              12.8625
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.6125000000000002
+            ]
+          }
+        },
+        {
+          "mode": "Full",
+          "sha256": "8436acbed50d7060f206c270ca575856608cda6e72d29d02a8c29173f9c7277b",
+          "size": 123763,
+          "area": 24275.0,
+          "volume": 62743.5,
+          "centroid": [
+            60.33332137990389,
+            44.93333572401922,
+            2.937818260058811
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.01225,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              12.8625
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.6125000000000002
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "sha256": "c5d1eb4efeb6859fbe9be85d1201a55612971a57c9b86e6c06c66fbc58ad90d4",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "d79f561106f4b0e7b5549fb8d3cba7218286e0b2589b57460ce2af0b36bf57f7",
+          "size": 37907,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.01225,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              12.8625
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.6125000000000002
+            ]
+          }
+        },
+        {
+          "mode": "Full",
+          "sha256": "8436acbed50d7060f206c270ca575856608cda6e72d29d02a8c29173f9c7277b",
+          "size": 123763,
+          "area": 24275.0,
+          "volume": 62743.5,
+          "centroid": [
+            60.33332137990389,
+            44.93333572401922,
+            2.937818260058811
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.01225,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              12.8625
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.6125000000000002
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "sha256": "810b62fe992e21b72c3bb6b5c5de5371e8969ec9c45dff2ad03def0b0b7f67ee",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "9359e1c7e72953fbef49f962816625f0488ed8105378e3ff8ce1010d291611e9",
+          "size": 37900,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.008625,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              9.056250000000002
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.4312500000000002
+            ]
+          }
+        },
+        {
+          "mode": "Full",
+          "sha256": "e47730bed7a94d54a0a62f54c340c7ce76ae191e30024c9ec45be43cde9d43a8",
+          "size": 123774,
+          "area": 24130.0,
+          "volume": 62384.625,
+          "centroid": [
+            60.14827872252177,
+            44.97034425549565,
+            2.894675445873082
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.008625,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              9.056250000000002
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.4312500000000002
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "sha256": "810b62fe992e21b72c3bb6b5c5de5371e8969ec9c45dff2ad03def0b0b7f67ee",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "9359e1c7e72953fbef49f962816625f0488ed8105378e3ff8ce1010d291611e9",
+          "size": 37900,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.008625,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              9.056250000000002
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.4312500000000002
+            ]
+          }
+        },
+        {
+          "mode": "Full",
+          "sha256": "e47730bed7a94d54a0a62f54c340c7ce76ae191e30024c9ec45be43cde9d43a8",
+          "size": 123774,
+          "area": 24130.0,
+          "volume": 62384.625,
+          "centroid": [
+            60.14827872252177,
+            44.97034425549565,
+            2.894675445873082
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.008625,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              9.056250000000002
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.4312500000000002
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "sha256": "beeea1b28c7e3f335c4c9b81b25d098ff197139c037e0cb3932ca42ebc40598c",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "155ac87a15dc7756b0667b537bec9b6940bbcce13fe39c9c8ba549d7b4f8d87a",
+          "size": 37896,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.020375,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              21.393750000000004
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -1.0187500000000005
+            ]
+          }
+        },
+        {
+          "mode": "Full",
+          "sha256": "5e768086f785f2c58e45db17a71be2691f81c9dc510ea9fb874a9a2f00efa281",
+          "size": 123790,
+          "area": 24600.0,
+          "volume": 63547.875,
+          "centroid": [
+            60.74048011046789,
+            44.851903977906424,
+            3.1071120346274363
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.020375,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              21.393750000000004
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -1.0187500000000005
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "sha256": "beeea1b28c7e3f335c4c9b81b25d098ff197139c037e0cb3932ca42ebc40598c",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "155ac87a15dc7756b0667b537bec9b6940bbcce13fe39c9c8ba549d7b4f8d87a",
+          "size": 37896,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.020375,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              21.393750000000004
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -1.0187500000000005
+            ]
+          }
+        },
+        {
+          "mode": "Full",
+          "sha256": "5e768086f785f2c58e45db17a71be2691f81c9dc510ea9fb874a9a2f00efa281",
+          "size": 123790,
+          "area": 24600.0,
+          "volume": 63547.875,
+          "centroid": [
+            60.74048011046789,
+            44.851903977906424,
+            3.1071120346274363
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00575,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.020375,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "HingeAxis",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              21.393750000000004
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -1.0187500000000005
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "sha256": "6f351007d8958ef3246d93854bb5d33dbb150c2bb5acab6b44bba166757aab6b",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "a59e680cb1187976648f329cafd1d64b0969b3df599afa46d8eacb4557d4e36a",
+          "size": 37850,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.004,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.015,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "PivotPin",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              15.75
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.7500000000000007
+            ]
+          }
+        },
+        {
+          "mode": "Full",
+          "sha256": "cfbca384e097fb34079ad143d58ebdeedfb255c422cf80ee3fb0f993e63a441f",
+          "size": 123640,
+          "area": 25534.0,
+          "volume": 47928.0,
+          "centroid": [
+            77.5901352028042,
+            35.11316975463195,
+            2.289183775663495
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.004,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.015,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "PivotPin",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              15.75
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.7500000000000007
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "sha256": "6f351007d8958ef3246d93854bb5d33dbb150c2bb5acab6b44bba166757aab6b",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "a59e680cb1187976648f329cafd1d64b0969b3df599afa46d8eacb4557d4e36a",
+          "size": 37850,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.004,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.015,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "PivotPin",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              15.75
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.7500000000000007
+            ]
+          }
+        },
+        {
+          "mode": "Full",
+          "sha256": "cfbca384e097fb34079ad143d58ebdeedfb255c422cf80ee3fb0f993e63a441f",
+          "size": 123640,
+          "area": 25534.0,
+          "volume": 47928.0,
+          "centroid": [
+            77.5901352028042,
+            35.11316975463195,
+            2.289183775663495
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.004,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.015,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22",
+          "axis": {
+            "id": "sldprt:feature:24",
+            "name": "PivotPin",
+            "kind": "reference",
+            "selection_ids": [
+              "sldprt:feature:24:plane:0",
+              "sldprt:feature:24:plane:1"
+            ],
+            "targets": [
+              "sldprt:plane:15",
+              "sldprt:plane:16"
+            ],
+            "planes": [
+              [
+                "sldprt:plane:14",
+                "Front Plane"
+              ],
+              [
+                "sldprt:plane:15",
+                "Top Plane"
+              ],
+              [
+                "sldprt:plane:16",
+                "Right Plane"
+              ]
+            ],
+            "start_mm": [
+              0.0,
+              0.0,
+              15.75
+            ],
+            "end_mm": [
+              0.0,
+              0.0,
+              -0.7500000000000007
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -51,6 +51,7 @@ def TestCapRanges() -> None:
         {Driver.id: True},
         {Driver.id: -1.0},
         {Driver.id: 0.0},
+        {Driver.id: 1e-12},
         {Driver.id: Infinity},
     )
     for Document in (Original, Edited):

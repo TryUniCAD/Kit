@@ -1,0 +1,521 @@
+{
+  "revision": "3e3b67478207ffbbd5b283fc3da87de161d519ce",
+  "runtime": "3.13.0",
+  "zlib": "1.3.1",
+  "mode": "offline generated archives",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "plate_mm": [
+        0.0,
+        0.0,
+        120.0,
+        90.0,
+        5.75
+      ],
+      "raised_mm": [
+        87.0,
+        34.0,
+        98.0,
+        43.0,
+        12.25
+      ],
+      "sha256": "c5d1eb4efeb6859fbe9be85d1201a55612971a57c9b86e6c06c66fbc58ad90d4",
+      "model": "67a2e241186c0a038d9da531b1ffbc006100cbf4e2863981e46a4ca88b2108b5",
+      "byte_count": 8662,
+      "roots": 22,
+      "axis": "HingeAxis",
+      "axis_id": 24,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0128625
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.0006125000000000002
+      },
+      "support_ids": [
+        15,
+        16
+      ],
+      "logs": [
+        [
+          0,
+          19,
+          22,
+          24
+        ],
+        [
+          0,
+          19,
+          22,
+          24
+        ]
+      ],
+      "streams": {
+        "Header2": "e24cbbe868dc5dee6eac1d27fea8eb4f3d3c433862f13d1338ff82fa1832d949",
+        "Contents/Config-0-ModelHeader": "a846f56504399d0fda04f991b609c16cfbb4837b57ccb7339bd8de10e6fc12d5",
+        "Contents/Config-0": "537e2bf4a442956aa704b385ada3ff99a2c7bbf9daf5cdf6e3006832c7c9b5e7",
+        "Contents/CMgr": "fcd08e0f34e8a2ec548ac0b88761310bf5b428b69835f7867ced687dbc0ff4be",
+        "Contents/CMgrHdr2": "6a90e3d260ced97bbea1c6c8d34a9995c9dbfba93f73fe73c9b461999db4f95b",
+        "Contents/Config-0-ResolvedFeatures": "da7aeb0a6f7ed74069b4f1aa8c3de05432170e97a6eb1133eb581ec5b9b79673",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "e74a221381a782348f2a467c460ac10c09bc7e566a8946fccfe155e1d29d27c8",
+        "swXmlContents/KeyWords": "6e93785fb0c50e0cc503ea37fc6dbb89b11997b0f7adc7b2869cbd8d1020a597"
+      }
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "plate_mm": [
+        0.0,
+        0.0,
+        120.0,
+        90.0,
+        5.75
+      ],
+      "raised_mm": [
+        87.0,
+        34.0,
+        98.0,
+        43.0,
+        12.25
+      ],
+      "sha256": "c5d1eb4efeb6859fbe9be85d1201a55612971a57c9b86e6c06c66fbc58ad90d4",
+      "model": "965fcb1962abf6f32ef301b3672d4dfca7616d3ae22d323bf6baa7528fd4bd32",
+      "byte_count": 8662,
+      "roots": 22,
+      "axis": "HingeAxis",
+      "axis_id": 24,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0128625
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.0006125000000000002
+      },
+      "support_ids": [
+        15,
+        16
+      ],
+      "logs": [
+        [
+          0,
+          19,
+          22,
+          24
+        ],
+        [
+          0,
+          19,
+          22,
+          24
+        ]
+      ],
+      "streams": {
+        "Header2": "e24cbbe868dc5dee6eac1d27fea8eb4f3d3c433862f13d1338ff82fa1832d949",
+        "Contents/Config-0-ModelHeader": "a846f56504399d0fda04f991b609c16cfbb4837b57ccb7339bd8de10e6fc12d5",
+        "Contents/Config-0": "537e2bf4a442956aa704b385ada3ff99a2c7bbf9daf5cdf6e3006832c7c9b5e7",
+        "Contents/CMgr": "fcd08e0f34e8a2ec548ac0b88761310bf5b428b69835f7867ced687dbc0ff4be",
+        "Contents/CMgrHdr2": "6a90e3d260ced97bbea1c6c8d34a9995c9dbfba93f73fe73c9b461999db4f95b",
+        "Contents/Config-0-ResolvedFeatures": "da7aeb0a6f7ed74069b4f1aa8c3de05432170e97a6eb1133eb581ec5b9b79673",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "e74a221381a782348f2a467c460ac10c09bc7e566a8946fccfe155e1d29d27c8",
+        "swXmlContents/KeyWords": "6e93785fb0c50e0cc503ea37fc6dbb89b11997b0f7adc7b2869cbd8d1020a597"
+      }
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "plate_mm": [
+        0.0,
+        0.0,
+        120.0,
+        90.0,
+        5.75
+      ],
+      "raised_mm": [
+        87.0,
+        34.0,
+        98.0,
+        43.0,
+        8.625
+      ],
+      "sha256": "810b62fe992e21b72c3bb6b5c5de5371e8969ec9c45dff2ad03def0b0b7f67ee",
+      "model": "a2cd24629e8e10cf6d3a1ab31ca6cd459dc35ba3ff6b73f1a721e920d9961376",
+      "byte_count": 8651,
+      "roots": 22,
+      "axis": "HingeAxis",
+      "axis_id": 24,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.009056250000000002
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.0004312500000000002
+      },
+      "support_ids": [
+        15,
+        16
+      ],
+      "logs": [
+        [
+          0,
+          19,
+          22,
+          24
+        ],
+        [
+          0,
+          19,
+          22,
+          24
+        ]
+      ],
+      "streams": {
+        "Header2": "7354a41bebe11806e789e41af6d26a050f879554561a37af74f90dad281b9293",
+        "Contents/Config-0-ModelHeader": "49f1593756bc3ce79277ec60aa78a18ed6f1132433282a233f3a44f37c71fbd3",
+        "Contents/Config-0": "4a0734e1bc7aebe401f5bce65cef0d6976a9f3b6a766892aa588eeadf1a7b83d",
+        "Contents/CMgr": "fcd08e0f34e8a2ec548ac0b88761310bf5b428b69835f7867ced687dbc0ff4be",
+        "Contents/CMgrHdr2": "6a90e3d260ced97bbea1c6c8d34a9995c9dbfba93f73fe73c9b461999db4f95b",
+        "Contents/Config-0-ResolvedFeatures": "ac13b401481b89034d176f14714ab572c96d2c189bf7942551d09911df1824fb",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "e74a221381a782348f2a467c460ac10c09bc7e566a8946fccfe155e1d29d27c8",
+        "swXmlContents/KeyWords": "4dacd827efcac63170dd66b6c9023581cf1106e8774196c12760e59200df2d1b"
+      }
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "plate_mm": [
+        0.0,
+        0.0,
+        120.0,
+        90.0,
+        5.75
+      ],
+      "raised_mm": [
+        87.0,
+        34.0,
+        98.0,
+        43.0,
+        8.625
+      ],
+      "sha256": "810b62fe992e21b72c3bb6b5c5de5371e8969ec9c45dff2ad03def0b0b7f67ee",
+      "model": "f3db967525b610da8c590b47afa4e531fc51dbbdf59534f1c0cc12d6d447033f",
+      "byte_count": 8651,
+      "roots": 22,
+      "axis": "HingeAxis",
+      "axis_id": 24,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.009056250000000002
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.0004312500000000002
+      },
+      "support_ids": [
+        15,
+        16
+      ],
+      "logs": [
+        [
+          0,
+          19,
+          22,
+          24
+        ],
+        [
+          0,
+          19,
+          22,
+          24
+        ]
+      ],
+      "streams": {
+        "Header2": "7354a41bebe11806e789e41af6d26a050f879554561a37af74f90dad281b9293",
+        "Contents/Config-0-ModelHeader": "49f1593756bc3ce79277ec60aa78a18ed6f1132433282a233f3a44f37c71fbd3",
+        "Contents/Config-0": "4a0734e1bc7aebe401f5bce65cef0d6976a9f3b6a766892aa588eeadf1a7b83d",
+        "Contents/CMgr": "fcd08e0f34e8a2ec548ac0b88761310bf5b428b69835f7867ced687dbc0ff4be",
+        "Contents/CMgrHdr2": "6a90e3d260ced97bbea1c6c8d34a9995c9dbfba93f73fe73c9b461999db4f95b",
+        "Contents/Config-0-ResolvedFeatures": "ac13b401481b89034d176f14714ab572c96d2c189bf7942551d09911df1824fb",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "e74a221381a782348f2a467c460ac10c09bc7e566a8946fccfe155e1d29d27c8",
+        "swXmlContents/KeyWords": "4dacd827efcac63170dd66b6c9023581cf1106e8774196c12760e59200df2d1b"
+      }
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "plate_mm": [
+        0.0,
+        0.0,
+        120.0,
+        90.0,
+        5.75
+      ],
+      "raised_mm": [
+        87.0,
+        34.0,
+        98.0,
+        43.0,
+        20.375
+      ],
+      "sha256": "beeea1b28c7e3f335c4c9b81b25d098ff197139c037e0cb3932ca42ebc40598c",
+      "model": "d13636a21c147f82cf655367881ab0e594d6add99e971cb8e5514347a8de25ce",
+      "byte_count": 8647,
+      "roots": 22,
+      "axis": "HingeAxis",
+      "axis_id": 24,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.021393750000000003
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.0010187500000000006
+      },
+      "support_ids": [
+        15,
+        16
+      ],
+      "logs": [
+        [
+          0,
+          19,
+          22,
+          24
+        ],
+        [
+          0,
+          19,
+          22,
+          24
+        ]
+      ],
+      "streams": {
+        "Header2": "98353d1e1be3c36fd7d5783f3e0b334a097e50fd22d40a128f09f1b4c82b74c0",
+        "Contents/Config-0-ModelHeader": "acd91ee0437e3c63de03a2e45a88e559155d858ff1bfe3b787fd1fc2247b2d51",
+        "Contents/Config-0": "6c10d6b21dd03c6828aaa5d5f7ff52869d3cdc44cb484b7bc66872d715316338",
+        "Contents/CMgr": "fcd08e0f34e8a2ec548ac0b88761310bf5b428b69835f7867ced687dbc0ff4be",
+        "Contents/CMgrHdr2": "6a90e3d260ced97bbea1c6c8d34a9995c9dbfba93f73fe73c9b461999db4f95b",
+        "Contents/Config-0-ResolvedFeatures": "02fb76f7db3dfc41420adf1fde99ef79698af32675c41e502ef83d2b3bd98e90",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "e74a221381a782348f2a467c460ac10c09bc7e566a8946fccfe155e1d29d27c8",
+        "swXmlContents/KeyWords": "ddc4d8252a850de74c0a8256a7b8513190b280b319304ae27c49bcd282a46e66"
+      }
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "plate_mm": [
+        0.0,
+        0.0,
+        120.0,
+        90.0,
+        5.75
+      ],
+      "raised_mm": [
+        87.0,
+        34.0,
+        98.0,
+        43.0,
+        20.375
+      ],
+      "sha256": "beeea1b28c7e3f335c4c9b81b25d098ff197139c037e0cb3932ca42ebc40598c",
+      "model": "0261eb6ad1cd8eca1b3e26487cb549b85a853e1df089d8a2e285d30e73cbd016",
+      "byte_count": 8647,
+      "roots": 22,
+      "axis": "HingeAxis",
+      "axis_id": 24,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.021393750000000003
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.0010187500000000006
+      },
+      "support_ids": [
+        15,
+        16
+      ],
+      "logs": [
+        [
+          0,
+          19,
+          22,
+          24
+        ],
+        [
+          0,
+          19,
+          22,
+          24
+        ]
+      ],
+      "streams": {
+        "Header2": "98353d1e1be3c36fd7d5783f3e0b334a097e50fd22d40a128f09f1b4c82b74c0",
+        "Contents/Config-0-ModelHeader": "acd91ee0437e3c63de03a2e45a88e559155d858ff1bfe3b787fd1fc2247b2d51",
+        "Contents/Config-0": "6c10d6b21dd03c6828aaa5d5f7ff52869d3cdc44cb484b7bc66872d715316338",
+        "Contents/CMgr": "fcd08e0f34e8a2ec548ac0b88761310bf5b428b69835f7867ced687dbc0ff4be",
+        "Contents/CMgrHdr2": "6a90e3d260ced97bbea1c6c8d34a9995c9dbfba93f73fe73c9b461999db4f95b",
+        "Contents/Config-0-ResolvedFeatures": "02fb76f7db3dfc41420adf1fde99ef79698af32675c41e502ef83d2b3bd98e90",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "e74a221381a782348f2a467c460ac10c09bc7e566a8946fccfe155e1d29d27c8",
+        "swXmlContents/KeyWords": "ddc4d8252a850de74c0a8256a7b8513190b280b319304ae27c49bcd282a46e66"
+      }
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "plate_mm": [
+        0.0,
+        0.0,
+        160.0,
+        72.0,
+        4.0
+      ],
+      "raised_mm": [
+        7.0,
+        9.0,
+        28.0,
+        17.0,
+        15.0
+      ],
+      "sha256": "6f351007d8958ef3246d93854bb5d33dbb150c2bb5acab6b44bba166757aab6b",
+      "model": "2ae4329d5e96c6515bc94cc66b361cee271f684837d0e72a5498d22c930579ca",
+      "byte_count": 8637,
+      "roots": 22,
+      "axis": "PivotPin",
+      "axis_id": 24,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.01575
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.0007500000000000007
+      },
+      "support_ids": [
+        15,
+        16
+      ],
+      "logs": [
+        [
+          0,
+          19,
+          22,
+          24
+        ],
+        [
+          0,
+          19,
+          22,
+          24
+        ]
+      ],
+      "streams": {
+        "Header2": "dbad3bcae9ba8f43756d56935906e3406620c9034bd1bfd1a571f15aa66788c0",
+        "Contents/Config-0-ModelHeader": "48625ea4bf8a73657821c68a444bb868a7138468b2d67d0595a4650d769ff24f",
+        "Contents/Config-0": "45df1aedb6bd875e57e8218a8d84d36f3f44021f385fabf854293971be006f06",
+        "Contents/CMgr": "fcd08e0f34e8a2ec548ac0b88761310bf5b428b69835f7867ced687dbc0ff4be",
+        "Contents/CMgrHdr2": "6a90e3d260ced97bbea1c6c8d34a9995c9dbfba93f73fe73c9b461999db4f95b",
+        "Contents/Config-0-ResolvedFeatures": "89777ba8215fefd575fc9c02e216cad4fbea0ff193afcddba8ad94eaf0262ac2",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "e74a221381a782348f2a467c460ac10c09bc7e566a8946fccfe155e1d29d27c8",
+        "swXmlContents/KeyWords": "47721c17626168573f59231dcda9ade89ab5b30c5ce954e8e3d7c4544cbda328"
+      }
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "plate_mm": [
+        0.0,
+        0.0,
+        160.0,
+        72.0,
+        4.0
+      ],
+      "raised_mm": [
+        7.0,
+        9.0,
+        28.0,
+        17.0,
+        15.0
+      ],
+      "sha256": "6f351007d8958ef3246d93854bb5d33dbb150c2bb5acab6b44bba166757aab6b",
+      "model": "645e1c50df6705b26abeebe1c5acb74ba5b67011b5b62bf8fc570faf3f6ac507",
+      "byte_count": 8637,
+      "roots": 22,
+      "axis": "PivotPin",
+      "axis_id": 24,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.01575
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.0007500000000000007
+      },
+      "support_ids": [
+        15,
+        16
+      ],
+      "logs": [
+        [
+          0,
+          19,
+          22,
+          24
+        ],
+        [
+          0,
+          19,
+          22,
+          24
+        ]
+      ],
+      "streams": {
+        "Header2": "dbad3bcae9ba8f43756d56935906e3406620c9034bd1bfd1a571f15aa66788c0",
+        "Contents/Config-0-ModelHeader": "48625ea4bf8a73657821c68a444bb868a7138468b2d67d0595a4650d769ff24f",
+        "Contents/Config-0": "45df1aedb6bd875e57e8218a8d84d36f3f44021f385fabf854293971be006f06",
+        "Contents/CMgr": "fcd08e0f34e8a2ec548ac0b88761310bf5b428b69835f7867ced687dbc0ff4be",
+        "Contents/CMgrHdr2": "6a90e3d260ced97bbea1c6c8d34a9995c9dbfba93f73fe73c9b461999db4f95b",
+        "Contents/Config-0-ResolvedFeatures": "89777ba8215fefd575fc9c02e216cad4fbea0ff193afcddba8ad94eaf0262ac2",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "e74a221381a782348f2a467c460ac10c09bc7e566a8946fccfe155e1d29d27c8",
+        "swXmlContents/KeyWords": "47721c17626168573f59231dcda9ade89ab5b30c5ce954e8e3d7c4544cbda328"
+      }
+    }
+  ]
+}

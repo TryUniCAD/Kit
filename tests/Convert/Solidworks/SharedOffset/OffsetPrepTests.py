@@ -30,7 +30,7 @@ from tests.Convert.Solidworks.SharedOffset.ReadOffsetCase import (
 
 
 # translation reverses in the inverse sketch frame while the base normal and the driving magnitude stay unchanged
-def CheckOffGraph(
+def AssertOffGraph(
     Linked: NativeLink, Support: str, Distance: float, Reverse: bool
 ) -> None:
     Roots = tuple(
@@ -95,7 +95,7 @@ def TestOffsetPart(Support: str, Variant: str, Quick: bool) -> None:
     Driver = Document.parameters[0].value
     Distance = RequireScalar(Driver.value) * (0.001 if Driver.unit == "mm" else 1.0)
     CheckPlaneDrive(Prepared.SystemValue.FeatureValues[-1], Distance, True)
-    CheckOffGraph(
+    AssertOffGraph(
         ReadNativeLink(Payload, 0),
         Support,
         Distance,

@@ -230,6 +230,18 @@ def PlanDesktopGroups(root,manifest,size):
     return groups
 
 
+def RecoverLateSiblings(group, failure):
+    case_pin = failure.primary["case_pin"]
+    rows = [row for row in group.rows if digest(read_record(row["configuration"])) != case_pin]
+    if len(rows) != len(group.rows) - 1:
+        raise ValueError("catalogue deterministic failure does not identify one admitted case")
+    if not rows:
+        return None
+    group.archive("first")
+    path = group.path.with_name("DesktopRetry" + digest(rows)[:16] + ".json")
+    write_private(path, {"schema": 1, "cases": rows})
+    return DesktopGroup(group.session, (path, rows), group.retained_count)
+
 def RunDesktopPhases(prepared,host,WaitCheck=None,*,checkpoints=None):
     from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import CatalogueOracle
     from CaptureTools.Catalogue.SolidWorks.CatalogueCommitCapacity import CatalogueCommitCapacity
