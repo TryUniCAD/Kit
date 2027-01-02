@@ -75,6 +75,25 @@ def BossKeywords(
     NameValue: str,
     Following: tuple[KeywordFeature, ...] = (),
 ) -> bytes:
+    RowsValue = BossRows(SystemValue, BossValues, SettingsValue)
+    RowsValue += Following
+    Configs = tuple(
+        KeywordConfig(
+            FieldInt(NodeValue.FieldsValue, "f08"), ReadNodeName(NodeValue), ""
+        )
+        for NodeValue in SystemValue.ConfigValues
+    )
+    return MakeKeywords(
+        NameValue, SettingsValue.HeaderValue.ModifiedAt, Configs, RowsValue
+    )
+
+
+# a datum can change keyword grouping while preserving each sketch and its exact parent extrusion
+def BossRows(
+    SystemValue: PartSystem,
+    BossValues: tuple[StockBossGraph, StockBossGraph],
+    SettingsValue: PartBuildInput,
+) -> tuple[KeywordFeature, ...]:
     UnitValue = SettingsValue.DocumentUnits.LengthUnit
     RowsValue = tuple(
         StockKeyRow(NodeValue, "Feature") for NodeValue in SystemValue.FeatureValues
@@ -90,13 +109,4 @@ def BossKeywords(
                 (FieldInt(Profile.FieldsValue, "f08"),),
             ),
         )
-    RowsValue += Following
-    Configs = tuple(
-        KeywordConfig(
-            FieldInt(NodeValue.FieldsValue, "f08"), ReadNodeName(NodeValue), ""
-        )
-        for NodeValue in SystemValue.ConfigValues
-    )
-    return MakeKeywords(
-        NameValue, SettingsValue.HeaderValue.ModifiedAt, Configs, RowsValue
-    )
+    return RowsValue

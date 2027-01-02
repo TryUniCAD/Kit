@@ -138,6 +138,9 @@ from convert.adapters.solidworks.Container.Format import (
 )
 from convert.adapters.solidworks.Core.TypedResolved.Chamfers.EdgePicks import EdgePicks
 from convert.adapters.solidworks.Core.TypedResolved.Shells.CapPick import CapPick
+from convert.adapters.solidworks.Core.TypedResolved.StockBodies.StockScope import (
+    StockScope,
+)
 from convert.adapters.solidworks.Core.ProfileHeader import ProfileHeader
 from convert.adapters.solidworks.Resolved.Core import (
     ANGLE_COPY_DELTAS as AngleCopyDeltas,
@@ -1347,6 +1350,7 @@ class NativeModel:
     cut_source: CutSource | None = None
     saved_blind_body: SavedBlindBody | None = None
     Density: FeatureSetting | None = None
+    StockBodies: StockScope | None = None
 
 
 # this definition exists because focused behavior needs one stable owner

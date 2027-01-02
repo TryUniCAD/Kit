@@ -39,3 +39,5 @@ were below 5e-13 mm³ for volume and 5e-13 mm² for area. The centroid agreed
 exactly in each case. The [shared process cases](../../../../../../tests/Convert/Solidworks/RingRead)
 also cover altered parameters, conflicting keywords and raw extraction.
 No SOLIDWORKS session contributed to these measurements.
+
+The [exact quotient case](../../../../../Gotchas/Conversion/Solidworks/Readers/StockBodies/RingQuotientPrecision.md) covers a 2⁻¹⁷ mm centre offset with and without solid reconstruction. The reader retains the finite unrounded value if it reproduces the stored word. The new cases await shared queue execution.

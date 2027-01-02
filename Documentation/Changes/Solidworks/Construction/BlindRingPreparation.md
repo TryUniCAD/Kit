@@ -47,3 +47,5 @@ file hashes differed for all eight inputs. These observations cover the
 generated graph only. The [integration cases](../../../../tests/Convert/Solidworks/RingBoss)
 exercise reordered parameters, independent edits, unsupported inputs
 and destination preservation through the shared queue.
+
+[Millimetre rounding](../../../Gotchas/Conversion/Solidworks/Geometry/RingBoundsInMillimetres.md) can hide an invalid seam or an outer bound even when the stored metre coordinates appear usable. The planner checks the original millimetre geometry too. Four new refusal cases cover coincident X seams and either or both Y bounds. These inputs await shared queue execution.

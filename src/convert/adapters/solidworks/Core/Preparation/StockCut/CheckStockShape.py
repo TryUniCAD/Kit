@@ -7,6 +7,9 @@ from convert.adapters.solidworks.Archive.Construction.ThroughAll.ThroughStock im
 from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
     TwoStockPlan,
 )
+from convert.adapters.solidworks.Core.TypedResolved.StockBodies.HasOneRemnant import (
+    HasOneRemnant,
+)
 
 
 # each authored prism spans one axis aligned model box
@@ -38,22 +41,15 @@ def CheckStockShape(PlanValue: TwoStockPlan) -> None:
         for First, Second in zip(FrontBox, RightBox, strict=True)
     ):
         raise ValueError("the two original stocks must have positive separation")
-    XValue, YValue = PlanValue.CircleValue.CenterValue
-    Radius = PlanValue.CircleValue.RadiusValue
     First, LastValue = (
         PlanValue.StockValues[0].VerticesValue[Index] for Index in (0, 2)
     )
-    Crossed = tuple(
-        Distance
-        for Distance in (
-            XValue - First[0],
-            LastValue[0] - XValue,
-            YValue - First[1],
-            LastValue[1] - YValue,
-        )
-        if Distance <= Radius
-    )
-    if len(Crossed) > 1 or any(abs(Distance) >= Radius for Distance in Crossed):
+    if not HasOneRemnant(
+        First,
+        LastValue,
+        PlanValue.CircleValue.CenterValue,
+        PlanValue.CircleValue.RadiusValue,
+    ):
         raise ValueError(
             "circular through cut requires one enclosed hole or one side notch"
         )

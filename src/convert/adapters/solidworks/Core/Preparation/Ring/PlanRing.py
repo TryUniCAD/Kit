@@ -1,3 +1,6 @@
+from math import isfinite as IsFinite
+from typing import cast as CastValue
+
 from convert.adapters.solidworks.Archive.Construction.Dimensions.ReadDriverName import (
     ReadDriverName,
 )
@@ -16,6 +19,7 @@ from convert.adapters.solidworks.Core.Preparation.Ring.ReadRingName import ReadR
 from convert.adapters.solidworks.Core.Preparation.Ring.RingPlan import RingPlan
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumValues import ParameterRole
+from interchange.geometry.Models.GeometryCurves import CircleGeometry
 
 
 # the blind graph needs two independently named lengths whose editable owners agree with the exact ordered profile
@@ -28,6 +32,16 @@ def PlanRing(DocumentValue: CadDocument) -> RingPlan:
     OuterValue, OuterParam = ReadRingArc(DocumentValue, Center, Outer)
     InnerValue, InnerParam = ReadRingArc(DocumentValue, Center, Inner)
     CheckRings(OuterValue, InnerValue)
+    OuterCurve = CastValue(CircleGeometry, Outer.geometry)
+    InnerCurve = CastValue(CircleGeometry, Inner.geometry)
+    PointX, PointY = float(OuterCurve.center.x), float(OuterCurve.center.y)
+    InnerMm, OuterMm = float(InnerCurve.radius), float(OuterCurve.radius)
+    if not (
+        PointX < PointX + InnerMm < PointX + OuterMm
+        and PointY - OuterMm < PointY < PointY + OuterMm
+        and IsFinite(max(abs(PointX), abs(PointY)) + OuterMm)
+    ):
+        raise ValueError("ring seams and bounds must remain distinct in millimetres")
     if {OuterParam.id, InnerParam.id} != set(
         Profile.parameter_ids
     ) or InnerValue.RadiusValue <= 1e-8:

@@ -45,8 +45,9 @@ def RingBytes(Center: tuple[float, float], Sizes: tuple[float, float, float]) ->
         ((2.0, -3.0), (4.0, 11.5, 8.0)),
         ((2.0, -3.0), (4.0, 9.0, 6.37)),
         ((-7.25, 12.5), (7.125, 8.625, 10.25)),
+        ((2.0**-17, 0.0), (4.0, 9.0, 8.0)),
     ),
-    ids=("original", "bore", "rim", "depth", "translated"),
+    ids=("original", "bore", "rim", "depth", "translated", "binary-centre"),
 )
 @TestMark.parametrize("IncludeBrep", (False, True))
 def TestRingRead(
