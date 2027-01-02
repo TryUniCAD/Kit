@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-PairedRadii
+
+Status is active. [Task 365920137](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365920137) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-paired-radii-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#811](https://github.com/TryUniCAD/Kit/pull/811) and [#975](https://github.com/TryUniCAD/Kit/pull/975) at `49091ef8a1a7747d4ad4fc2b1665fab5ddb2d890`.
+Generate two concentric full circles, individual seams, the shared fixed point and independent radius parameters and labels on a fresh sketch through the shared field definitions. Verify actual owners after writing and reading the profile graph and include integration contrasts. Exclude feature-region selection, saved arithmetic, body partitions, publication and native measurements.
+Use the [shared centre and seam rules](../../re/solidworks/WriterResearch/AnnularBoss/SketchGeometry.md) and [paired dimension ownership](../../re/solidworks/WriterResearch/AnnularBoss/RadialValues.md). Preserve #121, #239, #749, Stephen316’s measured writer scope and the separate SwarmSolidworksClosure saved region investigation. No discovery, reserved data or native resource.
+
 ### B08-JoinedBoss
 
 Status is checking. [Task 365823654](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365823654) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

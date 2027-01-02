@@ -63,7 +63,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:three-point-center-rectangle | Three point center rectangle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:parallelogram | Parallelogram | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:polygon | Polygon | Unmapped — check current claims |
-| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | A12-PartWriterNative47, A12c-SharedCircleWriter, PR373, A08c-CircleDiameterPrecision |
+| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | B08-PairedRadii, A12-PartWriterNative47, A12c-SharedCircleWriter, PR373, A08c-CircleDiameterPrecision |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:perimeter-circle | Perimeter circle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:centerpoint-arc | Centerpoint arc | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:tangent-arc | Tangent arc | Unmapped — check current claims |
@@ -101,7 +101,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:linear-dimension | Linear dimension | PR380 |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:angular-dimension | Angular dimension | Unmapped — check current claims |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:diameter-dimension | Diameter dimension | CadCampaign20261204 |
-| SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:radius-dimension | Radius dimension | Unmapped — check current claims |
+| SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:radius-dimension | Radius dimension | B08-PairedRadii |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:arc-length-dimension | Arc length dimension | Unmapped — check current claims |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:ordinate-dimension | Ordinate dimension | Unmapped — check current claims |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:driving-dimension | Driving dimension | PR369 |

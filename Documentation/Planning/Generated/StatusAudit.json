@@ -240,10 +240,35 @@
     1016,
     1017,
     1018,
-    1021,
-    1022
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "B08-PairedRadii",
+      "Boundary": "One shared fixed centre and two distinct full circle seams on a fresh sketch.",
+      "Stages": {
+        "write": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:radius-dimension",
+      "TaskId": "B08-PairedRadii",
+      "Boundary": "Generate two independent driving radius owners and ordered explicit radial labels. No saved label inference or measured publication.",
+      "Stages": {
+        "write": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:extrude:boss-base-extrude",
       "TaskId": "B08-JoinedBoss",
