@@ -33,11 +33,13 @@ def ReadJoinPair(
         or Linked.ResolvedValue.VersionValue != 19000
         or Linked.ConfigValue.ReportValue.get("completed") is not True
         or Linked.ResolvedValue.ReportValue.get("completed") is not True
-        or len(Linked.ResolvedValue.RootsValue) != 21
+        or len(Linked.ResolvedValue.RootsValue) not in (21, 22)
     ):
         raise ValueError("joined read requires a complete fresh part graph")
     Features = IndexFeatures(Linked)
-    Outline, First, Profile, Second = tuple(Features.values())[-4:]
+    Outline, First, Profile, Second, *Following = tuple(Features.values())[17:]
+    if Following:
+        _ = RequireNative(Following[0], "moRefAxis_c")
     _ = RequireNative(Outline, "moProfileFeature_c")
     _ = RequireNative(Profile, "moProfileFeature_c")
     _ = RequireNative(First, "moExtrusion_c")
@@ -47,7 +49,7 @@ def ReadJoinPair(
         or FieldInt(Second.FieldsValue, "f810") != 0
     ):
         raise ValueError("joined history requires the plate before its raised boss")
-    NameValue = CheckJoinHeader(Linked, Filename, First, Second)
+    NameValue = CheckJoinHeader(Linked, Filename, First, Second, *Following)
     PartValue = Linked.ConfigValue.RootValue
     CheckJoinAtoms(PartValue, First, Second)
     Plane = ReadJoinPlane(PartValue, Features, Outline)
