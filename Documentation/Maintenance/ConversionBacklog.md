@@ -151,6 +151,7 @@ Branch `codex/sw-slot-sketch-01a2d14d`. [PR #1046](https://github.com/TryUniCAD/
 #1045 ab96c6cbefb37b878460e494ce79322e5341a571 supplies the neutral slot authoring and restoration route. #1043 supplies common sketch and length checks. Integrate after both. Keep #916 catalogue automation, #756 saved record reading and #121 native research separate. No native resource.
 Keep the starting point or centre fixed for straight slots and preserve centre-angle or three-point control of arc slots. Produce one closed sketch, no solid, the construction axis, independent editable values, exact JSON readback and measured section areas for all four published recipes. Reject collapsed and self-overlapping slots. No saved record interpretation, SLDPRT publication, new native session or catalogue acceptance.
 [Slot section measurements](../Changes/Solidworks/Inspection/Parts/Curves/StandaloneSlotSketches.md#evidence) at `b5c4659a470c6855d365e37559a99ef70c2687c1` cover 36 identical Windows export pairs, 72 exact JSON reads and 12 exact reversals. The four catalogue entries still need saved control recovery, writing and native acceptance.
+Windows SDK `7b7a63ad6ef9d80d56c4d30236110d1392f7df75` reproduced all 72 original export files byte for byte after the [public design check](../Gotchas/Ci/Analysis/SlotDesignExports.md).
 
 ### B08-SlotDocument
 

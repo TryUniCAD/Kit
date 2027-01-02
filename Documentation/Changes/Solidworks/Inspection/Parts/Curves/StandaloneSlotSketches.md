@@ -40,6 +40,8 @@ The sketch attributes `slot.kind`, `slot.area_mm2` and `slot.perimeter_mm` descr
 
 ## Evidence
 
+After [public type validation](../../../../../Gotchas/Ci/Analysis/SlotDesignExports.md) at `7b7a63ad6ef9d80d56c4d30236110d1392f7df75`, both Windows runtimes reproduced all 72 documents below byte for byte. The original measurements and edited dimensions were unchanged.
+
 Windows exports at [`b5c4659a470c6855d365e37559a99ef70c2687c1`](https://github.com/TryUniCAD/Kit/commit/b5c4659a470c6855d365e37559a99ef70c2687c1) used Python 3.13.0 and 3.14.6. Each runtime produced six originals, 24 edits and six restorations. All 36 pairs had identical bytes. Each of the 72 documents reopened with the same JSON and drivers. Each restoration reproduced its original. The files contained one reference feature, one construction entity and a four-curve loop with no body.
 
 The four [published recipes](https://github.com/TryUniCAD/Kit/blob/d22adeeec57ec18f1a5dedcb835ddf8b8b4b5e35/re/automation/CaptureTools/Catalogue/Recipes/SketchGeometry.py#L141-L171) supplied the baseline dimensions.
