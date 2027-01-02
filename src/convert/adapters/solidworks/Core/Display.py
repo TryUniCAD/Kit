@@ -77,21 +77,79 @@ def DecodeFaces(DataValue: bytes) -> tuple[NativeFace, ...]:
     return tuple(Result)
 
 
-# this definition exists because focused behavior needs one stable owner
-def DecodeDisplay(DataValue: bytes) -> tuple[NativeDisplay, ...]:
+# the path delimiter follows a caption so slashes before an instance separator belong to that instance
+def DisplayNames(Value: str) -> tuple[str, ...]:
+    Parts = Value.split("@")
+    if (
+        len(Parts) < 2
+        or not Parts[0].strip()
+        or not Parts[-1].strip()
+        or "/" in Parts[-1]
+    ):
+        return ()
+    Names = [Parts[0].strip().casefold()]
+    for Middle in Parts[1:-1]:
+        Caption, Marker, Instance = Middle.partition("/")
+        if not Marker or not Caption.strip() or not Instance.strip():
+            return ()
+        Names.append(Instance.strip().casefold())
+    return tuple(Names)
+
+
+# a renamed parent may follow an instance containing at signs so a boundary need not imply a known owner
+def HasDisplayRoot(Value: str, Instances: frozenset[str] | None) -> bool:
+    if Value.count("@") < 2:
+        return False
+    for Index, Symbol in enumerate(Value):
+        if Symbol != "@" or not Value[Index + 1 :].strip():
+            continue
+        Local = Value[:Index].strip().casefold()
+        if Instances is not None and Local in Instances:
+            return True
+        Prefix, _, Number = Local.rpartition("-")
+        if Prefix and Number.isascii() and Number.isdecimal():
+            return True
+    return False
+
+
+# even an ambiguous expanded label starts a new record before its triangles can reach another component
+def IsDisplayLabel(
+    Value: str, Expanded: frozenset[str] | None, Instances: frozenset[str] | None
+) -> bool:
+    if IsComponentPath(Value):
+        return True
+    return (
+        ("/" in Value or Value.count("@") > 1)
+        and "^" not in Value
+        and not IsCadPath(Value)
+        and (
+            (Expanded is not None and Value.casefold() in Expanded)
+            or bool(DisplayNames(Value))
+            or HasDisplayRoot(Value, Instances)
+        )
+    )
+
+
+# display records must preserve component boundaries when a local name includes a path separator
+def DecodeDisplay(
+    DataValue: bytes,
+    *,
+    Expanded: frozenset[str] | None = None,
+    Instances: frozenset[str] | None = None,
+) -> tuple[NativeDisplay, ...]:
     Faces = DecodeFaces(DataValue)
     Strings = Serialized(DataValue)
     Records: list[tuple[int, str, str]] = []
     for Index, StringData in enumerate(Strings):
         Offset = StringData[0]
         Value = StringData[1]
-        if not IsComponentPath(Value):
+        if not IsDisplayLabel(Value, Expanded, Instances):
             continue
         NextComponent = next(
             (
                 OtherData[0]
                 for OtherData in Strings[Index + 1 :]
-                if IsComponentPath(OtherData[1])
+                if IsDisplayLabel(OtherData[1], Expanded, Instances)
             ),
             len(DataValue),
         )

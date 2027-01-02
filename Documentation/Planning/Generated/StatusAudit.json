@@ -113,8 +113,6 @@
     771,
     770,
     769,
-    768,
-    767,
     939,
     938,
     937,
@@ -194,7 +192,6 @@
     789,
     941,
     958,
-    957,
     954,
     952,
     948,
@@ -204,7 +201,6 @@
     942,
     963,
     967,
-    966,
     964,
     962,
     961,
@@ -252,9 +248,33 @@
     1037,
     1038,
     1039,
-    1040
+    1042,
+    1043,
+    1044,
+    1045,
+    1046
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:strictdata:display-tessellation",
+      "TaskId": "B08-AssemblyMeshOwners",
+      "Boundary": "Prevent ambiguous native cache ownership from satisfying strict resolution. No qualification of tessellation fidelity.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-AssemblyMeshOwners",
+      "Boundary": "Require a unique definition for cached display path ownership.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B08-ColdProcess",

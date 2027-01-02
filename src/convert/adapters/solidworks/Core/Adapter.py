@@ -129,6 +129,7 @@ from convert.adapters.solidworks.Assembly.MatePaths import (
     MapMatePaths,
     ResolveMate,
 )
+from convert.adapters.solidworks.Assembly.MeshOwners import MeshOwners
 from convert.adapters.solidworks.Assembly.ReadMateSource import ReadMateSource
 from convert.adapters.solidworks.Assembly.ReadSavedRoot import ReadSavedRoot
 from convert.adapters.solidworks.Config.OrdinaryMap import ReadOrdinaryMap
@@ -1451,32 +1452,14 @@ def MeshGeometry(
 
 # a display fallback must resolve each segment under its own parent using the mate naming rules
 def AsmMeshes(Native: NativeAssembly) -> tuple[tuple[MeshValue, ...], dict[int, str]]:
-    DefinitionByPath = {
-        ItemValue.path.casefold(): ItemValue.definition_id
-        for ItemValue in Native.occurrence_paths
-    }
-    ItemById = {ItemValue.object_id: ItemValue for ItemValue in Native.occurrences}
-    Identity = {ObjectId: ObjectId for ObjectId in ItemById}
+    DefinitionByPath = MeshOwners(Native)
     DefinitionById = {
         Definition.object_id: Definition for Definition in Native.definitions
     }
     Result: list[MeshValue] = []
     MeshIds: dict[int, str] = {}
-    Names = IndexMateNames(Native)
     for Component in Native.display_components:
-        DefinitionId = DefinitionByPath.get(Component.occurrence_path.casefold())
-        if DefinitionId is None:
-            try:
-                PathValue = ResolveMate(
-                    Native.root_definition_id,
-                    Names,
-                    Identity,
-                    Component.occurrence_path,
-                )
-            except SldprtFormatError:
-                PathValue = ()
-            if PathValue:
-                DefinitionId = ItemById[PathValue[-1]].definition_id
+        DefinitionId = DefinitionByPath.get(Component.occurrence_path)
         if DefinitionId is None or DefinitionId in MeshIds:
             continue
         Vertices, Normals, Triangles, Faces = MeshGeometry(Component)

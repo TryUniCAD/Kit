@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-AssemblyMeshOwners["B08-AssemblyMeshOwners: Prevent ambiguous SOLIDWORKS display paths from assigning meshes to the wrong definition"]
+  B08-AssemblyOccurrencePaths --> B08-AssemblyMeshOwners
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
   B10-MeasuredPartJson --> B10-GeneratedPartJson
   A12d-SharedPartFeatures --> B10-GeneratedPartJson

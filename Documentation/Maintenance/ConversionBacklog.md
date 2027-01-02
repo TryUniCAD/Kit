@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-AssemblyMeshOwners
+
+Status is checking. [Task 365882500](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365882500) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-assembly-mesh-owners-01a2d14d`. [PR #1026](https://github.com/TryUniCAD/Kit/pull/1026) opened at `b9cbf683dfb40bb18c8b6fb13cdb14af2f6de315` ([delivery 365897130](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365897130)). Work on 2027-01-02 depends on [#404](https://github.com/TryUniCAD/Kit/pull/404) at `ab15b513e2ea1c7cf2a08913bdf53ed0a2daf075`, [#1000](https://github.com/TryUniCAD/Kit/pull/1000) at `9bf5c1dbb704f0d1277fe64cf373f8c86999154a` and [#1020](https://github.com/TryUniCAD/Kit/pull/1020) at `c6437e861ebe025403701e71b44b9f97fbea4e76`.
+Require one consistent component definition before binding cached tessellation to a SOLIDWORKS assembly. Preserve partial inspection, strict component resolution, deferred sources, opt-out and existing mate semantics. Cover distinct definitions with a shared display label, repeated links to one definition and the unchanged source through the SDK. No placement solving, mesh generation, file writing or native qualification.
+Preserve the [cache rules](../Gotchas/Conversion/Solidworks/Readers/AssemblyTessellationOptOut.md) and existing source diagnostics. Keep #236, #242, #261 and #1024 independent. No reserved data or native resource.
+[Cache evidence](../Changes/Solidworks/Inspection/Assemblies/AssemblyMeshOwners.md#evidence) records the display geometry. Windows SDK 32118aaf113504ac0014795fd02c510ac546df4a read the pinned #404 component assembly from bytes with no external parts. Both mesh owner IDs and 2,088 triangles survived JSON and produced identical OBJ digests to 3c05335716e0b3706b49766f27e41eea138ee299 on Python 3.13.0 and 3.14.6. Shared candidate execution is pending. No new SOLIDWORKS session, independent holdout or native qualification.
+
+Windows export 2c4826077a336ac7c47721d5ee5395ba71e130e9 reproduced both mesh definitions, occurrence paths, diagnostics, 2,088 triangles and all OBJ hashes on both runtimes after the separator change. The historical caption contrasts await the shared queue.
+On 2027-01-02, integrate [main](https://github.com/TryUniCAD/Kit/commit/b225efcc85427da087190ee8b5b7805795489cb6). Retain separate face ranges for stale labels and reject competing historical owners. Windows SDK e3a5ef8b1b9732c301f1c3add21421a0c0f78756 preserved both definitions and all 2,088 triangles on the disclosed assembly. Archive contrasts await queue execution. No new native session or family qualification.
+
 ### B08-ConfigGrammar
 
 Status is cancelled. [Task 366048725](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366048725) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
