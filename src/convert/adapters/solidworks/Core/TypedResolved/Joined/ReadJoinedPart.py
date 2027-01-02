@@ -23,6 +23,8 @@ from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNa
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
 from interchange import frozen_mapping as FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Enums.EnumFeatures import FeatureKind
+from interchange.Features.FeatureStep import FeatureStep
 from interchange.Records.RecordConfig import Configuration
 from interchange.Records.RecordDiagnostic import Diagnostic
 from interchange.Records.RecordSource import CadSource
@@ -108,13 +110,22 @@ def ReadJoinedPart(
         if Settings.strict:
             raise SldprtFormatError(Message) from ErrorInfo
         return CadDocument(
-            Source,
-            Configs,
-            (),
-            (),
-            (),
-            (),
-            (),
-            (),
+            source=Source,
+            configurations=Configs,
+            parameters=(),
+            support_planes=(),
+            sketches=(),
+            selections=(),
+            feature_timeline=tuple(
+                FeatureStep(
+                    id=f"sldprt:feature:{Feature.object_id}",
+                    name=Feature.name,
+                    kind=FeatureKind.KNative,
+                    order=Order,
+                    attributes=FreezeMapping({"native_class": Feature.class_name}),
+                )
+                for Order, Feature in enumerate(Model.features)
+            ),
+            bodies=(),
             diagnostics=(Diagnostic(code="sldprt.joined_unresolved", message=Message),),
         )
