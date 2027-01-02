@@ -8,7 +8,8 @@ from convert.adapters.json.StreamIo import ReadText
 from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.api.ApiOpen import OpenDocument
-from convert.Commands.Qualified.ReadModelFields import KPartLocator, ReadModelFields
+from convert.Commands.Qualified.ProjectPartJson import KPartLocator
+from convert.Commands.Qualified.ReadModelFields import ReadModelFields
 from interchange.document.Models.DocumentModel import CadDocument
 
 

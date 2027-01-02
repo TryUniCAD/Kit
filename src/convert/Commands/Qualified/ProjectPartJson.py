@@ -6,11 +6,14 @@ from convert.adapters.solidworks.Core.Preparation.PartCaps import KPartWriteCaps
 from convert.adapters.solidworks.Core.Preparation.Readback.ColdReadInput import (
     ColdReadInput,
 )
-from convert.Commands.Qualified.ReadModelFields import KPartLocator
+from convert.Commands.Qualified.ReadModelFields import KLocatorField
 from convert.Commands.Qualified.ReadPartSizes import ReadPartSizes
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumDocument import Capability
+
+# measured projections and edits must share the locator key used by the independent JSON reader
+KPartLocator = KLocatorField
 
 # a different save event would invalidate the source digest even with identical geometry
 KPartEpoch = "solidworks.part_epoch"
