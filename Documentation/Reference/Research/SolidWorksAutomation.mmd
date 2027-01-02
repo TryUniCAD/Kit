@@ -1,77 +1,69 @@
 flowchart TD
-    %% Planned workflow. Executor shares are targets to measure, never quotas.
-    IN["Previously unseen part<br/>Pin bytes, version and original failure"] --> A
-    A["1 · Discover<br/>Check prior evidence and rank shared gaps"] --> C{"Can existing tools perform<br/>the required experiment?"}
-    C -->|Yes| D["Reuse or combine operations"]
-    C -->|No| X["Extend only the missing operation"]
-    D --> E["2 · Plan<br/>Compile the experiment and reserve blind cases"]
+    %% Implementation snapshot 2 January 2027. Arrows show intended flow. Executor shares are targets to measure, never quotas.
+    IN["Previously unseen part<br/>Pin bytes, version and original failure<br/>Done (scoped)"] --> A
+    A["1 · Discover<br/>Check prior evidence and rank shared gaps<br/>Done (scoped)"] --> C{"Can existing tools perform<br/>the required experiment?<br/>Done (scoped)"}
+    C -->|Yes| D["Reuse or combine operations<br/>Done (scoped)"]
+    C -->|No| X["Extend a shared operation<br/>Unknown primitives can stop at a draft<br/>Partly done"]
+    D --> E["2 · Plan<br/>Compile the experiment and reserve blind cases<br/>Done (scoped)"]
     X --> E
-    E --> F["3 · Collect<br/>Reuse verified evidence or capture under supervision"]
-    F --> G{"Healthy controls and<br/>verified measurements?"}
-    G -->|Yes| I["4 · Infer<br/>Compare edits and repeat saves"]
-    G -->|No| FX{"Repair allowance left<br/>for this recipe?"}
-    FX -->|Yes| RP["Repair the shared capture or checker code<br/>Verify offline before another capture"]
+    E --> F["3 · Collect<br/>Reuse verified evidence or capture under supervision<br/>Done (scoped)"]
+    F --> G{"Healthy controls and<br/>verified measurements?<br/>Done (scoped)"}
+    G -->|Yes| I["4 · Infer<br/>Compare edits and repeat saves<br/>Done (scoped)"]
+    G -->|No| FX{"Repair allowance left<br/>for this recipe?<br/>Done (scoped)"}
+    FX -->|Yes| RP["Repair the shared capture or checker code<br/>Verify offline before another capture<br/>Done (scoped)"]
     RP --> F
-    FX -->|No| H["Hold the item and record the evidence it needs<br/>Continue independent work"]
-    I --> J{"Meaning supported<br/>by evidence?"}
-    J -->|Unclear| K["Test competing explanations<br/>Propose a new control or record a blocker"]
+    FX -->|No| H["Hold the item and record the evidence it needs<br/>Continue independent work<br/>Done (scoped)"]
+    I --> J{"Meaning supported<br/>by evidence?<br/>Done (scoped)"}
+    J -->|Unclear| K["Queue competing explanations<br/>Other requests may stay on hold<br/>Partly done"]
     K --> H
-    J -->|Yes| L["5 · Describe<br/>Record a candidate rule with evidence and scope"]
-    L --> M{"Can existing code<br/>express the rule?"}
-    M -->|No| N["Extend a reusable reader or writer operation"]
-    M -->|Yes| O["6 · Implement and verify<br/>Build deterministically and freeze the candidate"]
+    J -->|Yes| L["5 · Describe<br/>Record a candidate rule with evidence and scope<br/>Done (scoped)"]
+    L --> M{"Can existing code<br/>express the rule?<br/>Partly done"}
+    M -->|No| N["Extend reader or writer code<br/>Writer correction requires a supplied rule<br/>Partly done"]
+    M -->|Yes| O["6 · Implement and verify<br/>Build deterministically and freeze the candidate<br/>Done (scoped)"]
     N --> O
-    O --> P["Reader check<br/>Fields, history and links"]
-    O --> Q["Generate the part without donor data"]
-    Q --> WCheck["Check writer evidence<br/>Edit, rebuild, reopen and final control"]
-    P --> Private["Check private capture receipts<br/>and paired measurements"]
-    Private --> Frozen["Check the training inventory and missing files<br/>Reserve fresh cases before comparison"]
-    Frozen --> R{"Do unseen cases and<br/>regressions pass?"}
-    WCheck --> Attest["Match six dispatches to charges and replay both builds<br/>Require independent native evidence"]
+    O --> P["Reader check<br/>Fields, history and links<br/>Done (scoped)"]
+    O --> Q["Generate the part without donor data<br/>Partly done"]
+    Q --> WCheck["Check writer evidence<br/>Edit, rebuild, reopen and final control<br/>Done (scoped)"]
+    P --> Private["Check private capture receipts<br/>and paired measurements<br/>Done (scoped)"]
+    Private --> Frozen["Check the training inventory and missing files<br/>Reserve fresh cases before comparison<br/>Done (scoped)"]
+    Frozen --> R{"Do unseen cases and<br/>regressions pass?<br/>Partly done"}
+    WCheck --> Attest["Reconcile six charges and replay both builds<br/>Offline checks only<br/>Done (scoped)"]
     Attest --> R
-    R -->|No| S["Save the counterexample<br/>Reserve new blind cases"]
-    R -->|Yes| T["Apply the verified rule<br/>within its reviewed scope"]
-    S --> U["Checkpoint outcome, evidence and next action"]
-    T --> Match["Match originals and compare worker decisions<br/>Keep ambiguous and reserved inputs on hold"]
-    Match --> Retry["Retry the original files<br/>Compare fields, history and links"]
-    Retry --> Proof{"Did the original gap close<br/>without regressions?"}
+    R -->|No| S["Save the counterexample<br/>Reserve new blind cases<br/>Done (scoped)"]
+    R -->|Yes| T["Apply the verified rule<br/>within its reviewed scope<br/>Done (scoped)"]
+    S --> U["Checkpoint outcome, evidence and next action<br/>Done (scoped)"]
+    T --> Match["Match originals and compare worker decisions<br/>Keep ambiguous and reserved inputs on hold<br/>Done (scoped)"]
+    Match --> Retry["Retry the original files<br/>Compare fields, history and links<br/>Done (scoped)"]
+    Retry --> Proof{"Did replay close the gap?<br/>Regression reporting remains separate<br/>Partly done"}
     Proof -->|Yes| U
     Proof -->|No| S
     H --> U
-    U --> Done{"All part requirements verified?"}
-    Done -->|Yes| EndGoal["Report evidence for the full scope"]
-    Done -->|No| SelectNext{"Eligible unfinished work?"}
+    U --> Done{"All part requirements verified?<br/>Unproven"}
+    Done -->|Yes| EndGoal["Report evidence for the full scope<br/>Unproven"]
+    Done -->|No| SelectNext{"Eligible unfinished work?<br/>Done (scoped)"}
     SelectNext -->|Yes| A
-    SelectNext -->|No| WaitForChange["Record blockers and wait for<br/>new evidence or access"]
+    SelectNext -->|No| WaitForChange["Record blockers and wait for<br/>new evidence or access<br/>Done (scoped)"]
     WaitForChange -->|Changed| A
-    Resume["Restart"] --> Reconcile["Reconcile attempts, holds and operator controls"]
-    Reconcile --> Backup["Rehearse paired configuration and exposure recovery<br/>Reconcile later reservations before reuse"]
+    Resume["Restart<br/>Done (scoped)"] --> Reconcile["Reconcile attempts, holds and operator controls<br/>Done (scoped)"]
+    Reconcile --> Backup["Rehearse paired backup recovery<br/>Live reconciliation still pending<br/>Done (scoped)"]
     Backup --> U
 
     subgraph Policy["At every stage"]
-      Z["Level 0 · Deterministic · 90% target<br/>Search, plan, run, compare and accept"]
-      Z -->|Judgment needed| Y{"Supervisor selects a level by<br/>task, evidence and prior failures"}
-      Y --> W["Level 1 · Lightweight · 7%"]
-      Y --> V["Level 2 · Strong · 2.5%"]
-      Y --> B["Level 3 · Highest · 0.5%"]
-      W --> AA["Check every proposal deterministically"]
+      Z["Level 0 · Deterministic · 90% target<br/>Search, plan, run, compare and accept<br/>Done (scoped)"]
+      Z -->|Judgment needed| Y{"Supervisor selects a level by<br/>task, evidence and prior failures<br/>Partly done"}
+      Y --> W["Level 1 · Lightweight · 7%<br/>Done (scoped)"]
+      Y --> V["Level 2 · Strong · 2.5%<br/>Done (scoped)"]
+      Y --> B["Level 3 · Highest · 0.5%<br/>Owner-selected saved repairs<br/>Done (scoped)"]
+      W --> AA["Check every proposal deterministically<br/>Done (scoped)"]
       V --> AA
       B --> AA
-      AA --> AB["Record level, calls, cost estimates and outcome"]
+      AA --> AB["Record level, calls, cost estimates and outcome<br/>Done (scoped)"]
     end
     U ~~~ Z
-    classDef auto fill:#e6f1ff,stroke:#5084b6,color:#12304c
-    classDef model fill:#f2eaff,stroke:#8862bc,color:#432368
-    classDef gate fill:#fff2d6,stroke:#bd8526,color:#55370b
-    classDef record fill:#def5eb,stroke:#34876a,color:#164938
-    class IN,A,D,E,F,I,O,P,Q,Z,AA,Private,Retry,WCheck,Frozen,Match,Attest,Backup auto
-    class X,K,N,W,V,B,RP model
-    class C,G,J,M,R,Y,FX,Done,SelectNext,Proof gate
-    class H,L,S,T,U,AB,EndGoal,WaitForChange,Resume,Reconcile record
+    classDef done fill:#effbf3,stroke:#15803d,stroke-width:2px,color:#14291c
+    classDef partial fill:#fff7ed,stroke:#c2410c,stroke-dasharray:8 5,stroke-width:2px,color:#502008
+    classDef planned fill:#f4f6f8,stroke:#64748b,stroke-width:2px,stroke-dasharray:6 4,color:#334155
     style Policy fill:#f5f7fb,stroke:#8694aa,color:#172c47
-    classDef built stroke:#16a34a,stroke-width:5px
-    classDef partial stroke:#d97706,stroke-width:4px,stroke-dasharray:8 5
-    classDef todo stroke:#9ca3af,stroke-width:1px
-    class A,AA,AB,C,D,E,F,FX,G,H,I,IN,J,K,L,O,P,Private,Retry,T,WCheck,RP,Reconcile,Resume,S,SelectNext,U,V,W,WaitForChange,X,Z,Frozen,Match built
-    class M,N,Q,R,Y,Attest,Backup partial
-    class B,Done,EndGoal,Proof todo
+    class IN,A,C,D,E,F,G,I,FX,RP,H,J,L,O,P,WCheck,Private,Frozen,Attest,S,T,U,Match,Retry,SelectNext,WaitForChange,Resume,Reconcile,Backup,Z,W,V,B,AA,AB done
+    class X,K,M,N,Q,R,Proof,Y partial
+    class Done,EndGoal planned
