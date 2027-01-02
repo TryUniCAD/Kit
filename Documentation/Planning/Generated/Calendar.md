@@ -5,6 +5,7 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-RingSolids :B08-RingSolids, 2027-01-02, 2027-01-02
   B08-RingBoss :B08-RingBoss, 2027-01-02, 2027-01-02
   B08-PairedRadii :B08-PairedRadii, 2027-01-02, 2027-01-02
   B08-ColdProcess :B08-ColdProcess, 2027-01-02, 2027-01-02

@@ -206,6 +206,9 @@ from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import (
 from convert.adapters.solidworks.Core.TypedResolved.Joined.ReadJoinedPart import (
     ReadJoinedPart,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Ring.ReadRingPart import (
+    ReadRingPart,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
     ColdRectangle,
@@ -422,6 +425,20 @@ def ReadAction(
     return ReadNativePart(Instance, Archive, DataValue, Label, Settings)
 
 
+# joined stock and ring histories supply complete documents before ordinary parameter and body reconstruction
+def ReadDirectPart(
+    Archive: SldprtArchive,
+    Model: NativeModel,
+    Source: CadSource,
+    Configs: tuple[Config, ...],
+    Settings: ReadOptions,
+) -> CadDoc | None:
+    Joined = ReadJoinedPart(Archive, Model, Source, Configs, Settings)
+    if Joined is not None:
+        return Joined
+    return ReadRingPart(Archive, Model, Source, Configs, Settings)
+
+
 # native part reconstruction stays separate because assembly and embedded documents bypass this model path
 def ReadNativePart(
     Instance: SldprtAdapter,
@@ -447,9 +464,9 @@ def ReadNativePart(
             {"file_id": Archive.file_id, "stream_count": len(Archive.records)}
         ),
     )
-    Joined = ReadJoinedPart(Archive, Model, OriginValue, ConfigValues, Settings)
-    if Joined is not None:
-        return FinishPartRead(Joined, Archive, Label, DataValue)
+    Direct = ReadDirectPart(Archive, Model, OriginValue, ConfigValues, Settings)
+    if Direct is not None:
+        return FinishPartRead(Direct, Archive, Label, DataValue)
     UnresolvedTargets: list[Mapping[str, object]] = []
     ParamValues = (*Parameters(Model, UnresolvedTargets), *DensityParams(Model))
     PlaneValues, SketchValues = PartSketchData(

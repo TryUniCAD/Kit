@@ -49,9 +49,9 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:three-dimensional-sketch-on-plane | Three dimensional sketch on plane | Unmapped — check current claims |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:sketch-support | Sketch support | B04-SW2026-SKETCH-ORIGIN |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:sketch-transform | Sketch transform | Unmapped — check current claims |
-| SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:closed-contour | Closed contour | B08-RingBoss |
+| SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:closed-contour | Closed contour | B08-RingSolids, B08-RingBoss |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:open-contour | Open contour | Unmapped — check current claims |
-| SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:multiple-contours | Multiple contours | B08-RingBoss |
+| SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:multiple-contours | Multiple contours | B08-RingSolids, B08-RingBoss |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:construction-geometry | Construction geometry | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:line | Line | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:centerline | Centerline | Unmapped — check current claims |

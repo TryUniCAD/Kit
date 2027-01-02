@@ -144,6 +144,16 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-RingSolids
+
+Status is checking. [Task 365948832](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365948832) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-ring-solids-01a2d14d`. [PR #1032](https://github.com/TryUniCAD/Kit/pull/1032) opened at `ea7b5ab3a829230ee1f45b006ab276008633c821` ([delivery 365953295](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365953295)). Work on 2027-01-02 depends on [#1031](https://github.com/TryUniCAD/Kit/pull/1031) at `79a39bd1c050cf70c551b7d94250110254ab21d0` for development and its acceptance for integration.
+Restore the shared fixed centre, independent names and radii, blind depth and profile history through the SDK. Construct a closed annular solid from the proven dimensions. Require regenerated stream agreement, design-only and full reads, parameter edits and refusal of conflicting evidence. Exclude saved inputs, selection inference, publication and native measurements.
+Use [the published annular model](../../re/solidworks/WriterResearch/AnnularBoss/AnnularModel.py) from [#440](https://github.com/TryUniCAD/Kit/pull/440) and the existing [full meridian boundary builder](../../src/convert/Geometry/Revolve/FullPolySweep.py). Preserve SwarmSolidworksClosure, saved partitions, #749 and #239. No discovery, reserved data or native resource.
+
+[Generated ring readback](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedRingSolids.md#evidence) records both projections. Windows SDK eccd9b1eb5cb6070c43cd17c15bff5d3e5286db4 recovered editable histories and full analytic solids in 32 JSON exports from 16 generated part archives at aea33d6014ce24e44ebaf40e990926c81761e150. Both radii and the blind depth retained their actual owners. All 16 full reads recovered one shell, four faces, four circular edges and the exact centroid. Maximum volume and area errors against the annulus formulas were below 5e-13 mm3 and 5e-13 mm2 respectively. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+On 2027-01-02, integrate [#1031](https://github.com/TryUniCAD/Kit/commit/ca2dadd5b0d70efcf7589387f248b742a152b97f) with millimetre bounds and the accepted joined stock reader. Preserve the exact finite quotient of a stored ring length when it regenerates the same word. The binary centre cases await shared queue execution. After [Python steering](https://github.com/TryUniCAD/Kit/actions/runs/53300529429/job/165065153564) flagged the combined reader on `cbb693db18b54ef17e42be4a3a372b4eeab513b9`, separate the two direct part routes from ordinary reconstruction. Joined stock still takes precedence.
+
 ### B08-RingBoss
 
 Status is checking. [Task 365931751](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365931751) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
