@@ -1,0 +1,1726 @@
+{
+  "baseline_revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+  "branch_observed": "feat/cad-scope-completion-20261205",
+  "cases": [
+    {
+      "all_refusals_retained": true,
+      "baseline_failure": {
+        "error": "ValueError",
+        "leaf_type": "convert.Formats.Fusion.BrepCodec.Journal.Spline.TsplineSurf.TsplineSurf",
+        "line": 68,
+        "message": "Unsupported Fusion semantic-state value",
+        "paths": [
+          "$.Bodies[0].History.Entities[9].Surface"
+        ],
+        "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/adapters/Fusion/State/EncodeState.py"
+      },
+      "baseline_missing_record_count": 19,
+      "baseline_native_cli_exit": 1,
+      "candidate_encoding": {
+        "native_model_equality": true,
+        "persisted_json_state_equality": true,
+        "reencoded_state_equality": true,
+        "state_bytes": 3024256,
+        "state_sha256": "df438e279d77c2c00440af237ea09e3501aa2f23d8ef50352ea256b27e4ca8fd",
+        "status": "encoded"
+      },
+      "candidate_missing_record_count": 0,
+      "candidate_native_cli_exits": [
+        0,
+        0
+      ],
+      "evidence_files": [
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-baseline.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-1.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-2.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-native-1.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-native-2.json"
+      ],
+      "fresh_process_repeats": 2,
+      "native_cli_json_bytes_equal": true,
+      "native_cli_json_sha256": "a344318494653eaea006b9d0cd1e72abb3de665c2aeb6416f23c0708211ec892",
+      "native_cli_json_size": 10220805,
+      "native_model_inventory": {
+        "bodies": 1,
+        "forms": 1,
+        "segment_slack_bytes": [
+          0,
+          2,
+          0
+        ],
+        "snapshots": 1
+      },
+      "probe_reports_identical": true,
+      "source": "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "source_sha256": "0933e4de12d010d80b359fc6b78a9528be24abdac3098ee95fa4562e7b197b72",
+      "strict_failure_retained": {
+        "error": "ValueError",
+        "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202"
+      },
+      "strict_stderr_bytes_equal": true,
+      "unchanged_inspect_state_roundtrip_exits": [
+        0,
+        0
+      ],
+      "unknown_or_missing_field_and_type_refusals_per_repeat": 39
+    },
+    {
+      "all_refusals_retained": true,
+      "baseline_failure": {
+        "error": "ValueError",
+        "leaf_type": "convert.Formats.Fusion.BrepCodec.Journal.Spline.TsplineSurf.TsplineSurf",
+        "line": 68,
+        "message": "Unsupported Fusion semantic-state value",
+        "paths": [
+          "$.Bodies[0].History.Entities[9].Surface"
+        ],
+        "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/adapters/Fusion/State/EncodeState.py"
+      },
+      "baseline_missing_record_count": 19,
+      "baseline_native_cli_exit": 1,
+      "candidate_encoding": {
+        "native_model_equality": true,
+        "persisted_json_state_equality": true,
+        "reencoded_state_equality": true,
+        "state_bytes": 3024256,
+        "state_sha256": "3048823685496266f8e1e3b0148980f26053f4507541d02b53afe7e4479032e8",
+        "status": "encoded"
+      },
+      "candidate_missing_record_count": 0,
+      "candidate_native_cli_exits": [
+        0,
+        0
+      ],
+      "evidence_files": [
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-baseline.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-1.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-2.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-native-1.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-native-2.json"
+      ],
+      "fresh_process_repeats": 2,
+      "native_cli_json_bytes_equal": true,
+      "native_cli_json_sha256": "ced54ff22cb6c3e3ebd70bc4f2a3b00258f60804021a492eb4f0dfdcb53ecc65",
+      "native_cli_json_size": 10220805,
+      "native_model_inventory": {
+        "bodies": 1,
+        "forms": 1,
+        "segment_slack_bytes": [
+          0,
+          2,
+          0
+        ],
+        "snapshots": 1
+      },
+      "probe_reports_identical": true,
+      "source": "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "source_sha256": "73112eb2fd4b93571e49f8516a7d84cabf4dde502b11f9656922994dff184873",
+      "strict_failure_retained": {
+        "error": "ValueError",
+        "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202"
+      },
+      "strict_stderr_bytes_equal": true,
+      "unchanged_inspect_state_roundtrip_exits": [
+        0,
+        0
+      ],
+      "unknown_or_missing_field_and_type_refusals_per_repeat": 39
+    },
+    {
+      "all_refusals_retained": true,
+      "baseline_failure": {
+        "error": "ValueError",
+        "leaf_type": "convert.Formats.Fusion.BrepCodec.Journal.Spline.TsplineSurf.TsplineSurf",
+        "line": 68,
+        "message": "Unsupported Fusion semantic-state value",
+        "paths": [
+          "$.Bodies[0].History.Entities[9].Surface"
+        ],
+        "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/adapters/Fusion/State/EncodeState.py"
+      },
+      "baseline_missing_record_count": 19,
+      "baseline_native_cli_exit": 1,
+      "candidate_encoding": {
+        "native_model_equality": true,
+        "persisted_json_state_equality": true,
+        "reencoded_state_equality": true,
+        "state_bytes": 3024256,
+        "state_sha256": "bc1d65832e8f58df4b5b5329e90b48a5da999734734f739a83a90ad46993b2b0",
+        "status": "encoded"
+      },
+      "candidate_missing_record_count": 0,
+      "candidate_native_cli_exits": [
+        0,
+        0
+      ],
+      "evidence_files": [
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-baseline.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-1.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-2.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-native-1.json",
+        "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-native-2.json"
+      ],
+      "fresh_process_repeats": 2,
+      "native_cli_json_bytes_equal": true,
+      "native_cli_json_sha256": "ff1590c2e289bafd673fc42d68ffef450d7e23970b62ae1cd7f01bc4ae944bc2",
+      "native_cli_json_size": 10220805,
+      "native_model_inventory": {
+        "bodies": 1,
+        "forms": 1,
+        "segment_slack_bytes": [
+          0,
+          2,
+          0
+        ],
+        "snapshots": 1
+      },
+      "probe_reports_identical": true,
+      "source": "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "source_sha256": "e199835505e2c41273f430698bc1c7075d84178885833a381708698bf79f4e45",
+      "strict_failure_retained": {
+        "error": "ValueError",
+        "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202"
+      },
+      "strict_stderr_bytes_equal": true,
+      "unchanged_inspect_state_roundtrip_exits": [
+        0,
+        0
+      ],
+      "unknown_or_missing_field_and_type_refusals_per_repeat": 39
+    }
+  ],
+  "checkout": "/private/tmp/KitCadScopeCompletion20261205",
+  "command_receipts": {
+    "count": 30,
+    "path": "/private/tmp/KitPlaneStateDiagnosis20261205/CommandReceipts.json",
+    "sha256": "4c7915fbf67ef36d3fbf621a38048bb080abb61640f6b74493b2d108661204ac"
+  },
+  "declared_types": [
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 2,
+      "declaration_line": 11,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": true,
+      "fields": [
+        {
+          "name": "DegreeU",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "DegreeV",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "ClosureU",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "ClosureV",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "SingularU",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "SingularV",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "KnotsU",
+          "type": "tuple[convert.Formats.Fusion.BrepCodec.Journal.Spline.SplineKnot.SplineKnot, ...]"
+        },
+        {
+          "name": "KnotsV",
+          "type": "tuple[convert.Formats.Fusion.BrepCodec.Journal.Spline.SplineKnot.SplineKnot, ...]"
+        },
+        {
+          "name": "Points",
+          "type": "tuple[tuple[float, float, float], ...]"
+        },
+        {
+          "name": "Weights",
+          "type": "tuple[float, ...]"
+        },
+        {
+          "name": "Form",
+          "type": "<class 'str'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.BrepCodec.Journal.Spline.NubsSurface",
+      "name": "NubsSurface",
+      "paths": [
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Cache",
+        "$.Bodies[0].History.Entities[9].Surface.Cache"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/NubsSurface.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/NubsSurface.py",
+      "source_sha256": "480705a862ed00cebd6866176fc662f2296a8637668c5e9dcb77a5ea985de881"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 12,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": true,
+      "fields": [
+        {
+          "name": "Face",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "Window",
+          "type": "tuple[float, float, float, float]"
+        },
+        {
+          "name": "Offset",
+          "type": "tuple[float, float, int]"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.BrepCodec.Journal.Spline.PatchCell",
+      "name": "PatchCell",
+      "paths": [
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Regions[0][5]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Regions[0][4]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Regions[0][3]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Regions[0][2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Regions[0][1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Regions[0][0]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Regions[0][5]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Regions[0][4]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Regions[0][3]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Regions[0][2]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Regions[0][1]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Regions[0][0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/PatchCell.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/PatchCell.py",
+      "source_sha256": "a566c04a92b5ed80e3f4a5083b2e31ce4dde7b051caa72a53e35042891d71535"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 14,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": true,
+      "fields": [
+        {
+          "name": "Value",
+          "type": "<class 'float'>"
+        },
+        {
+          "name": "Count",
+          "type": "<class 'int'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.BrepCodec.Journal.Spline.SplineKnot",
+      "name": "SplineKnot",
+      "paths": [
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Cache.KnotsV[3]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Cache.KnotsV[2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Cache.KnotsV[1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Cache.KnotsV[0]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Cache.KnotsU[2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Cache.KnotsU[1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Cache.KnotsU[0]",
+        "$.Bodies[0].History.Entities[9].Surface.Cache.KnotsV[3]",
+        "$.Bodies[0].History.Entities[9].Surface.Cache.KnotsV[2]",
+        "$.Bodies[0].History.Entities[9].Surface.Cache.KnotsV[1]",
+        "$.Bodies[0].History.Entities[9].Surface.Cache.KnotsV[0]",
+        "$.Bodies[0].History.Entities[9].Surface.Cache.KnotsU[2]",
+        "$.Bodies[0].History.Entities[9].Surface.Cache.KnotsU[1]",
+        "$.Bodies[0].History.Entities[9].Surface.Cache.KnotsU[0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/SplineKnot.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/SplineKnot.py",
+      "source_sha256": "271f3bf87d36fc8d5a89ac047f0e5291478e737d4f13387e2b6913d2b3628bae"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 2,
+      "declaration_line": 9,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": true,
+      "fields": [
+        {
+          "name": "Surface",
+          "type": "<class 'convert.Formats.Fusion.TSplineCodec.Model.TsplineSurface.TsplineSurface'>"
+        },
+        {
+          "name": "Regions",
+          "type": "tuple[tuple[convert.Formats.Fusion.BrepCodec.Journal.Spline.PatchCell.PatchCell, ...], ...]"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.BrepCodec.Journal.Spline.SubtransNode",
+      "name": "SubtransNode",
+      "paths": [
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/SubtransNode.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/SubtransNode.py",
+      "source_sha256": "8a70b314ed94ae9add0472f1e3c88932b4ca5e31d8e4bb1403b22f0e0a2cc06f"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 2,
+      "declaration_line": 10,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": true,
+      "fields": [
+        {
+          "name": "Revision",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "Cache",
+          "type": "<class 'convert.Formats.Fusion.BrepCodec.Journal.Spline.NubsSurface.NubsSurface'>"
+        },
+        {
+          "name": "FitTolerance",
+          "type": "<class 'float'>"
+        },
+        {
+          "name": "Jumps",
+          "type": "tuple[tuple[float, ...], ...]"
+        },
+        {
+          "name": "Ranges",
+          "type": "tuple[float | None, float | None, float | None, float | None]"
+        },
+        {
+          "name": "TypeCode",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "Subtrans",
+          "type": "convert.Formats.Fusion.BrepCodec.Journal.Spline.SubtransNode.SubtransNode | convert.Formats.Fusion.BrepCodec.Journal.Spline.SubtypeRef.SubtypeRef"
+        },
+        {
+          "name": "FaceIndex",
+          "type": "<class 'int'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.BrepCodec.Journal.Spline.TsplineSurf",
+      "name": "TsplineSurf",
+      "paths": [
+        "$.Snapshots[0].Snapshot.Entities[7].Surface",
+        "$.Bodies[0].History.Entities[9].Surface"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/TsplineSurf.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/TsplineSurf.py",
+      "source_sha256": "bebfa6a96e72eee53992e0f7e1550712c1a1826d5737866d2e7699371ca4e280"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 1,
+      "declaration_line": 8,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "Name",
+          "type": "<class 'str'>"
+        },
+        {
+          "name": "Surface",
+          "type": "<class 'convert.Formats.Fusion.TSplineCodec.Model.TsplineSurface.TsplineSurface'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.DocumentCodec.Model.DocumentForm",
+      "name": "DocumentForm",
+      "paths": [
+        "$.Forms[0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/DocumentCodec/Model/DocumentForm.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/DocumentCodec/Model/DocumentForm.py",
+      "source_sha256": "8e53be8a2c7f3f6abb776ecc35e6a08bbf4a43e25581c3615addea5109020f16"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 51,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "OriginLink",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "KnotInterval",
+          "type": "<class 'float'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.CageEdge",
+      "name": "CageEdge",
+      "paths": [
+        "$.Forms[0].Surface.Topology.Edges[16]",
+        "$.Forms[0].Surface.Topology.Edges[15]",
+        "$.Forms[0].Surface.Topology.Edges[14]",
+        "$.Forms[0].Surface.Topology.Edges[13]",
+        "$.Forms[0].Surface.Topology.Edges[12]",
+        "$.Forms[0].Surface.Topology.Edges[11]",
+        "$.Forms[0].Surface.Topology.Edges[10]",
+        "$.Forms[0].Surface.Topology.Edges[9]",
+        "$.Forms[0].Surface.Topology.Edges[8]",
+        "$.Forms[0].Surface.Topology.Edges[7]",
+        "$.Forms[0].Surface.Topology.Edges[6]",
+        "$.Forms[0].Surface.Topology.Edges[5]",
+        "$.Forms[0].Surface.Topology.Edges[4]",
+        "$.Forms[0].Surface.Topology.Edges[3]",
+        "$.Forms[0].Surface.Topology.Edges[2]",
+        "$.Forms[0].Surface.Topology.Edges[1]",
+        "$.Forms[0].Surface.Topology.Edges[0]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[16]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[15]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[14]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[13]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[12]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[11]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[10]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[9]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[8]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[7]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[6]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[5]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[4]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[3]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Edges[0]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[16]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[15]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[14]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[13]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[12]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[11]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[10]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[9]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[8]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[7]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[6]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[5]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[4]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[3]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[2]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[1]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Edges[0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/CageEdge.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/CageEdge.py",
+      "source_sha256": "d3b0cc8dadba2f23575343e29a54b6aed2dfe15e1ada09bfbe0488e513b8ba69"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 18,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "OriginLink",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "IsHidden",
+          "type": "<class 'bool'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.CageFace",
+      "name": "CageFace",
+      "paths": [
+        "$.Forms[0].Surface.Topology.Faces[5]",
+        "$.Forms[0].Surface.Topology.Faces[4]",
+        "$.Forms[0].Surface.Topology.Faces[3]",
+        "$.Forms[0].Surface.Topology.Faces[2]",
+        "$.Forms[0].Surface.Topology.Faces[1]",
+        "$.Forms[0].Surface.Topology.Faces[0]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Faces[5]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Faces[4]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Faces[3]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Faces[2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Faces[1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Faces[0]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Faces[5]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Faces[4]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Faces[3]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Faces[2]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Faces[1]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Faces[0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/CageFace.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/CageFace.py",
+      "source_sha256": "77fd02e3092e1841a615fe04733ed03eee60c43daaa942c46601788402217921"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 102,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "Previous",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "NextLink",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "Opposite",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "VertexIndex",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "FaceIndex",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "EdgeIndex",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "ValenceOffset",
+          "type": "<class 'int'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.CageLink",
+      "name": "CageLink",
+      "paths": [
+        "$.Forms[0].Surface.Topology.Links[33]",
+        "$.Forms[0].Surface.Topology.Links[32]",
+        "$.Forms[0].Surface.Topology.Links[31]",
+        "$.Forms[0].Surface.Topology.Links[30]",
+        "$.Forms[0].Surface.Topology.Links[29]",
+        "$.Forms[0].Surface.Topology.Links[28]",
+        "$.Forms[0].Surface.Topology.Links[27]",
+        "$.Forms[0].Surface.Topology.Links[26]",
+        "$.Forms[0].Surface.Topology.Links[25]",
+        "$.Forms[0].Surface.Topology.Links[24]",
+        "$.Forms[0].Surface.Topology.Links[23]",
+        "$.Forms[0].Surface.Topology.Links[22]",
+        "$.Forms[0].Surface.Topology.Links[21]",
+        "$.Forms[0].Surface.Topology.Links[20]",
+        "$.Forms[0].Surface.Topology.Links[19]",
+        "$.Forms[0].Surface.Topology.Links[18]",
+        "$.Forms[0].Surface.Topology.Links[17]",
+        "$.Forms[0].Surface.Topology.Links[16]",
+        "$.Forms[0].Surface.Topology.Links[15]",
+        "$.Forms[0].Surface.Topology.Links[14]",
+        "$.Forms[0].Surface.Topology.Links[13]",
+        "$.Forms[0].Surface.Topology.Links[12]",
+        "$.Forms[0].Surface.Topology.Links[11]",
+        "$.Forms[0].Surface.Topology.Links[10]",
+        "$.Forms[0].Surface.Topology.Links[9]",
+        "$.Forms[0].Surface.Topology.Links[8]",
+        "$.Forms[0].Surface.Topology.Links[7]",
+        "$.Forms[0].Surface.Topology.Links[6]",
+        "$.Forms[0].Surface.Topology.Links[5]",
+        "$.Forms[0].Surface.Topology.Links[4]",
+        "$.Forms[0].Surface.Topology.Links[3]",
+        "$.Forms[0].Surface.Topology.Links[2]",
+        "$.Forms[0].Surface.Topology.Links[1]",
+        "$.Forms[0].Surface.Topology.Links[0]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[33]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[32]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[31]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[30]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[29]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[28]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[27]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[26]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[25]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[24]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[23]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[22]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[21]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[20]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[19]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[18]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[17]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[16]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[15]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[14]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[13]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[12]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[11]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[10]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[9]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[8]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[7]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[6]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[5]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[4]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[3]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Links[0]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[33]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[32]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[31]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[30]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[29]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[28]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[27]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[26]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[25]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[24]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[23]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[22]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[21]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[20]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[19]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[18]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[17]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[16]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[15]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[14]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[13]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[12]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[11]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[10]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[9]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[8]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[7]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[6]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[5]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[4]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[3]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[2]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[1]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Links[0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/CageLink.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/CageLink.py",
+      "source_sha256": "c7bb4bf7c85371386dcc768ab1b1f0f3dc288ed6720289edd323516657fd3209"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 3,
+      "declaration_line": 11,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "Faces",
+          "type": "tuple[convert.Formats.Fusion.TSplineCodec.Model.CageFace.CageFace, ...]"
+        },
+        {
+          "name": "Edges",
+          "type": "tuple[convert.Formats.Fusion.TSplineCodec.Model.CageEdge.CageEdge, ...]"
+        },
+        {
+          "name": "Vertices",
+          "type": "tuple[convert.Formats.Fusion.TSplineCodec.Model.CageVertex.CageVertex, ...]"
+        },
+        {
+          "name": "Links",
+          "type": "tuple[convert.Formats.Fusion.TSplineCodec.Model.CageLink.CageLink, ...]"
+        },
+        {
+          "name": "EndConditions",
+          "type": "tuple[convert.Formats.Fusion.TSplineCodec.Model.EndCondition.EndCondition, ...]"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.CageTopology",
+      "name": "CageTopology",
+      "paths": [
+        "$.Forms[0].Surface.Topology",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/CageTopology.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/CageTopology.py",
+      "source_sha256": "09d258a2488adb35529c2b1d15777235f930a2ef60f75f01b3284c285623c946"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 36,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "OriginLink",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "Direction",
+          "type": "<class 'str'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.CageVertex",
+      "name": "CageVertex",
+      "paths": [
+        "$.Forms[0].Surface.Topology.Vertices[11]",
+        "$.Forms[0].Surface.Topology.Vertices[10]",
+        "$.Forms[0].Surface.Topology.Vertices[9]",
+        "$.Forms[0].Surface.Topology.Vertices[8]",
+        "$.Forms[0].Surface.Topology.Vertices[7]",
+        "$.Forms[0].Surface.Topology.Vertices[6]",
+        "$.Forms[0].Surface.Topology.Vertices[5]",
+        "$.Forms[0].Surface.Topology.Vertices[4]",
+        "$.Forms[0].Surface.Topology.Vertices[3]",
+        "$.Forms[0].Surface.Topology.Vertices[2]",
+        "$.Forms[0].Surface.Topology.Vertices[1]",
+        "$.Forms[0].Surface.Topology.Vertices[0]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[11]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[10]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[9]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[8]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[7]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[6]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[5]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[4]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[3]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.Vertices[0]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[11]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[10]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[9]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[8]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[7]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[6]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[5]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[4]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[3]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[2]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[1]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.Vertices[0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/CageVertex.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/CageVertex.py",
+      "source_sha256": "27e1fad786968aaaf6e6ed9b014b831e9e4f09ca465ecfa488f1b321268f0d48"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 30,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "VertexIndex",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "SpokeLengths",
+          "type": "tuple[int, ...]"
+        },
+        {
+          "name": "GripIndices",
+          "type": "tuple[int, ...]"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.CompoundGrip",
+      "name": "CompoundGrip",
+      "paths": [
+        "$.Forms[0].Surface.Mapping.Compounds[9]",
+        "$.Forms[0].Surface.Mapping.Compounds[8]",
+        "$.Forms[0].Surface.Mapping.Compounds[7]",
+        "$.Forms[0].Surface.Mapping.Compounds[6]",
+        "$.Forms[0].Surface.Mapping.Compounds[5]",
+        "$.Forms[0].Surface.Mapping.Compounds[4]",
+        "$.Forms[0].Surface.Mapping.Compounds[3]",
+        "$.Forms[0].Surface.Mapping.Compounds[2]",
+        "$.Forms[0].Surface.Mapping.Compounds[1]",
+        "$.Forms[0].Surface.Mapping.Compounds[0]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Compounds[9]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Compounds[8]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Compounds[7]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Compounds[6]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Compounds[5]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Compounds[4]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Compounds[3]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Compounds[2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Compounds[1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Compounds[0]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Compounds[9]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Compounds[8]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Compounds[7]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Compounds[6]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Compounds[5]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Compounds[4]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Compounds[3]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Compounds[2]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Compounds[1]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Compounds[0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/CompoundGrip.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/CompoundGrip.py",
+      "source_sha256": "bbf16866a1934bf51ea226f357e3575a2eadbd8fd05a49b46a2e98932e23c48f"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 90,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "CoordX",
+          "type": "<class 'float'>"
+        },
+        {
+          "name": "CoordY",
+          "type": "<class 'float'>"
+        },
+        {
+          "name": "CoordZ",
+          "type": "<class 'float'>"
+        },
+        {
+          "name": "Weight",
+          "type": "<class 'float'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.ControlGrip",
+      "name": "ControlGrip",
+      "paths": [
+        "$.Forms[0].Surface.Grips[29]",
+        "$.Forms[0].Surface.Grips[28]",
+        "$.Forms[0].Surface.Grips[27]",
+        "$.Forms[0].Surface.Grips[26]",
+        "$.Forms[0].Surface.Grips[25]",
+        "$.Forms[0].Surface.Grips[24]",
+        "$.Forms[0].Surface.Grips[23]",
+        "$.Forms[0].Surface.Grips[22]",
+        "$.Forms[0].Surface.Grips[21]",
+        "$.Forms[0].Surface.Grips[20]",
+        "$.Forms[0].Surface.Grips[19]",
+        "$.Forms[0].Surface.Grips[18]",
+        "$.Forms[0].Surface.Grips[17]",
+        "$.Forms[0].Surface.Grips[16]",
+        "$.Forms[0].Surface.Grips[15]",
+        "$.Forms[0].Surface.Grips[14]",
+        "$.Forms[0].Surface.Grips[13]",
+        "$.Forms[0].Surface.Grips[12]",
+        "$.Forms[0].Surface.Grips[11]",
+        "$.Forms[0].Surface.Grips[10]",
+        "$.Forms[0].Surface.Grips[9]",
+        "$.Forms[0].Surface.Grips[8]",
+        "$.Forms[0].Surface.Grips[7]",
+        "$.Forms[0].Surface.Grips[6]",
+        "$.Forms[0].Surface.Grips[5]",
+        "$.Forms[0].Surface.Grips[4]",
+        "$.Forms[0].Surface.Grips[3]",
+        "$.Forms[0].Surface.Grips[2]",
+        "$.Forms[0].Surface.Grips[1]",
+        "$.Forms[0].Surface.Grips[0]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[29]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[28]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[27]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[26]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[25]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[24]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[23]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[22]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[21]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[20]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[19]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[18]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[17]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[16]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[15]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[14]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[13]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[12]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[11]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[10]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[9]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[8]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[7]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[6]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[5]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[4]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[3]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Grips[0]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[29]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[28]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[27]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[26]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[25]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[24]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[23]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[22]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[21]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[20]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[19]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[18]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[17]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[16]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[15]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[14]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[13]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[12]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[11]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[10]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[9]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[8]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[7]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[6]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[5]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[4]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[3]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[2]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[1]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Grips[0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/ControlGrip.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/ControlGrip.py",
+      "source_sha256": "7df82136dbf8f6625e8c45c655280d34710a3e73a298bafdbf76b1c86a5266db"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 3,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "EdgeIndices",
+          "type": "tuple[int, ...]"
+        },
+        {
+          "name": "VertexIndices",
+          "type": "tuple[int, ...]"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.CreaseData",
+      "name": "CreaseData",
+      "paths": [
+        "$.Forms[0].Surface.Creases",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Creases",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Creases"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/CreaseData.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/CreaseData.py",
+      "source_sha256": "48f6c111f864013845e136a107360e2d1794a194389cebe5ef3976afb7064730"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 30,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "EdgeIndex",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "EndValue",
+          "type": "<class 'float'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.EndCondition",
+      "name": "EndCondition",
+      "paths": [
+        "$.Forms[0].Surface.Topology.EndConditions[9]",
+        "$.Forms[0].Surface.Topology.EndConditions[8]",
+        "$.Forms[0].Surface.Topology.EndConditions[7]",
+        "$.Forms[0].Surface.Topology.EndConditions[6]",
+        "$.Forms[0].Surface.Topology.EndConditions[5]",
+        "$.Forms[0].Surface.Topology.EndConditions[4]",
+        "$.Forms[0].Surface.Topology.EndConditions[3]",
+        "$.Forms[0].Surface.Topology.EndConditions[2]",
+        "$.Forms[0].Surface.Topology.EndConditions[1]",
+        "$.Forms[0].Surface.Topology.EndConditions[0]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.EndConditions[9]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.EndConditions[8]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.EndConditions[7]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.EndConditions[6]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.EndConditions[5]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.EndConditions[4]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.EndConditions[3]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.EndConditions[2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.EndConditions[1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Topology.EndConditions[0]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.EndConditions[9]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.EndConditions[8]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.EndConditions[7]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.EndConditions[6]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.EndConditions[5]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.EndConditions[4]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.EndConditions[3]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.EndConditions[2]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.EndConditions[1]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Topology.EndConditions[0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/EndCondition.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/EndCondition.py",
+      "source_sha256": "8b215811763bea29a5843064cb423da421d890f491926fdf0cf39f0a0f57152c"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 3,
+      "declaration_line": 8,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "Owners",
+          "type": "tuple[convert.Formats.Fusion.TSplineCodec.Model.GripOwner.GripOwner, ...]"
+        },
+        {
+          "name": "Compounds",
+          "type": "tuple[convert.Formats.Fusion.TSplineCodec.Model.CompoundGrip.CompoundGrip, ...]"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.GripMapping",
+      "name": "GripMapping",
+      "paths": [
+        "$.Forms[0].Surface.Mapping",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/GripMapping.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/GripMapping.py",
+      "source_sha256": "2b2d6d4a24248659f4604a44d5cc350c106c0c803463f0523905eea5f834ffa1"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 90,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "VertexIndex",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "IsPrimary",
+          "type": "<class 'bool'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.GripOwner",
+      "name": "GripOwner",
+      "paths": [
+        "$.Forms[0].Surface.Mapping.Owners[29]",
+        "$.Forms[0].Surface.Mapping.Owners[28]",
+        "$.Forms[0].Surface.Mapping.Owners[27]",
+        "$.Forms[0].Surface.Mapping.Owners[26]",
+        "$.Forms[0].Surface.Mapping.Owners[25]",
+        "$.Forms[0].Surface.Mapping.Owners[24]",
+        "$.Forms[0].Surface.Mapping.Owners[23]",
+        "$.Forms[0].Surface.Mapping.Owners[22]",
+        "$.Forms[0].Surface.Mapping.Owners[21]",
+        "$.Forms[0].Surface.Mapping.Owners[20]",
+        "$.Forms[0].Surface.Mapping.Owners[19]",
+        "$.Forms[0].Surface.Mapping.Owners[18]",
+        "$.Forms[0].Surface.Mapping.Owners[17]",
+        "$.Forms[0].Surface.Mapping.Owners[16]",
+        "$.Forms[0].Surface.Mapping.Owners[15]",
+        "$.Forms[0].Surface.Mapping.Owners[14]",
+        "$.Forms[0].Surface.Mapping.Owners[13]",
+        "$.Forms[0].Surface.Mapping.Owners[12]",
+        "$.Forms[0].Surface.Mapping.Owners[11]",
+        "$.Forms[0].Surface.Mapping.Owners[10]",
+        "$.Forms[0].Surface.Mapping.Owners[9]",
+        "$.Forms[0].Surface.Mapping.Owners[8]",
+        "$.Forms[0].Surface.Mapping.Owners[7]",
+        "$.Forms[0].Surface.Mapping.Owners[6]",
+        "$.Forms[0].Surface.Mapping.Owners[5]",
+        "$.Forms[0].Surface.Mapping.Owners[4]",
+        "$.Forms[0].Surface.Mapping.Owners[3]",
+        "$.Forms[0].Surface.Mapping.Owners[2]",
+        "$.Forms[0].Surface.Mapping.Owners[1]",
+        "$.Forms[0].Surface.Mapping.Owners[0]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[29]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[28]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[27]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[26]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[25]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[24]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[23]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[22]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[21]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[20]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[19]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[18]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[17]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[16]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[15]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[14]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[13]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[12]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[11]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[10]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[9]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[8]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[7]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[6]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[5]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[4]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[3]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[2]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[1]",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Mapping.Owners[0]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[29]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[28]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[27]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[26]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[25]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[24]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[23]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[22]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[21]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[20]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[19]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[18]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[17]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[16]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[15]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[14]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[13]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[12]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[11]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[10]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[9]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[8]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[7]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[6]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[5]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[4]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[3]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[2]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[1]",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Mapping.Owners[0]"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/GripOwner.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/GripOwner.py",
+      "source_sha256": "a128438ddd267eb5811d821ec0829c028912ff55199d57ade7ba1ea448f399ad"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 3,
+      "declaration_line": 6,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "Degree",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "CapType",
+          "type": "<class 'str'>"
+        },
+        {
+          "name": "StarSmoothness",
+          "type": "<class 'float'>"
+        },
+        {
+          "name": "UnitScale",
+          "type": "<class 'float'>"
+        },
+        {
+          "name": "UnitName",
+          "type": "<class 'str'>"
+        },
+        {
+          "name": "EndConditions",
+          "type": "<class 'str'>"
+        },
+        {
+          "name": "StarKnotRule",
+          "type": "<class 'str'>"
+        },
+        {
+          "name": "Tolerance",
+          "type": "<class 'float'>"
+        },
+        {
+          "name": "GeometryTol",
+          "type": "<class 'float'>"
+        },
+        {
+          "name": "VersionCount",
+          "type": "<class 'int'>"
+        },
+        {
+          "name": "BehaviorVersion",
+          "type": "<class 'str'>"
+        },
+        {
+          "name": "CompatVersion",
+          "type": "<class 'str'>"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.SurfaceHeader",
+      "name": "SurfaceHeader",
+      "paths": [
+        "$.Forms[0].Surface.Header",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface.Header",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface.Header"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/SurfaceHeader.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/SurfaceHeader.py",
+      "source_sha256": "1de4bae3e1504ac25004334f0ae23d7899bbf6f7335e9483b026f2028afc42ad"
+    },
+    {
+      "bases": [
+        "builtins.object"
+      ],
+      "count": 3,
+      "declaration_line": 12,
+      "evidence_confidence": "confirmed registry omission for an existing declared record; no new native grammar qualification",
+      "exact_annotated_frozen_object_dataclass": true,
+      "existing_inspector_namespace_eligible": false,
+      "fields": [
+        {
+          "name": "Header",
+          "type": "<class 'convert.Formats.Fusion.TSplineCodec.Model.SurfaceHeader.SurfaceHeader'>"
+        },
+        {
+          "name": "Topology",
+          "type": "<class 'convert.Formats.Fusion.TSplineCodec.Model.CageTopology.CageTopology'>"
+        },
+        {
+          "name": "Grips",
+          "type": "tuple[convert.Formats.Fusion.TSplineCodec.Model.ControlGrip.ControlGrip, ...]"
+        },
+        {
+          "name": "Mapping",
+          "type": "convert.Formats.Fusion.TSplineCodec.Model.GripMapping.GripMapping | None"
+        },
+        {
+          "name": "Creases",
+          "type": "convert.Formats.Fusion.TSplineCodec.Model.CreaseData.CreaseData | None"
+        },
+        {
+          "name": "Symmetry",
+          "type": "convert.Formats.Fusion.TSplineCodec.Model.PlaneSymmetry.PlaneSymmetry | None"
+        },
+        {
+          "name": "SmartGrips",
+          "type": "tuple[int, ...]"
+        }
+      ],
+      "frozen": true,
+      "module": "convert.Formats.Fusion.TSplineCodec.Model.TsplineSurface",
+      "name": "TsplineSurface",
+      "paths": [
+        "$.Forms[0].Surface",
+        "$.Snapshots[0].Snapshot.Entities[7].Surface.Subtrans.Surface",
+        "$.Bodies[0].History.Entities[9].Surface.Subtrans.Surface"
+      ],
+      "relative_source": "src/convert/Formats/Fusion/TSplineCodec/Model/TsplineSurface.py",
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Model/TsplineSurface.py",
+      "source_sha256": "51988c12037e26b1e7b3443e119c889b9d1f2498a606dbfc2f090dd14ecf8a23"
+    }
+  ],
+  "existing_automation": {
+    "baseline_inspect_outputs": "[] for all three controls",
+    "candidate_validation": "The unchanged InspectState main roundtrip mechanism succeeds twice per control against the temporary SDK",
+    "missing_capability": "InspectState missing_records only proposes BrepCodec.Journal classes; encountering DocumentForm or TSplineCodec.Model records immediately returns [], so RepairState returns None despite 19 missing exact dataclass registrations",
+    "repair_state_evidence": "/private/tmp/KitPlaneStateDiagnosis20261205/RepairStateRefusal.json",
+    "repair_state_result": null,
+    "rules_retained": "All 19 are individually declared, object-based, frozen dataclasses with only annotated class fields and no class keywords; no arbitrary class serializer or inspection namespace widening is proposed"
+  },
+  "finding": {
+    "actual_offender": {
+      "error": "ValueError",
+      "leaf_type": "convert.Formats.Fusion.BrepCodec.Journal.Spline.TsplineSurf.TsplineSurf",
+      "line": 68,
+      "message": "Unsupported Fusion semantic-state value",
+      "paths": [
+        "$.Bodies[0].History.Entities[9].Surface"
+      ],
+      "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/adapters/Fusion/State/EncodeState.py"
+    },
+    "additional_document_chain": "DocumentModel.Forms[0] -> DocumentForm -> TsplineSurface -> existing TSM cage/grip/header records",
+    "confidence": "confirmed registry omission against declared SDK types and three recorded controls",
+    "explanation": "ReadDocument already parses TsplineSurf, its nested cache/subtransform/cage records, and DocumentForm into frozen dataclasses. EncodeState accepts only exact registered classes; 19 existing classes are missing from KStateTypes. The first thrown error is a TsplineSurf value, independently of the strict DcTSplineFeature class-name refusal.",
+    "first_journal_chain": [
+      "DocumentModel.Bodies[0].History.Entities[9].Surface",
+      "TsplineSurf.Cache -> NubsSurface -> SplineKnot",
+      "TsplineSurf.Subtrans -> SubtransNode -> TsplineSurface and PatchCell"
+    ]
+  },
+  "gotcha": {
+    "actual": "The strict exact-type JSON registry omits the form and T-spline data closure, and the automatic repair probe refuses that mixed namespace silently with []",
+    "expectation": "A lower codec model built entirely from declared dataclasses can be exposed through semantic-state reporting",
+    "workaround": "Register only the existing individually verified classes in the explicit registries; retain general repair refusal until a separately reviewed bounded extension is justified"
+  },
+  "next_action_for_root": "Review and, if authorized, apply the exact registry-only patch with the repository-required change entry and regression integration coverage; keep the strict DcTSplineFeature semantic refusal and all native qualification obligations open",
+  "original_pipeline_failure": {
+    "path": "/private/tmp/KitDecodeGraphPlane20261205/FileScope.json",
+    "retained": true,
+    "sha256": "3827f5144dcb3cfde0c14fff7bbe7a8543f8a43fa0ec740879a59dcf11c0de43"
+  },
+  "owner": "root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+  "proposed_patch": {
+    "changes": [
+      {
+        "after_sha256": "cb3dcd7d2e07c876be520baf3b859ddcc2e6a4b5345cc29fe23b155a8062bbbd",
+        "before_sha256": "1ffc0017156844aa36339f9c1a0bbea9a91c072073f2dddcfbced91bfebbcf14",
+        "path": "src/convert/adapters/Fusion/State/Types/BrepTypes.py"
+      },
+      {
+        "after_sha256": "8fcd14170290c6383e15055862c0797020c8a6761b6afdd00112b02a96ecc9ea",
+        "before_sha256": null,
+        "path": "src/convert/adapters/Fusion/State/Types/FormTypes.py"
+      },
+      {
+        "after_sha256": "798bdc888e76b3a7521762938576b851abcd35cbbbfed3494df1831831b569a5",
+        "before_sha256": "88ba4ec02c98626158f34cc39026da3eb0982210bea42ffa710b2cf0c8a6c2e8",
+        "path": "src/convert/adapters/Fusion/State/StateTypes.py"
+      }
+    ],
+    "changes_applied_to_root_checkout": false,
+    "form_records": 14,
+    "journal_records": 5,
+    "no_general_serializer": true,
+    "no_new_payload_or_default_tables": true,
+    "patch_sha256": "e9730930fee50f9241f4e80abf2936beb8b0d97182840e41085023ce367fb0fe",
+    "path": "/private/tmp/KitPlaneStateDiagnosis20261205/Proposed.patch",
+    "records": 19,
+    "registry_only": true,
+    "retains": [
+      "Exact registered-class membership",
+      "Exact field-set checks including unknown/missing fields",
+      "Existing depth, numeric and byte limits",
+      "Existing TSM/record tail checks and explicit bulk-slack ownership",
+      "All strict semantic decoding refusals"
+    ],
+    "temporary_sdk": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src"
+  },
+  "python": "3.14.6 (main, Jul 23 2026, 14:51:00) [Clang 22.1.3 ]",
+  "python_executable": "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+  "qualification_limits": [
+    "These are three saves of one native design, not independent holdout designs",
+    "No new native file-format rule, feature meaning or production contract is qualified",
+    "No native CAD application calls, model-provider calls, project changes, PR operations, source writes or branch mutations were performed",
+    "No donor payload, donor fallback, opaque-tail waiver, class alias or permissive serializer was added",
+    "Strict semantic decoding still raises Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202 for all three controls",
+    "No native application acceptance, body/mass qualification, driving edit/rebuild qualification, complete conversion or parent feature completion is claimed",
+    "Existing source bulk slack remains retained as source state; state equality does not prove its semantics"
+  ],
+  "scope": "read-only diagnostic of existing root-owned frozen ActSlack Plane controls",
+  "source_evidence": [
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/DocumentCodec/ReadDocument.py",
+      "relative": "src/convert/Formats/Fusion/DocumentCodec/ReadDocument.py",
+      "sha256": "0bafe71d4b74cddcf8169c0139cb2c75d0426a09ae63d1aa12933a492f672d32"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/DocumentCodec/Records/ReadDocSchemas.py",
+      "relative": "src/convert/Formats/Fusion/DocumentCodec/Records/ReadDocSchemas.py",
+      "sha256": "4ddcdfdff6312ea735b8734e927714daf22caab7260736357b844ae7fbc1cd03"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/DocumentCodec/Vocabulary/FormClasses.json",
+      "relative": "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/FormClasses.json",
+      "sha256": "71ec911ad1c308978a84bb1ecc36fe862b432c4b8bd54d7748d96595bc175dc9"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/DocumentCodec/Reading/ReadDocParts.py",
+      "relative": "src/convert/Formats/Fusion/DocumentCodec/Reading/ReadDocParts.py",
+      "sha256": "e520ac3f283d6369ff4895ee65f3d48889ac078ca658d59ef97766c4d117732d"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/DocumentCodec/Auxiliary/Form/ReadFormPart.py",
+      "relative": "src/convert/Formats/Fusion/DocumentCodec/Auxiliary/Form/ReadFormPart.py",
+      "sha256": "0de0e45b2fc716f9668639134e8dcc2d351cd2d26ddb20471d63b35713fe61c9"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Complex/Grammar/ReadRuleMut.py",
+      "relative": "src/convert/Formats/Fusion/BrepCodec/Journal/Complex/Grammar/ReadRuleMut.py",
+      "sha256": "aa798ac98670961a99df0031cecc5e2f0568da2bd7ca365a4a753d667b4fa1a8"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadTsplSurf.py",
+      "relative": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadTsplSurf.py",
+      "sha256": "312ecc1a7036e6767930d9fe328e988c761eaa148290b2ddc590241557593549"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadNubsSurf.py",
+      "relative": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadNubsSurf.py",
+      "sha256": "2c8764098deaa8d5123dee765299eefe51c4436aff74b2393f0ff2dd5dc7e320"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadKnotsMut.py",
+      "relative": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadKnotsMut.py",
+      "sha256": "e11c384a7123971208d4ed9ebed847e408cc0dc2a5f9feeba3b734b9d34ce8bc"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadTransScope.py",
+      "relative": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadTransScope.py",
+      "sha256": "d2d165a9af126b27a43c5501a8d11f32a11b6f4216e1ea52b0cfe0977b4ac11c"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadSubtrans.py",
+      "relative": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadSubtrans.py",
+      "sha256": "40ac5b59455bde572e5ec68973209d4d4b202b709b3d4436b458c59e74c6e0c2"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadPatchRow.py",
+      "relative": "src/convert/Formats/Fusion/BrepCodec/Journal/Spline/Reading/ReadPatchRow.py",
+      "sha256": "159eb88bb180da57a5ead5797c75c12f616604930c67c2e76c0b8a9aab1f4a1f"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/ReadTspline.py",
+      "relative": "src/convert/Formats/Fusion/TSplineCodec/ReadTspline.py",
+      "sha256": "847f03e45e8a64e55af3cf2adef6615986bcb7696ab076b7b7d9ff6bae99b589"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Reading/ReadHeader.py",
+      "relative": "src/convert/Formats/Fusion/TSplineCodec/Reading/ReadHeader.py",
+      "sha256": "5132ec0425d8a0088ff9916a243adfba6c910d3c67870b9828fb3fe1ec7f6be1"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Reading/ReadTopology.py",
+      "relative": "src/convert/Formats/Fusion/TSplineCodec/Reading/ReadTopology.py",
+      "sha256": "746e0a053bac06eaca6f04ce27d44dabdafe529c0fc84235d4c24a980111b58a"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Reading/ReadFace.py",
+      "relative": "src/convert/Formats/Fusion/TSplineCodec/Reading/ReadFace.py",
+      "sha256": "25b361aea0c0909970daeef2e722ad588c6a1de17a1112189d7826f578c9c561"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Reading/ReadMapping.py",
+      "relative": "src/convert/Formats/Fusion/TSplineCodec/Reading/ReadMapping.py",
+      "sha256": "b415fb0bd4f1d9c274e91b5914963f0495808c4352f1623bf3d9c60f9b2bad4c"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Reading/ReadCompound.py",
+      "relative": "src/convert/Formats/Fusion/TSplineCodec/Reading/ReadCompound.py",
+      "sha256": "c66a2a93f0bccacb0b4c712babb3cd62e1995af1b90d69d7d96a8eb3038c4ea3"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Reading/ReadCreases.py",
+      "relative": "src/convert/Formats/Fusion/TSplineCodec/Reading/ReadCreases.py",
+      "sha256": "629213b79444dc63c17f9bfa82b36ca9ffd747a831d87038e125a54144095a6c"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/TSplineCodec/Reading/ReadFooter.py",
+      "relative": "src/convert/Formats/Fusion/TSplineCodec/Reading/ReadFooter.py",
+      "sha256": "e091ff893907ec6cd3f61a9d83288c85ba389081e26637dbf8a028c26e298c78"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/adapters/Fusion/State/EncodeState.py",
+      "relative": "src/convert/adapters/Fusion/State/EncodeState.py",
+      "sha256": "b14e6a322b505729180fb5f69e8d567cfd74188e351841adf9a3336fb2a50648"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/adapters/Fusion/State/DecodeState.py",
+      "relative": "src/convert/adapters/Fusion/State/DecodeState.py",
+      "sha256": "e1fce068d769394085d4ec8a7e871b377cf38ac7e1004911a2c5c1d59cfd1a79"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/src/convert/adapters/Fusion/State/DecodeRecord.py",
+      "relative": "src/convert/adapters/Fusion/State/DecodeRecord.py",
+      "sha256": "dd62952f9d5bd5b293d9c241005cd6f6c6a7afbf5a19e35d6c029a074ea0130d"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/RepairState.py",
+      "relative": "re/automation/InferenceGrid/RepairState.py",
+      "sha256": "f1cd61a2faec4f09323e77ac76fbda6530a351363deb3750e5bfff846b8d549e"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "relative": "re/automation/InferenceGrid/InspectState.py",
+      "sha256": "de6dacd8b260084f1f68427dc74f65fe176d40126b903758ffaec5529ea0da19"
+    },
+    {
+      "path": "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Probe.json",
+      "relative": "re/Fusion/LocalOracle/ActSlack/Probe.json",
+      "sha256": "7e0d01c7b7348276c7db42ab422fe6f8afda46cdd9f4f1b85fd2500d289eef87"
+    }
+  ],
+  "source_snapshot_manifest": {
+    "path": "/private/tmp/KitPlaneStateDiagnosis20261205/SourceManifest.json",
+    "sha256": "819a74711dc2364a5341faaf5aaf51f6052ce8c0036005532dac3f1f3414a669"
+  },
+  "source_snapshot_verification": {
+    "base": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+    "changed_candidate_tracked_files": [
+      "src/convert/adapters/Fusion/State/StateTypes.py",
+      "src/convert/adapters/Fusion/State/Types/BrepTypes.py"
+    ],
+    "new_candidate_files": [
+      "src/convert/adapters/Fusion/State/Types/FormTypes.py"
+    ],
+    "root_tracked_src_matches_base": true,
+    "tracked_files": 4862
+  },
+  "status": "diagnosed; explicit registry-only proposal passes bounded offline source-state verification; strict semantic decoding remains refused",
+  "strict_native_feature_schema": {
+    "declaration": {
+      "BaseGuid": "2FCB0587-233E-449B-9724-9AAE5AA23647",
+      "ClassGuid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+      "ClassSpace": "Fusion",
+      "IsValue": false,
+      "Members": [
+        {
+          "FieldName": "bIsAGDFormFeature",
+          "IsSaved": true,
+          "ValueType": {
+            "KindValue": "bool"
+          }
+        },
+        {
+          "FieldName": "computableActions",
+          "IsSaved": true,
+          "ValueType": {
+            "Arguments": [
+              {
+                "ClassGuid": "E8BDB9D4-2E39-405C-B05E-E2206AD3F125",
+                "KindValue": "ref"
+              }
+            ],
+            "KindValue": "sequence"
+          }
+        },
+        {
+          "FieldName": "rTSplineToolBody",
+          "IsSaved": true,
+          "ValueType": {
+            "ClassGuid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+            "KindValue": "ref"
+          }
+        },
+        {
+          "FieldName": "subDInfoMap",
+          "IsSaved": true,
+          "ValueType": {
+            "Arguments": [
+              {
+                "ClassGuid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+                "KindValue": "ref"
+              },
+              {
+                "Arguments": [
+                  {
+                    "KindValue": "u64"
+                  },
+                  {
+                    "ClassGuid": "B7F34D7B-DAC4-41A5-B67D-D672537C3BFA",
+                    "KindValue": "ref"
+                  }
+                ],
+                "KindValue": "pair"
+              }
+            ],
+            "KindValue": "map"
+          }
+        }
+      ],
+      "NameValue": "DcTSplineFeature",
+      "SchemaVersion": 5
+    },
+    "qualification": "Already declared by the lower document codec; not added to strict native graph vocabulary by this proposal",
+    "source": "/private/tmp/KitCadScopeCompletion20261205/src/convert/Formats/Fusion/DocumentCodec/Vocabulary/FormClasses.json"
+  },
+  "tail_refusals": [
+    {
+      "error": "ValueError",
+      "message": "Unsupported trailing TSM records",
+      "mutation": "append unknown_tail 1 line after footer",
+      "payload_sha256": "5502109e9d89d7009895fb1b22c5e262b1c378d593424df6f2f6ce1d7fd29dd7",
+      "refused": true,
+      "source": "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d"
+    },
+    {
+      "error": "ValueError",
+      "message": "Unsupported trailing TSM records",
+      "mutation": "append unknown_tail 1 line after footer",
+      "payload_sha256": "5502109e9d89d7009895fb1b22c5e262b1c378d593424df6f2f6ce1d7fd29dd7",
+      "refused": true,
+      "source": "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d"
+    },
+    {
+      "error": "ValueError",
+      "message": "Unsupported trailing TSM records",
+      "mutation": "append unknown_tail 1 line after footer",
+      "payload_sha256": "5502109e9d89d7009895fb1b22c5e262b1c378d593424df6f2f6ce1d7fd29dd7",
+      "refused": true,
+      "source": "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d"
+    }
+  ],
+  "task": "CadCampaignCompletion20261205"
+}

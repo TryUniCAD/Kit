@@ -30,6 +30,12 @@ Omitting both modes or setting both to false preserves the host compressor. Enab
 
 ## Encoding boundary
 
+The selected encoder also applies when two nearby millimetre lengths map to
+one metre word. See [the canonical comparison](../../../Gotchas/Conversion/Solidworks/Archive/EquivalentLengthsNeedSameCompressor.md).
+The expanded depth scenarios request that unmeasured length through JSON
+and check that the receipt fails with the output stream untouched. They
+then use the same stream for the measured depth. Candidate execution is pending.
+
 [Windows CPython 3.14.6](https://github.com/python/cpython/blob/v3.14.6/PCbuild/get_externals.bat#L58) uses zlib-ng 2.2.4. The Python encoder targets its level-one [quick strategy](https://github.com/zlib-ng/zlib-ng/blob/2.2.4/deflate_quick.c) with the default window and memory settings. It uses a [four-byte hash](https://github.com/zlib-ng/zlib-ng/blob/2.2.4/insert_string.c), [one recent start](https://github.com/zlib-ng/zlib-ng/blob/2.2.4/insert_string_tpl.h), the [window refill rules](https://github.com/zlib-ng/zlib-ng/blob/2.2.4/deflate.c#L1176-L1239) and fixed codes. See [finish and refill boundaries](../../../Gotchas/Solidworks/Compression/QuickDeflateFinishBoundary.md) and [attribution](../../../../src/convert/adapters/solidworks/Container/Classic/ZlibLicense.md). Python compression costs more time than native compression. Compatibility is bounded by the measurements below.
 
 ## Windows SDK publication on 2027-01-01
