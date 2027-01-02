@@ -44,6 +44,9 @@ Treat each indexed path as untrusted text. The reader opens no linked models. Dr
 For [saved view positions](../../Changes/Solidworks/Inspection/Drawings/SolidworksViewPlacements.md), pass the drawing bytes to `convert.adapters.solidworks.SheetInventory.Placement.InspectViews.InspectViews`.
 The result keeps the same `Inventory`. `Positions` lists saved centres in metres and view scales in display order. `SoleOwner` identifies the view only when the inventory and display each have a single entry. Multi-view positions remain unassigned.
 
+For a drawing with exactly one positioned model view, pass its bytes to `convert.adapters.solidworks.SheetInventory.Orientation.InspectRotation.InspectRotation`.
+The [saved transform](../../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingFrames.md) exposes the stored basis and a `Project` operation from a model point to sheet coordinates in metres. Multiple views or ambiguous transforms raise `ValueError`. This operation cannot establish a named orientation or predict a rebuild.
+
 ## Conversion options
 
 | Keyword                | Default | Meaning                                           |

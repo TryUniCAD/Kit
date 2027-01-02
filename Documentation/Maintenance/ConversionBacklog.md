@@ -206,6 +206,8 @@ Branch `codex/sw-single-view-orientation-01a2d14d`. Delivery PR pending. Work on
 Inspect the unique finite rotation, translation and direction for a single positioned model view. Reject ambiguous transforms, non-rotations and missing ownership. Project model points to the sheet using the saved scale. Compare disclosed front, top, right and isometric matrices on both Windows runtimes and require shared integration. No render, edits, drawing conversion or catalogue acceptance.
 Use the [published orientation grammar](https://github.com/TryUniCAD/Kit/blob/354e443f662586f8104da3589f4f95f2d28275e7/src/convert/adapters/solidworks/drawing/Orientations.py) and [pinned inventory](../../re/solidworks/SheetInventory/README.md). No discovery, reserved data or native resource. Keep #1027, #1028 and #121 front-view construction separate.
 
+[Frame evidence](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingFrames.md#evidence) Windows SDK 3511374b6c2bf8af81edfa765676ae1610a10e69 recovered all six single-view #108 drawings on Python 3.13.0 and 3.14.6. Both exports agreed. Across six positions and 42 point projections per runtime, the largest absolute differences from the published rotations and derived point coordinates were 3.56e-15 and 1.67e-16 m respectively. Each inventory and placement matched #1037. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+
 ### B08-ViewPlacements
 
 Status is checking. [Task 366024604](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366024604) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
