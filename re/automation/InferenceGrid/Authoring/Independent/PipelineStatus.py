@@ -3,10 +3,13 @@
 import argparse
 import ast
 from collections import Counter
+from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
+import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -20,6 +23,8 @@ import GapProgress
 REGISTER = ROOT / 're/automation/Planning/GapPipeline.json'
 STATES = {'live_in_tree', 'implemented_disconnected', 'draft', 'missing',
           'blocked_on_windows', 'blocked_on_solidworks', 'blocked_on_evidence'}
+# A live supervisor publishes every 20 seconds, or later while it verifies a large store.
+QUIET_SECONDS = 180
 
 
 def source_path(value):
@@ -101,26 +106,125 @@ def load_json(path):
     return value
 
 
-def sessions(store):
+def sessions(store, *, results=False):
     database = store / 'ledger.sqlite3'
     if not database.is_file() or database.is_symlink():
         raise ValueError('controller ledger missing or unsafe')
     with sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True, timeout=.25) as db:
         db.row_factory = sqlite3.Row
-        rows = db.execute('SELECT * FROM gap_sessions').fetchall()
+        query = ('SELECT s.*, j.state AS job_state, j.result AS result_pin FROM gap_sessions s JOIN jobs j ON j.id=s.job'
+                 if results else 'SELECT * FROM gap_sessions')
+        rows = db.execute(query).fetchall()
         return {row['job']: dict(row) for row in rows}
 
 
-def alive(pid, started):
-    return bool(type(pid) is int and isinstance(started, str) and started and
-                process_start(pid, live=True) == started)
+def unknown_investigations():
+    return dict(completed_investigations=None, resolved_records=None, original_gaps_closed=None)
+
+
+def pinned_json(path, pin):
+    raw = Path(path).read_bytes()
+    if sha256(raw).hexdigest() != pin:
+        raise ValueError('report evidence changed')
+    return json.loads(raw)
+
+
+def verified_decision(item, session):
+    result = json.loads(session['result'])
+    if (result['job'] != item['id'] or result['outcome'] != 'completed'
+            or digest(result) != session['result_pin']):
+        raise ValueError('unbound result')
+    evidence, = [e for e in result['evidence'] if Path(e['path']).name == 'Decision.json']
+    report = pinned_json(evidence['path'], evidence['sha256'])
+    if (report['schema_version'] != 1 or report['gap'] != item['gap'] or report['decision'] != item['decision']
+            or report['reader_revision'] != item['pins']['reader_revision'] or report['refused'] != []
+            or report['capture_authorized'] is not False):
+        raise ValueError('decision does not match the investigation')
+    return report
+
+
+def decision_records(item, report, ranked):
+    if report['status'] == 'unused' and report['gap_status'] == 'set_aside' and item['decision'] == 'read_folder_record':
+        return set()
+    if report['status'] != 'resolved' or report['gap_status'] != 'open':
+        raise ValueError('no supported decision outcome')
+    finding = report['finding']
+    records = set()
+    for row in finding['records']:
+        if item['decision'] == 'identify_class':
+            valid = isinstance(finding['native_class'], str) and finding['native_class'] and row['native_class'] == finding['native_class']
+        elif item['decision'] == 'design_decision':
+            valid = finding['selector']['proven'] is True and isinstance(row['recipes'], list) and len(row['recipes']) == 1 and row['recipes'][0] in finding['candidates']
+        elif item['decision'] == 'missing_primitive':
+            valid = row['role'] in ('target', 'supporting') and row['recipe']
+        else:
+            valid = False
+        if not valid or not isinstance(row['feature'], str) or not row['feature']:
+            raise ValueError('missing record proof')
+        records.add((row['sha256'], row['feature']))
+    expected = {(pin, feature) for pin in ranked['usable_sources'] for feature in ranked['sources'][pin]['features']}
+    if not records or records != expected or set(report['sources']) != {pin for pin, _ in records}:
+        raise ValueError('record roster differs from the ranking')
+    return records
+
+
+def investigation_counts(paths, items, before, verified):
+    count = verified['discovery']['verified_results']
+    totals = dict(completed_investigations=count, resolved_records=None, original_gaps_closed=None)
+    if not count:
+        return totals
+    try:
+        after = sessions(paths['store'], results=True)
+        ranking = pinned_json(paths['ranking'], verified['snapshot']['ranking_sha256'])
+        withdrawn = {row['id'] for row in verified['blocked'] if row['state'] == 'evidence_changed'}
+        completed = [item for item in items if item['id'] not in withdrawn
+                     and after.get(item['id'], {}).get('job_state') == 'completed']
+        if len(completed) != count or any(before.get(i['id']) != after[i['id']] for i in completed):
+            return totals
+    except (OSError, sqlite3.Error, ValueError, KeyError, TypeError):
+        return totals
+    records, unknown, open_or_set_aside = set(), 0, set()
+    for item in completed:
+        try:
+            report = verified_decision(item, after[item['id']])
+            if report['gap_status'] in ('open', 'set_aside'):
+                open_or_set_aside.add(item['id'])
+            records.update(decision_records(item, report, ranking['ranked'][item['rank']]))
+        except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError):
+            unknown += 1
+    totals.update(investigations_without_record_proof=unknown, confirmed_resolved_records=len(records))
+    if not unknown:
+        totals['resolved_records'] = len(records)
+    if len(open_or_set_aside) == count:
+        totals['original_gaps_closed'] = 0
+    return totals
+
+
+def identity(pid, started):
+    """Only a measured mismatch or confirmed exit disproves an identity."""
+    if type(pid) is not int or pid <= 1 or not isinstance(started, str) or not started:
+        return None
+    try:
+        measured = process_start(pid, live=True)
+        if measured is not None:
+            return measured == started
+        if sys.platform == 'win32':
+            return False
+        # A missing /proc stamp can also mean access or decoding failed.
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+    except (OSError, ValueError, OverflowError):
+        return None
+    return None
 
 
 def current_running(report, session_rows):
     live, uncertain = [], []
     for item in report.get('running', []):
         row = session_rows.get(item.get('id'), {})
-        if row.get('phase') not in (None, 'settled', 'published') and alive(row.get('pid'), row.get('process_start')):
+        if row.get('phase') not in (None, 'settled', 'published') and identity(row.get('pid'), row.get('process_start')):
             live.append(dict(item, pid=row['pid']))
         else:
             uncertain.append(dict(item, reason='recorded worker is dead or identity cannot be verified; reconcile before retry'))
@@ -154,13 +258,30 @@ def supervisor_status(path):
     attempts = load_json(attempts_path) if attempts_path.is_file() else {}
     workers = {}
     for name, item in status.get('workers', {}).items():
+        if not isinstance(item, dict):
+            workers[name] = {'state': 'unknown (identity not verified)'}
+            continue
         state = item.get('state', 'unknown')
         if state in ('running', 'starting', 'active'):
-            record = attempts.get(name, {})
-            state = ('running' if item.get('pid') == record.get('pid') and
-                     alive(record.get('pid'), record.get('start')) else 'unknown (identity not verified)')
+            record = item if item.get('start') else attempts.get(name, {})
+            state = ('running' if isinstance(record, dict) and item.get('pid') == record.get('pid') and
+                     identity(record.get('pid'), record.get('start')) else 'unknown (identity not verified)')
         workers[name] = {'state': state, 'summary': item.get('summary'), 'detail': item.get('detail')}
-    return {'state': 'unknown (supervisor identity not recorded)',
+    updated = status.get('updated')
+    quiet = time.time() - updated if isinstance(updated, (int, float)) else None
+    if status.get('status') == 'stopped':
+        state = 'stopped'
+    elif not status.get('start'):
+        state = 'unknown (supervisor identity not recorded)'
+    elif (verified := identity(status.get('pid'), status['start'])) is None:
+        state = 'unknown (supervisor identity not verified)'
+    elif not verified:
+        state = 'not running'
+    elif quiet is None or quiet > QUIET_SECONDS:
+        state = 'unknown (process is alive but does not publish)'
+    else:
+        state = 'running'
+    return {'state': state, 'seconds_since_update': None if quiet is None else round(quiet),
             'workers': workers, 'evidence': str(path), 'attempts_evidence': str(attempts_path) if attempts_path.is_file() else None}
 
 
@@ -171,25 +292,44 @@ def collect(config, store, supervisor, exposure):
             'accepted_note': 'no capability acceptance gate verified; independent rule qualification is not native acceptance',
             'exposure': 'unknown (no exposure report supplied)', 'native_acceptance': 'not_established'}
     selection = None
+    report = None
     if config:
-        try:
-            cfg, paths, items, _, _ = GapProgress.reported(config)
-        except GapProgress.EmptyIntake as exc:
-            return dict(info, reason=str(exc), work_state='waiting', complete=False)
-        store = paths['store']
-        selection = load_json(paths['selection'])
-        if not (store / 'ledger.sqlite3').is_file():
-            info['reason'] = 'controller store not initialized; wake is required before current status'
-        else:
-            session_rows = sessions(store)
-            report = GapProgress.status(store, items, cfg['workers'], paths['stop_marker'])
-            info.update(report)
-            info['source'] = 'current controller verification'
         raw = load_json(config)
-        if 'intake' in raw:
-            state = Path(raw['intake']['state'])
-            info['intake'] = {'held': GapProgress.GapIntake.load(state / 'Current.json').get('held', {}),
-                              'failure': GapProgress.GapIntake.load(state / 'Failure.json') or None}
+        if isinstance(raw.get('store'), str) and Path(raw['store']).is_absolute():
+            store = Path(raw['store']).resolve()
+        try:
+            if 'intake' in raw:
+                state = GapProgress.GapIntake.settings(raw['intake'])[1]
+                info['intake'] = {'held': GapProgress.GapIntake.load(state / 'Current.json').get('held', {}),
+                                  'failure': GapProgress.GapIntake.load(state / 'Failure.json') or None}
+            cfg, paths, items, _, _ = GapProgress.reported(config)
+            store = paths['store']
+            if 'intake' in cfg:
+                info['intake_changed_since_batch'] = GapProgress.GapIntake.pending(cfg['intake'])
+            if info.get('intake_changed_since_batch'):
+                info['reason'] = 'intake changed since the ranked batch; wake the controller before choosing work'
+            elif not (store / 'ledger.sqlite3').is_file():
+                info['reason'] = 'controller store not initialized; wake is required before current status'
+            else:
+                selection = load_json(paths['selection'])
+                session_rows = sessions(store, results=True)
+                verified = GapProgress.status(store, items, cfg['workers'], paths['stop_marker'])
+                if 'intake' in cfg:
+                    state = GapProgress.GapIntake.settings(cfg['intake'])[1]
+                    current = GapProgress.GapIntake.load(state / 'Current.json')
+                    failure = GapProgress.GapIntake.load(state / 'Failure.json')
+                    info['intake'] = {'held': current.get('held', {}), 'failure': failure or None}
+                    if failure or current.get('batch') != paths['selection'].parent.name:
+                        info['intake_changed_since_batch'] = True
+                        raise GapProgress.EmptyIntake('intake changed during verification; refresh status')
+                report = verified
+                info.update(report)
+                info['source'] = 'current controller verification'
+                info['investigations'] = investigation_counts(paths, items, session_rows, verified)
+        except GapProgress.EmptyIntake as exc:
+            info.update(reason=str(exc), work_state='waiting')
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error) as exc:
+            info['reason'] = str(exc)
     elif store:
         store = Path(store)
         session_rows = sessions(store)
@@ -209,9 +349,8 @@ def collect(config, store, supervisor, exposure):
         except (KeyError, OSError, ValueError, TypeError):
             selection = None
     else:
-        report, session_rows = {}, {}
         info['reason'] = 'no config or store supplied'
-    if 'report' in locals():
+    if report is not None:
         live, uncertain = current_running(report, session_rows)
         info['running'] = live
         info['blocked'] = list(report.get('blocked', [])) + uncertain
@@ -241,7 +380,11 @@ def collect(config, store, supervisor, exposure):
         else:
             info['work_state'] = 'unknown'
     else:
-        info['work_state'] = 'unknown'
+        info.setdefault('work_state', 'unknown')
+    if info['status'] != 'ready':
+        info['next_action'] = None
+    if str(info['status']).startswith('unknown'):
+        info.pop('wait', None)
     info['complete'] = False
     info['completion_reason'] = 'no pipeline completion or native acceptance gate has been established'
     try:
@@ -258,6 +401,8 @@ def collect(config, store, supervisor, exposure):
             info['exposure'] = {'state': 'unknown', 'reason': str(exc)}
     if store:
         info['store'] = str(store)
+    if info.get('source') != 'current controller verification':
+        info['investigations'] = unknown_investigations()
     return info
 
 
@@ -281,7 +426,6 @@ def model_calls(store):
 
 
 def hold_groups(rows):
-    from collections import Counter
     counts = Counter((str(row.get('decision', 'unknown')), str(row.get('reason') or 'unknown')) for row in rows)
     return [dict(decision=decision, reason=reason, count=count)
             for (decision, reason), count in counts.most_common()]
@@ -310,6 +454,7 @@ def main():
                     'queue_by_stage': 'unknown', 'blocked': [], 'next_action': 'unknown', 'discovery': 'unknown',
                     'accepted_capabilities': 0, 'exposure': 'unknown', 'supervisor': {'state': 'unknown'},
                     'native_acceptance': 'not_established'}
+            info['investigations'] = unknown_investigations()
         info['hold_groups'] = hold_groups(info.get('blocked', []))
         if args.model_calls:
             try:
@@ -329,6 +474,8 @@ def main():
             print('Last verified progress:', json.dumps(info.get('last_verified_progress'), ensure_ascii=False))
             print('Queue by stage:', json.dumps(info.get('queue_by_stage', 'unknown'), ensure_ascii=False))
             print('Discovery:', json.dumps(info.get('discovery', 'unknown')), '| accepted capabilities:', info['accepted_capabilities'])
+            print('Verified investigations:', ' | '.join(key.replace('_', ' ') + ': ' + (str(value) if value is not None else 'unknown')
+                                                          for key, value in info['investigations'].items()))
             print('Exposure:', json.dumps(info.get('exposure', 'unknown'), ensure_ascii=False))
             print('Supervisor:', json.dumps(info.get('supervisor', {'state': 'unknown'}), ensure_ascii=False))
             if args.model_calls:

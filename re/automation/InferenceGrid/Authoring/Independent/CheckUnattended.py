@@ -102,7 +102,7 @@ def main():
         _, rule_state, _, rule_reason = rules[rule_job]
         require('disclosed' in rule_reason.lower() and 'validated at disclosed_disjoint' in rule_reason, 'rule evidence level is not stated: ' + rule_reason)
         # The reader already gives both midplane values, so the rule agrees with it and closes nothing. That is not a completed gap.
-        expected = 'selected gap stays open' if args.replay_argv else 'no replay command is configured'
+        expected = 'Replay closed the selected gap on 0 of 1 ranked usable originals' if args.replay_argv else 'no replay command is configured'
         require(rule_state == 'waiting_evidence' and expected in rule_reason, 'unexpected rule state ' + rule_state + ': ' + rule_reason)
         ok('the midplane rule was evaluated exactly once at its true evidence level: ' + rule_state)
         require(any(row['decision'] == 'exposure_held' and row['state'] == 'waiting_owner' for row in settled['blocked']), 'capture was not left to its owner')

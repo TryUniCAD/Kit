@@ -98,6 +98,9 @@ with its owner; a part added later was processed and unaffected work was kept; a
 drained queue read as no eligible work; changed evidence led to one new attempt;
 another reader revision withdrew results; the stop marker ended the run.
 
+`CheckPipelineCycle.py` adds an experiment request, its returned captures and a repair
+to one run. See [supervisor state and full cycle](Status/SupervisorStateAndCycle.md).
+
 ## Limits
 
 - No capture runs here. Midplane validation is disclosed, not blind.
