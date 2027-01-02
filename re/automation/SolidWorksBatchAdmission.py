@@ -6,6 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+import sqlite3
 import time
 
 # the optional table leaves stores that never use batch admission on their original claim path
@@ -40,9 +41,12 @@ def ClaimExclusion(Job):
 
 # the claim code supports ledgers created before automatic readback was introduced
 def IsAdmissionInstalled(Ledger):
+    if sqlite3.sqlite_version_info >= (3, 37, 0):
+        rows = Ledger.db.execute("PRAGMA main.table_list('solidworks_batch_admission')")
+        return any(row[1] == TableName and row[2] == "table" for row in rows)
     return (
         Ledger.db.execute(
-            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (TableName,)
+            "SELECT 1 FROM sqlite_master WHERE name=? AND type='table'", (TableName,)
         ).fetchone()
         is not None
     )
