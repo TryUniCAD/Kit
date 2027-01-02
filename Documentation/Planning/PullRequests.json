@@ -4433,7 +4433,7 @@
       "headBranch": "codex/type-midplane-reader-selectors",
       "headSha": "300eac3197b4759b782e7b86afc76dd488308da4",
       "baseBranch": "codex/supervisor-wake-retry",
-      "baseSha": "e4ce17df8e1f69aabb9f5df92f9f9ab701a27adb",
+      "baseSha": "fcbc5e3a0eba1952ef35c313f575d65958024e68",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -5557,7 +5557,7 @@
       "headBranch": "codex/gap-model-link",
       "headSha": "376b16b3ba3750817023de4acf9d93459045727a",
       "baseBranch": "codex/supervisor-wake-retry",
-      "baseSha": "e4ce17df8e1f69aabb9f5df92f9f9ab701a27adb",
+      "baseSha": "fcbc5e3a0eba1952ef35c313f575d65958024e68",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -5569,13 +5569,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/789",
       "author": "Stephen316",
       "headBranch": "codex/supervisor-wake-retry",
-      "headSha": "e4ce17df8e1f69aabb9f5df92f9f9ab701a27adb",
+      "headSha": "fcbc5e3a0eba1952ef35c313f575d65958024e68",
       "baseBranch": "codex/gap-decision-workers",
       "baseSha": "efbe1a8afdb6a9d388f4661913ef1013176bc42e",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2026-12-28T20:50:59Z"
+      "updatedAt": "2027-01-02T12:04:42Z"
     },
     {
       "number": 787,
@@ -6156,7 +6156,7 @@
       "headBranch": "codex/kit-selective-qualification",
       "headSha": "6b53478e841b340b65532c55cb22b48291985c21",
       "baseBranch": "codex/supervisor-wake-retry",
-      "baseSha": "e4ce17df8e1f69aabb9f5df92f9f9ab701a27adb",
+      "baseSha": "fcbc5e3a0eba1952ef35c313f575d65958024e68",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6170,7 +6170,7 @@
       "headBranch": "codex/report-unattended-cycle",
       "headSha": "651dfa35eb8cee52459b4598411c02a099cd0f6c",
       "baseBranch": "codex/supervisor-wake-retry",
-      "baseSha": "e4ce17df8e1f69aabb9f5df92f9f9ab701a27adb",
+      "baseSha": "fcbc5e3a0eba1952ef35c313f575d65958024e68",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6338,13 +6338,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/987",
       "author": "fyoz",
       "headBranch": "codex/sw-generated-sdk-01a2d14d",
-      "headSha": "f126fcf8baefbbce2b13ebb4dcf4bcda06501f2d",
+      "headSha": "c4ef53d92f62c6dc0622af36c6e7e11d3f47782d",
       "baseBranch": "main",
       "baseSha": "d883389007b3ac3bef18f909db41865ed9044444",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T12:02:55Z"
+      "updatedAt": "2027-01-02T12:03:50Z"
     },
     {
       "number": 988,
@@ -6354,7 +6354,7 @@
       "headBranch": "codex/sw-classic-deflate-01a2d14d",
       "headSha": "01b83c232118e3b7ffd3e0ec713f9c5714f00755",
       "baseBranch": "codex/sw-generated-sdk-01a2d14d",
-      "baseSha": "f126fcf8baefbbce2b13ebb4dcf4bcda06501f2d",
+      "baseSha": "c4ef53d92f62c6dc0622af36c6e7e11d3f47782d",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7159,7 +7159,7 @@
       "updatedAt": "2027-01-02T11:51:34Z"
     }
   ],
-  "ObservedAt": "2027-01-02T12:02:59Z",
+  "ObservedAt": "2027-01-02T12:05:14Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
