@@ -517,6 +517,21 @@ A part of each of these families can be read, converted to Kit JSON, edited in i
 Kit publishes the result only when it has an exact native measurement.
 [Part conversion scope and limits](../../Changes/Commands/Parts/SolidworksPartConversion.md)
 
+The SDK can also prepare an unpublished pair of joined rectangular bosses.
+Both depths start at the Front plane. The smaller rectangle must rise above the plate.
+[Joined boss inputs and offline measurements](../../Changes/Solidworks/Construction/StandaloneJoinedBoss.md)
+
+The internal [finite intersection axis](../../Changes/Solidworks/Construction/JoinedIntersectionAxis.md)
+can follow the origin-based joined pair. It retains Top and Right references and the clipped line.
+The [axis reader](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md)
+retains both ordered selections. The raised boss still owns the single solid.
+These candidates have no native publication evidence.
+
+Read these [generated joins](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md)
+with the standard SDK reader. Both D1 parameters measure absolute depth from
+the common plane. The full read returns one solid and a trimmed ledge.
+Use `include_brep=False` to retain just the editable design.
+
 [What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
 [What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 

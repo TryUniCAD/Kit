@@ -1165,6 +1165,21 @@ Done: the [ellipse boss](../../../re/solidworks/records/EllipseBossWriter2026.md
 Open: the native measurement of 47 generated files. The [batch](../../../re/solidworks/records/PartWriterNativeBatch2026.md) is ready and was not run.
 The live project item is not updated. This record is the only claim.
 
+### A12-PartWriterNative47
+
+[Task 365214042](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365214042) belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on `codex/sw-native47-01a2d14d`.
+Delivery is [PR #980](https://github.com/TryUniCAD/Kit/pull/980) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365229554)). This January 1 operator window covers only the [47 unmeasured files](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/solidworks/measurements/2026/PartWriterRequests.json) identified by [A12d](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/Documentation/Reference/Research/AutomationSteps.md#a12d-sharedpartfeatures).
+The original [worker](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/tooling/sw2026/RunPartRequests.py) used the pinned P03 control, exact compressor outputs and the 34.5.2.0604 installation on the primary Windows 11 desktop.
+The A03 lease and an idle desktop are required. The baseline and writer both include the [merged capture runtime](https://github.com/TryUniCAD/Kit/commit/ba0c2ef00e59043f91a51171409c0e91ecf2f8cf).
+The [batch estimate](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/solidworks/records/PartWriterNativeBatch2026.md) uses 143 serial sessions for one batch. Separate groups need additional controls.
+Exit requires revision-bound candidate hashes, healthy controls, fresh open, rebuild, measured dimensions and bodies, edit, restore and saved edit reopen observations for each file.
+Retain failures and pending cases. No implementation ownership transfer, feature completion or SDK release follows from an observation.
+Group 01 on Oracle 2 did not start a control session because its license server was unavailable. A03 recorded `ed67775f3a5572481d3669cfae2a08442de5b6d1b6d756f6bd95d926b406dd87`. The primary desktop has the same executable digest. All 47 generated files match the requested hashes. Group 02 on the primary desktop returned a license error before opening P03. A03 recorded `fa5099e22fe29604f8b628c4d644ae1e3edc11b8e776dd592f5ba5d573497f3f`.
+The [queue record](../../Changes/Research/Verification/SolidworksPartRequestObservations.md#delivery) for #980 at `30689962a87e804d6711ce49355c6bb71d547fde` covers the preparation and failure reports only.
+Status is blocked pending a valid seat. Both control runs were invalid, all 47 native observations remain pending and neither installation is reserved.
+[Packet digests, controls and controller receipts](../../Changes/Research/Verification/SolidworksPartRequestObservations.md)
+On 2027-01-02, the [retained worker](https://github.com/TryUniCAD/Kit/blob/3c8349c903987a9661df5bd717ccc87553ce9725/re/solidworks/records/PartWriterNativeBatch2026.md) reproduced both packet digests. The five plans cover 151 sessions with ten controls. Follow the [recovery steps](../../Changes/Research/Verification/SolidworksPartRequestObservations.md#resume) for the next licensed run. No new SOLIDWORKS session ran.
+
 ### A12-PartObservationEvidence
 
 Status is checking. [Task 365269990](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365269990) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-retain-measurements-01a2d14d`.
@@ -1175,6 +1190,11 @@ A03 and the P03 control remain required for desktop work. This task reserves no 
 [Windows preparation](../../Changes/Research/Automation/SolidworksPartSessionEvidence.md#windows-preparation-on-2027-01-01) at `d4559065caba662ad41649429f85d03906f213bd` reproduced 19 stock zlib and 28 zlib-ng archives. Both packet manifests match the prior pins. [PR checks](https://github.com/TryUniCAD/Kit/actions/runs/53155844179) and [scoped review](https://github.com/TryUniCAD/Kit/pull/985#pullrequestreview-6584121474) passed at that revision. This stage did not run SOLIDWORKS.
 [PR #980](https://github.com/TryUniCAD/Kit/pull/980) records blocked startup separately. No SDK publication, new measurements or family qualification are inferred.
 On 2027-01-02, integrate #976 at `4bb792280cd6473fb119f0064cd9c0549d6658d4`. The [second Windows preparation](../../Changes/Research/Automation/SolidworksPartSessionEvidence.md#grouped-preparation-on-2027-01-02) at `3c8349c903987a9661df5bd717ccc87553ce9725` reproduced all 47 requested outputs and partitioned them into five independently controlled groups. No native session ran.
+On 2027-01-02, integrate [#976](https://github.com/TryUniCAD/Kit/pull/976) at `885ef384017f68c8483f0f8f031ab89ea7e121cf`. All observation runner sources and integration cases are unchanged relative to the prior stack. Main integration requires a conflict-free #976. The retained Windows preparation remains bound to its recorded revision and both desktops still lack a healthy control.
+
+The [#976 queue](https://github.com/TryUniCAD/Kit/actions/runs/53282353813) accepted the conversion prerequisite at f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4. This integrates its main revision f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4 without changing the observation worker, request document or integration cases relative to the preceding #985 head. Existing receipts remain bound to their original revisions. No new native session.
+
+[Preparation after #976](../../Changes/Research/Automation/SolidworksPartSessionEvidence.md#preparation-after-976) · Windows SDK 42aca68ed6ec5a1f794f07102df18c8a65b34962 on accepted #976 (f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4) regenerated all 47 archives from 30 designs. The 19 stock zlib and 28 zlib-ng packet manifests matched 3c8349c903987a9661df5bd717ccc87553ce9725 byte for byte, including each file digest. No SOLIDWORKS session, new measurement or native qualification.
 
 ### Existing A12 evidence
 

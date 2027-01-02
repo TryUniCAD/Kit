@@ -12,6 +12,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedSchemas
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedVirtuals import (
     KResolvedVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PointDistances.Fields import (
+    KSavedPointDistances,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
     KSavedAuxTypes,
     KSavedLayouts,
@@ -63,7 +66,11 @@ def MakeResolvedCtx(
         )
     return BodyContext(
         VersionValue,
-        KResolvedLayouts | KSavedLayouts if ReadSource else KWrittenLayouts,
+        (
+            KResolvedLayouts | KSavedLayouts | KSavedPointDistances
+            if ReadSource
+            else KWrittenLayouts
+        ),
         (KResolvedVirtuals | (KSavedVirtuals if ReadSource else KWrittenVirtuals)),
         (
             KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
@@ -71,6 +78,10 @@ def MakeResolvedCtx(
             else KResolvedSchemas | KWrittenSchemas
         ),
         UsageValue,
-        FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},
+        FlagsValue={
+            **LinkContext,
+            "resolved_saved_layout": int(ReadSource),
+            "saved_point_distances_v19000": int(ReadSource and VersionValue == 19000),
+        },
         PartRootValue=OwnerValue,
     )
