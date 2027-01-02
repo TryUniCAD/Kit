@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: MIT
 """Run the reader stop worker under the real supervisor, kill it, refuse reserved parts and repeat a report."""
 import argparse
-from hashlib import sha256
+from hashlib import sha1, sha256
 import json
 import os
 from pathlib import Path
 import runpy
+import shutil
 import signal
 import sqlite3
 import subprocess
@@ -20,7 +21,7 @@ from CheckGapProgress import write
 from CheckGapSupervision import read, require, stop, wait_for
 from ExposureStore import ExposureStore
 from GapProgress import inputs
-from ReaderStopWorker import locate
+from ReaderStopWorker import Gate, locate
 
 WORKER = HERE / 'ReaderStopWorker.py'
 # The order is the queue order: a worker that is killed, a gap whose parts are all reserved,
@@ -302,6 +303,47 @@ def main():
     require(check['classification'] == 'absence_control' and check['executions'] == check['rejections'] == 0,
             'P03 never reached the moRelation_c guard and must be an absence control: ' + json.dumps(check))
     ok('P04 plane-YZ: CheckBodyMut line 15, Contents/Config-0 offset 3370, record start 3352; P03 is an absence control (0 executions)')
+    intake = root / 'intake'
+    (intake / 'Parts').mkdir(parents=True)
+    copies = {}
+    for name, original in (('P03', P03), ('P04', P04)):
+        pin = sha256(original.read_bytes()).hexdigest()
+        copies[name] = intake / 'Parts' / (pin + '.SLDPRT')
+        shutil.copyfile(original, copies[name])
+    listed = {name + '.SLDPRT': path.stem for name, path in copies.items()}
+    write(intake / 'Current.json', {'files': listed})
+    options = ('--intake', intake, '--source', copies['P04'], '--compare', copies['P03'], '--stage', 'directions',
+               '--reason', 'unsupported SOLIDWORKS body class moRelation_c')
+    copied, = json.loads(result(direct(args, root / 'intake-report', *options)).read_bytes())['gaps']
+    require(copied['groups'][0]['example']['stop'] == stop_ and copied['groups'][0]['example']['predicate'] == predicate_,
+            'an intake copy did not give the stop of the tracked part')
+    ok('intake copies of P04 and P03 gave the same stop, position and predicate as the tracked parts')
+
+    def intake_refuses(why, files, *extra, guard='all'):
+        write(intake / 'Current.json', {'files': files})
+        rejected = direct(args, root / 'refused', '--intake', intake, '--source', copies['P03'], '--reason', 'anything', *extra, guard=guard)
+        require(rejected.returncode == 2 and why in rejected.stderr and not (root / 'refused').exists(),
+                'expected intake refusal: ' + rejected.stderr)
+    intake_refuses('intake name is in a reserved set', dict(listed, **{'Hidden/P05-copy.SLDPRT': copies['P03'].stem}))
+    intake_refuses('intake no longer lists this source', {'P04.SLDPRT': copies['P04'].stem})
+    reserved = ExposureStore(str(root / 'IntakeExposure.sqlite3'))
+    reserved.Reserve('reader-stop-intake', ['archive:' + copies['P03'].stem], 'validation:reader-stop-intake')
+    reserved.close()
+    intake_refuses('exposure store reserves it', listed, '--exposure-store', root / 'IntakeExposure.sqlite3')
+    ok('intake parts with a reserved name, no listing or an exposure reservation were refused before any part was opened')
+    write(intake / 'Current.json', {'files': listed})
+    gate = Gate(None, intake)
+    raw = P03.read_bytes()
+    gate.named = {sha1(b'blob %d\0' % len(raw) + raw).hexdigest()}
+    try:
+        gate.admit(None, copies['P03'])
+    except ValueError as error:
+        require('a reserved repository part has the same bytes' in str(error), 'unexpected refusal: ' + str(error))
+    else:
+        raise ValueError('intake bytes of a reserved repository part were admitted')
+    copies['P03'].write_bytes(raw + b'changed')
+    intake_refuses('source bytes differ from the intake hash', listed, guard=None)
+    ok('intake bytes that differ from their hash or equal a reserved repository part were refused')
     print(json.dumps({'result': 'PASS', 'passed': len(passed), 'revision': revision, 'platform': sys.platform,
                       'simulated': 'supervisor polling interval only', 'native_acceptance': 'not_established'}, indent=2))
 

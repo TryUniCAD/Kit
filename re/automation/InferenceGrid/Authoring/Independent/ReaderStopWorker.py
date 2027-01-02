@@ -3,6 +3,7 @@
 import argparse
 import ast
 import contextlib
+from hashlib import sha1
 import io
 import json
 import os
@@ -345,7 +346,7 @@ def probe(request):
     reader = Path(request['reader']).resolve(strict=True)
     source, expected = Path(request['source']), request['sha256']
     sys.path.insert(0, str(reader / 'src'))
-    accepted, refused = Gate(request['exposure_store']).check([(expected, source)])
+    accepted, refused = Gate(request['exposure_store'], request.get('intake')).check([(expected, source)])
     require(accepted and not refused, 'probe source refused: ' + str(refused))
     CheckedReader({'root': str(reader), 'revision': request['revision']})
     typed = TypedStops.worker(str(source), expected, str(reader))
@@ -432,7 +433,10 @@ def tracked_blob(path):
     return None
 
 
-def locate(recorded):
+def locate(recorded, intake=None):
+    if intake is not None and Path(recorded).is_absolute() and Path(recorded).is_relative_to(intake):
+        # Every reader keeps its own copy, so use the shared one that a reader change does not remove.
+        return intake / 'Parts' / Path(recorded).name
     parts = [p for p in re.split(r'[\\/]', str(recorded)) if p]
     if NAMES.search(str(recorded)) or '..' in parts:
         return None
@@ -462,16 +466,20 @@ def exposure(store, pins):
 
 class Gate:
     """Establish identity and custody from repository metadata before opening a working part."""
-    def __init__(self, store):
+    def __init__(self, store, intake=None):
         assets = json.loads(TypedStops.MANIFEST.read_bytes())['assets']
         reserved = [a for a in assets if a.get('split') in ('holdout', 'quarantine')]
         self.reserved = {'paths': {str(ROOT / a['path']).replace('\\', '/').lower() for a in reserved},
                          'hashes': {a['sha256'] for a in reserved}}
         self.blobs = {a['git_blob']: a['sha256'] for a in assets if a.get('git_blob')}
         self.store = store
+        self.intake = None if intake is None else Path(intake)
+        self.named = None
 
     def admit(self, pin, path):
         require(path is not None, 'no tracked copy of this source in the repository')
+        if self.intake is not None and path.is_relative_to(self.intake):
+            return self.admit_intake(pin, path)
         require(not NAMES.search(str(path)), 'path names a reserved set')
         require(not TypedStops.excluded(path, self.reserved), 'corpus marks it holdout or quarantine')
         require(path.suffix.lower() == '.sldprt' and path.is_relative_to(ROOT) and '..' not in path.parts,
@@ -493,6 +501,27 @@ class Gate:
         require(pin is None or pin == indexed_pin, 'indexed source differs from the recorded hash')
         self.admit_pin(indexed_pin)
         return indexed_pin
+
+    def admit_intake(self, pin, path):
+        """Intake keeps exact copies named by hash. The names the parts arrived under decide whether they are reserved."""
+        require(path.parent == self.intake / 'Parts' and re.fullmatch(r'[0-9a-f]{64}\.SLDPRT', path.name), 'not an intake part copy')
+        require(pin is None or pin == path.stem, 'intake copy differs from the recorded hash')
+        names = [name for name, found in json.loads((self.intake / 'Current.json').read_bytes())['files'].items() if found == path.stem]
+        require(names, 'intake no longer lists this source')
+        require(not any(NAMES.search(name) or TypedStops.excluded(name, self.reserved) for name in names), 'intake name is in a reserved set')
+        self.admit_pin(path.stem)
+        require(path.resolve(strict=True) == path and stat.S_ISREG(path.lstat().st_mode), 'not a regular file at its canonical path')
+        raw = path.read_bytes()
+        require(TypedStops.digest(raw) == path.stem, 'source bytes differ from the intake hash')
+        require(sha1(b'blob %d\0' % len(raw) + raw).hexdigest() not in self.reserved_blobs(), 'a reserved repository part has the same bytes')
+        return path.stem
+
+    def reserved_blobs(self):
+        if self.named is None:
+            entries = [entry.split('\t', 1) for entry in git('ls-files', '--stage', '-z').split('\0') if entry]
+            self.named = {meta.split()[1] for meta, name in entries if name.lower().endswith('.sldprt')
+                          and (NAMES.search(name) or TypedStops.excluded(ROOT / name, self.reserved))}
+        return self.named
 
     def admit_pin(self, pin):
         require(pin not in self.reserved['hashes'], 'corpus marks it holdout or quarantine')
@@ -516,9 +545,9 @@ class Gate:
         return accepted, refused
 
 
-def run_probe(source, pin, reader, revision, targets, folder, store):
-    request = {'source': str(source), 'sha256': pin, 'reader': str(reader), 'revision': revision, 'exposure_store': str(store) if store else None,
-               'targets': targets}
+def run_probe(source, pin, reader, revision, targets, folder, gate):
+    request = {'source': str(source), 'sha256': pin, 'reader': str(reader), 'revision': revision, 'exposure_store': str(gate.store) if gate.store else None,
+               'intake': str(gate.intake) if gate.intake else None, 'targets': targets}
     process = subprocess.run([sys.executable, '-X', 'utf8', '-B', str(Path(__file__).resolve()), '--probe'], input=json.dumps(request),
                              cwd=reader, capture_output=True, encoding='utf-8', timeout=900)
     require(process.returncode == 0, 'probe failed for ' + pin[:16] + ': ' + process.stderr[-600:])
@@ -678,7 +707,7 @@ def next_steps(groups, observed, command):
     return steps
 
 
-def investigate(output, reader, revision, criteria, sources, refused, nominated, limit_note, command, store):
+def investigate(output, reader, revision, criteria, sources, refused, nominated, limit_note, command, gate):
     folder = output / 'Read'
     folder.mkdir()
     probes = output / 'Probes'
@@ -718,7 +747,7 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
     for pin, path in sources:
         target = targets[pin]
         results[pin] = run_probe(path, pin, Path(reader['root']), revision, {'reasons': sorted(target['reasons']), 'codes': sorted(target['codes']),
-                                                                   'classes': sorted(target['classes'].items()), 'neutral': target['neutral']}, probes, store)
+                                                                   'classes': sorted(target['classes'].items()), 'neutral': target['neutral']}, probes, gate)
     found = {}
     for row in rows_:
         for pin, _ in sources:
@@ -730,7 +759,7 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
     watch = list({guard_key(g): g for g in guards}.values())
     for pin, path in nominated:
         results[pin] = run_probe(path, pin, Path(reader['root']), revision, {'reasons': [], 'codes': [], 'classes': [], 'watch': watch,
-                                                                   'neutral': bool(watch)}, probes, store)
+                                                                   'neutral': bool(watch)}, probes, gate)
     named = {pin: relative(path) for pin, path in sources + nominated}
     read = [{'sha256': pin, 'path': named[pin], 'strict': (documents.get(pin) or {}).get('strict', False),
              'read_errors': [e.strip().splitlines()[-1][:240] for e in (documents.get(pin) or {}).get('errors', [])]} for pin, _ in sources]
@@ -862,7 +891,7 @@ def nominations(gate, row_owner, gap_id, ranking, finished, exclude, count, docu
             continue
         if row_owner and row_owner.get('native_type') not in {r[1] for r in part.get('roster', [])}:
             continue
-        path = next((p for p in map(locate, part.get('paths', [])) if p is not None), None)
+        path = next((p for p in (locate(name, gate.intake) for name in part.get('paths', [])) if p is not None), None)
         candidates.setdefault(pin, path)
     accepted = gate.check(sorted(candidates.items()), want=count)[0] if count else []
     for pin, path in sorted(finished.items()):
@@ -914,12 +943,12 @@ def execute(args, job, index, selection_path, ranking_path):
     require(job == 'gap-' + digest(basis), 'job identity does not match selected decision')
     reader = {'root': str(args.reader_root), 'revision': revision}
     CheckedReader(reader)
-    gate = Gate(args.exposure_store)
+    gate = Gate(args.exposure_store, args.intake)
     finished, has_owner = finished_index(args.passing_from)
     located_ = {}
     for pin in sorted(decision['sources']):
         recorded = (ranking.get('parts', {}).get(pin) or {}).get('paths', [])
-        located_[pin] = next((p for p in map(locate, recorded) if p is not None), finished.get(pin))
+        located_[pin] = next((p for p in (locate(name, gate.intake) for name in recorded) if p is not None), finished.get(pin))
     split_excluded = {pin for pin, part in ranking['parts'].items() if part.get('split') in ('holdout', 'quarantine')}
     usable = set(decision['usable_sources']) - split_excluded
     sources, refused = gate.check([(pin, located_[pin]) for pin in sorted(usable)], want=args.limit)
@@ -933,10 +962,10 @@ def execute(args, job, index, selection_path, ranking_path):
     nominated = nominations(gate, gap['owner'], gap['gap'], ranking, finished, excluded, args.passing, has_owner)
     criteria = {'gap': gap['gap'], 'stage': gap['stage'], 'reason': gap['reason'], 'owner': gap['owner'], 'field': gap.get('field'),
                 'decision': 'investigate_reader'}
-    command = ('ReaderStopWorker.py ' + ' '.join('--source ' + relative(p) for _, p in sources)
+    command = ('ReaderStopWorker.py ' + ('--intake INTAKE ' if gate.intake else '') + ' '.join('--source ' + relative(p) for _, p in sources)
                + ''.join(' --compare ' + relative(p) for _, p in nominated) + ' --reason "' + gap['reason'] + '"')
     with staged(args.output, job) as (output, final):
-        report, results = investigate(output, reader, revision, criteria, sources, refused, nominated, note, command, gate.store)
+        report, results = investigate(output, reader, revision, criteria, sources, refused, nominated, note, command, gate)
         CheckedReader(reader)
         require(selection_path.read_bytes() == selection_raw and ranking_path.read_bytes() == ranking_raw, 'selection or ranking changed during run')
         evidence = pins(output, sources, nominated, results, reader_files(report, args.reader_root))
@@ -959,8 +988,9 @@ def one_shot(args):
     require(args.source and (args.reason or args.stage), 'give --source and --reason or --stage')
     reader = {'root': str(args.reader_root), 'revision': args.reader_revision}
     CheckedReader(reader)
-    gate = Gate(args.exposure_store)
-    given = [p if p.is_absolute() else (Path.cwd() / p) for p in args.source + args.compare]
+    gate = Gate(args.exposure_store, args.intake)
+    copies = gate.intake / 'Parts' if gate.intake else None
+    given = [p if p.is_absolute() else copies / p if copies and (copies / p).is_file() else Path.cwd() / p for p in args.source + args.compare]
     admitted = []
     for path in given:
         try:
@@ -983,13 +1013,13 @@ def one_shot(args):
     nominated = unique(admitted[len(args.source):])
     request = {'sources': [pin for pin, _ in sources], 'compare': [pin for pin, _ in nominated], 'reason': args.reason, 'stage': args.stage}
     job = 'direct-' + digest(dict(request, reader=args.reader_revision))
-    command = ('ReaderStopWorker.py ' + ' '.join('--source ' + relative(p) for _, p in sources)
+    command = ('ReaderStopWorker.py ' + ('--intake INTAKE ' if gate.intake else '') + ' '.join('--source ' + relative(p) for _, p in sources)
                + ''.join(' --compare ' + relative(p) for _, p in nominated)
                + (' --reason "' + args.reason + '"' if args.reason else '') + (' --stage ' + args.stage if args.stage else ''))
     criteria = {'reason': args.reason, 'stage': args.stage}
     with staged(args.output, job) as (output, final):
         report, _ = investigate(output, reader, args.reader_revision, criteria, sources, [], nominated,
-                                f'{len(sources)} distinct named source(s), {len(nominated)} distinct comparison part(s)', command, gate.store)
+                                f'{len(sources)} distinct named source(s), {len(nominated)} distinct comparison part(s)', command, gate)
         CheckedReader(reader)
     print(json.dumps({'report': str(final / 'ReaderStops.json'), 'markdown': str(final / 'ReaderStops.md'),
                       'gaps': [{'gap': g['gap'], 'reason': g['reason'], 'reproduced_on': len(g['reproduced_on']), 'groups': len(g['groups'])}
@@ -1011,13 +1041,15 @@ def main():
     parser.add_argument('--passing', type=int, default=PASSING, help='passing parts compared per gap')
     parser.add_argument('--passing-from', type=Path, action='append', default=[], help='finished Output/Documents.json that nominates passing parts')
     parser.add_argument('--exposure-store', type=Path, help='exposure store whose validation reservations are refused')
+    parser.add_argument('--intake', type=Path, help='state folder of the gap intake whose exact part copies may be read')
     parser.add_argument('--source', type=Path, action='append', default=[], help='direct mode: a part that stops')
     parser.add_argument('--compare', type=Path, action='append', default=[], help='direct mode: a part of the same kind that passes')
     parser.add_argument('--reason', help='direct mode: text of the gap reason')
     parser.add_argument('--stage', help='direct mode: gap stage')
     args = parser.parse_args()
     require(all(p.is_absolute() for p in (args.reader_root, args.output, *args.passing_from))
-            and (args.exposure_store is None or args.exposure_store.is_absolute()), 'reader, output and option paths must be absolute')
+            and all(p is None or p.is_absolute() for p in (args.exposure_store, args.intake)), 'reader, output and option paths must be absolute')
+    args.intake = args.intake and args.intake.resolve(strict=True)
     require(1 <= args.limit <= 10 and 0 <= args.passing <= 5, 'limit must be 1 to 10 and passing 0 to 5')
     if args.source or args.compare or args.reason or args.stage:
         try:
