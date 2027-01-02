@@ -1,0 +1,43 @@
+{
+  "rows": [
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "input_sha256": "db374973e9f50f8c91ce0af4f1ef5a6a7b706371e1a76e24ff8828fe59ec4d17",
+      "exit": 1,
+      "diagnostic": {
+        "error": "ValueError",
+        "message": "Unmodeled native Fusion semantic entity class"
+      }
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/10-mixed-owners.f3d",
+      "input_sha256": "ee5262263d3dda4177074c2e58c327976762db1669d341727760833eff13f14f",
+      "exit": 1,
+      "diagnostic": {
+        "error": "ValueError",
+        "message": "Unmodeled native Fusion semantic entity class"
+      }
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/12-independent-unicode.f3d",
+      "input_sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf",
+      "exit": 1,
+      "diagnostic": {
+        "error": "ValueError",
+        "message": "Unmodeled native Fusion semantic entity class"
+      }
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/13-independent-repeated-key.f3d",
+      "input_sha256": "10aa872219e230f812056081cb4d5ece80146d00c83644bed2fe75caa4400ec3",
+      "exit": 1,
+      "diagnostic": {
+        "error": "ValueError",
+        "message": "Unmodeled native Fusion semantic entity class"
+      }
+    }
+  ],
+  "native_calls": 0,
+  "model_calls": 0,
+  "completed_features": 0
+}

@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -342,7 +342,7 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#811](https://github.com/TryUniCAD/Kit/pull/811) | feat(solidworks): write a circle boss from the reader field definitions | Stephen316 | codex/solidworks-part-writer → main |
 | [#804](https://github.com/TryUniCAD/Kit/pull/804) | feat(solidworks): read the saved merge, consume and twist choices | Stephen316 | codex/choice-settings-reader → codex/reader-stop-fixes-two (stack parent #802) |
 | [#802](https://github.com/TryUniCAD/Kit/pull/802) | feat(solidworks): read saved sketch shapes, solid tools, datums and surfaces | Stephen316 | codex/reader-stop-fixes-two → codex/partial-structure-reader (stack parent #797) |
-| [#797](https://github.com/TryUniCAD/Kit/pull/797) | feat(solidworks): read 3D sketches, parabolas, curve points and pattern relations | Stephen316 | codex/partial-structure-reader → codex/reader-stop-fixes (stack parent #787) |
+| [#797](https://github.com/TryUniCAD/Kit/pull/797) | feat(solidworks): read 3D sketches, parabolas, curve points and pattern relations | Stephen316 | codex/partial-structure-reader → main |
 | [#795](https://github.com/TryUniCAD/Kit/pull/795) | feat(research): send eligible gaps through the repair dispatcher within a call budget | Stephen316 | codex/gap-model-link → codex/supervisor-wake-retry (stack parent #789) |
 | [#789](https://github.com/TryUniCAD/Kit/pull/789) | fix(research): repeat a failed gap wake and wait for open reports | Stephen316 | codex/supervisor-wake-retry → codex/gap-decision-workers (stack parent #785) |
 | [#787](https://github.com/TryUniCAD/Kit/pull/787) | feat(solidworks): read saved threads and helices and correct sketch links | Stephen316 | codex/reader-stop-fixes → main |
@@ -385,8 +385,9 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#971](https://github.com/TryUniCAD/Kit/pull/971) | feat(research): verify paired cut support and seal separate Windows Fusion evidence | jdharcourt | feat/b02-paired-evidence-20261230-7b58bd94 → main |
 | [#972](https://github.com/TryUniCAD/Kit/pull/972) | Feat - Qualify composed designs and replay affected CAD cases | Stephen316 | codex/kit-selective-qualification → codex/supervisor-wake-retry (stack parent #789) |
 | [#974](https://github.com/TryUniCAD/Kit/pull/974) | Fix - Report supervisor state and check the full gap cycle | Stephen316 | codex/report-unattended-cycle → codex/supervisor-wake-retry (stack parent #789) |
-| [#975](https://github.com/TryUniCAD/Kit/pull/975) | feat(solidworks): write six more part features from the reader field definitions | Stephen316 | codex/solidworks-part-writer-2 → codex/sized-ellipse-writer (stack parent #1003) |
+| [#975](https://github.com/TryUniCAD/Kit/pull/975) | feat(solidworks): write six more part features from the reader field definitions | Stephen316 | codex/solidworks-part-writer-2 → main |
 | [#976](https://github.com/TryUniCAD/Kit/pull/976) | feat(convert): round trip every generated solidworks part family through kit json | Stephen316 | codex/prove-parametric-conversion → codex/solidworks-part-writer-2 (stack parent #975) |
+| [#978](https://github.com/TryUniCAD/Kit/pull/978) | Fix - Deliver offline sketch checks with their required helpers | Stephen316 | codex/sketch-evidence-766 → main |
 | [#979](https://github.com/TryUniCAD/Kit/pull/979) | feat(sdk): round trip measured solidworks parts through kit json | fyoz | codex/sw-interchange-01a2d14d → main |
 | [#980](https://github.com/TryUniCAD/Kit/pull/980) | docs(research): record solidworks part writer packets and failed startup controls | fyoz | codex/sw-native47-01a2d14d → main |
 | [#981](https://github.com/TryUniCAD/Kit/pull/981) | feat(solidworks): preserve part display precision and unit system on read | fyoz | codex/sw-display-units-01a2d14d → main |
@@ -411,7 +412,7 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#1000](https://github.com/TryUniCAD/Kit/pull/1000) | Preserve SOLIDWORKS assembly occurrence IDs when display names overlap | fyoz | codex/sw-assembly-occurrence-paths-01a2d14d → main |
 | [#1001](https://github.com/TryUniCAD/Kit/pull/1001) | Bind SOLIDWORKS nested mates to the linked assembly revision and isolate failed sources | fyoz | codex/sw-nested-mate-sources-01a2d14d → main |
 | [#1002](https://github.com/TryUniCAD/Kit/pull/1002) | feat(solidworks): inspect saved drawing sheets and view references | fyoz | codex/sw-drawing-inspection-01a2d14d → main |
-| [#1003](https://github.com/TryUniCAD/Kit/pull/1003) | feat(solidworks): isolate ellipse and sized rectangle writers for review | Stephen316 | codex/sized-ellipse-writer → codex/solidworks-part-writer (stack parent #811) |
+| [#1003](https://github.com/TryUniCAD/Kit/pull/1003) | feat(solidworks): isolate ellipse and sized rectangle writers for review | Stephen316 | codex/sized-ellipse-writer → main |
 | [#1004](https://github.com/TryUniCAD/Kit/pull/1004) | Prepare generated SOLIDWORKS revolutions with the shared archive layouts | fyoz | codex/sw-shared-revolve-01a2d14d → codex/sw-part-edit-geometry-01a2d14d (stack parent #999) |
 | [#1005](https://github.com/TryUniCAD/Kit/pull/1005) | Fix - Reuse scoped Automator evidence | Stephen316 | fix/automator-evidence-reuse → main |
 | [#1006](https://github.com/TryUniCAD/Kit/pull/1006) | Read generated SOLIDWORKS revolutions on their actual sketch planes | fyoz | codex/sw-revolve-solids-01a2d14d → codex/sw-shared-revolve-01a2d14d (stack parent #1004) |
@@ -420,3 +421,7 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#1009](https://github.com/TryUniCAD/Kit/pull/1009) | Build offset planes and circular bosses on the shared SOLIDWORKS layout path | fyoz | codex/sw-shared-offset-01a2d14d → codex/sw-revolve-preview-01a2d14d (stack parent #1007) |
 | [#1010](https://github.com/TryUniCAD/Kit/pull/1010) | Recover signed SOLIDWORKS offset planes and translated circular solids | fyoz | codex/sw-offset-solids-01a2d14d → codex/sw-shared-offset-01a2d14d (stack parent #1009) |
 | [#1011](https://github.com/TryUniCAD/Kit/pull/1011) | feat(solidworks): edit offset planes and preview translated bosses | fyoz | codex/sw-offset-preview-01a2d14d → codex/sw-offset-solids-01a2d14d (stack parent #1010) |
+| [#1012](https://github.com/TryUniCAD/Kit/pull/1012) | fix(planning): keep growing interchange records within review limits | fyoz | codex/sw-planning-inputs-01a2d14d → main |
+| [#1013](https://github.com/TryUniCAD/Kit/pull/1013) | feat(solidworks): prepare capsule bosses with shared line and arc joins | fyoz | codex/sw-capsule-boss-01a2d14d → codex/sw-offset-preview-01a2d14d (stack parent #1011) |
+| [#1014](https://github.com/TryUniCAD/Kit/pull/1014) | feat(solidworks): read closed capsule sketches and analytic boss solids | fyoz | codex/sw-capsule-read-01a2d14d → codex/sw-capsule-boss-01a2d14d (stack parent #1013) |
+| [#1015](https://github.com/TryUniCAD/Kit/pull/1015) | feat(solidworks): edit and preview the driving depth on generated capsules | fyoz | codex/sw-capsule-edits-01a2d14d → codex/sw-capsule-read-01a2d14d (stack parent #1014) |

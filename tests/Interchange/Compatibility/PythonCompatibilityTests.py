@@ -15,6 +15,7 @@ from interchange.Features.FeatureBoundPlane import BoundDatum
 from interchange.Features.FeatureBoundScale import BoundScale
 from interchange.Features.Move.FeatureBoundMove import BoundMove
 from interchange.Features.Hole.FeatureBoundHole import BoundHole
+from interchange.Features.Mirrors.BoundMirror import BoundMirror
 from interchange.Features.Thin.FeatureThinExt import ThinExtrude
 from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
 from interchange.Features.FeatureDistExt import DistanceExtrude
@@ -92,7 +93,8 @@ class MethodDescriptor(Protocol):
 
     # wrapped descriptors expose their underlying function so runtime checks can inspect binding behavior
     @property
-    def __func__(self) -> FuncType: ...  # lgtm[py/ineffectual-statement]
+    def __func__(self) -> FuncType:
+        raise NotImplementedError
 
 
 # top level names are contractual because adapters historically imported them without module qualification
@@ -267,6 +269,7 @@ def CheckRegistry() -> None:
             BoundScale,
             BoundMove,
             BoundHole,
+            BoundMirror,
             ThinExtrude,
             OffsetPlane,
             DistanceExtrude,

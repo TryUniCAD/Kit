@@ -49,6 +49,8 @@ def TestFamilySdk(
     assert [Entry["pending_compressor"] is None for Entry in Cases] == [
         Index < Measured and not Alternate for Index in range(Total)
     ]
+    if Family == "circle":
+        assert Report["same_metre"] == 15.626000000000001
     if Family == "sweep":
         assert Report["sweep_edit"] == (
             "refused"

@@ -70,6 +70,8 @@ def RunCircleProof() -> None:
                 "entities": [str(Value.kind) for Value in SketchValue.entities],
                 "constraints": [Value.kind for Value in SketchValue.constraints],
                 "support": SketchValue.support_plane_id,
+                "system": Document.metadata["source_display_unit_system"],
+                "precision": Document.metadata["source_display_decimal_places"],
                 "guarded": True,
             }
         )

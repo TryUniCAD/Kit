@@ -144,9 +144,9 @@ def Candidates(state, requested):
     return groups, counts, pinned
 
 
-def Pin(root):
+def Pin(root, *additional_paths):
     git = ["git","-C",str(root)]
-    if subprocess.check_output(git + ["status","--porcelain","--untracked-files=all","--","src"]):
+    if subprocess.check_output(git + ["status","--porcelain","--untracked-files=all","--","src",*additional_paths]):
         raise ValueError("select a clean SDK checkout")
     return subprocess.check_output(git + ["rev-parse","HEAD"],text=True).strip()
 
