@@ -27,6 +27,30 @@ def CheckDiscovery():
     Counts, Pins = {}, {}
     with TemporaryDirectory() as Workspace:
         Work = Path(Workspace)
+        if Catalogue["catalogue_sha256"] == "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1":
+            Draft = [sys.executable, "-B", str(Script.with_name("DraftCapture.py")),
+                     "--catalogue", str(Args.catalogue.resolve()), "--revision", Args.revision]
+            Cases = Work / "FrameCases.json"
+            Frame = [*Draft, "--manifest", str(Work / "FrameManifest.json"), "--scope", "family:document:origin-and-primary-planes"]
+            Built = run([*Frame, "--output", str(Cases)], cwd=Root, capture_output=True, text=True, timeout=300, check=True)
+            Plan = BuildAuthorPlan({"solidworks": Catalogue}, Args.revision, Cases)
+            if set(Plan["samples"]) != set(loads(Built.stdout)["samples"]) or len(Plan["samples"]) != 10:
+                raise ValueError("draft controls did not survive planning")
+            if {row["case"]["options"]["basis"] for row in Plan["samples"].values()} != {"XY", "XZ", "YZ"}:
+                raise ValueError("draft omitted a support plane")
+            Held = Work / "Held.json"
+            Blocked = run([*Draft, "--manifest", str(Work / "HeldManifest.json"), "--scope", "family:document:document-units", "--output", str(Held)],
+                          cwd=Root, capture_output=True, text=True, timeout=300)
+            if Blocked.returncode != 1 or "held: unsupported draft operation" not in Blocked.stderr or Held.exists():
+                raise ValueError("unrelated draft escaped the hold")
+            from CaptureTools.Catalogue.SolidWorks.PrepareBatch import PrepareBatch
+
+            Batch = Work / "Batch"
+            PrepareBatch([{k: v for k, v in row["case"].items() if k != "id"}
+                          for row in Plan["samples"].values()], Batch)
+            Missing = run([*Frame, "--readback", str(Batch)], cwd=Root, capture_output=True, text=True, timeout=300)
+            if Missing.returncode != 1 or "receipt.json" not in Missing.stderr or Missing.stdout:
+                raise ValueError("absent native evidence did not fail closed")
         for Mode in ("discovery", "qualification", "holdout"):
             Seen = set()
             Expected = BuildAuthorPlan({"solidworks": Catalogue}, Args.revision,

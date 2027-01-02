@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: MIT
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using SolidWorks.Interop.sldworks;
+
+public sealed partial class SolidWorksCapture
+{
+    static void DrawPrimitive(ISketchManager manager, double[] v)
+    {
+/* GENERATED */
+    }
+
+    static double[][] PrimitiveCases(string path)
+    {
+        var root = Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(path));
+        Check(root.Count == 1, "Only probe controls may enter authoring");
+        var rows = Array(root["controls"]).Select(r => Array(r).Select(x => Convert.ToDouble(x)).ToArray()).ToArray();
+        Check(rows.Length >= 2 && rows.Length <= 12, "Invalid probe count");
+        foreach (var row in rows)
+            Check(row.Length == /* AXES */ && row.All(x => Math.Abs(x) <= 10000), "Invalid primitive inputs");
+        return rows;
+    }
+
+    public static void CheckPlaneManifest(string path) { PrimitiveCases(path); }
+
+    void ProbePrimitive(string phase, int index, double[] inputs)
+    {
+        string file = Path.Combine(output, "Probe" + index + ".SLDPRT");
+        object status = null;
+        bool create = phase == "first";
+        var doc = create ? (IModelDoc2)app.INewDocument2(template,0,0,0) : Open(file,out status,true);
+        Check(doc != null, "Open primitive document");
+        try {
+            if (create) {
+                Units(doc,5);
+                var sketch = BeginSketch(doc,"XY",null);
+                DrawPrimitive(doc.SketchManager,inputs);
+                EndSketch(doc,sketch,"GeneratedProfile");
+            }
+            if (phase != "second") Rebuild(doc);
+            var feature = Features(doc).Single(f => f.Name == "GeneratedProfile" && f.GetTypeName2() == "ProfileFeature");
+            var measurement = DescribeSketch(doc,feature,(ISketch)feature.GetSpecificFeature2());
+            var saved = create ? Save(doc,file,false) : null;
+            Write(Path.Combine(output,phase + "-" + index + ".json"),
+                  Row("measurement",measurement,"pid",app.GetProcessID(),"sha256",Hash(file),
+                      "save",saved,"open_status",status,"index",index,"phase",phase));
+        } finally { Close(doc); }
+    }
+
+    public static void RunPlane(object application,string repository,string destination,string manifest,string phase)
+    {
+        string pin = Hash(manifest);
+        var rows = PrimitiveCases(manifest);
+        var owner = new SolidWorksCapture((ISldWorks)application,repository,destination);
+        Check(owner.app.GetDocumentCount() == 0, "Require empty owned session");
+        var before = owner.Control("before");
+        for (int i=0; i<rows.Length; i++) {
+            owner.ProbePrimitive(phase,i,rows[i]);
+            Check(owner.app.GetDocumentCount() == 0 && Hash(manifest)==pin, "Primitive ownership or inputs changed");
+        }
+        var after = owner.Control("after");
+        Write(Path.Combine(destination,phase+"-controls.json"),Row("before",before,"after",after,
+              "application_build",owner.app.RevisionNumber(),"pid",owner.app.GetProcessID()));
+    }
+}

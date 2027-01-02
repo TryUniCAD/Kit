@@ -1,5 +1,12 @@
 # Research automation implementation steps
 
+## A08b-DraftCaptures
+
+Codex owns the [draft frame compiler](SolidWorksRecipeDiscovery.md#compile-a-draft-frame-probe) on `codex/compile-draft-captures`.
+The delivery branch depends on the recipe discovery and owner controls in the [PR #1044 checkout](https://github.com/TryUniCAD/Kit/pull/1044).
+[PR #1048](https://github.com/TryUniCAD/Kit/pull/1048) also infers unregistered sketch programs from aligned entity observations. Exit requires planner parity, rejection of unsupported drafts and independent readback.
+[Verification record](../../Changes/Research/Recipes/DraftFrameCaptures.md).
+
 ## A03-SqliteContentionRecovery
 
 Owner: Codex Sol 6.1 implementation child, branch `codex/controller-ledger-contention`.

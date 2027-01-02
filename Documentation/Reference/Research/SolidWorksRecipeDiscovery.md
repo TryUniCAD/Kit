@@ -107,3 +107,58 @@ The [change entry](../../Changes/Research/Recipes/SolidWorksRecipeDiscovery.md) 
 Native execution must still use the existing authoring controller, ownership checks, controls, receipts, and decoder jobs.
 The caller must retain unchanged-input suppression and existing holds before dispatch.
 This offline layer establishes no new CAD format rule or native conversion support.
+
+## Compile a draft frame probe
+
+Use the original planning catalogue and the full scheduling commit.
+The [draft capture compiler](../../../re/automation/InferenceGrid/RecipeDiscovery/DraftCapture.py) checks the provisional draft and its negative controls.
+It matches plane and width domains, fixed rectangle height and extrusion depth.
+It requires a common width on all three planes and an independent width ladder.
+Other draft contracts stay held.
+
+```powershell
+$Revision = git rev-parse HEAD
+$Catalogue = "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json"
+$Scope = "family:document:origin-and-primary-planes"
+$Compiler = "re/automation/InferenceGrid/RecipeDiscovery/DraftCapture.py"
+python -B $Compiler --catalogue $Catalogue --revision $Revision --scope $Scope --manifest FrameManifest.json --output FrameCases.json
+```
+
+Keep the printed draft, sample and source identities with the case file.
+Use the existing SOLIDWORKS owner path in discovery mode with the baseline grid.
+Keep previous exposures, holds and authorizations in force.
+The file contains executable P03 probes. It grants no permission to start CAD.
+After a fresh-process capture, use the batch directory that contains the case folders.
+
+```powershell
+python -B $Compiler --catalogue $Catalogue --revision $Revision --scope $Scope --manifest FrameManifest.json --readback C:\Capture\Batch
+```
+
+Readback requires matching configurations, healthy controls, saved archives, edit and restore measurements and independent reopen evidence.
+The verifier checks the original manifest against the recompiled program.
+The [scope and verification record](../../Changes/Research/Recipes/DraftFrameCaptures.md) lists the remaining limits.
+
+## Generate a new planar primitive
+
+Use [RunPrimitive.py](../../../re/automation/InferenceGrid/RecipeDiscovery/RunPrimitive.py) for a shape without a registered recipe.
+The [unequal angle draft](../../../re/automation/InferenceGrid/RecipeDiscovery/UnequalAngle.json) contains four aligned examples and two independent design points.
+All dimensions use millimetres. Each example must vary a named control independently of the others somewhere in the roster.
+Keep entity order and constructor parameter names stable across examples.
+Supply separate section area, centre, region count and segment lengths for each probe.
+The compiler resolves coordinate-only constructors against the pinned sketch manager inventory.
+It learns zero, signed direct, half, double, sum and difference expressions. It refuses unmatched or ambiguous columns.
+
+```powershell
+$Dir = "re/automation/InferenceGrid/RecipeDiscovery"
+python -B "$Dir/RunPrimitive.py" --draft "$Dir/UnequalAngle.json" --build 33.0.0 --output C:\Capture\Review
+```
+
+For a simple polygon or single circle the plan includes independent offline geometry predictions. Other supported compositions require native readback.
+Review the emitted source and plan. Keep the printed digest with the owner approval.
+Only an authorized native owner may repeat the command with a fresh external output directory,
+`--approved-plan` and `--owner-host`. The latter file contains absolute `executable` and `interop_assembly` paths
+and the owner pins `executable_sha256`, `interop_sha256` and `constants_sha256`.
+Use the correct build for the selected installation.
+The owner regenerates the source, captures and saves each sketch, reopens it, then rebuilds it in a third process.
+Read `Readback.json` with the original measurements and session records.
+A passing probe does not qualify a production writer or register the builder automatically.
