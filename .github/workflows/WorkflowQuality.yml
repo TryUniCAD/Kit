@@ -59,7 +59,7 @@ jobs:
 
       - name: Set up uv
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.5"
           enable-cache: true
@@ -116,7 +116,7 @@ jobs:
 
       - name: Set up uv
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.5"
           enable-cache: true
@@ -175,7 +175,7 @@ jobs:
 
       - name: Set up uv
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.5"
           enable-cache: true
@@ -207,7 +207,7 @@ jobs:
 
       - name: Set up uv
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.5"
           enable-cache: true
@@ -301,7 +301,7 @@ jobs:
 
       - name: Set up uv
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.5"
           enable-cache: true
@@ -358,7 +358,7 @@ jobs:
             !/re/**
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.5"
           enable-cache: true
@@ -470,7 +470,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.5"
           enable-cache: true
@@ -563,7 +563,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.5"
 
@@ -619,7 +619,7 @@ jobs:
           test "$(git -C ResearchCheckout rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.5"
           enable-cache: true
@@ -732,7 +732,7 @@ jobs:
 
       - name: Set up uv
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.5"
           enable-cache: true
