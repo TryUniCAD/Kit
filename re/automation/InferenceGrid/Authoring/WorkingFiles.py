@@ -225,6 +225,10 @@ def ReadOne(source, search, target, strict, expected, resolve=True, reviewed=())
             except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
                 directions.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
                 state={}
+            if state.get("reason") == merges[-1].get("reason") == "unsupported merged boss end specification":
+                from BlindIceBoss import retry
+                merges[-1], state = retry(source, expected, step, merges[-1], state)
+                directions[-1] = state
             if state.get("fields",{}).get("both_directions") and not step.suppressed:
                 try:
                     from BossTwoDirectionDepth import Project as ReadDepths
