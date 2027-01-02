@@ -80,3 +80,5 @@ reader and a fake provider. No model was called.
 
 Use the [read-only report](GapCostReport.md) to compare usage records with the
 reservation and provider log. New budget settlements include usage file digests.
+
+See [automatic repair effort](AutomaticRepairEffort.md) for optional level selection.
