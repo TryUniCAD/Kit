@@ -22,9 +22,9 @@ def CompareWorking(entry, evidence):
     samples=Examples(measurements,sources,digest(report),observer=Observe)
     obs=measurements["observations"]
     before,after=(obs["healthy_control_"+phase] for phase in ("before","after"))
-    Require(before["fillet_readings"]==after["fillet_readings"],"control fillet changed on reopen")
+    Require(before.get("fillet_readings",[])==after.get("fillet_readings",[]),"control fillet changed on reopen")
     stock=before["native_sha256"]
-    native={stock:before["fillet_readings"]}
+    native={stock:before.get("fillet_readings",[])}
     prior=set(trial["sources"])|{v["source"] for receipt in trial["validation"] for v in receipt["matches"]}
     for sample in samples:
         pin=sample["source"]
@@ -47,7 +47,7 @@ def CompareWorking(entry, evidence):
             continue
         match=result["radius"]["value"]==reading["radius_m"]==dimensions[0]["system_value"]
         result.update(status="native_field_match" if match else "native_field_conflict",
-                      reason="source-specific comparison", report=evidence["sha256"],native=reading,
+                      reason="source-specific comparison", report=evidence["sha256"],native=reading,comparison_path=str(path),
                       reader_build=measurements["exact_application_build"],capture_revision=admission["revision"])
         if pin!=stock:
             result["build"]=measurements["exact_application_build"]

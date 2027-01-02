@@ -11,6 +11,7 @@ from InferenceGrid.Authoring.ReadCases import KRecipeModes, MakeCase, ReadOverri
 from InferenceGrid.Authoring.RecipeGrid import ExpandCaseGrid
 from InferenceGrid.Authoring.RecipeState import RecipeState
 from Records import digest
+from PatternControls import NEGATIVE_CONTROLS
 
 
 # aliases share authored samples while distinct parameter choices retain independent native evidence
@@ -51,6 +52,14 @@ def BuildAuthorPlan(
         if documents:
             continue
         Entry = Features[Application][Selection["feature"]]
+        # Independent circles exercise false positives and never prove a pattern was decoded.
+        if CaseValue["recipe"] in NEGATIVE_CONTROLS:
+            Controls = Entry.setdefault("control_samples", [])
+            if Identity not in Controls:
+                Controls.append(Identity)
+            if Entry["status"] != "planned":
+                Entry["status"] = "control_only"
+            continue
         if Entry["status"] != "planned":
             Entry.update(status="planned", samples=[])
         if Identity not in Entry["samples"]:
@@ -78,6 +87,7 @@ def BuildAuthorPlan(
     if "solidworks" in Catalogues:
         ResultValue["solidworks_batch_version"] = 1
         ResultValue["solidworks_batch_size"] = KSolidBatchCases
-        ResultValue["solidworks_capture_attempts"] = 3
+        state_controls=any(row["case"]["recipe"] in ("assembly-component-state", "assembly-parallel-face-qualification", "assembly-coincident-face-qualification", "assembly-perpendicular-face-qualification") for row in Samples.values())
+        ResultValue["solidworks_capture_attempts"] = 1 if state_controls else 3
         ResultValue["solidworks_native_evidence_version"] = 1
     return ResultValue

@@ -43,10 +43,20 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
         if (set(RecordValue) != {"schema_version", "document_demonstrators"}
                 or ModeValue != "discovery" or set(Catalogues) != {"solidworks"}
                 or not isinstance(names, list) or not 1 <= len(names) <= 2
-                or any(name not in ("assembly", "drawing") for name in names)
+                or (names not in (["assembly-component-state"], ["assembly-parallel-face-training"], ["assembly-parallel-face-validation"], ["assembly-coincident-face-training"], ["assembly-coincident-face-validation"], ["assembly-perpendicular-face-training"], ["assembly-perpendicular-face-validation"]) and any(name not in ("assembly", "drawing") for name in names))
                 or len(set(names)) != len(names)):
             raise ValueError("invalid SOLIDWORKS discovery document request")
-        selections = DocumentSamples([{"recipe": name + "-demonstrator"} for name in sorted(names)])
+        requests=[{"recipe": name + "-demonstrator"} for name in sorted(names)]
+        if names==["assembly-component-state"]:
+            requests=[dict(recipe=names[0],parameters=dict(fixed=fixed,offset_mm=x))
+                      for fixed,x in ((True,-80),(False,50))]
+        if names[0] in ("assembly-parallel-face-training", "assembly-parallel-face-validation",
+                         "assembly-coincident-face-training", "assembly-coincident-face-validation",
+                         "assembly-perpendicular-face-training", "assembly-perpendicular-face-validation"):
+            family = names[0].split("-")[1]
+            offset = 50 if names[0].endswith("-training") else 70
+            requests = [dict(recipe="assembly-"+family+"-face-qualification", parameters=dict(offset_mm=offset))]
+        selections = DocumentSamples(requests)
         for selection in selections.values():
             case = selection["case"]
             recipe = case["recipe"]
@@ -68,7 +78,7 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
         if (
             not isinstance(CaseValue, dict)
             or not {"application", "feature"} <= set(CaseValue)
-            or set(CaseValue) - {"application", "feature", "parameters", "options", "document_kind"}
+            or set(CaseValue) - {"application", "feature", "recipe_id", "parameters", "options", "document_kind"}
         ):
             raise ValueError("invalid catalogue authoring case fields")
         Application = CaseValue["application"]
@@ -86,7 +96,9 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
 
 # executable paired builders remain distinct from broader plain language recipe specifications
 def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
-    Written = SpecFor(FeatureKey)
+    if "recipe_id" in Overrides and (ModeValue != "qualification" or Overrides["recipe_id"] is None):
+        raise ValueError("explicit sketch control requires qualification mode and a recipe identity")
+    Written = SpecFor(FeatureKey, Overrides.get("recipe_id"), Application)
     RecipeKey = None if Written is None else Written.get("pair_recipe")
     if Written is not None and FeatureKey not in Written.get("entries", {}).get(
         Application, []
@@ -112,6 +124,7 @@ def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
         return {
             "application": Application,
             "feature": FeatureKey,
+            **({"recipe_id": Overrides["recipe_id"]} if "recipe_id" in Overrides else {}),
             "case": {"id": digest(CaseValue)[:16], **CaseValue},
         }
     if RecipeKey not in KRecipeModes[ModeValue]:
@@ -133,5 +146,6 @@ def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
     return {
         "application": Application,
         "feature": FeatureKey,
+        **({"recipe_id": Overrides["recipe_id"]} if "recipe_id" in Overrides else {}),
         "case": {"id": digest(CaseValue)[:16], **CaseValue},
     }
