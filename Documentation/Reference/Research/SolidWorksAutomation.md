@@ -15,17 +15,17 @@ The [workflow diagram](SolidWorksAutomation.mmd) shows the complete process.
 
 ## Implementation on 2 January 2027
 
-The [observatory](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) and diagram count 40 scoped implementations and five partial steps.
+The [observatory](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) and diagram count 42 scoped implementations and three partial steps.
 The snapshot includes open PRs. Green means implemented within the stated scope.
-Two roadmap criteria have offline evidence. The nine other criteria remain open.
+Four of eleven roadmap criteria have offline evidence. Seven remain open.
 The arrows show intended handoffs. No native acceptance is claimed.
 
 | Step | Implementation | Evidence and limits |
 | --- | --- | --- |
 | Learn numeric encoder rules | [#1047](https://github.com/TryUniCAD/Kit/pull/1047) | Learned the width scale from 40 and 44 mm and predicted 41 mm without a supplied rule or donor bytes. Ambiguous and contradicted rules stay held. General layout synthesis is outside this scope. |
 | Compile unfamiliar profiles | [#1048](https://github.com/TryUniCAD/Kit/pull/1048), [#1060](https://github.com/TryUniCAD/Kit/pull/1060) | Generated six-line sketches and forward and reverse rail probes offline. Unsupported signatures, topology changes and unmeasurable solid sections stay held. |
-| Queue outstanding experiments | [#1049](https://github.com/TryUniCAD/Kit/pull/1049) | Missing primitives and incomplete controls can request paired cases. Unbound drafts need an approved builder. A real training return to the same gap is pending. |
-| Which rule is needed? | [#1050](https://github.com/TryUniCAD/Kit/pull/1050) | Typed operation, join and native field conditions extend midplane generation. Other guard languages still need implementation. |
+| Queue outstanding experiments | [#1049](https://github.com/TryUniCAD/Kit/pull/1049), [#1065](https://github.com/TryUniCAD/Kit/pull/1065), [#1066](https://github.com/TryUniCAD/Kit/pull/1066), [#1067](https://github.com/TryUniCAD/Kit/pull/1067), [#1068](https://github.com/TryUniCAD/Kit/pull/1068), [#1069](https://github.com/TryUniCAD/Kit/pull/1069) | Synthetic captures returned only training saves to the missing primitive and incomplete control gaps. Restart kept four charges. Unbound drafts stay held. Native returns remain unverified. |
+| Which rule is needed? | [#1050](https://github.com/TryUniCAD/Kit/pull/1050), [#1070](https://github.com/TryUniCAD/Kit/pull/1070) | Generated guards restored both two-direction saves, preserved offset and thin-wall reads and refused four unsupported conditions. No new rule was promoted. |
 | Generate donor-free parts | [#1058](https://github.com/TryUniCAD/Kit/pull/1058) | Three sweeps and two chamfered bosses were generated offline. The pattern path and independent native editing, rebuild and reopen still need evidence. |
 | Do all parts and bodies pass? | [#1051](https://github.com/TryUniCAD/Kit/pull/1051) | Per-part comparisons cover disjoint planar bodies. Unsupported geometry stays held. Independent multi-part regression evidence is pending. |
 | Any verified closures? | [#1052](https://github.com/TryUniCAD/Kit/pull/1052) | Aggregate original closures across verified jobs in the same pinned ranking pair. Retries and unverified repairs do not count. A multi-job return is pending. |

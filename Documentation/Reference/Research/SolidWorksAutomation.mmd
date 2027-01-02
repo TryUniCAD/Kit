@@ -14,10 +14,11 @@ flowchart TD
     RP --> F
     FX -->|No| H["Hold the affected part<br/>Continue independent intake<br/>Done (scoped)"]
     I --> J{"Meaning supported<br/>by evidence?<br/>Done (scoped)"}
-    J -->|Unclear| K["Queue outstanding experiments<br/>Unbound drafts stay held<br/>Partly done"]
-    K --> H
+    J -->|Unclear| K["Queue outstanding experiments<br/>Return training saves only<br/>Done (scoped)"]
+    K -->|Held| H
+    K -->|Training returned| I
     J -->|Yes| L["5 · Describe<br/>Record a candidate rule with evidence and scope<br/>Done (scoped)"]
-    L --> M{"Which rule is needed?<br/>Typed reader guards only<br/>Partly done"}
+    L --> M{"Which rule is needed?<br/>Generate typed reader guards<br/>Done (scoped)"}
     M -->|Writer| N["Learn numeric encoder rules<br/>Infer from varied examples<br/>Done (scoped)"]
     M -->|Reader| O["6 · Implement and verify<br/>Build deterministically and freeze the candidate<br/>Done (scoped)"]
     N --> O
@@ -63,5 +64,5 @@ flowchart TD
     classDef done fill:#effbf3,stroke:#15803d,stroke-width:2px,color:#14291c
     classDef partial fill:#fff7ed,stroke:#c2410c,stroke-dasharray:8 5,stroke-width:2px,color:#502008
     style Policy fill:#f5f7fb,stroke:#8694aa,color:#172c47
-    class IN,A,C,D,E,F,G,I,FX,RP,H,J,L,O,P,WCheck,Private,Frozen,Attest,S,T,U,Match,Retry,Done,EndGoal,SelectNext,WaitForChange,Resume,Reconcile,Backup,Z,W,V,B,AA,AB,N,Proof,Y done
-    class X,K,M,Q,R partial
+    class IN,A,C,D,E,F,G,I,FX,RP,H,J,L,O,P,WCheck,Private,Frozen,Attest,S,T,U,Match,Retry,Done,EndGoal,SelectNext,WaitForChange,Resume,Reconcile,Backup,Z,W,V,B,AA,AB,N,Proof,Y,K,M done
+    class X,Q,R partial

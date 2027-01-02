@@ -8,3 +8,8 @@ locate the numeric encoder, generated solids and remaining evidence gaps.
 The snapshot records offline width prediction at edbaee33a6 and angle rail
 generation at 854f988097. PRs describe implementation scope only. Native
 acceptance remains pending. No local CI or tests ran.
+
+The January update records #1069 paired synthetic returns and #1070
+typed guard replay. Two saves share one two-direction design. The
+offset and thin-wall controls remained unchanged. Four roadmap criteria
+now have scoped evidence. Seven remain open, including native part edits.
