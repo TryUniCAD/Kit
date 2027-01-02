@@ -207,3 +207,109 @@ At revision `81742db6f3a67087ad644d4d8f45a11f25377812`, the registered Windows g
 The guard and feed process checks use a disposable checkout to reproduce the historical property rejection because the current reader accepts those inputs. The checkout records the fixture revision separately. The production parser stays unchanged. Controller and investigator fixtures now include the project metadata used to verify their runtime.
 
 During a blocked claim the lease guard keeps the normal cancellation polling interval once the lease covers the deadline. The deadline process check passed locally with a 16-second blocked claim and a nine-second lease.
+
+## Automatic evidence acquisition for saved repairs
+
+Concurrent admission serializes prior-charge imports and initial authorization under the cumulative ledger's short reservation lock. Imported bytes are digest-checked and atomically published. Shared proposals stage separately in each pinned worktree lineage, with independent ownership and staging receipts. These rules preserve proposal reuse without sharing mutable worktree journals.
+
+Saved decoder repairs that return `needs_evidence` now publish a pinned `EvidenceRequests.json` handoff. The handoff retains the original request, proposal, group, catalogue and authoring-plan identities. Existing repair scopes can export the same handoff through `GapRepair.EvidenceRequests` with explicit scope, profile, catalogue, store and output arguments.
+
+An investigator profile can admit a private `repairs` descriptor with `manifest` and `sha256`. For a saved campaign, use `run --upgrade-from OLD_REVISION --admit-repairs DESCRIPTOR_DIGEST`. This admission is additive and does not change the native executor, authorization or shared ledger. An objective change still needs its separate exact admission digest. Original reservations outside the shared ledger are copied byte for byte into a provenance-marked imported-charge directory, once per request digest. Original stores remain unchanged.
+
+The model sees pending repairs and approved source modules. Existing source, deterministic failure, correlation and authenticated loader tools retain sanitized acquisition receipts. `retry_repair` requires the admitted repair handle, a current approved source receipt and affirmative non-source research evidence. Failed, interrupted and zero-verified captures receive no usable receipt. Failure measurements remain omitted unless `share_failure_evidence` is explicitly true. That consent applies to the pending finding and acquired failure-group receipts as well as the retry prompt.
+
+Retries supply those actual results to the existing repair provider and reserve the call in the same cumulative ledger. A repeated evidence transaction reuses its saved result. An interrupted provider reservation fails closed. Saved candidates retain their original source snapshot and a per-module staging journal. Restart completes edits that were never written or were only partly written, without recharging. An unrelated conflicting source edit fails explicitly. Candidate edits still require independent replay, donor scanning and maintained documentation before publication.
+
+The handoff selects the latest effective retry and also admits candidates whose bound offline outcome needs more evidence. Every earlier reservation remains represented separately. An empty handoff is valid and starts no repair. Legacy offline receipts require an exact hash-bound association to the active proposal; ambiguous outcomes require a source-bound replay before admission.
+
+Pending requests include native owning features, reproduced gap handles and reusable acquisition IDs. Missing replay and approved-source context return explicit next actions without reserving a provider call. A controller-only routing upgrade can reuse ancestor acquisition receipts only when the pinned intake and decoder/research dependencies are unchanged. It does not expand the original approved module list or reset repetition history.
+
+The existing scalar correlation path can now read the registered constant-fillet radius, angle-distance chamfer distance, uniform scale factor and move-body X translation from unique native feature operations. It retains primary extrusion depth support. Native measurements, distinct controls, unchanged other parameters and one withheld control remain required. Requested values do not substitute for readback. No new CAD capture or loader trace is required to reuse these existing measurements.
+
+The registered process case exercises real CLI, Git, corpus decoding, evidence receipts, a local provider protocol peer, retry accounting, duplicate suppression and isolated candidate staging. The peer is an independently authored test program; its output does not establish CAD semantics. The final native Windows case passed at `f61f96e905cabf7003c922e663e6aa73f7875614` through the shared planner, shard and completeness report in 170.2 measured test-seconds. It also checked consent, active retry and offline export, empty intake, failed and zero-verified capture rejection, and recovery before staging, during two-module staging and after interruption before the same decision's tool result. It made two local provider protocol calls and zero cloud-model, CAD or analyzer calls. The earlier three-case lifecycle selection passed at `d4be0481b4675f165a6039f1d395d6a10d239343` in 493.7 measured test-seconds. Independent scoped P1/P2 review found no remaining concrete issue after the documented corrections.
+
+The [sanitized acceptance record](../../../../re/automation/Investigator/EvidenceRepairAcceptance.json) binds the executed revision and report digests. Actual live programme receipts are separate from fixture evidence. Hosted CI, configured approval and merge-group acceptance remain separate gates. No production CAD acceptance or complete decoder support is claimed.
+
+## Typed research investigator
+
+The research investigator makes iterative model decisions through a typed host tool broker.
+It can inspect source, group retained decoder failures, request supported native controls, and run deterministic correlation.
+It stages source edits in a separate proposal worktree.
+Decoder verification uses the existing isolated saved-file replay and a donor-pattern scan.
+Repair publication requires current verification and a maintained change entry.
+
+Use `kit research --root CHECKOUT investigator --config PROFILE run`.
+Use `status` to inspect the saved process identity and last completed action.
+Use `pause` to request draining without deleting evidence.
+Use `resume`, then `run`, to continue against the same immutable profile.
+`run --steps N` supplies an operator boundary for process checks.
+
+The private profile contains schema version 1, controller and native revisions, native root, host configuration and its `host_sha256` byte pin, output directory, shared ledger, pinned catalogues, image, model, effort, objective, authorization, and no-progress limit.
+Each catalogue descriptor supplies `report`, `sha256`, `store`, and `plan_sha256`.
+The latter pins the bytes of its adjacent `AuthoringPlan.json`.
+The result must also bind that plan's `inputs_sha256`.
+Keep the profile and all generated evidence outside tracked source.
+
+Authorization records contain `mode`, `total_calls`, `basis`, and `approved_at`.
+Unlimited authorization requires an explicit operator basis and a null call limit.
+It creates a separate journal entry and preserves every earlier reservation.
+Each decision saves its charge before transport, provider input, response, action intent, and tool result.
+An interrupted request or uncertain action stops for inspection instead of repeating an external side effect.
+Repeated unchanged actions stop further spending.
+
+Model input contains sanitized source excerpts, opaque evidence identities, and selected numerical comparisons.
+Raw CAD files, streams, private paths, credentials, and vendor software remain local.
+The model has no direct shell or MCP execution.
+The host broker executes the actual requested tools and feeds their results into later decisions.
+Native execution uses the separately pinned trusted checkout and existing exclusive controller ownership.
+Proposed collection code never executes on the native host.
+
+Scalar correlation currently requires three independently measured primary extrusion depths.
+One control is withheld from discovery.
+Other native scalar adapters remain explicit missing capabilities.
+P05 authoring is excluded.
+REA CLI 6.7.0 is installed on the checked host.
+The investigator lacks a target-bound loader adapter and authenticated loader evidence.
+Correlation does not confirm format rules or establish native conversion acceptance.
+Offline qualification does not establish full portable semantics.
+
+Eleven process scenarios passed at `0ffd110474376e42d4a9e91bf1407cc170ca510f` in 139.73 seconds on the pinned Python 3.14 image.
+They cover real CLI transport, control-flow source reads, cumulative charges, privacy, isolated edits, restart, pause/resume, path boundaries, and no-progress stopping.
+They also cover native evidence after exit 2, tampered reports, exact native-host admission, checked controller upgrades, and mid-run controller drift.
+Controller and native roots are checked before each new reservation and real tool action.
+The drift regression rejects the next tool and later charges after a tracked source edit.
+
+Use `run --upgrade-from OLD_REVISION` after updating only the private profile's controller revision to a checked descendant.
+The upgrade requires unchanged decoder source and preserves the native root, host pin, evidence, ledger, and authorization.
+It retains earlier proposals in their source generation and reuses existing native state paths.
+Keep all other private profile fields unchanged.
+
+The retained corpus contains 89 verified native cases across 17 feature labels.
+The boss cohort check preserved 100 gap handles for 50 semantic keys across two stores and persisted restart.
+The actual model dispatched a fresh 17/29/43 mm native ladder.
+All three cases were authenticated after the catalogue paused, with no recapture.
+The frozen getter schema and native authoring revision are explicit controls.
+The independent comparison now matches the real 17 mm reader value to native readback.
+
+The initial explicit-source adapter rejected the frozen getter shape.
+After correction, same-generation discovery values are 7, 10, 17, and 29 mm, with one control withheld.
+The recorded stream search found four discovery hypotheses and refuted them on the withheld control.
+Its confidence remains `not found`; no format rule or conversion acceptance is established.
+
+The first live run executed failure grouping and source search before three rejected note actions stopped spending.
+Exact argument schemas and discriminator ordering were repaired.
+A later run dispatched the real native ladder but exposed a JSON-escaping privacy false positive on source reads.
+Actual-string traversal now preserves ordinary Python control flow while rejecting private fixture data.
+All 112 reservations remain charged before the final in-place upgrade.
+The model CLI uses a generic filesystem root and binds exact input bytes and schema hashes to each charge.
+Exclusion of the first five calls' private working directory from implicit CLI context remains unverified.
+
+See [revision-bound evidence](../../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json).
+Final runtime identity and actual tool receipts are recorded in the local handoff and PR body.
+The native inputs remain research evidence. Portable semantics, loader confirmation, configured approval, CI, and queue acceptance remain unfinished.
+
+## Process dependencies
+
+The pool starts its registered investigation worker. Public decoder fingerprints include the document projection, cache, comparison and storage dependencies from the research stack. The lifecycle process fixture archives both runtime metadata files, and the synthetic decision provider uses the interpreter running the check. Direct supervisor launch paths begin without a run deadline until the run loop sets one.
+
+The worker and decoder dependencies match the existing research stack revision 22741381f7. Full process verification runs on the merge candidate.

@@ -48,7 +48,7 @@ def exercise(root, work):
     binary = work / "bin"
     binary.mkdir()
     provider = binary / "codex"
-    provider.write_text('''#!/usr/local/bin/python
+    provider.write_text(f"#!{sys.executable}\n" + '''
 import json,sys,time
 from pathlib import Path
 request=json.load(sys.stdin)
@@ -107,7 +107,10 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     command([*cli, "run", "--steps", "1"], fixture, env)
     status = json.loads(command([*cli, "status"], fixture, env))
     if status["status"] != "step_boundary" or status["completed_decisions"] != 1:
-        raise RuntimeError("initial CLI decision did not execute its host tool")
+        logs = [path.read_text(encoding="utf-8", errors="replace")[-2000:]
+                for path in Path(profile["directory"]).rglob("Provider.log")]
+        raise RuntimeError(f"initial CLI decision did not execute its host tool: "
+                           f"{status['status']} {status.get('completed_decisions', 0)} {logs}")
     prior_manifest = (Path(profile["directory"]) / "Manifest.json").read_bytes()
     prior_status = (Path(profile["directory"]) / "Status.json").read_bytes()
     prior_charges = len(list(shared.rglob("Request.json")))

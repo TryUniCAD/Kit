@@ -34,7 +34,7 @@ def snapshot(directory):
 def exercise(root, work):
     fixture = work / "Source"
     fixture.mkdir(parents=True)
-    raw = subprocess.check_output(["git", "-C", str(root), "archive", "HEAD", "--", "Cli"])
+    raw = subprocess.check_output(["git", "-C", str(root), "archive", "HEAD", "--", "Cli", "pyproject.toml", "uv.lock"])
     with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
         archive.extractall(fixture, filter="data")
     for path in (root / "re/automation").rglob("*.py"):
