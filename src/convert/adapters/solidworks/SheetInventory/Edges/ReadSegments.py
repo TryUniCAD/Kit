@@ -1,3 +1,4 @@
+from math import dist as Distance
 from struct import unpack_from as UnpackFrom
 
 from convert.adapters.solidworks.SheetInventory.Edges.ModelEdge import ModelEdge
@@ -16,10 +17,17 @@ KPairSize = 48
 KMaxEdges = 5000
 
 
+# reject model spans below one nanometre before counting a vertex block as a possible match
+KMinimumSpan = 1e-9
+
+
 # a model segment must have distinct finite endpoints even when its sheet projection collapses
 def IsEdgePair(DataValue: bytes, Offset: int) -> bool:
     Values = UnpackFrom("<6d", DataValue, Offset)
-    return Values[:3] != Values[3:] and all(abs(Value) < 1.0 for Value in Values)
+    return (
+        all(abs(Value) < 1.0 for Value in Values)
+        and Distance(Values[:3], Values[3:]) >= KMinimumSpan
+    )
 
 
 # remembering the first invalid pair per stride prevents overlapping candidate counts from repeatedly scanning the same prefix

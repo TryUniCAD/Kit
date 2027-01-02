@@ -33,9 +33,15 @@ KBoxTolerance = 1e-9
 # a valid view name cannot bind a model prefix belonging to a different part
 def BindEdgeBlock(Owner: LinkedView, Block: EdgeBlock) -> ViewEdges:
     Model = PureWindowsPath(Owner.View.ModelPath)
-    if Model.suffix.translate(KPathLetters) != KPartSuffix or Model.stem.translate(
-        KPathLetters
-    ) != Block.ModelName.translate(KPathLetters):
+    Prefix, Delimiter, Instance = Block.ModelName.rpartition("-")
+    if (
+        Model.suffix.translate(KPathLetters) != KPartSuffix
+        or not Delimiter
+        or Model.stem.translate(KPathLetters) != Prefix.translate(KPathLetters)
+        or not Instance.isascii()
+        or not Instance.isdecimal()
+        or Instance.startswith("0")
+    ):
         raise ValueError("drawing edge model disagrees with the saved part reference")
     return ViewEdges(Owner, Block)
 
