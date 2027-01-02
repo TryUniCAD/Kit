@@ -7,6 +7,7 @@ gantt
   axisFormat %d %b
   B08-JoinedSolids :B08-JoinedSolids, 2027-01-02, 2027-01-02
   B08-JoinedBoss :B08-JoinedBoss, 2027-01-02, 2027-01-02
+  B08-NestedMatePaths :B08-NestedMatePaths, 2027-01-02, 2027-01-02
   B08-DrawingReferences :B08-DrawingReferences, 2027-01-02, 2027-01-02
   A12-PartWriterNative47 :A12-PartWriterNative47, 2027-01-01, 2027-01-02
   B08-DrawingInspection :B08-DrawingInspection, 2027-01-01, 2027-01-02
