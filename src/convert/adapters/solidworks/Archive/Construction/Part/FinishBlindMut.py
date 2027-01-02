@@ -10,6 +10,7 @@ from convert.adapters.solidworks.Archive.Construction.Dimensions.DimensionGraph 
 from convert.adapters.solidworks.Archive.Construction.Part.Equations.BindWidthMut import (
     BindWidthMut,
 )
+from convert.adapters.solidworks.Archive.Construction.Extrusion.CutGraph import CutGraph
 from convert.adapters.solidworks.Archive.Construction.Extrusion.MakeBlindMut import (
     MakeBlindMut,
 )
@@ -37,6 +38,12 @@ from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import
 from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
     PartCandidate,
 )
+from convert.adapters.solidworks.Archive.Construction.Pockets.MakePartCutMut import (
+    MakePartCutMut,
+)
+from convert.adapters.solidworks.Archive.Construction.Pockets.Neutral.PocketPlan import (
+    PocketPlan,
+)
 from convert.adapters.solidworks.Archive.Construction.Profile.ProfileGraph import (
     ProfileGraph,
 )
@@ -60,7 +67,15 @@ def FinishBlindMut(
     *,
     WidthDriver: DimensionGraph | None = None,
     OffsetValue: OffsetGraph | None = None,
+    PocketValue: PocketPlan | None = None,
 ) -> PartCandidate:
+    if PocketValue is not None and (
+        PocketValue.BossValue is not PlanValue
+        or WidthDriver is not None
+        or OffsetValue is not None
+        or SketchDims
+    ):
+        raise ValueError("a pocket must use its own plain stock profile and depth")
     BossValue = MakeBlindMut(
         PlanValue.FeatureName,
         SystemValue.RootValue,
@@ -73,6 +88,12 @@ def FinishBlindMut(
     )
     if WidthDriver is not None:
         BindWidthMut(SystemValue.RootValue, WidthDriver, BossValue.DimensionsValue[0])
+    CutValue: CutGraph | None = None
+    CutSketchDims: tuple[KeywordDim, ...] = ()
+    if PocketValue is not None:
+        CutValue, CutSketchDims = MakePartCutMut(
+            SystemValue, InputValue, PocketValue, Allocator
+        )
     SetCfgStampMut(SystemValue.ConfigValues[0], Allocator)
     HeadersValue = MakePartHeaders(SystemValue, InputValue, Allocator)
     DefinitionValue = MakePartDef(InputValue.DefinitionValue, InputValue.DensityValue)
@@ -90,6 +111,8 @@ def FinishBlindMut(
         PlanValue,
         SketchDims,
         OffsetValue=OffsetValue,
+        CutValue=CutValue,
+        CutSketchDims=CutSketchDims,
     )
     BytesValue = BuildSldprt(StreamsValue, FormatVersion=4)
     return PartCandidate(
@@ -105,4 +128,5 @@ def FinishBlindMut(
         StreamsValue,
         BytesValue,
         PlanValue,
+        CutValue,
     )

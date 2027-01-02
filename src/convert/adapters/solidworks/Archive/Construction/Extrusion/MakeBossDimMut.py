@@ -37,11 +37,11 @@ def MakeBossDimMut(
     SelectedLeader: int,
     Allocator: PersistentIds,
     *,
-    IndependentStock: bool = False,
+    IceOwner: bool = False,
 ) -> DimensionGraph:
-    if IndependentStock and OrdinalValue != 1:
-        raise ValueError("independent stock has only its active D1 dimension")
-    RequireRootNode(OwnerValue, "moICE_c" if IndependentStock else "moExtrusion_c")
+    if IceOwner and OrdinalValue != 1:
+        raise ValueError("a blind ICE feature has only its active D1 dimension")
+    RequireRootNode(OwnerValue, "moICE_c" if IceOwner else "moExtrusion_c")
     Parameter = MakeBlindParam(InputValue, OrdinalValue)
     Parameter.FieldsValue["owner"] = OwnerValue
     IsAngular = OrdinalValue in (3, 4)

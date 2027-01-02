@@ -25,6 +25,9 @@ from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import
 from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
     PartCandidate,
 )
+from convert.adapters.solidworks.Archive.Construction.Pockets.Neutral.PocketPlan import (
+    PocketPlan,
+)
 from interchange.document.Models.DocumentModel import CadDocument
 
 
@@ -37,13 +40,29 @@ def MakeBlindPart(
 
 # an admitted closed profile must use the same graph allocation linked stream writers and container path
 def MakeBlindByPlan(
-    DocumentValue: CadDocument, InputValue: PartBuildInput, PlanValue: BlindPlan
+    DocumentValue: CadDocument,
+    InputValue: PartBuildInput,
+    PlanValue: BlindPlan,
+    *,
+    PocketValue: PocketPlan | None = None,
 ) -> PartCandidate:
-    CheckPartInput(DocumentValue, InputValue, PlanValue)
+    Additional = (
+        (PocketValue.SketchName, PocketValue.FeatureName)
+        if PocketValue is not None
+        else ()
+    )
+    CheckPartInput(DocumentValue, InputValue, PlanValue, Additional)
     Allocator = PersistentIds()
     SystemValue = MakePartBaseMut(InputValue, PlanValue, Allocator)
     ProfileValue = MakePartProfMut(SystemValue, InputValue, PlanValue, Allocator)
-    return FinishBlindMut(SystemValue, ProfileValue, InputValue, PlanValue, Allocator)
+    return FinishBlindMut(
+        SystemValue,
+        ProfileValue,
+        InputValue,
+        PlanValue,
+        Allocator,
+        PocketValue=PocketValue,
+    )
 
 
 # existing rectangle and polygon callers need the established plan entry while its implementation follows the declaration naming limit

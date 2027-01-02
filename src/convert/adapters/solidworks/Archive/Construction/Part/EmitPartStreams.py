@@ -2,6 +2,7 @@ from convert.adapters.solidworks.Archive.Construction.Part.EmitPartArchive impor
     EmitPartArchive,
 )
 from convert.adapters.solidworks.Archive.Config.ConfigGraph import ConfigGraph
+from convert.adapters.solidworks.Archive.Construction.Extrusion.CutGraph import CutGraph
 from convert.adapters.solidworks.Archive.Construction.Metadata.KeywordDim import (
     KeywordDim,
 )
@@ -10,6 +11,9 @@ from convert.adapters.solidworks.Archive.Construction.OffsetPlane.OffsetGraph im
 )
 from convert.adapters.solidworks.Archive.Construction.OffsetPlane.OrderOffStreams import (
     OrderOffStreams,
+)
+from convert.adapters.solidworks.Archive.Construction.Part.MakeCutKeys import (
+    MakeCutKeys,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.MakePartKeys import (
     MakePartKeys,
@@ -39,6 +43,8 @@ def EmitPartStreams(
     SketchDims: tuple[KeywordDim, ...] = (),
     *,
     OffsetValue: OffsetGraph | None = None,
+    CutValue: CutGraph | None = None,
+    CutSketchDims: tuple[KeywordDim, ...] = (),
 ) -> tuple[dict[str, bytes], ConfigGraph, ResolvedGraph]:
     Keywords = MakePartKeys(
         SystemValue,
@@ -46,8 +52,15 @@ def EmitPartStreams(
         InputValue,
         PlanValue,
         SketchDims,
+        AdditionalRows=(
+            MakeCutKeys(CutValue, CutSketchDims, InputValue.DocumentUnits.LengthUnit)
+            if CutValue is not None
+            else ()
+        ),
         OffsetValue=OffsetValue,
     )
+    if CutValue is not None:
+        FeatureValues += (CutValue.ProfileValue.ProfileValue, CutValue.FeatureValue)
     Streams, Config, Resolved = EmitPartArchive(
         SystemValue,
         FeatureValues,
