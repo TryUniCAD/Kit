@@ -24,7 +24,7 @@ Put the creation time and the parsed [native receipt](../../../../re/solidworks/
 ## Shared fields
 
 The writer uses the reader definitions for the sweep, its path, its wire contact and its body record. It has no second list.
-The constructors come from [PR #238](https://github.com/TryUniCAD/Kit/pull/238). Its separate field lists, its reader and its solid calculation were not used.
+The constructors come from [PR #238](https://github.com/TryUniCAD/Kit/pull/238). The writer uses the shared field lists. The strict reader now reuses the quarter tube geometry.
 
 A sweep in the neutral model now has `path_sketch_id`. Validation needs this sketch to be a different sketch in the same model.
 
@@ -41,5 +41,4 @@ See the [field record](../../../../re/solidworks/records/SweepWriter2026.md).
 
 - An offline readback is not native acceptance.
 - Guide curves, twist, thin walls, a second sweep and other paths are not supported.
-- A sweep part cannot be written again after a read.
-- Kit does not calculate the solid. Read a generated part with `include_brep=False`.
+- The [strict reader](../Inspection/Model/SolidworksGeneratedSweepSolid.md) derives the solid and mass for an exact match. Use `include_brep=False` for the design alone. Writing a complete readback still requires an exact measurement.

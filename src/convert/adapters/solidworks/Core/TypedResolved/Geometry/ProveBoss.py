@@ -35,10 +35,14 @@ from convert.adapters.solidworks.Core.Preparation.Readback.ColdReadInput import 
     ColdReadInput,
 )
 from convert.adapters.solidworks.Core.Preparation.RequirePartPath import RequirePartPath
+from convert.adapters.solidworks.Core.Preparation.Sweeps.SweepIntent import SweepIntent
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
+    ProveSweep,
+)
 from interchange.document.Models.DocumentModel import CadDocument
 
 # only profiles whose solid builders consume every geometric choice may leave regeneration
-KBossPlan: TypeAlias = CirclePlan | EllipsePlan | SizedPlan | ChmfPlan
+KBossPlan: TypeAlias = CirclePlan | EllipsePlan | SizedPlan | ChmfPlan | SweepIntent
 
 
 # the typed self reference supplies both save time and name without resolving any external path
@@ -62,11 +66,16 @@ def ProveBoss(
     Output = RequirePartPath(Locator, Epoch)
     Design = ColdReadInput(Document, PureWindowsPath(Locator).stem)
     PlanValue = PlanNative(Design)
-    if not isinstance(PlanValue, (CirclePlan, EllipsePlan, SizedPlan, ChmfPlan)):
+    if not isinstance(
+        PlanValue, (CirclePlan, EllipsePlan, SizedPlan, ChmfPlan, SweepIntent)
+    ):
         raise ValueError("Unsupported generated boss profile")
     Labels = ReadPartLabels(PlanValue)
     Recipe = MakePartRecipe(Labels, Epoch)
     Settings = BindPartIntent(Design, Labels, Recipe, Output)
+    if isinstance(PlanValue, SweepIntent):
+        ProveSweep(Archive, Design, Settings, PlanValue)
+        return Design, PlanValue
     Generated = (
         MakeChmfPart(Design, Settings, PlanValue)
         if isinstance(PlanValue, ChmfPlan)

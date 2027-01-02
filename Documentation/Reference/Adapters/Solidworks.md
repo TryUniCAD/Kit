@@ -515,6 +515,7 @@ The [strict block reader](../../Changes/Solidworks/Inspection/Model/SolidworksGe
 
 It also writes one round bar: a circle that sweeps along a quarter arc.
 Use the [sweep receipt](../../../re/solidworks/measurements/2026/SdkStandardSweepReceipt01.json) in the same option. It covers two exact parts.
+The [default reader](../../Changes/Solidworks/Inspection/Model/SolidworksGeneratedSweepSolid.md) returns a quarter tube with two caps, geometric measures and mass in `solidworks.body_mass_kg`. The ghost wire and section sheet remain available via raw extraction on the original archive.
 [Sweep scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSweep.md)
 
 It can prepare one rectangle block with an inward open shell. SOLIDWORKS has not measured one, so none is published.

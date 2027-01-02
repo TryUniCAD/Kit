@@ -8,6 +8,7 @@ from convert.adapters.solidworks.Container.Container import (
     SldprtArchive,
     SldprtFormatError,
 )
+from convert.adapters.solidworks.Core.Preparation.Sweeps.SweepIntent import SweepIntent
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.BuildBlock import (
     BuildBlock,
 )
@@ -15,8 +16,12 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.BuildConic i
     BuildConic,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ProveBoss import ProveBoss
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
+    SweepSolid,
+)
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Enums.EnumFeatures import FeatureKind
 
 
 # failed regeneration must preserve the missing payload refusal on strict reads and omit speculative geometry on partial reads
@@ -26,15 +31,24 @@ def BossSolid(
     try:
         (BodyValue,) = Document.bodies
         Design, PlanValue = ProveBoss(Document, Archive)
-        Model, Summary, Centre = (
-            BuildBlock(PlanValue, BodyValue.id)
-            if isinstance(PlanValue, (SizedPlan, ChmfPlan))
-            else BuildConic(Design)
-        )
+        MassValue = None
+        if isinstance(PlanValue, SweepIntent):
+            Model, Summary, Centre, MassValue = SweepSolid(PlanValue, BodyValue.id)
+        elif isinstance(PlanValue, (SizedPlan, ChmfPlan)):
+            Model, Summary, Centre = BuildBlock(PlanValue, BodyValue.id)
+        else:
+            Model, Summary, Centre = BuildConic(Design)
         if Model.validate(frozenset((BodyValue.id,))):
             raise ValueError("Invalid generated boss body")
     except (IndexError, KeyError, ArithmeticError, TypeError, ValueError) as ErrorInfo:
         if Strict:
+            if any(
+                Feature.kind == FeatureKind.KSweep
+                for Feature in Document.feature_timeline
+            ):
+                raise SldprtFormatError(
+                    "Generated sweep has no proven solid"
+                ) from ErrorInfo
             raise SldprtFormatError(
                 "SLDPRT contains no readable Parasolid payload"
             ) from ErrorInfo
@@ -43,6 +57,7 @@ def BossSolid(
         {
             **BodyValue.attributes,
             "solidworks.body_centroid_mm": (Centre.x, Centre.y, Centre.z),
+            **({"solidworks.body_mass_kg": MassValue} if MassValue is not None else {}),
         }
     )
     Bound = ReplaceValue(BodyValue, topology=Summary, attributes=Attributes)

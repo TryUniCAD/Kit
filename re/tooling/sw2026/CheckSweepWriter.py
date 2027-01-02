@@ -54,6 +54,12 @@ def relations(sketch):
 def check_model(payload, case):
     name = case.NameValue
     model = open_document(payload, source_format=FORMAT, strict=True, include_brep=False)
+    solid = open_document(payload, source_format=FORMAT)
+    demand(model.brep is None and solid.brep is not None and not solid.brep_payloads
+           and len(solid.brep.faces) == 3 and model.feature_timeline == solid.feature_timeline
+           and model.parameters == solid.parameters, f"{name}: sweep solid and design differ")
+    rebuilt = PrepareNative(solid, BytesIO(), case.WrittenAt, WriteOptions(values=options(case)))
+    demand(rebuilt.BytesValue == payload, f"{name}: strict readback changed the archive")
     sweep, = (row for row in model.feature_timeline if str(row.kind) == "sweep")
     sketches = {row.id: row for row in model.sketches}
     section, path = sketches[sweep.sketch_id], sketches[sweep.definition.PathSketchId]
