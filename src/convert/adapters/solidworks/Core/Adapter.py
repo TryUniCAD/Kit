@@ -227,6 +227,9 @@ from convert.adapters.solidworks.Core.TypedResolved.ReadParents import (
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.WithSketchRefs import (
     WithSketchRefs,
 )
+from convert.adapters.solidworks.Core.TypedResolved.StockBodies.ProjectStocks import (
+    ProjectStocks,
+)
 from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
     TypedProvenance,
 )
@@ -266,6 +269,9 @@ from convert.adapters.solidworks.Core.OrdinaryRead import (
 )
 from convert.adapters.solidworks.Core.Rectangle.RectProjection import ProjectRect
 from convert.adapters.solidworks.Core.RectangleOnly.BodyRoster import ProjectRectBody
+from convert.adapters.solidworks.Core.TypedResolved.ProjectSavedIntent import (
+    ProjectIntent,
+)
 from convert.adapters.solidworks.Core.Scope.ScopeDocument import (
     KScopeUnresolved,
     ReadScopeDoc,
@@ -703,11 +709,13 @@ def ProjectPartDoc(
     Settings: ReadOptions,
 ) -> CadDoc:
     DocValue = ProjectCutDoc(DocValue, Model.cut_source)
+    DocValue = ProjectStocks(DocValue, Model.StockBodies)
     DocValue = ProjectScopeDoc(DocValue, Model, Archive, Payloads, Settings)
     DocValue = ProjectPadDoc(DocValue, Archive, Model.active_configuration_id)
     DocValue = BindBossScene(DocValue, Model, Archive)
     DocValue = ProjectSoloDoc(DocValue, Model, Archive)
     DocValue = ProjectRectBody(DocValue, Model, Archive)
+    DocValue = ProjectIntent(DocValue, Model, Archive)
     DocValue = ProjectAnnular(DocValue, Model, Archive)
     return ProjectOffset(
         ProjectThinDoc(
