@@ -4,6 +4,9 @@ from pathlib import PureWindowsPath
 from convert.adapters.solidworks.Archive.Construction.OffsetPlane.MakeOffPart import (
     MakeOffPart,
 )
+from convert.adapters.solidworks.Archive.Construction.Part.CheckPartInput import (
+    CheckPartInput,
+)
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Preparation.MakePartRecipe import MakePartRecipe
 from convert.adapters.solidworks.Core.Preparation.OffsetPlane.PlanOffPart import (
@@ -43,6 +46,13 @@ def ProveOffset(
         Recipe,
         OutputValue=Output,
         SystemValue=ReplaceValue(Recipe.SystemValue, OriginAxis=PlanValue.AxisValue),
+    )
+    CheckPartInput(
+        Design,
+        Settings,
+        PlanValue,
+        (Datum.NameValue,),
+        OriginAxis=PlanValue.AxisValue,
     )
     Prepared = MakeOffPart(PlanValue, Datum, Settings)
     if tuple((Record.name, Record.data) for Record in Archive.records) != tuple(

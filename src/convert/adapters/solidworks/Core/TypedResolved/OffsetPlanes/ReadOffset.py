@@ -8,9 +8,6 @@ from convert.adapters.solidworks.Container.Container import (
 )
 from convert.adapters.solidworks.Core.Native import NativeModel
 from convert.adapters.solidworks.Core.Planes.ProjectOffsetPlane import ProjectOffset
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
-    KCacheStation,
-)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.BuildConic import (
     CircleBody,
 )
@@ -26,14 +23,13 @@ from interchange.Features.FeatureExtrude import ExtrudeFeature
 from interchange.geometry.Models.GeometryCurves import CircleGeometry
 
 
-# original saves and physical body caches keep their existing readers even when they contain similar plane records
+# the caller selects physical payloads first while a cache name alone cannot authorize an unverified design
 def IsOffsetPart(Model: NativeModel, Archive: SldprtArchive) -> bool:
     return (
         Model.active_configuration_id == 0
         and len(Model.operations) == len(Model.sketches) == 1
         and Model.operations[0].kind == "join"
         and any(not Plane.principal for Plane in Model.planes)
-        and not any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
         and HasPartStamp(Archive)
     )
 

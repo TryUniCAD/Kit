@@ -151,6 +151,8 @@ Branch `codex/sw-offset-solids-01a2d14d`. [PR #1010](https://github.com/TryUniCA
 Open generated offset parts in strict SDK geometry and design modes. Recover the signed support, driver and profile, prove every stream and verify cylinder volume, area and centroid. Require refusals on changed data, shared candidate execution and review.
 Use the disclosed designs from [#121](https://github.com/TryUniCAD/Kit/pull/121) at `2a5df64b86454ac01518b71bb97e57ca0205ef96`. No exclusive CAD resource requested. Original-save semantics, the two reserved requests and native qualification stay outside this scope.
 On 2027-01-02, integrate [#1009](https://github.com/TryUniCAD/Kit/pull/1009) at `616a57c584c151fa30b9352c5de3f0f921658db4`. Check the plane owner and driver independently, then rebuild the signed support and solid geometry. The Windows comparison covers generated archives only.
+Check the exact unrounded display during length recovery. Require distinct feature names and a complete set of generated streams during offset readback, including design-only reads.
+On 2027-01-02, integrate [#1009](https://github.com/TryUniCAD/Kit/pull/1009) at `1407b06ac028f06900e270b2c3c7a5b62e6a0197`. Reject a substituted cache name and duplicate sketch and boss labels in strict designs. Exercise the exact round trip of a small radial dimension in both encoders.
 
 ### B08-SharedOffset
 
@@ -159,6 +161,7 @@ Branch `codex/sw-shared-offset-01a2d14d`. [PR #1009](https://github.com/TryUniCA
 Build the linked plane, dimension, profile and forward boss from authored input on Front, reversed Top and Right. Verify generated identifiers, support transforms and independent edits through shared integration cases. No original save decoding or publication.
 Use the disclosed source rules and designs from [#121](https://github.com/TryUniCAD/Kit/pull/121) at `2a5df64b86454ac01518b71bb97e57ca0205ef96`. Keep both reserved requests closed. No CAD host reserved. Original-save capture and qualification remain with CadCampaign20261204. This change only prepares independent generated inputs.
 On 2027-01-02, integrate [#1007](https://github.com/TryUniCAD/Kit/pull/1007) at `bcd1275bac7c73d58072320dc8e17bcb2769188d`. Keep the plane sign and support ownership distinct from boss direction. The newly generated offset archive hashes have no matching native measurements.
+On 2027-01-02, integrate [#1007](https://github.com/TryUniCAD/Kit/pull/1007) at `41386b686a4812319a79f3b12956225920b15cea`. Keep the signed translation and original parent plane independent of the exact destination and body checks on the shared part path.
 
 ### B08-RevolvePreview
 
@@ -167,6 +170,7 @@ Branch `codex/sw-revolve-preview-01a2d14d`. [PR #1007](https://github.com/TryUni
 Rebuild the two disclosed principal revolutions after a driving angle edit from validated Kit JSON. Compare with historical edit observations and reject invalid angles and stale source documents in shared CI. No native publication.
 Use the two disclosed historical edits from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Do not open the 60 reserved saves. No CAD host reserved. Leave publication, the independent original-reader campaign and the thin and alternate end modes separate.
 On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `0002597bd2845a07cd54065aeff09cdba387e275`. Authenticate the original directed axis and projection before each angular edit. Preserve the two disclosed revolution cases and the existing publication boundary.
+On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `0469c363b7b8b5a1067f1210614a1e8fd24b9da4`. Authenticate the full generated design before an angle edit, including the directed axis and every stream name.
 
 ### B08-RevolveSolids
 
@@ -175,6 +179,9 @@ Branch `codex/sw-revolve-solids-01a2d14d`. [PR #1006](https://github.com/TryUniC
 Read the two generated one-sided revolutions from each compression mode, recover the driving angle and selected axis, construct analytic solids only after complete stream regeneration, and reject inconsistent inputs in shared CI. No saved-document or publication claim.
 Reuse the exposed field knowledge and measurements from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Do not open the 60 reserved saves. No CAD host reserved. Leave publication, the independent original-reader campaign and [#247](https://github.com/TryUniCAD/Kit/pull/247) and [#248](https://github.com/TryUniCAD/Kit/pull/248) separate.
 On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `00215cd62881cf3c5104ead32416016bb02df038`. Require the complete logical stream comparison before exposing the generated revolution. Both read modes preserve the directed axis and principal support.
+Verify stamped revolution designs even when an extra cache name is present. The strict read checks now exercise both the biography and the ghost partition in both modes.
+On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `21be22fc050acaeb002cdd6f1ab25d6444d66961`. Keep the case-sensitive destination guard and require complete ownership in design-only reads, including archives with a surplus partition name.
+On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `d64eb9469a58db71da4f9191cfb75db8310c08d9`. Retain the destination check with its revised integration case rationale and the design-only guard against extra streams.
 
 ### B08-SharedRevolve
 
@@ -184,6 +191,7 @@ Construct the two disclosed one-sided revolve designs from neutral inputs using 
 Use only disclosed construction, requests and receipts from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Keep its publication scope, [#247](https://github.com/TryUniCAD/Kit/pull/247), [#248](https://github.com/TryUniCAD/Kit/pull/248) and the separate original-reader campaign independent. Leave the 60 reserved saves closed.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/pull/999) at `24fcdf78d6e0eceda1b2fb07832e87b285072153`. Use only the two disclosed principal-plane revolutions with the shared layout tables. Publication stays with #244 and the reserved cases remain untouched.
+Require exact agreement between the destination stem and the authored revolution name before preparing either principal support.
 
 ### B08-PartEditGeometry
 

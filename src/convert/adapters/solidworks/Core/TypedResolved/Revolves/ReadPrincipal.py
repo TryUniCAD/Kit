@@ -8,9 +8,6 @@ from convert.adapters.solidworks.Container.Container import (
     SldprtFormatError,
 )
 from convert.adapters.solidworks.Core.Native import NativeModel
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
-    KCacheStation,
-)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Revolution.RevolveSolid import (
     RevolveSolid,
 )
@@ -24,13 +21,12 @@ from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
 
 
-# a real cached partition must retain the existing kernel route even when its history has a single angular boss
+# the caller selects physical payloads first while a cache name alone cannot authorize an unverified design
 def IsPrincipal(Model: NativeModel, Archive: SldprtArchive) -> bool:
     return (
         Model.active_configuration_id == 0
         and len(Model.operations) == len(Model.sketches) == 1
         and Model.operations[0].kind == "revolve_join"
-        and not any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
         and HasPartStamp(Archive)
     )
 

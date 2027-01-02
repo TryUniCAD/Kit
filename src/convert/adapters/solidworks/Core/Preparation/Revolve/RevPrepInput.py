@@ -1,4 +1,5 @@
 from dataclasses import replace as ReplaceValue
+from pathlib import PureWindowsPath
 
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.base.WriteOptions import WriteOptions
@@ -31,6 +32,8 @@ def RevPrepInput(
     OutputValue = FinalPartPath(
         TargetValue, SettingsValue, RecipeValue.OutputValue, PlanValue.NameValue
     )
+    if PureWindowsPath(OutputValue.PathName).stem != PlanValue.NameValue:
+        raise ValueError("revolve self path must preserve the exact part name")
     InputValue = ReplaceValue(RecipeValue, OutputValue=OutputValue)
     CheckPartInput(DocumentValue, InputValue, PlanValue)
     return InputValue
