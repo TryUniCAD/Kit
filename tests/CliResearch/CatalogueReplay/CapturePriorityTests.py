@@ -75,7 +75,18 @@ def CheckOverlap(
         assert Reply.returncode == ExpectedCode, Reply.stdout + Reply.stderr
         Outcome = LoadJson(Reply.stdout)
         assert Outcome["capture_priority"] is True
-        assert Outcome["repairs"]["repair_blocked"] is True
+        if PauseRun and "--resume" not in Extra:
+            assert Outcome["status"] == "paused"
+            assert Outcome["repairs"]["pending_snapshots"] == 0
+            QueuePath = TmpPath / "Programme/RepairQueue"
+            States = {
+                LoadJson(ResultPath.read_bytes())["status"]
+                for ResultPath in QueuePath.glob("*.Result.json")
+            }
+            assert States & {"paused", "blocked"}
+            assert Outcome["repairs"]["repair_blocked"] is ("blocked" in States)
+        else:
+            assert Outcome["repairs"]["repair_blocked"] is True
         if UnknownFailure:
             assert not (TmpPath / "Programme/CatalogueChunk000002Receipt.json").exists()
         else:
