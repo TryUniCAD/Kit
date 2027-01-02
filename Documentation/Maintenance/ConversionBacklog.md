@@ -153,6 +153,7 @@ Use only the [generated capsules](../Changes/Solidworks/Inspection/Parts/Curves/
 Construct the preview boundary from the verified six metre pairs. Keep the validation in the native coordinate scale and exercise exact undo in both read and compression modes.
 On 2027-01-02, integrate [#1014](https://github.com/TryUniCAD/Kit/pull/1014) at `0c15e79083fcd3ccb8ac6e920eb38ccf1d8bef25`. Use the verified points in metres to derive the public boundary once. Keep the four joins and two centres unchanged for a depth change and its reversal.
 On 2027-01-02, integrate [#1014](https://github.com/TryUniCAD/Kit/commit/73cbaeae2cfb34a7c821c31f977618d34fa89431). Verify displayed joins against the six native pairs and check tangency in metres, including a translated straight length of 2⁻²⁵ m and undo with each encoder and read mode. Keep the depth floor and both regeneration comparisons. Prior exports do not cover the new precision boundary. Native acceptance remains open.
+On 2027-01-02, integrate [#1014](https://github.com/TryUniCAD/Kit/commit/dfa098e8e41c7d565bd82bddc8eaf306d4b07cda). Keep the six measured metre pairs through depth edits, preview and undo. Recheck with the design-only guard in the capsule reader. Prior offline receipts retain their original revisions. No native qualification.
 
 ### B08-CapsuleRead
 
