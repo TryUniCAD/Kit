@@ -36,16 +36,17 @@ def BindTypedShapes(Model: NativeModel, LinkValue: NativeLink) -> NativeModel:
     SketchNode = RequireNative(Profile.FieldsValue.get("pd_f80"), "sgSketch")
     Model = BindOutline(Model, SketchNode.FieldsValue)
     (SketchValue,) = Model.sketches
-    PlacedSketch = PlaceSketch(SketchValue, Model, Profile)
     try:
-        SketchValue = ReplaceValue(
-            PlacedSketch, TypedCurve=ReadTypedCurve(SketchNode, LinkValue)
-        )
+        CurveValue = ReadTypedCurve(SketchNode, LinkValue)
     except (KeyError, TypeError, ValueError):
-        SketchValue = PlacedSketch
+        BoundSketch = SketchValue
+    else:
+        BoundSketch = ReplaceValue(
+            PlaceSketch(SketchValue, Model, Profile), TypedCurve=CurveValue
+        )
     return ReplaceValue(
         Model,
-        sketches=(SketchValue,),
+        sketches=(BoundSketch,),
         operations=(ReplaceValue(Operation, creates_base_body=True),),
     )
 
