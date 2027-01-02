@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """One pass that sends the next eligible gap through the existing repair dispatcher, within a call budget."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -84,7 +85,10 @@ def link(cfg, command, job):
 
 def evidence_state(item):
     """A replaced worker or a repeated attempt gives a gap a new job, but not new evidence."""
-    return digest({k: item['identity'].get(k) for k in ('gap', 'reader_revision', 'sources', 'evidence')})
+    state = {k: item['identity'].get(k) for k in ('gap', 'reader_revision', 'sources', 'evidence')}
+    if 'reviewed_roster_sha256' in item['identity']:
+        state['reviewed_roster_sha256'] = item['identity']['reviewed_roster_sha256']
+    return digest(state)
 
 
 def basis(cfg, gap, ranking, registry):
@@ -151,8 +155,10 @@ def spent(budget):
     return sum(row['reserved'] if row['calls'] is None else row['calls'] for row in budget)
 
 
-def calls(repairs, before, started):
-    records = [read(p) for p in (repairs / 'Usage').glob('*.json') if p.name not in before]
+def calls(repairs, before, started, charge):
+    data = [p.read_bytes() for p in sorted((repairs / 'Usage').glob('*.json')) if p.name not in before]
+    charge['usage_sha256'] = [hashlib.sha256(raw).hexdigest() for raw in data]
+    records = [json.loads(raw) for raw in data]
     if not records:
         # Without a record, an attempt log written since the start still shows that a model may have run.
         ran = any(p.stat().st_mtime >= started - 1 for p in (repairs / 'Attempts').glob('*/*.log'))
@@ -173,9 +179,18 @@ def custody(cfg, gap, ranking, job):
     def evidence():
         return [(str(path), hash_file(path) if path.is_file() else None) for path in watched_registry(cfg)]
     seen = stamps(), evidence()
+    reader = gap.get('intake', {}).get('reader', {})
+    reviewed = read(ranking).get('reviewed_roster_sha256') if 'reviewed_rules' in reader else None
 
     def check():
         nonlocal seen
+        if 'reviewed_rules' in reader:
+            from ReviewedRead import roster
+            try:
+                if roster(reader)['sha256'] != reviewed:
+                    raise ValueError('reviewed rules changed during dispatch')
+            except (OSError, sqlite3.Error, TypeError, KeyError) as error:
+                raise ValueError('reviewed rules unavailable during dispatch') from error
         found = stamps(), evidence()
         if found != seen:
             # A failed proof must unwind dispatch and stop its process tree before any retry.
@@ -316,7 +331,7 @@ def step(cfg):
                     wait = str(error)
                     raise
                 finally:
-                    charge['calls'] = calls(target / 'Repairs', usage, charge['started'])
+                    charge['calls'] = calls(target / 'Repairs', usage, charge['started'], charge)
                     atomic(budget_path, budget)
                     # the dispatcher takes back a run that the provider refused or that never started
                     if own_runs(target, binding['recipe']) == own:

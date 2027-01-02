@@ -17,6 +17,7 @@ from GapIntake import dependencies
 from GapProgress import CAPTURE, OFFLINE, RULE, gap_identity, job_directory
 from Records import digest
 from WorkingFiles import CheckedReader, Hash, Run
+from ReviewedWorkerRead import configure_reviewed_read, check_reviewed_read
 
 SOURCES = 5
 LIMIT = ('Disclosed disjoint validation, not blind; no new capture, gap repair, '
@@ -130,15 +131,22 @@ def execute(args, job, index, selection_path, ranking_path):
     selector = os.environ.get('GAP_RULE_KEY') or None
     basis = gap_identity(decision, ranking, selection.get('experiments'), RULE, os.environ.get('GAP_WORKER') or None, selector, os.environ.get('GAP_RERUN') or None)
     require(job == 'gap-' + digest(basis), 'job identity does not match selected decision')
-    matches = [rule for rule in RULES if rule['test'](decision) and (selector is None or selector == rule['selector'])]
-    require(len(matches) == 1, 'no unique frozen rule is configured for this gap')
-    chosen, = matches
+    reader = {'root': str(args.reader_root), 'revision': revision}
+    reviewed_pin = configure_reviewed_read(reader, ranking)
+    if reviewed_pin is None:
+        matches = [rule for rule in RULES if rule['test'](decision) and (selector is None or selector == rule['selector'])]
+        require(len(matches) == 1, 'no unique frozen rule is configured for this gap')
+        chosen, = matches
     require(revision == args.reader_revision, 'reader revision differs from ranking')
     originals, rows = select_originals(args.source, decision['usable_sources'], ranking['parts'])
     require(originals, 'no unchanged original source of the selected gap is available')
-    reader = {'root': str(args.reader_root), 'revision': revision}
     CheckedReader(reader)
     output = job_directory(args.output, job, create=True, fresh=True)
+    if reviewed_pin is not None:
+        outcome = reviewed_reread(output, originals, reader, reviewed_pin)
+        require(selection_path.read_bytes() == selection_raw and ranking_path.read_bytes() == ranking_raw, 'inputs changed during attempt')
+        CheckedReader(reader)
+        return outcome
     runner = HERE / chosen['runner']
     # One frozen rule keeps one evaluation, so another gap reuses it instead of creating a rival record. Changed rule code is evaluated anew.
     frozen = args.rule_store / 'Frozen' / hashlib.sha256((dependencies([str(runner)]) + revision).encode()).hexdigest()[:24]
@@ -211,6 +219,27 @@ def common_evidence(args, record, frozen, runner, chain, chain_path):
 def pinned(path):
     path = Path(path).resolve(strict=True)
     return {'path': str(path), 'sha256': Hash(path)}
+
+
+def reviewed_reread(output, originals, reader, reviewed_pin):
+    report = Run(list(originals.values()), output, reader)
+    check_reviewed_read(report, reviewed_pin)
+    documents = report['documents']
+    require(not report['holds'] and set(documents) == {str(path) for path in originals.values()},
+            'reviewed strict reread held')
+    index = output / 'Output' / 'Documents.json'
+    index_evidence = pinned(index)
+    check_reviewed_read(json.loads(index.read_bytes()), reviewed_pin)
+    evidence = [index_evidence]
+    for source_hash, source in originals.items():
+        document = documents[str(source)]
+        require(document['strict'] is True and not document['errors'] and document['revision'] == reader['revision']
+                and document['sha256'] == Hash(source) == source_hash, 'reviewed original reread was not strict or source-bound')
+        read_dir = index.parent / document['directory']
+        evidence.extend(pinned(path) for path in (source, read_dir / 'document.json', read_dir / 'receipt.json'))
+    reason = (f'Strictly reread {len(originals)} original source(s) with reviewed roster {reviewed_pin}. '
+              'Individual rule attribution and gap closure require separate evidence. ' + LIMIT)
+    return 'waiting_evidence', reason, evidence
 
 
 def attempt(args, folder, source, source_hash, record, chain, reader, evidence):

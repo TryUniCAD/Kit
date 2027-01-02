@@ -15,6 +15,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from Records import digest
 from GapProgress import gap_identity, job_directory
 from WorkingFiles import CheckedReader, Hash, Run
+from ReviewedWorkerRead import configure_reviewed_read, check_reviewed_read
 import RetainedExtrusion
 
 LIMIT = 'These are disclosed controls, not blind validation, publication or native acceptance.'
@@ -81,14 +82,16 @@ def execute(args, job, index, selection_path, ranking_path):
     recipe = decision['recipe']
     experiment = selection['experiments'][recipe]
     require(experiment['status'] == 'retained_controls', 'experiment is not retained controls')
+    reader = {'root': str(args.reader_root), 'revision': revision}
+    reviewed_pin = configure_reviewed_read(reader, ranking)
     if recipe not in ('P03', 'P04'):
         return 'waiting_evidence', f'{recipe}: no retained extrusion comparator supports this recipe. {LIMIT}', []
     retained = experiment['retained']
     folder, files, receipt_pin, measurement_pin = snapshot(args.controls_root, recipe, retained, selection['source_revision'])
-    reader = {'root': str(args.reader_root), 'revision': args.reader_revision}
     CheckedReader(reader)
     output = job_directory(args.output, job, create=True, fresh=True)
     report = Run(list(files.values()), output, reader)
+    check_reviewed_read(report, reviewed_pin)
     docs = report['documents']
     require(len(docs) == len(files) and set(docs) == {str(p) for p in files.values()}, 'reader did not produce every selected control')
     require(all(d['strict'] is True and not d['errors'] and d['revision'] == revision for d in docs.values()), 'strict neutral read failed')
@@ -100,6 +103,8 @@ def execute(args, job, index, selection_path, ranking_path):
     status = comparison['status']
     require(status in ('supported', 'ambiguous', 'contradicted'), 'unexpected comparator status')
     evidence = output / 'RetainedExtrusion.json'
+    if reviewed_pin is not None:
+        comparison['reviewed_roster_sha256'] = reviewed_pin
     save(evidence, comparison)
     result = {'supported': 'completed', 'ambiguous': 'waiting_evidence', 'contradicted': 'rejected'}[status]
     reason = (f'{recipe}: strictly read and compared {len(files)} retained archives against their captured world curves, '
@@ -108,6 +113,12 @@ def execute(args, job, index, selection_path, ranking_path):
     bound = [(evidence, Hash(evidence)), (folder / 'receipt.json', receipt_pin),
              (folder / 'measurements.json', measurement_pin),
              (ROOT / 're/solidworks/examples/.SLDPRT/example.SLDPRT', comparison['stock_control_sha256'])]
+    if reviewed_pin is not None:
+        index = output / 'Output' / 'Documents.json'
+        index_raw = index.read_bytes()
+        check_reviewed_read(json.loads(index_raw), reviewed_pin)
+        bound.append((index, hashlib.sha256(index_raw).hexdigest()))
+        reason += ' The comparison measures combined reader output for the reviewed roster.'
     for role, source in files.items():
         row = by_name[source.name]
         read_dir = output / 'Output' / docs[str(source)]['directory']

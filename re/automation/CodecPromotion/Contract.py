@@ -11,6 +11,8 @@ import math
 from pathlib import PurePosixPath
 import re
 
+from CodecPromotion.MeasuredPart import requires_measurement, validate_measurement
+
 
 def relative(path):
     if not isinstance(path, str) or len(path) > 300 or not re.fullmatch(r"[A-Za-z0-9_./ -]+", path):
@@ -38,9 +40,26 @@ def validate(contract, discovery):
     if not isinstance(cases, list) or not 2 <= len(cases) <= 16:
         raise ValueError("require two to sixteen independent qualification cases")
     pins = set(discovery)
+    archive_pins = set()
+    measured = requires_measurement(contract)
+    case_keys = {"file", "sha256", "expect"}
+    if measured:
+        case_keys.add("native_measurement")
     for case in cases:
-        if set(case) != {"file", "sha256", "expect"} or not relative(case["file"]).startswith(("re/", "examples/", "tests/")):
+        if not isinstance(case, dict) or set(case) != case_keys:
+            raise ValueError("unexpected qualification case fields for the selected writer stage")
+        if not relative(case["file"]).startswith(("re/", "examples/", "tests/")):
             raise ValueError("expected a tracked qualification sample")
+        if measured:
+            measurement = case["native_measurement"]
+            validate_measurement(measurement)
+            path = relative(measurement["file"])
+            if not path.startswith(("re/", "examples/", "tests/")) or not path.endswith(".json"):
+                raise ValueError("expected a tracked native measurement envelope")
+            archive_pin = measurement["archive_sha256"]
+            if archive_pin in archive_pins:
+                raise ValueError("qualification cases require distinct measured output archives")
+            archive_pins.add(archive_pin)
         pin = case["sha256"]
         if not re.fullmatch("[a-f0-9]{64}", pin) or pin in pins:
             raise ValueError("qualification samples must be distinct from discovery and each other")
