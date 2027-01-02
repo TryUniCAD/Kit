@@ -144,6 +144,19 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-RevolveSolids
+
+Status is checking. [Task 365546332](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365546332) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-revolve-solids-01a2d14d`. [PR #1006](https://github.com/TryUniCAD/Kit/pull/1006) opened at `066f00936a9d0927b64764f67bc45d158f80e29e` ([delivery 365556986](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365556986)). [Principal revolve solids](../Changes/Solidworks/Inspection/Parts/Curves/PrincipalRevolveSolids.md#evidence) at `ddab1289569c4284dde1e4bc470c01f2a0326f94` recovered the actual support, signed axis and six-face body for both encoders. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `fb4395e3d3ced60a59eec1bba1b27cb7acd019e7`. Integrated its explicit endpoint correction at `dee86089e1a5e3fcc39f7acd42825253126018a4`.
+Read the two generated one-sided revolutions from each compression mode, recover the driving angle and selected axis, construct analytic solids only after complete stream regeneration, and reject inconsistent inputs in shared CI. No saved-document or publication claim.
+Reuse the exposed field knowledge and measurements from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Do not open the 60 reserved saves. No CAD host reserved. Leave publication, the independent original-reader campaign and [#247](https://github.com/TryUniCAD/Kit/pull/247) and [#248](https://github.com/TryUniCAD/Kit/pull/248) separate.
+On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `00215cd62881cf3c5104ead32416016bb02df038`. Require the complete logical stream comparison before exposing the generated revolution. Both read modes preserve the directed axis and principal support.
+Verify stamped revolution designs even when an extra cache name is present. The strict read checks now exercise both the biography and the ghost partition in both modes.
+On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `21be22fc050acaeb002cdd6f1ab25d6444d66961`. Keep the case-sensitive destination guard and require complete ownership in design-only reads, including archives with a surplus partition name.
+On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `d64eb9469a58db71da4f9191cfb75db8310c08d9`. Retain the destination check with its revised integration case rationale and the design-only guard against extra streams.
+On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/commit/e76ce1ce39376ec44a07b7e3002641d9325eef44). Retain the joined stock reader and shared part validation alongside principal revolution dispatch. Physical payloads retain precedence. Earlier results apply only to their recorded revisions. Native acceptance remains open.
+On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/commit/c7278144bb58f2e2dffa3eeb7d7d878b86285030). Normalize the raw BREP option before reading a design that excludes BREP. Strict reads must still prove the Right or Top support and reject changes to the archive. Keep the two earlier Windows observations bound to their recorded revisions. Native acceptance remains open.
+
 ### B08-SharedRevolve
 
 Status is checking. [Task 365528687](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365528687) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

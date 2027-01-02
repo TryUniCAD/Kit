@@ -256,9 +256,20 @@
     1049,
     1050,
     1051,
-    1052
+    1052,
+    1053
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:revolve:boss-base-revolve",
+      "TaskId": "B08-RevolveSolids",
+      "Boundary": "Verified geometry for the generated Right and Top partial revolutions only. No original saves or publication.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:revolve:boss-base-revolve",
       "TaskId": "B08-SharedRevolve",

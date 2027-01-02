@@ -143,7 +143,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:midplane-extrude | Midplane extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:offset-start-extrude | Offset start extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:up-to-geometry-extrude | Up to geometry extrude | CadCampaign20261204 |
-| SOLIDWORKS | Revolution family / solid | sw:family:revolve:boss-base-revolve | Boss base revolve | B08-SharedRevolve, PR244 |
+| SOLIDWORKS | Revolution family / solid | sw:family:revolve:boss-base-revolve | Boss base revolve | B08-RevolveSolids, B08-SharedRevolve, PR244 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:cut-revolve | Cut revolve | CadCampaign20261204 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:thin-revolve | Thin revolve | PR247 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:surface-revolve | Surface revolve | Unmapped — check current claims |

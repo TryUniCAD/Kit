@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-RevolveSolids["B08-RevolveSolids: Recover principal revolution solids from generated SOLIDWORKS archives"]
+  B08-SharedRevolve --> B08-RevolveSolids
   B08-SharedRevolve["B08-SharedRevolve: Prepare two principal revolve designs through the shared SOLIDWORKS layouts"]
   B08-PartEditGeometry --> B08-SharedRevolve
   B08-PartEditGeometry["B08-PartEditGeometry: Preview analytic solids from editable SOLIDWORKS part dimensions in the SDK"]

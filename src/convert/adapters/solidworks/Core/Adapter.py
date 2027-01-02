@@ -217,8 +217,12 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     KCacheStation,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.BossSolid import BossSolid
+from convert.adapters.solidworks.Core.TypedResolved.Revolves.ReadPrincipal import (
+    IsPrincipal,
+    ReadPrincipal,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
-    HasSweepStamp,
+    HasPartStamp,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Curves.ArcSketch import ArcSketch
 from convert.adapters.solidworks.Core.TypedResolved.Curves.CurveSketch import (
@@ -427,6 +431,20 @@ def ReadAction(
     return ReadNativePart(Instance, Archive, DataValue, Label, Settings)
 
 
+# a design read without bodies must verify generated features even when a caller also requests raw body extraction
+def PartReadInputs(
+    Archive: SldprtArchive, Settings: ReadOptions, ModelValue: NativeModel | None
+) -> tuple[NativeModel, ReadOptions]:
+    if not Settings.include_brep and Settings.extract_raw_brep:
+        Settings = Replace(Settings, extract_raw_brep=False)
+    Model = (
+        NativePartModel(Archive, Settings.configuration)
+        if ModelValue is None
+        else ModelValue
+    )
+    return Model, Settings
+
+
 # native part reconstruction stays separate because assembly and embedded documents bypass this model path
 def ReadNativePart(
     Instance: SldprtAdapter,
@@ -437,11 +455,7 @@ def ReadNativePart(
     *,
     ModelValue: NativeModel | None = None,
 ) -> CadDoc:
-    Model = (
-        NativePartModel(Archive, Settings.configuration)
-        if ModelValue is None
-        else ModelValue
-    )
+    Model, Settings = PartReadInputs(Archive, Settings, ModelValue)
     ConfigValues = Configurations(Model, Settings.configuration)
     OriginValue = CadSource(
         format_id=KFormatId,
@@ -606,8 +620,14 @@ def ReadNativePart(
         units=UnitSystem.MILLIMETER,
     )
     DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
-    if NeedsSolid:
-        DocValue = BossSolid(DocValue, Archive, Settings.strict)
+    DocValue = ApplyPartSolid(
+        DocValue,
+        Model,
+        Archive,
+        Settings,
+        NeedsSolid,
+        not Payloads and not PayloadDiags,
+    )
     return FinishPartRead(DocValue, Archive, Label, DataValue)
 
 
@@ -618,6 +638,22 @@ def FinishPartRead(
     DocValue.assert_valid()
     ValidateSource(Label, False)
     return RetainSource(WithPartProps(DocValue, Archive), DataValue)
+
+
+# generated feature owners must be bound before deriving geometry while existing physical payloads retain precedence
+def ApplyPartSolid(
+    Document: CadDoc,
+    Model: NativeModel,
+    Archive: SldprtArchive,
+    Settings: ReadOptions,
+    NeedsSolid: bool,
+    NoPayload: bool,
+) -> CadDoc:
+    if NoPayload and not Settings.extract_raw_brep and IsPrincipal(Model, Archive):
+        return ReadPrincipal(Document, Archive, Settings)
+    if NeedsSolid:
+        return BossSolid(Document, Archive, Settings.strict)
+    return Document
 
 
 # physical and derived solids share one selection before the part body receives provenance
@@ -690,7 +726,8 @@ def PartBrepData(
             MayDerive = (
                 len(Model.operations) == 1
                 and (
-                    Profile.TypedCurve is not None
+                    IsPrincipal(Model, Archive)
+                    or Profile.TypedCurve is not None
                     or any(Outline.kind == "rectangle" for Outline in Profile.profiles)
                 )
             ) or (
@@ -717,7 +754,7 @@ def PartBrepData(
             Payload.source_stream in (ResolvedFeaturesStream, KGhostPartition)
             for Payload in Payloads
         )
-        and HasSweepStamp(Archive)
+        and HasPartStamp(Archive)
     ):
         return (), Diagnostics, None, not Diagnostics
     if Payloads or Diagnostics:

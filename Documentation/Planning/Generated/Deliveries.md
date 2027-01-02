@@ -462,3 +462,4 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1050](https://github.com/TryUniCAD/Kit/pull/1050) | Feat - Compile typed operation conditions for deterministic reader changes | Stephen316 | codex/typed-reader-conditions → codex/route-gap-controls (stack parent #1049) |
 | [#1051](https://github.com/TryUniCAD/Kit/pull/1051) | Feat - Require every original part and body at final assessment | Stephen316 | codex/batch-part-evidence → codex/typed-reader-conditions (stack parent #1050) |
 | [#1052](https://github.com/TryUniCAD/Kit/pull/1052) | Feat - Count verified original gaps once across the queue | Stephen316 | codex/verified-gap-counts → codex/batch-part-evidence (stack parent #1051) |
+| [#1053](https://github.com/TryUniCAD/Kit/pull/1053) | Feat - Select authorized repair effort within call and unit budgets | Stephen316 | codex/gap-model-effort → codex/verified-gap-counts (stack parent #1052) |
