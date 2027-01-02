@@ -3286,3 +3286,10 @@ measurable sections qualify. Owner approval is still required for capture.
 [Builder assignment custody](../../Changes/Research/Working/Offline/Experiments/PrimitiveRouteCustody.md)
 keeps unrelated control requests stable when the owner edits a draft route.
 Two-route process evidence remains pending.
+
+## Paired route process coverage
+
+The [shared suite scenario](../../Changes/Research/Working/Offline/Experiments/OutstandingRouteSuite.md)
+covers budget exhaustion, training-only returns and duplicate suppression.
+Check the recorded registry mode before interpreting a result. Synthetic
+captures cannot establish native acceptance.
