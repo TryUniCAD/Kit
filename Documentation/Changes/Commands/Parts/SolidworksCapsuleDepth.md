@@ -41,3 +41,7 @@ The [shared integration cases](../../../../tests/Convert/Solidworks/CapsuleEdits
 ## Limits
 
 D1 is the only driving dimension in this profile. Radius, straight length and tangent constraints are outside this editor. No generic mixed contour, native slot tool, measured export or SOLIDWORKS edit and reopen is established. Rank 14 remains incomplete.
+
+## Round-trip guard
+
+Construct the preview boundary from the verified six metre pairs. Keep the validation in the native coordinate scale and exercise exact undo in both read and compression modes. [Details](../../../Gotchas/Conversion/Solidworks/Geometry/CapsulePreviewPointScale.md). Shared execution of the new cases is pending.

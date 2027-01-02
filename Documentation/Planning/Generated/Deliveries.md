@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -387,6 +387,7 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#974](https://github.com/TryUniCAD/Kit/pull/974) | Fix - Report supervisor state and check the full gap cycle | Stephen316 | codex/report-unattended-cycle → codex/supervisor-wake-retry (stack parent #789) |
 | [#975](https://github.com/TryUniCAD/Kit/pull/975) | feat(solidworks): write six more part features from the reader field definitions | Stephen316 | codex/solidworks-part-writer-2 → main |
 | [#976](https://github.com/TryUniCAD/Kit/pull/976) | feat(convert): round trip every generated solidworks part family through kit json | Stephen316 | codex/prove-parametric-conversion → codex/solidworks-part-writer-2 (stack parent #975) |
+| [#978](https://github.com/TryUniCAD/Kit/pull/978) | Fix - Deliver offline sketch checks with their required helpers | Stephen316 | codex/sketch-evidence-766 → main |
 | [#979](https://github.com/TryUniCAD/Kit/pull/979) | feat(sdk): round trip measured solidworks parts through kit json | fyoz | codex/sw-interchange-01a2d14d → main |
 | [#980](https://github.com/TryUniCAD/Kit/pull/980) | docs(research): record solidworks part writer packets and failed startup controls | fyoz | codex/sw-native47-01a2d14d → main |
 | [#981](https://github.com/TryUniCAD/Kit/pull/981) | feat(solidworks): preserve part display precision and unit system on read | fyoz | codex/sw-display-units-01a2d14d → main |

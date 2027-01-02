@@ -2,11 +2,11 @@ from dataclasses import replace as ReplaceValue
 from math import pi as HalfTurn, tau as FullTurn
 from typing import cast as CastValue
 
-from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
-from convert.adapters.solidworks.Core.Preparation.Readback.ExactMm import ExactMm
-from convert.adapters.solidworks.Core.TypedResolved.Capsules.Owners.ReadCapArcs import (
+from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.ReadCapArcs import (
     ReadCapArcs,
 )
+from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
+from convert.adapters.solidworks.Core.Preparation.Readback.ExactMm import ExactMm
 from convert.Commands.Qualified.Capsules.CapInput import (
     KCapDepth,
     KCapPoints,
@@ -41,14 +41,19 @@ def SourceLength(Native: float, Units: UnitSystem) -> float:
     return ExactMm(Native, Display)
 
 
-# regeneration recovers the authored metric unit and both tangent intervals without copying any stream data
-def SourceProfile(Profile: Sketch, Values: object, Units: UnitSystem) -> Sketch:
+# the original joins and centres must retain their exact metre values for both regeneration and preview
+def CapCoordinates(Values: object) -> tuple[tuple[float, float], ...]:
     if not isinstance(Values, tuple):
         raise ValueError("Missing original capsule points")
     Pairs = CastValue(tuple[object, ...], Values)
     if len(Pairs) != 6:
         raise ValueError("Invalid original capsule point count")
-    Points = tuple(ReadCapPoint(Value) for Value in Pairs)
+    return tuple(ReadCapPoint(Value) for Value in Pairs)
+
+
+# regeneration recovers the authored metric unit and both tangent intervals without copying any stream data
+def SourceProfile(Profile: Sketch, Values: object, Units: UnitSystem) -> Sketch:
+    Points = CapCoordinates(Values)
     Radius, Start = ReadCapArcs(Points)
     First, Second, Third, Fourth, LeftCenter, RightCenter = tuple(
         PlaneVector(SourceLength(Along, Units), SourceLength(Across, Units))

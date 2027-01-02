@@ -31,3 +31,7 @@ The scope excludes original vendor saves, thin walls, cuts, full turns, addition
 Both classic files matched the previously measured digests. Both quick files have different digests. Across the four solids, the maximum relative volume difference against the [historical open phase](../../../../../../re/solidworks/measurements/2026/SdkPrincipalRevolveMacNative01.json) was below 7 × 10⁻¹⁶ and the largest centroid coordinate difference was below 8 × 10⁻¹⁵ mm. These comparisons give no new native acceptance or held-out coverage. The 60 reserved saves were left closed.
 
 [Integration cases](../../../../../../tests/Convert/Solidworks/RevolveSolids) cover both encoder families, design and solid agreement, JSON reconstruction and refusals for a changed biography or an extra partition. Shared candidate execution is pending.
+
+## Round-trip guard
+
+Verify stamped revolution designs even when an extra cache name is present. The strict read checks now exercise both the biography and the ghost partition in both modes. [Details](../../../../../Gotchas/Conversion/Solidworks/Archive/Metadata/RevolveCacheName.md). Shared execution of the new cases is pending.

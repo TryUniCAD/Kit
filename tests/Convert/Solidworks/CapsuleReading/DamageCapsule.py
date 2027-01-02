@@ -8,6 +8,7 @@ from convert.adapters.solidworks.Archive.Construction.Capsules.Sketch.CapsuleGra
 from convert.adapters.solidworks.Container.Container import BuildSldprt, SldprtArchive
 from convert.adapters.solidworks.Container.Format import (
     KeywordsStream,
+    KGhostPartition,
     KResolvedFeaturesStream,
 )
 from convert.adapters.solidworks.Core.Preparation.Capsules.PrepareCapsule import (
@@ -32,6 +33,8 @@ def DamageCapsule(Change: str, Quick: bool) -> bytes:
     if Change == "time":
         Later = PrepareCapsule(Source, BytesIO(), Epoch + 3600, Options)
         Streams["Header2"] = Later.StreamsValue["Header2"]
+    elif Change == "cache":
+        Streams[KGhostPartition] = b"extra"
     elif Change == "identity":
         Other = Replace(Source, metadata={"name": "CapsuleRenamed"})
         _, Archive = PrepareProfile(Other, Quick)

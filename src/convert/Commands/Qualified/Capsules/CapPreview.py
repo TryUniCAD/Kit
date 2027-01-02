@@ -3,13 +3,12 @@ from dataclasses import replace as ReplaceValue
 from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.ProjectCapsule import (
     ProjectCapsule,
 )
-from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.ReadCapsule import (
-    ReadCapsule,
-)
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Capsules.CapsuleBody import (
     CapsuleBody,
 )
+from convert.Commands.Qualified.Capsules.CapInput import KCapPoints
+from convert.Commands.Qualified.Capsules.NativeCapInput import CapCoordinates
 from convert.Commands.Qualified.PartDesign import PartDesign
 from convert.Commands.Qualified.ProjectPartJson import KPartLocator
 from interchange.Core.Common import FreezeMapping
@@ -34,10 +33,11 @@ def CapPreview(Document: CadDocument) -> CadDocument:
     Right = Profile.entities[1].geometry
     if type(Right) is not ArcGeometry or Driver.value.unit != "mm":
         raise ValueError("Capsule preview requires the right arc and millimetre depth")
+    Points = CapCoordinates(Document.metadata.get(KCapPoints))
     Model, Summary, Centre = CapsuleBody(
         BodyValue.id,
         Support.transform,
-        ReadCapsule(Profile, 1.0),
+        tuple((Along / 0.001, Across / 0.001) for Along, Across in Points),
         RequireScalar(Driver.value.value),
         Right.radius,
         Right.start_angle,

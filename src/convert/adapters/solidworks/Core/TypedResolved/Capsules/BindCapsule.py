@@ -33,7 +33,10 @@ def BindCapsule(
         or Model.active_configuration_id != 0
         or len(Model.operations) != 1
         or Model.operations[0].kind != "join"
-        or any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
+        or (
+            Settings.include_brep
+            and any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
+        )
         or not HasPartStamp(Archive)
     ):
         return Model, None
