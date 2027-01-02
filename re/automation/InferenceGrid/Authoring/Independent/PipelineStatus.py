@@ -320,7 +320,7 @@ def collect(config, store, supervisor, exposure):
                     state = GapProgress.GapIntake.settings(cfg['intake'])[1]
                     current = GapProgress.GapIntake.load(state / 'Current.json')
                     failure = GapProgress.GapIntake.load(state / 'Failure.json')
-                    info['intake'] = {'held': current.get('held', {}), 'failure': failure or None}
+                    info['intake'] = {'held': current.get('held', {}), 'isolated': current.get('isolated', {}), 'failure': failure or None}
                     if failure or current.get('batch') != paths['selection'].parent.name:
                         info['intake_changed_since_batch'] = True
                         raise GapProgress.EmptyIntake('intake changed during verification; refresh status')
@@ -453,7 +453,7 @@ def whole_part(args, info, problems):
             batch = 'parts' in report
             expected = set(report['parts']) if batch else {report['identity']['source_sha256']}
             ranking = report['ranking_sha256'] if batch else report['audits']['regression']['after']['sha256']
-            require(not now['held'] and len(now['files']) == len(expected) and set(now['files'].values()) == expected
+            require(not now['held'] and not info['intake'].get('isolated') and len(now['files']) == len(expected) and set(now['files'].values()) == expected
                     and pins['ranking'] == ranking
                     and pins['reader_revision'] == args.revision
                     and now['runner']['reader']['revision'] == args.revision

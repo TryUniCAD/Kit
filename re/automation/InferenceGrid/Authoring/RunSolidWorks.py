@@ -48,7 +48,8 @@ if job.get("inputs"):
                 previous.replace(previous.with_suffix(previous.suffix + ".previous"))
     Runner(root,config["revision"])
     data, publish = Run(job["inputs"], run, reader, config.get("learning"),config.get("component_libraries",[]),
-               runner_revision=config["revision"],guard=config.get("guard"),snapshot=config.get("snapshot"),defer_publication=True)
+               runner_revision=config["revision"],guard=config.get("guard"),snapshot=config.get("snapshot"),defer_publication=True,
+               isolate_sources=config.get("isolate_sources") is True)
     code = 3 if data["holds"] else 0
 else:
     command = [sys.executable, "-B", "re/automation/InferenceGrid/Authoring/DecodeJob.py",

@@ -332,6 +332,7 @@ def survey(value, keep=None):
         revision=value["revision"],
         reader=value["reader"],
         working_only=True,
+        isolate_sources=True,
     )
     rank = fingerprint(value.get("rank_arguments", []))
     reviewed = (
@@ -601,7 +602,11 @@ def refresh(value, atomic):
     now = survey(value, keep)
     files, pins = now["files"], set(now["files"].values())
     reviewed = {ROSTER_PIN: now[ROSTER_PIN]} if ROSTER_PIN in now else {}
+    failed = load(state / "Failure.json")
+    if failed.get("key") == now["key"] and failed.get("attempts", 0) >= ATTEMPTS:
+        raise IntakeHeld(failed["reason"])
     if not files:
+        (state / "Failure.json").unlink(missing_ok=True)
         with reviewed_custody(value["reader"], reviewed):
             publish_current(
                 state,
@@ -699,6 +704,10 @@ def refresh(value, atomic):
                         )
             if partial is not None:
                 os.replace(partial, batch)
+            ranking = load(batch / "Ranking.json")
+            isolated = ranking.get("unavailable", {})
+            if set(ranking.get("parts", {})) | set(isolated) != pins:
+                raise IntakeHeld("cached ranking does not match the source roster")
             replay = original_replay(state, batch, now, atomic) if reviewed else {}
             publish_current(
                 state,
@@ -707,6 +716,7 @@ def refresh(value, atomic):
                 key=now["key"],
                 files=files,
                 held=now["held"],
+                isolated={name: isolated[pin] for name, pin in files.items() if pin in isolated},
                 **reviewed,
                 **replay,
             )

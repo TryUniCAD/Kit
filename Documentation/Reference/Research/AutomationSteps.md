@@ -3271,3 +3271,6 @@ Provider escalation remains unverified.
 
 AUTO-10 (Codex, after #1053) links [queue drain assessment](../../Changes/Research/Working/Status/QueueDrainAssessment.md)
 to the trusted supervisor. A real pinned acceptance bundle is still required.
+
+AUTO-11 (Codex, after #1056) adds [source isolation](../../Changes/Research/Working/Offline/IsolatedIntakeSources.md).
+The exit requires restart evidence with holds and exposure accounting intact.

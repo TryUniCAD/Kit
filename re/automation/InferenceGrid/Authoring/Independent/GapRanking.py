@@ -450,7 +450,7 @@ def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256
             if {k: v["occurrences"] for k, v in known["gaps"].items()} != {
                     k: v["occurrences"] for k, v in part["gaps"].items()}:
                 raise ValueError("identical sources produced different findings")
-        except (OSError, KeyError, IndexError, TypeError, ValueError, AttributeError) as exc:
+        except (OSError, KeyError, IndexError, TypeError, ValueError, AttributeError, ArithmeticError, RecursionError) as exc:
             unavailable[pin] = str(exc)[:240] or type(exc).__name__
     # A part that no reader could open has no document but still needs an owner.
     for path, reason in sorted(holds.items()):
