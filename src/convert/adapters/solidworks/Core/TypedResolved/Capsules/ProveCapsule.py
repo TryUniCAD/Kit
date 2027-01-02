@@ -35,16 +35,23 @@ from convert.adapters.solidworks.Core.TypedResolved.RequireNative import Require
 
 
 # document units own keyword display while the analysis table uses metres for both authoring modes
-def CapUnits(Linked: NativeLink, Default: UnitInput) -> UnitInput:
+def CapLengthUnit(Linked: NativeLink) -> str:
     RootValue = Linked.ConfigValue.RootValue
     Table = RequireNative(RootValue.FieldsValue.get("f9b8"), "moUnitsTable_c")
     RowsValue = NativeRows(Table.FieldsValue.get("items"))
     Length = RequireNative(RowsValue[0].get("o"), KUnitClasses["length"])
     LengthCode = FieldInt(Length.FieldsValue, "fb0")
     if LengthCode == KLengthCodes["m"]:
-        return UnitInput("m", Default.AngleUnit, "mks", Default.DecimalPlaces)
+        return "m"
     if LengthCode != KLengthCodes["mm"]:
         raise ValueError("unrecognized capsule document units")
+    return "mm"
+
+
+# reconstruction must use the same length code while preserving the original angular convention
+def CapUnits(Linked: NativeLink, Default: UnitInput) -> UnitInput:
+    if CapLengthUnit(Linked) == "m":
+        return UnitInput("m", Default.AngleUnit, "mks", Default.DecimalPlaces)
     return Default
 
 

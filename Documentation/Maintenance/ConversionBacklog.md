@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-CapsuleDepth
+
+Status is checking. [Task 365667014](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365667014) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-capsule-edits-01a2d14d`. [PR #1015](https://github.com/TryUniCAD/Kit/pull/1015) opened at `93d1a0866e2b132d0e0e48a47cd75118ae5083b2` ([delivery 365673359](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365673359)). [Capsule depth edits](../Changes/Commands/Parts/SolidworksCapsuleDepth.md#evidence) at `324ac083a066f558ab3b2827245950e53b4542a9` restored all 64 projected designs and 32 original solids on the Windows SDK. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1014](https://github.com/TryUniCAD/Kit/pull/1014) at `9ebee052ce88bf2fb2feef204984085842bd60ec`.
+Change D1 in millimetres, verify the regenerated original and the edited design, preview the analytic solid, restore the original JSON and refuse stale projections. Require shared candidate checks and review. No native writing.
+Use only the [generated capsules](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedCapsuleSolids.md). No exclusive CAD resource requested. Original save semantics, reserved inputs, driving sketch constraints and native qualification remain separate.
+Construct the preview boundary from the verified six metre pairs. Keep the validation in the native coordinate scale and exercise exact undo in both read and compression modes.
+On 2027-01-02, integrate [#1014](https://github.com/TryUniCAD/Kit/pull/1014) at `0c15e79083fcd3ccb8ac6e920eb38ccf1d8bef25`. Use the verified points in metres to derive the public boundary once. Keep the four joins and two centres unchanged for a depth change and its reversal.
+On 2027-01-02, integrate [#1014](https://github.com/TryUniCAD/Kit/commit/73cbaeae2cfb34a7c821c31f977618d34fa89431). Verify displayed joins against the six native pairs and check tangency in metres, including a translated straight length of 2⁻²⁵ m and undo with each encoder and read mode. Keep the depth floor and both regeneration comparisons. Prior exports do not cover the new precision boundary. Native acceptance remains open.
+On 2027-01-02, integrate [#1014](https://github.com/TryUniCAD/Kit/commit/dfa098e8e41c7d565bd82bddc8eaf306d4b07cda). Keep the six measured metre pairs through depth edits, preview and undo. Recheck with the design-only guard in the capsule reader. Prior offline receipts retain their original revisions. No native qualification.
+
 ### B08-CapsuleRead
 
 Status is checking. [Task 365651801](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365651801) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
