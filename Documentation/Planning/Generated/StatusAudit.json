@@ -114,7 +114,6 @@
     770,
     769,
     768,
-    767,
     939,
     938,
     937,
@@ -194,7 +193,6 @@
     789,
     941,
     958,
-    957,
     954,
     952,
     948,
@@ -204,7 +202,6 @@
     942,
     963,
     967,
-    966,
     964,
     962,
     961,
@@ -252,9 +249,33 @@
     1037,
     1038,
     1039,
-    1040
+    1042,
+    1043,
+    1044,
+    1045,
+    1046
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:annotation:note",
+      "TaskId": "B08-DrawingNotes",
+      "Boundary": "Preserve saved plain note strings in native keyword order without graphical placement or attachment claims.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:drawing-document",
+      "TaskId": "B08-DrawingNotes",
+      "Boundary": "Read keyword notes against the existing validated sheet inventory only.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B08-ColdProcess",
