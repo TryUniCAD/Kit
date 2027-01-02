@@ -113,7 +113,12 @@ host.observe([entry])
 assert host.fallback['selected'] == policy['expanded']
 (capture/'DesktopSchedule.json').write_text(json.dumps(dict(status='failed', ended=time.time())))
 host.observe([entry])
-assert host.fallback['selected'] == policy['parallel']
+assert host.fallback['selected'] == policy['expanded']
+progress = json.loads((directory / 'ParallelHostProgress.json').read_bytes())
+failure, = progress['unconfirmed_startup_failures']
+assert failure['lifetime_sha256'] == hashlib.sha256((worker / 'Lifetime.json').read_bytes()).hexdigest()
+assert failure['schedule_sha256'] == hashlib.sha256((capture / 'DesktopSchedule.json').read_bytes()).hexdigest()
+assert progress['clean_batches'] == []
 assert host.fallback['history'][0]['kind'] == 'measured_recovery'
 assert host.fallback['observation_floor'] > 1
-print('passed real filesystem boundary denial tamper refusal simulated one-rung journal restart and renewed fallback; native acceptance not exercised')
+print('passed real filesystem boundary denial tamper refusal simulated one-rung journal restart and unconfirmed startup accounting; native acceptance not exercised')
