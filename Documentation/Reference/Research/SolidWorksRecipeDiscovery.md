@@ -107,3 +107,33 @@ The [change entry](../../Changes/Research/Recipes/SolidWorksRecipeDiscovery.md) 
 Native execution must still use the existing authoring controller, ownership checks, controls, receipts, and decoder jobs.
 The caller must retain unchanged-input suppression and existing holds before dispatch.
 This offline layer establishes no new CAD format rule or native conversion support.
+
+## Compile a draft frame probe
+
+Use the original planning catalogue and the full scheduling commit.
+The [draft capture compiler](../../../re/automation/InferenceGrid/RecipeDiscovery/DraftCapture.py) checks the provisional draft and its negative controls.
+It matches plane and width domains, fixed rectangle height and extrusion depth.
+It requires a common width on all three planes and an independent width ladder.
+Other draft contracts stay held.
+
+```powershell
+$Revision = git rev-parse HEAD
+$Catalogue = "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json"
+$Scope = "family:document:origin-and-primary-planes"
+$Compiler = "re/automation/InferenceGrid/RecipeDiscovery/DraftCapture.py"
+python -B $Compiler --catalogue $Catalogue --revision $Revision --scope $Scope --manifest FrameManifest.json --output FrameCases.json
+```
+
+Keep the printed draft, sample and source identities with the case file.
+Use the existing SOLIDWORKS owner path in discovery mode with the baseline grid.
+Keep previous exposures, holds and authorizations in force.
+The file contains executable P03 probes. It grants no permission to start CAD.
+After a fresh-process capture, use the batch directory that contains the case folders.
+
+```powershell
+python -B $Compiler --catalogue $Catalogue --revision $Revision --scope $Scope --manifest FrameManifest.json --readback C:\Capture\Batch
+```
+
+Readback requires matching configurations, healthy controls, saved archives, edit and restore measurements and independent reopen evidence.
+The verifier checks the original manifest against the recompiled program.
+The [scope and verification record](../../Changes/Research/Recipes/DraftFrameCaptures.md) lists the remaining limits.
