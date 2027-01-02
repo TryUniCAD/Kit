@@ -62,3 +62,5 @@ The retained profile had selected a historical catalogue as a synchronous prereq
 This observation establishes the scheduling problem, not acceptance of the changed controller.
 
 See [shared reservation waits](../../Runtime/SharedReservationWait.md) for status and source checks during contention.
+
+[Recovered catalogue repairs](../../Runtime/RecoveredCatalogueRepairs.md) explains how a failed serial receipt is checked on resume.
