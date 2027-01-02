@@ -14,4 +14,4 @@ to exercise those lifecycle checks. Use the exact measured target
 directory for the positive fresh CLI run. Neither path requires access
 to SOLIDWORKS during publication.
 
-[Guarded measurement exercise](../../../../re/tooling/sw2026/CheckMeasuredPartWriter.py)
+[Guarded measurement exercise](../../../../../../re/tooling/sw2026/CheckMeasuredPartWriter.py)

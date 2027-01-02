@@ -211,7 +211,6 @@
     971,
     972,
     974,
-    985,
     987,
     988,
     989,
@@ -268,6 +267,26 @@
     },
     {
       "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-ConfigGrammar",
+      "Boundary": "Prevent file opens for the existing part layout grammar during strict readback. Keep the part writer and native qualification separate.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A12-PartObservationEvidence",
+      "Boundary": "Research runner for generated parts. No new native acceptance or SDK admission.",
+      "Stages": {
+        "native": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
       "TaskId": "B10-GeneratedPartJson",
       "Boundary": "Kit JSON round trip and dimension edits of Kit-generated part families only. No new native claim.",
       "Stages": {
@@ -284,7 +303,9 @@
       "Boundary": "Recover the generated finite intersection axis above two joined profiles on the Front plane. Keep saved data and all native campaigns separate. No publication or catalogue qualification.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53274144641",
+          "Revision": "1677557428696a4228b22fe91c8dba2a2febe67f"
         }
       }
     },

@@ -144,6 +144,14 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-ConfigGrammar
+
+Status is cancelled. [Task 366048725](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366048725) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-config-grammar-01a2d14d`. No separate delivery. The 2027-01-02 task depended on [#982](https://github.com/TryUniCAD/Kit/pull/982) at `e237ad73f452c20a951e46400826ba796c4fb4e2`.
+Original exit was to make the registered configuration grammar available before guarded part operations. Keep fresh layout tables and existing file, donor, model and measurement guards. Exercise the public strict reader with an in-memory part and no new file access in the shared queue. Verify the #976 writer path separately on its integrated candidate. No archive layout change, publishing expansion or catalogue credit.
+The [#976 candidate](https://github.com/TryUniCAD/Kit/actions/runs/53276848251/job/164990629714) on `3127f5f7cf8ae0c2e586717fa64e33aae02de2dc` opened the configuration grammar under the publication guard. Keep Stephen316’s readback and #121’s grammar research independent. No native resource, reserved information or layout discovery.
+[Stephen316’s correction](https://github.com/TryUniCAD/Kit/commit/6e1d2b00a2e4c1eb9721cd77fc10e0715fa78d13) superseded the task before implementation. The [import under guard](https://github.com/TryUniCAD/Kit/actions/runs/53278355591/job/164995112324) on `7cbf6c619321098a7dc159245fb63159b7c3d6d4` also needed a file read. [Stephen316’s follow-up](https://github.com/TryUniCAD/Kit/commit/2443bbfc6663011e1189a97af7c9b3acc103e0bd) caches the immutable bytes on first use. Both the [compatibility shard](https://github.com/TryUniCAD/Kit/actions/runs/53282353735/job/165007784746) and [publication cases](https://github.com/TryUniCAD/Kit/actions/runs/53282353813) passed on `f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4`. That leaves first use from JSON alone separate. No qualification is claimed here.
+
 ### B08-ColdProcess
 
 Status is checking. [Task 366100703](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366100703) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
@@ -154,12 +162,15 @@ The [#976 limitation](../Gotchas/Conversion/Solidworks/ColdPublicationLayout.md)
 
 ### B08-JoinedAxisRead
 
-Status is checking. [Task 365902905](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365902905) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1030#pullrequestreview-6589087655) covered excerpts at `8007aa21327957b213632849cb7976bd65182476`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53274144641) passed at `1677557428696a4228b22fe91c8dba2a2febe67f`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/1677557428696a4228b22fe91c8dba2a2febe67f) is `1677557428696a4228b22fe91c8dba2a2febe67f`.
+[Integration reports](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md#accepted-offline-delivery) record the exact limits. Both direct support references and finite endpoints on generated joined stock. All 32 Windows reads kept the raised boss as the body owner. Fourteen targeted Linux cases passed after moving the helper inside the intended test calls on 8007aa213279. No new SOLIDWORKS session, publication or catalogue qualification.
+
+[Task 365902905](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365902905) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
 Branch `codex/sw-joined-axis-read-01a2d14d`. [PR #1030](https://github.com/TryUniCAD/Kit/pull/1030) opened at `17c88cb95a83843a452c3026fc37c4e0d7180ba3` ([delivery 365935092](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365935092)). Work on 2027-01-02 depends on [#1025](https://github.com/TryUniCAD/Kit/pull/1025) at `d1692dda634ee387e57a7f433e9608aeeab5c8e4` and [#1022](https://github.com/TryUniCAD/Kit/pull/1022) at `d7d3f71578fedc37d98a369164351d5e92186667` for development and both acceptances for integration.
 Recover both principal selections by native identity, the finite endpoints and dependent history without changing the solid owner. Reproduce the ordered streams for the exact generated graph before exposing editable data. Check full, design and inconsistent inputs through the shared suite. Exclude patterns, saved sources, publication and native acceptance.
 Keep [the disclosed support measurements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternFiniteHinge2026.md) separate from the #243 pattern, #802 saved reader and CadCampaign20261204. No new capture, reserved data or native resource.
 
-[Axis readback](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md#evidence) records both projections. Windows SDK 7b99aaeb5b82c65f2f5897211e5a213321f90f86 recovered the two direct plane selections, axis and both metre depths through 32 JSON exports from 16 generated part archives at 3e3b67478207ffbbd5b283fc3da87de161d519ce. The endpoints matched the source vectors, the raised boss remained the body owner and calculated volumes and areas agreed exactly on Python 3.13.0 and 3.14.6. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+[Axis readback](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md#evidence) records both projections. Windows SDK 7b99aaeb5b82c65f2f5897211e5a213321f90f86 recovered the two direct plane selections, axis and both metre depths through 32 JSON exports from 16 generated part archives at 3e3b67478207ffbbd5b283fc3da87de161d519ce. The endpoints matched the source vectors, the raised boss remained the body owner and calculated volumes and areas agreed exactly on Python 3.13.0 and 3.14.6. Shared candidate results are recorded above. No new SOLIDWORKS session, publication or native qualification.
 
 Integration uses #1025 at eeebe3f0ce07711a380f7929b378cf5c59a3f406 after #1022 landed on main at 8003be1ec9f402eeefdad8566120e729de18196b.
 
