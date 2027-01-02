@@ -43,7 +43,8 @@ nothing. No SOLIDWORKS process was started.
 
 ## Limitations
 
-- The registry exits when it has no work left. It must be started again after a new
-  request arrives. A scheduler can check the [read-only wake signal](OwnerAdmission/RegistryExperimentWake.md) first.
+- The default registry exits on drain. An owner may opt into
+  [follow mode](OwnerAdmission/FollowRegistryExperiments.md) for subsequent requests.
+  External schedulers can still check the [read-only wake signal](OwnerAdmission/RegistryExperimentWake.md).
 - `ScalarExposure.py` records every captured archive as exposed, including reserved
   cases of a request. Scalar rules therefore cannot use them for validation.
