@@ -114,7 +114,6 @@
     770,
     769,
     768,
-    767,
     939,
     938,
     937,
@@ -250,11 +249,11 @@
     1037,
     1038,
     1039,
-    1040,
     1041,
     1042,
     1043,
-    1044
+    1044,
+    1045
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -263,7 +262,7 @@
       "Boundary": "Kit-neutral straight slot document and dimensional edits only. Native slot manager, field identities and publication remain unverified.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

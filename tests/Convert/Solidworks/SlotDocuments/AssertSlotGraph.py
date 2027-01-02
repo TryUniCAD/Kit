@@ -10,29 +10,10 @@ from interchange.geometry.Models.Transform import Transform
 from interchange.Records.RecordParameter import ParameterValue
 
 
-# a model with the right volume can still lose the independent sketch controls or drive the wrong feature
-def AssertSlotGraph(
-    Document: CadDocument, Design: StraightSlot, Geometry: bool
-) -> None:
-    Document.assert_valid()
-    assert Document.units == UnitSystem.KMillimeter
-    assert Document.metadata["name"] == "Straight Slot"
-    (Config,) = Document.configurations
-    assert (
-        Config.active and Config.name == "Default" and Config.id == "slot/configuration"
-    )
-    (Plane,) = Document.support_planes
-    assert Plane.id == "slot/plane" and Plane.name == "Front Plane"
-    assert Plane.transform == Transform()
+# ownership and units distinguish the independent sketch controls from the depth of the blind boss
+def AssertDrivers(Document: CadDocument, Design: StraightSlot) -> None:
     (Profile,) = Document.sketches
     (Owner,) = Document.feature_timeline
-    (Solid,) = Document.bodies
-    assert Solid.id == "slot/body" and Solid.final_feature_id == Owner.id == "slot/boss"
-    assert Owner.OutputBodyIds == (Solid.id,)
-    assert Profile.id == Owner.sketch_id == "slot/sketch"
-    assert Profile.support_plane_id == Plane.id
-    assert Owner.order == 0 and Owner.kind == FeatureKind.KExtrusion
-    assert Owner.operation == BooleanOp.KCreate and not Owner.suppressed
     Names = ("StartX", "StartY", "Width", "Length", "Heading", "LengthMode", "D1")
     DriverIds = tuple("slot/parameter/" + Label for Label in Names)
     assert (
@@ -60,8 +41,36 @@ def AssertSlotGraph(
         and Feature.end_condition == ExtrudeEnd.KBlind
     )
     assert Feature.length == Drivers[-1].value and not Feature.reversed
+
+
+# a model with the right volume can still lose the independent sketch controls or drive the wrong feature
+def AssertSlotGraph(
+    Document: CadDocument, Design: StraightSlot, Geometry: bool
+) -> None:
+    Document.assert_valid()
+    assert Document.units == UnitSystem.KMillimeter
+    assert Document.metadata["name"] == "Straight Slot"
+    (Config,) = Document.configurations
+    assert (
+        Config.active and Config.name == "Default" and Config.id == "slot/configuration"
+    )
+    (Plane,) = Document.support_planes
+    assert Plane.id == "slot/plane" and Plane.name == "Front Plane"
+    assert Plane.transform == Transform()
+    (Profile,) = Document.sketches
+    (Owner,) = Document.feature_timeline
+    (Solid,) = Document.bodies
+    assert Solid.id == "slot/body" and Solid.final_feature_id == Owner.id == "slot/boss"
+    assert Owner.OutputBodyIds == (Solid.id,)
+    assert Profile.id == Owner.sketch_id == "slot/sketch"
+    assert Profile.support_plane_id == Plane.id
+    assert Owner.order == 0 and Owner.kind == FeatureKind.KExtrusion
+    assert Owner.operation == BooleanOp.KCreate and not Owner.suppressed
+    AssertDrivers(Document, Design)
     Expected = PreviewSlot(Design)
-    assert Profile == ReplaceValue(Expected.Profile, parameter_ids=DriverIds[:-1])
+    assert Profile == ReplaceValue(
+        Expected.Profile, parameter_ids=Profile.parameter_ids
+    )
     assert Solid.topology == Expected.Topology
     Center = Expected.Centroid
     assert Solid.attributes["solidworks.body_centroid_mm"] == (
