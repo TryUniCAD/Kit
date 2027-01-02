@@ -78,7 +78,7 @@ def DecodeFaces(DataValue: bytes) -> tuple[NativeFace, ...]:
 
 
 # even an ambiguous expanded label starts a new record before its triangles can reach another component
-def IsDisplayLabel(Value: str, Expanded: frozenset[str]) -> bool:
+def IsDisplayLabel(Value: str, Expanded: frozenset[str] | None) -> bool:
     if IsComponentPath(Value):
         return True
     return (
@@ -91,7 +91,7 @@ def IsDisplayLabel(Value: str, Expanded: frozenset[str]) -> bool:
 
 # display records must preserve component boundaries when a local name includes a path separator
 def DecodeDisplay(
-    DataValue: bytes, *, Expanded: frozenset[str] = frozenset()
+    DataValue: bytes, *, Expanded: frozenset[str] | None = None
 ) -> tuple[NativeDisplay, ...]:
     Faces = DecodeFaces(DataValue)
     Strings = Serialized(DataValue)
