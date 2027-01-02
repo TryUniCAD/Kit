@@ -3229,3 +3229,6 @@ Guided-pattern owner selection reports same-name typed candidates on ambiguity; 
 ## SW-AUTO-PIPELINE capture readback
 
 The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749) under the existing registry guard and pinned reader. [Capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) covers boundary cuts, sweep cuts, reference curves and partial ellipses. Exit requires fresh controlled captures and independent verification on unseen inputs. The project remains In Progress.
+
+AUTO-09 (Codex, after #935) connects the [live writer provider](../../Changes/Research/Writers/OwnerMeasurement/LiveWriterProvider.md).
+Six reconciled observations and an independent final control are pending.
