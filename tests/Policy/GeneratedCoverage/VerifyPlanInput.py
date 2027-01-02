@@ -1,10 +1,16 @@
-import json as JsonTools
+import subprocess as ProcessTools
 from pathlib import Path
 from typing import cast as CastValue
 
 
-# valid fixture sources must preserve catalogue semantics while oversized inputs remain explicitly incomplete
-def VerifyPlanInput(Initial: dict[str, object], CaseName: str) -> None:
+# the reviewer must return the exact seeded source blob before generated receipts can count
+def VerifyPlanInput(
+    Initial: dict[str, object],
+    CaseName: str,
+    WorkPath: Path,
+    BeforeSha: str,
+    EnvState: dict[str, str],
+) -> None:
     Sources = CastValue(list[dict[str, object]], Initial["files"])
     Source = next(
         Source
@@ -19,7 +25,11 @@ def VerifyPlanInput(Initial: dict[str, object], CaseName: str) -> None:
         assert not any("verified_generated" in Source for Source in Sources)
         return
     assert Initial["input_complete"] is True
-    RootPath = Path(__file__).resolve().parents[3]
-    assert JsonTools.loads(str(Source["before"])) == JsonTools.loads(
-        (RootPath / "Documentation/Planning/Links.json").read_text()
-    )
+    Before = ProcessTools.run(
+        ["git", "show", f"{BeforeSha}:Documentation/Planning/Links.json"],
+        cwd=WorkPath,
+        env=EnvState,
+        capture_output=True,
+        check=True,
+    ).stdout
+    assert Source["before"] == Before.decode("utf-8")

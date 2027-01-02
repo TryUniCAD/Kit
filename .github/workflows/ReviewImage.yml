@@ -6,6 +6,10 @@ on:
     branches: [main]
     paths:
       - .github/scripts/Review/Dockerfile
+      - .github/scripts/Review/Bundle/BundlePath.cjs
+      - .github/scripts/Review/Bundle/Reader.cjs
+      - .github/scripts/Review/Bundle/References.cjs
+      - .github/scripts/Review/Runtime/InstallCatalog.cjs
       - .github/scripts/Review/Runtime/WriteTrust.cjs
       - .github/scripts/Review/Runtime/BuildImage.py
       - .github/scripts/Review/Runtime/ImageHashes.py

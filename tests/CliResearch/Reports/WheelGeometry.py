@@ -32,7 +32,16 @@ def VerifyWheelGeom(RunPath: FilePath) -> None:
         if Record["feature_id"] == 174 and Record["name"] == "D1"
     ]
     assert CutDepth["status"] == "ambiguous"
-    (EditRecord,) = Evidence["next_control_edits"]
+    Edits = Evidence["next_control_edits"]
+    assert len(Edits) == 5
+    assert len(
+        {(Candidate["feature_id"], Candidate["field"]) for Candidate in Edits}
+    ) == len(Edits)
+    (EditRecord,) = [
+        Candidate
+        for Candidate in Edits
+        if Candidate["feature"] == "MatrizC2" and Candidate["field"] == "D3"
+    ]
     assert (EditRecord["feature"], EditRecord["field"], EditRecord["unit"]) == (
         "MatrizC2",
         "D3",

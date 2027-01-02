@@ -83,11 +83,11 @@ def exercise(work, mode='healthy'):
         raise RuntimeError('shutdown consumed an additional queued attempt')
     if mode=='fetch_cancel' and len(read(work/'FetchCalls.json')['calls'])!=1:
         raise RuntimeError('cancelled preparation continued to another input fetch')
+    record(work/'Events.json',{'events':events})
     started=read(work/'SlowClaim.json')['started']
     ended=read(work/'SlowClaimEnded.json')['ended']
     if ended-started<=9 or any(row.get('event')=='renew_error' for row in events):
         raise RuntimeError('slow exchange did not cross the actual native lease boundary cleanly')
-    record(work/'Events.json',{'events':events})
     record(work/'Proof.json',{'status':'passed','mode':mode,'real_supervisor':True,'real_controller':True,'individual_claim_seconds':ended-started,'native_lease_seconds':9,'native_completed_once':mode=='healthy','deadline_or_pause_during_blocked_claim':mode!='healthy','decoder_completed_once':True,'cloud_calls':0,'native_cad_launches':0})
 
 

@@ -9,6 +9,7 @@ from tools.Policy.GitFailure import GitFailure
 from tools.Policy.LoadChanged import LoadChanged
 from tools.Policy.LoadTracked import LoadTracked
 from tools.Policy.LoadTree import LoadTree
+from tools.Policy.ReadVendor import ReadVendor
 
 
 # command orchestration gives local and pull request checks identical exit semantics
@@ -27,8 +28,19 @@ def MainRun(ArgList: list[str] | None = None) -> int:
             TrackedPaths = LoadTree(RootPath, ArgsInfo.HeadRef)
             TargetPaths = LoadChanged(RootPath, ArgsInfo.BaseRef, ArgsInfo.HeadRef)
             ModeText = "changed destination"
-        FindingList = CheckPathPolicy(TrackedPaths, TargetPaths)
-    except GitFailure as ErrorInfo:
+        VendoredPaths = ReadVendor(RootPath, ArgsInfo.HeadRef)
+        PolicyTracked = tuple(
+            PathText for PathText in TrackedPaths if PathText not in VendoredPaths
+        )
+        PolicyTargets = (
+            None
+            if TargetPaths is None
+            else tuple(
+                PathText for PathText in TargetPaths if PathText not in VendoredPaths
+            )
+        )
+        FindingList = CheckPathPolicy(PolicyTracked, PolicyTargets)
+    except (GitFailure, ValueError) as ErrorInfo:
         print(f"path policy input error: {ErrorInfo}", file=System.stderr)
         return 2
     for FindingInfo in FindingList:

@@ -22,7 +22,9 @@ acceptance. Forecast windows do not qualify a feature or reserve a CAD host.
    owner claimed it concurrently, coordinate before proceeding. Project edits are
    not atomic execution leases; native capture still uses the controller lease.
    Set the project's native **Status** to **In Progress before starting work**.
-7. Add explicit catalogue/task links in `Links.json`. A related PR title does not
+7. Search `Links.json` and `SupplementalLinks.json` for existing scope links and
+   task IDs. Edit existing records where they live. Add new catalogue/task links
+   in `Links.json`. A related PR title does not
    assign an entire feature family to its author.
 
 ## Restore project access
@@ -76,10 +78,12 @@ Set native **Status** to **Done only after the claimed scope's exit evidence is
 recorded**. Keep `Recorded status` and the owning register aligned. If the scope is
 blocked, record the blocker explicitly and retain the owner disposition. A completed
 bounded child does not make its parent feature or every vendor version Done.
-The importer maps source-recorded complete tasks to Done and active/checking/open
-work to In Progress when the project status is empty. It preserves existing Done and In Progress states; Todo may be promoted from
-explicit source records. Audit stale disagreements rather than overwriting an agent's
-newer progress from an old repo snapshot.
+The importer maps source-recorded complete tasks to Done, checking work to Verification and open deliveries to In Review.
+Proposed inventory uses Planned, blocked work uses Blocked, and unfinished parent milestones use Tracking.
+Unconfirmed historical active claims use Needs Triage.
+Existing Done and newer manual categories remain preserved.
+The [decoder category guide](DecoderStatuses.md) describes automatic catalogue updates and failed-publication recovery.
+Audit stale disagreements instead of overwriting newer progress from an old snapshot.
 
 ## Regenerate and publish
 
@@ -91,7 +95,8 @@ newer progress from an old repo snapshot.
 3. Refresh the dated PR collision inventory when selecting or changing delivery.
    Never stamp a new date onto an old snapshot.
 4. Export local schedule edits as a draft `Links.json`, review against the current
-   repo version and apply only intended changes. Update shared project dates
+   repo version and apply only intended changes. Retain the separate
+   `SupplementalLinks.json` input unchanged for schedule edits. Update shared project dates
    explicitly; the offline board is not an automatic two-way sync service.
 5. Rebuild pinned React assets if their source changed, then run:
 

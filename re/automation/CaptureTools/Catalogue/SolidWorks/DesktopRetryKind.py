@@ -5,8 +5,7 @@ from re import search
 def DesktopRetryKind(life,log):
     if life.get('exit_observed') is not True:
         return None
-    if (life.get('unexpected_native_exit') or
-        (life.get('forced_stop') is not True and type(life.get('exit_code')) is int)):
+    if life.get('unexpected_native_exit') is True:
         return 'native_exit'
     if life.get('owned_hung') and life.get('attached') is not None:
         return 'owned_ui_hung'
@@ -19,4 +18,10 @@ def DesktopRetryKind(life,log):
     if (life.get('attached') is None and life.get('worker_exit_code') not in (None,0)
         and search(r'Owned SOLIDWORKS automation unavailable (?:global_rot=\d+ )?owned_rot=\d+ rejected_calls=\d+ process_exited=False\b',' '.join(log.split()))):
         return 'blocked_by_hung_owned' if life.get('blocked_by_hung_owned') else 'owned_registration_timeout'
+    code = life.get('exit_code')
+    if (life.get('forced_stop') is not True and type(code) is int and code != 0
+        and ('The held SOLIDWORKS process exited during passive attachment' in log
+             or (life.get('termination_error') and
+                 'The held SOLIDWORKS process identity changed during passive attachment' in log))):
+        return 'native_exit'
     return None

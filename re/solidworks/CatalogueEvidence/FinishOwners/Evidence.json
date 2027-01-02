@@ -1,0 +1,46 @@
+[
+  {
+    "file": "ChamferMetric.SLDPRT",
+    "archive": "chamfer-angle-distance-solidworks-baseline-a.SLDPRT",
+    "run": "Run07",
+    "source": "f7b13530d821b0ffa86fb5ac271281e11e7b60f13aebf0d4319069e80727a4fd",
+    "sha256": "ccd03b8aa6ef3a035bc3752aa5e2d9074582fe3109243e12b3711fdf7249ed02",
+    "measurements_sha256": "e8227c81309684baf2507889a473816c1285ce03f0836cbe428b2a2722cda17f",
+    "checkpoint": "73d9bebc9e22ac3044dd5ac54741f84009195eaa71ad582fb856ef3cc19ddb12",
+    "value_mm": 3.8495,
+    "angle_degrees": 45
+  },
+  {
+    "file": "ChamferEdit.SLDPRT",
+    "archive": "chamfer-angle-distance-solidworks-edit-distance_mm-4.041975.SLDPRT",
+    "run": "Run07",
+    "source": "f7b13530d821b0ffa86fb5ac271281e11e7b60f13aebf0d4319069e80727a4fd",
+    "sha256": "5da208b36e19be7da86c2791bf342be97eeaac67d16c161513b10a44f2e9afa9",
+    "measurements_sha256": "e8227c81309684baf2507889a473816c1285ce03f0836cbe428b2a2722cda17f",
+    "checkpoint": "73d9bebc9e22ac3044dd5ac54741f84009195eaa71ad582fb856ef3cc19ddb12",
+    "value_mm": 4.041975,
+    "angle_degrees": 45
+  },
+  {
+    "file": "ShellMetric.SLDPRT",
+    "archive": "shell-solidworks-baseline-a.SLDPRT",
+    "run": "Run11",
+    "source": "ae1dbf2a067af94e0633004daf438f9362af69abf8ec3e4f0b715e180f7113c3",
+    "sha256": "faec9667c4c0394c3348ab493d364093c9cdbb2411f4ddeb14edd4e93fda9cc7",
+    "measurements_sha256": "d631891bd739e23784c6cab60bf6975d825e1fa15362cba3cd3b236a63e9a8b7",
+    "checkpoint": "13e7964dfd7a69425e99769721e9b5d94565fd0731bfa1ba2119b636f6a2c442",
+    "value_mm": 1.855291,
+    "angle_degrees": null
+  },
+  {
+    "file": "ShellEdit.SLDPRT",
+    "archive": "shell-solidworks-edit-thickness_mm-1.94805555.SLDPRT",
+    "run": "Run11",
+    "source": "ae1dbf2a067af94e0633004daf438f9362af69abf8ec3e4f0b715e180f7113c3",
+    "sha256": "080cedb7c2150a52e7a0d0352efee6f567da8422db0fe64e19cc0314001320bd",
+    "measurements_sha256": "d631891bd739e23784c6cab60bf6975d825e1fa15362cba3cd3b236a63e9a8b7",
+    "checkpoint": "13e7964dfd7a69425e99769721e9b5d94565fd0731bfa1ba2119b636f6a2c442",
+    "value_mm": 1.94805555,
+    "angle_degrees": null
+  }
+]

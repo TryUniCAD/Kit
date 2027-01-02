@@ -2,6 +2,7 @@ from collections.abc import Callable
 from typing import cast as CastValue
 from functools import partial as BindArgs
 
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.RecordSpan import RecordSpan
 from convert.Formats.Fusion.Revolves.AngleRevAttach import AttachAngleRev
 from convert.Formats.Fusion.Revolves.EdgeAxis.EdgeAxisPick import ReadEdgeAxis
@@ -28,9 +29,7 @@ def ProjectRevolves(
     Sketches: tuple[Sketch, ...],
     LoadBody: Callable[[str], bytes],
 ) -> tuple[tuple[FeatureStep, ...], tuple[Selection, ...], tuple[Diagnostic, ...]]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     ByParam = {ParamValue.id: ParamValue for ParamValue in Params}
     ByNative = {
         int(StepValue.provenance.native_id): StepValue

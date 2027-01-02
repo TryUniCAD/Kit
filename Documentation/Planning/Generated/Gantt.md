@@ -43,9 +43,9 @@ flowchart LR
   A01 --> A02
   A03["A03: Durable evidence store and job controller"]
   A01 --> A03
-  A04["A04: SOLIDWORKS → neutral reader integration"]
+  A04["A04: SOLIDWORKS â†’ neutral reader integration"]
   A01 --> A04
-  A05["A05: Fusion → neutral reader integration"]
+  A05["A05: Fusion â†’ neutral reader integration"]
   A01 --> A05
   A06["A06: Semantic graph comparison"]
   A04 --> A06
@@ -60,11 +60,11 @@ flowchart LR
   A07 --> A10
   A08 --> A10
   A09 --> A10
-  A11["A11: Portable neutral → Fusion writer"]
+  A11["A11: Portable neutral â†’ Fusion writer"]
   A01 --> A11
   A06 --> A11
   A09 --> A11
-  A12["A12: Portable neutral → SOLIDWORKS writer"]
+  A12["A12: Portable neutral â†’ SOLIDWORKS writer"]
   A01 --> A12
   A06 --> A12
   A09 --> A12
@@ -87,8 +87,66 @@ flowchart LR
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
   SW-RepairFailsafes["SW-RepairFailsafes: Repair admission and deferral reporting"]
   A08 --> SW-RepairFailsafes
-  A08b-DisjointValidation["A08b-DisjointValidation: Frozen exposure gate for independent registered decoder validation"]
-  A08 --> A08b-DisjointValidation
+  B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
+  B10-MeasuredPartJson --> B10-GeneratedPartJson
+  A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-ColdProcess["B08-ColdProcess: Reconstruct measured SOLIDWORKS parts from JSON in a fresh guarded process"]
+  B08-MeasuredDocumentWrite --> B08-ColdProcess
+  B08-ConfigGrammar["B08-ConfigGrammar: Keep the SOLIDWORKS part layout grammar available during guarded readback"]
+  B08-MeasuredDocumentWrite --> B08-ConfigGrammar
+  A12-PartObservationEvidence["A12-PartObservationEvidence: Preserve SOLIDWORKS part batch edit and reopen evidence"]
+  A03 --> A12-PartObservationEvidence
+  A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
+  A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-JoinedAxisRead["B08-JoinedAxisRead: Recover the generated finite axis and its support planes on joined stock"]
+  B08-JoinedAxis --> B08-JoinedAxisRead
+  B08-JoinedSolids --> B08-JoinedAxisRead
+  B08-JoinedEdits["B08-JoinedEdits: Edit joined boss placement and independent depths with an analytic solid preview"]
+  B08-JoinedSolids --> B08-JoinedEdits
+  B08-JoinedAxis["B08-JoinedAxis: Prepare the finite Top and Right intersection axis on two joined rectangular bosses"]
+  B08-JoinedBoss --> B08-JoinedAxis
+  B08-JoinedSolids["B08-JoinedSolids: Read generated SOLIDWORKS joined bosses as editable designs and analytic solids"]
+  B08-JoinedBoss --> B08-JoinedSolids
+  B08-JoinedBoss["B08-JoinedBoss: Prepare standalone joined rectangular bosses from editable Front sketches"]
+  B08-NestedMatePaths["B08-NestedMatePaths: Isolate ambiguous SOLIDWORKS mate occurrence paths during nested imports"]
+  B08-NestedMateSources --> B08-NestedMatePaths
+  B08-DrawingReferences["B08-DrawingReferences: Inspect saved SOLIDWORKS drawing model links and sheet format references"]
+  B08-DrawingInspection --> B08-DrawingReferences
+  A12-PartWriterNative47["A12-PartWriterNative47: Native measurements for 47 SOLIDWORKS writer outputs"]
+  A03 --> A12-PartWriterNative47
+  B08-DrawingInspection["B08-DrawingInspection: Inspect saved SOLIDWORKS drawing sheets and view references"]
+  A12c-SharedCircleWriter["A12c-SharedCircleWriter: Write a circle boss from the reader field definitions"]
+  A12 --> A12c-SharedCircleWriter
+  B10-FirstConversion["B10-FirstConversion: CLI conversion"]
+  B10-CliRecovery --> B10-FirstConversion
+  B01-FormatVerification --> B10-FirstConversion
+  B11-FirstUseVerification --> B10-FirstConversion
+  B08-PlanningInputs["B08-PlanningInputs: Keep SOLIDWORKS interchange planning records within review limits"]
+  B08-AssemblyOccurrencePaths --> B08-PlanningInputs
+  B08-NestedMateSources["B08-NestedMateSources: Keep linked SOLIDWORKS assemblies and their nested mates on the same source revision"]
+  B08-AssemblyOccurrencePaths --> B08-NestedMateSources
+  B08-NestedMateLinks --> B08-NestedMateSources
+  B08-AssemblyOccurrencePaths["B08-AssemblyOccurrencePaths: Preserve expanded SOLIDWORKS occurrence and mate owner paths by native ID"]
+  B08-NestedMateLinks --> B08-AssemblyOccurrencePaths
+  B08-NestedMateLinks["B08-NestedMateLinks: Map nested assembly mates when components share names"]
+  B08-AssemblyConfigLinks["B08-AssemblyConfigLinks: Resolve assembly part links by referenced configuration"]
+  B04-SW2026-SKETCH-ORIGIN["B04-SW2026-SKETCH-ORIGIN: Retain standalone sketch origin dependencies"]
+  B04-SW2026-SOURCE-DISPLAY["B04-SW2026-SOURCE-DISPLAY: Source linear display precision and unit system for native parts"]
+  B08-MeasuredDocumentWrite["B08-MeasuredDocumentWrite: Direct measured SOLIDWORKS document writes through the SDK"]
+  B08-MeasuredPartSdk --> B08-MeasuredDocumentWrite
+  B11-GuideEvaluation["B11-GuideEvaluation: Guide review"]
+  B11-FirstUseVerification --> B11-GuideEvaluation
+  B10-CliRecovery --> B11-GuideEvaluation
+  B08-MeasuredPartSdk["B08-MeasuredPartSdk: Measured SOLIDWORKS part interchange through the Python SDK"]
+  B10-MeasuredPartJson --> B08-MeasuredPartSdk
+  B10-MeasuredPartJson["B10-MeasuredPartJson: Measured SOLIDWORKS part interchange through Kit JSON"]
+  AccountReviewerFailureCategories["AccountReviewerFailureCategories: Safe review runtime failure categories"]
+  ReviewerCoverage --> AccountReviewerFailureCategories
+  TrustedCodeqlTransition["TrustedCodeqlTransition: Bounded trusted CodeQL workflow transition"]
+  A08b-MaxWorkerDefaults["A08b-MaxWorkerDefaults: Maximum automatic worker ceilings"]
+  A08 --> A08b-MaxWorkerDefaults
+  A08b-ParallelDecoder["A08b-ParallelDecoder: Parallel SOLIDWORKS decoder execution by default"]
+  A08 --> A08b-ParallelDecoder
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]
@@ -157,18 +215,9 @@ flowchart LR
   Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
   ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
   ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
-  ReaderWriterSwarmDelivery["ReaderWriterSwarmDelivery: Coordinate complete reader and writer implementation"]
-  SwarmSolidworksClosure["SwarmSolidworksClosure: Implement SOLIDWORKS reader and writer semantic closure"]
-  A04 --> SwarmSolidworksClosure
-  A12 --> SwarmSolidworksClosure
   SwarmFusionClosure["SwarmFusionClosure: Implement Fusion reader and writer semantic closure"]
   A05 --> SwarmFusionClosure
   A11 --> SwarmFusionClosure
-  SwarmSharedClosure["SwarmSharedClosure: Implement shared conversion and independent native verification"]
-  A03 --> SwarmSharedClosure
-  A06 --> SwarmSharedClosure
-  A08 --> SwarmSharedClosure
-  A13 --> SwarmSharedClosure
   A16-DecodedReadWrite20261127["A16-DecodedReadWrite20261127: Decoded SOLIDWORKS and Fusion SDK/CLI read write programme"]
   A04 --> A16-DecodedReadWrite20261127
   A05 --> A16-DecodedReadWrite20261127
@@ -197,43 +246,20 @@ flowchart LR
   PrQueueTimingProbe20261203["PrQueueTimingProbe20261203: Measure unchanged PR CI and merge-queue paths after native shard expansion"]
   NativeQueueFanout20261203["NativeQueueFanout20261203: Shorten native queue work through eight-way exact-once sharding"]
   ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
-  OfflinePartCorpusReplay["OfflinePartCorpusReplay: Offline replay delivery"]
-  A03 --> OfflinePartCorpusReplay
-  OfflinePartReplayDecode["OfflinePartReplayDecode: Offline replay"]
-  A03 --> OfflinePartReplayDecode
-  OfflineSemanticInventory["OfflineSemanticInventory: Gap inventory"]
-  OfflinePartReplayDecode --> OfflineSemanticInventory
-  SolidWorksNativeSemanticRepair["SolidWorksNativeSemanticRepair: Repair native feature and sketch semantic verification"]
-  A14 --> SolidWorksNativeSemanticRepair
-  SolidWorksResidentReader["SolidWorksResidentReader: Keep one reader process for the complete decode session"]
-  A14 --> SolidWorksResidentReader
-  SolidWorksSerialTen["SolidWorksSerialTen: Ten serial reader writer native research runs"]
-  A14 --> SolidWorksSerialTen
-  SolidWorksCatalogueResident["SolidWorksCatalogueResident: Share the resident reader across automatic SOLIDWORKS catalogue workers"]
-  A14 --> SolidWorksCatalogueResident
-  SolidWorksResidentReader --> SolidWorksCatalogueResident
-  SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
-  SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
-  A14 --> SavedEditReaderRepair
-  DecodingDataCi["DecodingDataCi: Streamline decoding data checks and shard PR and queue CI"]
-  DecodingResearchCi --> DecodingDataCi
-  DecodingResearchCi["DecodingResearchCi: Research artifact checks with full candidate acceptance"]
-  CadCampaign20261204["CadCampaign20261204: Multi-family SOLIDWORKS and Fusion deterministic decoding campaign"]
-  A14 --> CadCampaign20261204
-  CadCampaignFusionBuilders["CadCampaignFusionBuilders: Eight selected Fusion capture builders and verifiers"]
-  A14 --> CadCampaignFusionBuilders
-  CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
-  A14 --> CadCampaignReferenceBuilders
+  ReaderWriterSwarmDelivery["ReaderWriterSwarmDelivery: Coordinate complete reader and writer implementation"]
+  SwarmSolidworksClosure["SwarmSolidworksClosure: Implement SOLIDWORKS reader and writer semantic closure"]
+  A04 --> SwarmSolidworksClosure
+  A12 --> SwarmSolidworksClosure
+  SwarmSharedClosure["SwarmSharedClosure: Implement shared conversion and independent native verification"]
+  A03 --> SwarmSharedClosure
+  A06 --> SwarmSharedClosure
+  A08 --> SwarmSharedClosure
+  A13 --> SwarmSharedClosure
+  A08b-DisjointValidation["A08b-DisjointValidation: Frozen exposure gate for independent registered decoder validation"]
+  A08 --> A08b-DisjointValidation
   A08-NativePendingContention["A08-NativePendingContention: Retain pending native work during sqlite contention"]
-  PR491ConflictRepair["PR491ConflictRepair: Integrate reserved recipe status planning with main"]
-  A08 --> PR491ConflictRepair
   PR472ConflictRepair["PR472ConflictRepair: Integrate selected extrusion dimension with current main"]
   A04 --> PR472ConflictRepair
-  SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
-  SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
-  DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
-  DecodingResearchCi --> DecodingPrCodeql
-  A08c-MoveBody["A08c-MoveBody: Move"]
   A10-CatalogueGapReplay["A10-CatalogueGapReplay: Group SOLIDWORKS reader gaps for Codex and offline replay"]
   A10 --> A10-CatalogueGapReplay
   A08-FinalProgrammeCandidate --> A10-CatalogueGapReplay
@@ -292,7 +318,84 @@ flowchart LR
   A08c-SketchIdentityInventory --> A08c-SketchCreationOrder
   A08c-SketchIdentityInventory["A08c-SketchIdentityInventory: Retained discovery native sketch identity inventory"]
   A08 --> A08c-SketchIdentityInventory
+  OfflinePartCorpusReplay["OfflinePartCorpusReplay: Offline replay delivery"]
+  A03 --> OfflinePartCorpusReplay
+  OfflinePartReplayDecode["OfflinePartReplayDecode: Offline replay"]
+  A03 --> OfflinePartReplayDecode
+  OfflineSemanticInventory["OfflineSemanticInventory: Gap inventory"]
+  OfflinePartReplayDecode --> OfflineSemanticInventory
+  SolidWorksNativeSemanticRepair["SolidWorksNativeSemanticRepair: Repair native feature and sketch semantic verification"]
+  A14 --> SolidWorksNativeSemanticRepair
+  SolidWorksResidentReader["SolidWorksResidentReader: Keep one reader process for the complete decode session"]
+  A14 --> SolidWorksResidentReader
+  SolidWorksSerialTen["SolidWorksSerialTen: Ten serial reader writer native research runs"]
+  A14 --> SolidWorksSerialTen
+  SolidWorksCatalogueResident["SolidWorksCatalogueResident: Share the resident reader across automatic SOLIDWORKS catalogue workers"]
+  A14 --> SolidWorksCatalogueResident
+  SolidWorksResidentReader --> SolidWorksCatalogueResident
+  SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
+  SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
+  A14 --> SavedEditReaderRepair
+  DecodingDataCi["DecodingDataCi: Streamline decoding data checks and shard PR and queue CI"]
+  DecodingResearchCi --> DecodingDataCi
+  DecodingResearchCi["DecodingResearchCi: Research artifact checks with full candidate acceptance"]
+  CadCampaign20261204["CadCampaign20261204: Multi-family SOLIDWORKS and Fusion deterministic decoding campaign"]
+  A14 --> CadCampaign20261204
+  CadCampaignFusionBuilders["CadCampaignFusionBuilders: Eight selected Fusion capture builders and verifiers"]
+  A14 --> CadCampaignFusionBuilders
+  CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
+  A14 --> CadCampaignReferenceBuilders
+  PR491ConflictRepair["PR491ConflictRepair: Integrate reserved recipe status planning with main"]
+  A08 --> PR491ConflictRepair
+  SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
+  SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
+  DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
+  DecodingResearchCi --> DecodingPrCodeql
+  A08c-MoveBody["A08c-MoveBody: Move"]
+  ProjectDecoderStatuses["ProjectDecoderStatuses: Separate project categories and automatic decoder status synchronization"]
+  NormalPrHandoffs["NormalPrHandoffs: Normal PR handoffs"]
+  ReadmeLiveProgress["ReadmeLiveProgress: Live README feature progress and streamlined onboarding"]
+  PolicySentryStdlibBackport["PolicySentryStdlibBackport: Strict JSON backport for policy-sentry scanner dependency"]
   ReviewerVerdictReasons["ReviewerVerdictReasons: Harden review execution and explain every verdict"]
+  ReviewerOpening["ReviewerOpening: Review new pull requests independently of merge authority"]
+  ReviewerTenSlots["ReviewerTenSlots: Prepare ten independent reviewer slots and verify assessment outcomes"]
+  ReviewerConcurrency --> ReviewerTenSlots
+  CadCampaignCompletion20261205["CadCampaignCompletion20261205: CAD decoding"]
+  CadCampaign20261204 --> CadCampaignCompletion20261205
+  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture"]
+  CadCampaign20261204 --> CadCampaignCaptureDelivery
+  CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
+  CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
+  CadOffsetFaceStrict20261205["CadOffsetFaceStrict20261205: Fusion top-face offset"]
+  CadCampaignCompletion20261205 --> CadOffsetFaceStrict20261205
+  CadHoleStrict20261205["CadHoleStrict20261205: Fusion blind hole"]
+  CadCampaignCompletion20261205 --> CadHoleStrict20261205
+  CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
+  ReadmeProgressRefresh["ReadmeProgressRefresh: Report measured reader progress and reconcile recent project deliveries"]
+  B11-FirstUseVerification["B11-FirstUseVerification: Verify first use of the installed Kit package"]
+  A08c-CutEmptyProps["A08c-CutEmptyProps: Check empty property owners on centered cuts"]
+  B04-SW2026-SKETCH-PROPS --> A08c-CutEmptyProps
+  B04-SW2026-SKETCH-PROPS["B04-SW2026-SKETCH-PROPS: Qualify absent cut list property ownership"]
+  B04 --> B04-SW2026-SKETCH-PROPS
+  A08c-CircleDiameterPrecision["A08c-CircleDiameterPrecision: Restore standalone circle diameter precision"]
+  DecoderOptimisations["DecoderOptimisations: Offline decoding optimisations and shared Fusion indexes"]
+  B04-SW2026-PARTPROPS-EMPTY["B04-SW2026-PARTPROPS-EMPTY: Qualify empty advanced part property owners"]
+  B04 --> B04-SW2026-PARTPROPS-EMPTY
+  A08c-FinishExtentOwnership["A08c-FinishExtentOwnership: Decode owned SOLIDWORKS finish dimensions"]
+  A08 --> A08c-FinishExtentOwnership
+  B10-CliRecovery["B10-CliRecovery: Recover from blocked CLI conversion destinations"]
+  B01-FormatVerification["B01-FormatVerification: Check installed format reports against public discovery and the support matrix"]
+  B08-FusionActMirror["B08-FusionActMirror: Fusion ACT storage and historical mirror fields"]
+  B08 --> B08-FusionActMirror
+  B08-FusionActExtent --> B08-FusionActMirror
+  CadMirrorStrict20261205 --> B08-FusionActMirror
+  B08-FusionActExtent["B08-FusionActExtent: Fusion ACT typed and retained byte extents"]
+  B08 --> B08-FusionActExtent
+  CadCampaignCompletion20261205 --> B08-FusionActExtent
+  CadMirrorStrict20261205["CadMirrorStrict20261205: Fusion body mirror"]
+  CadHoleStrict20261205 --> CadMirrorStrict20261205
+  A02d-PairedCutAdmission["A02d-PairedCutAdmission: Sealed P04 cut readback"]
+  A14b-PinnedAssemblyReplay["A14b-PinnedAssemblyReplay: Keep pinned assembly replay within the Windows process limit"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

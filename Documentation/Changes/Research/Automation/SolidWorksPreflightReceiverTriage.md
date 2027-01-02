@@ -7,7 +7,7 @@ annotation coordinates with example geometry. These checks do not evaluate
 computed expressions or prove that coordinates select the intended entities.
 Unresolved receivers can still yield name-collision warnings.
 
-The [warning inventory](../../../Reference/Research/SolidWorksPreflightWarningTriage.md)
+The [warning inventory](../../../Reference/Research/Verification/SolidWorksPreflightWarningTriage.md)
 retains the 228-warning baseline and identifies groups still awaiting review.
 The [framework collision gotcha](../../../Gotchas/Research/Workers/SolidWorks/Verification/FrameworkMethodNameCollisions.md)
 explains the remaining receiver limitation.
