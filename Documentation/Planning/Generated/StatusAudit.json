@@ -1,5 +1,6 @@
 {
   "RecordedCompleteTasks": [
+    "B01",
     "A07d",
     "A08f",
     "A08g",
@@ -25,7 +26,6 @@
     "A14a"
   ],
   "RecordedActiveTasks": [
-    "B01",
     "B08",
     "A11c",
     "A12a",
@@ -153,7 +153,6 @@
     905,
     904,
     903,
-    902,
     901,
     900,
     899,
@@ -189,13 +188,11 @@
     868,
     867,
     865,
-    811,
     804,
     802,
     797,
     795,
     789,
-    787,
     941,
     958,
     957,
@@ -206,7 +203,6 @@
     946,
     944,
     942,
-    965,
     963,
     967,
     966,
@@ -219,9 +215,7 @@
     975,
     976,
     980,
-    984,
     985,
-    986,
     987,
     988,
     989,
@@ -233,7 +227,20 @@
     995,
     996,
     997,
-    998
+    998,
+    999,
+    1002,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1013,
+    1014,
+    1015
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -571,52 +578,261 @@
       }
     },
     {
-      "ScopeId": "sw:family:document:document-properties",
-      "TaskId": "A08c-CutEmptyProps",
-      "Boundary": "Empty owners on typed P04 cuts",
+      "ScopeId": "sw:family:assemblyrefs:external-reference",
+      "TaskId": "B08-NestedMateSources",
+      "Boundary": "Bind nested mate source bytes to the linked child revision and report failed sibling imports.",
       "Stages": {
-        "decode": {
-          "Status": "checking",
-          "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md",
-          "Revision": ""
+        "semantics": {
+          "Status": "checking"
         }
       }
     },
     {
-      "ScopeId": "sw:family:document:document-properties",
-      "TaskId": "B04-SW2026-SKETCH-PROPS",
-      "Boundary": "Explicit null cut list owner in version 19000 empty sketch property managers",
+      "ScopeId": "sw:family:assembly:subassembly",
+      "TaskId": "B08-NestedMateSources",
+      "Boundary": "Isolate nested mate source failures without changing the #236 assembly writer or selecting alternate roots.",
       "Stages": {
-        "decode": {
-          "Status": "checking",
-          "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md",
-          "Revision": ""
+        "semantics": {
+          "Status": "checking"
         }
       }
     },
     {
-      "ScopeId": "sw:family:sketchconics:circle",
-      "TaskId": "A08c-CircleDiameterPrecision",
-      "Boundary": "Standalone saved diameter and circular profile",
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-AssemblyOccurrencePaths",
+      "Boundary": "Preserve occurrence ID chains in the flattened SDK instance and mate owner records across repeated display labels only.",
       "Stages": {
-        "decode": {
-          "Status": "checking",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/617",
-          "Revision": "6e6de85af6f0dac842b4b5fcda8f15d63df6dd0e"
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53199706246",
+          "Revision": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a"
         }
       }
     },
     {
-      "ScopeId": "sw:family:prismatic:shell",
-      "TaskId": "A08c-FinishExtentOwnership",
-      "Boundary": "Feature-owned thickness",
-      "Stages": {}
+      "ScopeId": "sw:family:assembly:subassembly",
+      "TaskId": "B08-NestedMateLinks",
+      "Boundary": "Nested mate source ownership, read only.",
+      "Stages": {
+        "decode": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53189194286",
+          "Revision": "0af1d79bd79db82faa354ede96c50fd07f7c06c0"
+        }
+      }
     },
     {
-      "ScopeId": "sw:family:chamfer:angle-distance-chamfer",
-      "TaskId": "A08c-FinishExtentOwnership",
-      "Boundary": "Feature-owned distance and angle",
-      "Stages": {}
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-NestedMateLinks",
+      "Boundary": "Match existing occurrence identity under a known owner.",
+      "Stages": {
+        "decode": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53189194286",
+          "Revision": "0af1d79bd79db82faa354ede96c50fd07f7c06c0"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:referenced-configuration",
+      "TaskId": "B08-AssemblyConfigLinks",
+      "Boundary": "Referenced part links in assembly inspection only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53184935905",
+          "Revision": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-AssemblyConfigLinks",
+      "Boundary": "Per-configuration component document ownership.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53184935905",
+          "Revision": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:origin-and-primary-planes",
+      "TaskId": "B04-SW2026-SKETCH-ORIGIN",
+      "Boundary": "Standalone rectangle timeline only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53181190650",
+          "Revision": "a9d3e87b6c504fb1cee9b1967d1f78c5fef14843"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketch:sketch-support",
+      "TaskId": "B04-SW2026-SKETCH-ORIGIN",
+      "Boundary": "Standalone rectangle timeline only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53181190650",
+          "Revision": "a9d3e87b6c504fb1cee9b1967d1f78c5fef14843"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-units",
+      "TaskId": "B04-SW2026-SOURCE-DISPLAY",
+      "Boundary": "Typed part display preferences only. No native writing.",
+      "Stages": {
+        "decode": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53177863663",
+          "Revision": "10c704f22cd769cdf5bc894b8c015c2c61d0ef27"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-MeasuredDocumentWrite",
+      "Boundary": "Direct SDK writes for measured line loops only.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53175037779",
+          "Revision": "e237ad73f452c20a951e46400826ba796c4fb4e2"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-MeasuredDocumentWrite",
+      "Boundary": "Direct SDK writes for measured line loops only.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53175037779",
+          "Revision": "e237ad73f452c20a951e46400826ba796c4fb4e2"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-MeasuredPartSdk",
+      "Boundary": "Offline SDK transport of measured line-loop parts only. No native or catalogue claim.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53167758396",
+          "Revision": "058a15ec8cf807b4b1f05c59644353968f112592"
+        },
+        "native": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-MeasuredPartSdk",
+      "Boundary": "Offline SDK transport of measured line-loop parts only. No native or catalogue claim.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53167758396",
+          "Revision": "058a15ec8cf807b4b1f05c59644353968f112592"
+        },
+        "native": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:7B6C3C2D-4096-4E6D-B225-699E8C2D9355",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:7A6A3D31-BE74-4E19-9115-20642944C2E4",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:D4CBC599-0FFB-4D32-BF14-A7F0AFA25013",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:4C835764-5BAB-4421-B5D2-06015BEF6EB2",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:D572415C-6C2C-460B-8C84-265C52D89EDF",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
+      "TaskId": "B08-FusionActExtent",
+      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
+          "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+      "TaskId": "B08-FusionActExtent",
+      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
+          "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
+        }
+      }
     },
     {
       "ScopeId": "sw:family:document:part-document",
@@ -1694,6 +1910,203 @@
       "Stages": {}
     },
     {
+      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCircularPatternStrict20261205",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadOffsetFaceStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadHoleStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "A08c-CutEmptyProps",
+      "Boundary": "Empty owners on typed P04 cuts",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "B04-SW2026-SKETCH-PROPS",
+      "Boundary": "Explicit null cut list owner in version 19000 empty sketch property managers",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "A08c-CircleDiameterPrecision",
+      "Boundary": "Standalone saved diameter and circular profile",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/617",
+          "Revision": "6e6de85af6f0dac842b4b5fcda8f15d63df6dd0e"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned thickness",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:chamfer:angle-distance-chamfer",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned distance and angle",
+      "Stages": {}
+    },
+    {
       "ScopeId": "sw:family:document:document-properties",
       "TaskId": "B04-SW2026-PARTPROPS-EMPTY",
       "Boundary": "Complete empty advanced property owners only; full family and native acceptance remain open",
@@ -1707,6 +2120,17 @@
           "Status": "unverified",
           "Evidence": "",
           "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadMirrorStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "f0dae433ab73932e81b40a4797a5b671d5aa0d83",
+          "Evidence": "re/CadMirrorStrict20261205/Register.json"
         }
       }
     }
