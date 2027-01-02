@@ -38,10 +38,12 @@ def FindJoined(Archive: SldprtArchive, Model: NativeModel) -> NativeLink | None:
     try:
         Linked = ReadNativeLink(Archive, 0, ReadSource=None)
         Roots = Linked.ResolvedValue.RootsValue
-        if Linked.SavedSource or len(Roots) != 21:
+        if Linked.SavedSource or len(Roots) not in (21, 22):
             return None
-        _ = RequireNative(Roots[-3], "moExtrusion_c")
-        LastBoss = RequireNative(Roots[-1], "moICE_c")
+        if len(Roots) == 22:
+            _ = RequireNative(Roots[21], "moRefAxis_c")
+        _ = RequireNative(Roots[18], "moExtrusion_c")
+        LastBoss = RequireNative(Roots[20], "moICE_c")
         if LastBoss.FieldsValue.get("has_f530") != 1:
             return None
         return Linked

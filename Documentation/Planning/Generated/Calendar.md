@@ -6,6 +6,7 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d %b
   B08-ViewPlacements :B08-ViewPlacements, 2027-01-02, 2027-01-02
+  B08-JoinedAxisRead :B08-JoinedAxisRead, 2027-01-02, 2027-01-02
   B08-JoinedEdits :B08-JoinedEdits, 2027-01-02, 2027-01-02
   B08-JoinedAxis :B08-JoinedAxis, 2027-01-02, 2027-01-02
   B08-JoinedSolids :B08-JoinedSolids, 2027-01-02, 2027-01-02

@@ -144,13 +144,27 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-JoinedAxisRead
+
+Status is checking. [Task 365902905](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365902905) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-axis-read-01a2d14d`. [PR #1030](https://github.com/TryUniCAD/Kit/pull/1030) opened at `17c88cb95a83843a452c3026fc37c4e0d7180ba3` ([delivery 365935092](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365935092)). Work on 2027-01-02 depends on [#1025](https://github.com/TryUniCAD/Kit/pull/1025) at `d1692dda634ee387e57a7f433e9608aeeab5c8e4` and [#1022](https://github.com/TryUniCAD/Kit/pull/1022) at `d7d3f71578fedc37d98a369164351d5e92186667` for development and both acceptances for integration.
+Recover both principal selections by native identity, the finite endpoints and dependent history without changing the solid owner. Reproduce the ordered streams for the exact generated graph before exposing editable data. Check full, design and inconsistent inputs through the shared suite. Exclude patterns, saved sources, publication and native acceptance.
+Keep [the disclosed support measurements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternFiniteHinge2026.md) separate from the #243 pattern, #802 saved reader and CadCampaign20261204. No new capture, reserved data or native resource.
+
+[Axis readback](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md#evidence) records both projections. Windows SDK 7b99aaeb5b82c65f2f5897211e5a213321f90f86 recovered the two direct plane selections, axis and both metre depths through 32 JSON exports from 16 generated part archives at 3e3b67478207ffbbd5b283fc3da87de161d519ce. The endpoints matched the source vectors, the raised boss remained the body owner and calculated volumes and areas agreed exactly on Python 3.13.0 and 3.14.6. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+
+Integration uses #1025 at eeebe3f0ce07711a380f7929b378cf5c59a3f406 after #1022 landed on main at 8003be1ec9f402eeefdad8566120e729de18196b.
+
 ### B08-JoinedEdits
 
-Status is checking. [Task 365854126](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365854126) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1023#pullrequestreview-6588913905) covered excerpts at `7ab509c0e4f231b490aabf6611ef822abbf34b0b`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53268946099) passed at `b915be6391cdb79542501131fd113bdfd0a12bd4`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/b915be6391cdb79542501131fd113bdfd0a12bd4) is `b915be6391cdb79542501131fd113bdfd0a12bd4`.
+[Integration reports](../Changes/Commands/Parts/SolidworksJoinedEdits.md#accepted-offline-delivery) record the exact limits. Both driver depths and rectangular profiles on a generated joined plate and boss. 128 Windows edits restored their original design, with matching full and design-only previews. All nine targeted Linux edit cases and the API import boundary passed. No saved-source, native session, publication or catalogue qualification.
+
+[Task 365854126](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365854126) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
 Branch `codex/sw-joined-edits-01a2d14d`. [PR #1023](https://github.com/TryUniCAD/Kit/pull/1023) opened at `ec1a12bd062855f66cab908dc83f1df22b06d9a5` ([delivery 365859063](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365859063)). Work on 2027-01-02 builds on [#1022](https://github.com/TryUniCAD/Kit/pull/1022) at `169df651442ba0bd754dd3abdd1f65eba9646310`.
 Edit the two rectangular sketch bounds in millimetres and both blind depths by independent driver identity. Validate the complete original on full and design-only inputs. Authenticate the editable JSON by regenerating the original without archive bytes. Preview the resulting solid and require exact restoration. Require refusal cases and shared queue checks. Exclude general booleans, patterns, saved sources, publication and native acceptance.
 Use the [generated join reader](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md) and its disclosed designs. No reserved data or native resource. The campaign, original source selection and measured publication remain separate.
-[Joined depth, placement and preview](../Changes/Commands/Parts/SolidworksJoinedEdits.md) · Windows SDK 649a1492c076dbab93c42c04623611bf6b388530 used both reads of 16 archives from bde48c7a8f0501ecd9c9f4311a27bcea38e83aa1. All 128 depth, profile and combined edits restored their exact baseline JSON after reloading. All 64 full and design-only pairs produced identical edited and preview hashes. Maximum absolute differences below 2.33e-10 mm³, 1.46e-11 mm² and 1.14e-13 mm per centroid coordinate. Shared candidate execution is pending. No new SOLIDWORKS session, public file writing or native qualification.
+[Joined depth, placement and preview](../Changes/Commands/Parts/SolidworksJoinedEdits.md) · Windows SDK 649a1492c076dbab93c42c04623611bf6b388530 used both reads of 16 archives from bde48c7a8f0501ecd9c9f4311a27bcea38e83aa1. All 128 depth, profile and combined edits restored their exact baseline JSON after reloading. All 64 full and design-only pairs produced identical edited and preview hashes. Maximum absolute differences below 2.33e-10 mm³, 1.46e-11 mm² and 1.14e-13 mm per centroid coordinate. Shared candidate results are recorded above. No new SOLIDWORKS session, public file writing or native qualification.
 
 ### B08-JoinedAxis
 
