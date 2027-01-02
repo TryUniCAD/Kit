@@ -4,6 +4,7 @@ from typing import cast as CastValue
 
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
 from convert.adapters.solidworks.Core.Preparation.Ring.PlanRing import PlanRing
+from convert.adapters.solidworks.Core.TypedResolved.Ring.RingSolid import RingSolid
 from convert.Commands.Qualified.ProjectPartJson import KPartEpoch, KPartLocator
 from convert.Commands.Qualified.Ring.SetRingSizes import SetRingSizes
 from interchange.Core.Common import FreezeMapping
@@ -59,3 +60,10 @@ def BeforeRing(Document: CadDocument, Plain: CadDocument) -> CadDocument:
     except (TypeError, OverflowError) as Error:
         raise ValueError("ring lengths must be finite numbers") from Error
     return SetRingSizes(Plain, Lengths)
+
+
+# the solid must reflect the validated ring dimensions without carrying the original restoration metadata
+def RingPreview(Current: CadDocument) -> CadDocument:
+    Preview = RingSolid(CurrentRing(Current))
+    Preview.assert_valid()
+    return Preview

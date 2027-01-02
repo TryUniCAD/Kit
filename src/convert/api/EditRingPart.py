@@ -1,8 +1,7 @@
 from collections.abc import Mapping
 
-from convert.adapters.solidworks.Core.TypedResolved.Ring.RingSolid import RingSolid
 from convert.Commands.Qualified.Ring.CheckRingEdit import CheckRingEdit
-from convert.Commands.Qualified.Ring.RingProjection import CurrentRing
+from convert.Commands.Qualified.Ring.RingProjection import CurrentRing, RingPreview
 from convert.Commands.Qualified.Ring.SetRingSizes import SetRingSizes
 from interchange.document.Models.DocumentModel import CadDocument
 
@@ -31,6 +30,4 @@ def RestoreRing(Document: CadDocument) -> CadDocument:
 
 # the detached solid uses both updated loops and the blind depth without claiming a native measurement
 def PreviewRing(Document: CadDocument) -> CadDocument:
-    Preview = RingSolid(CurrentRing(ProjectRing(Document)))
-    Preview.assert_valid()
-    return Preview
+    return RingPreview(ProjectRing(Document))
