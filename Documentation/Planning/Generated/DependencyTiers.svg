@@ -125,7 +125,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="1002.0" y="1241" width="48.0" height="22" rx="2" fill="#9b773f"><title>A12d-SharedPartFeatures: Measured parts are reproduced exactly, a new size reads back, and unsupported input is refused</title></rect>
 <text x="16" y="1288">B08-RingSolids · Read generated ring boss drivers and reconstruct the analy…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="1114.0" y="1277" width="48.0" height="22" rx="2" fill="#9b773f"><title>B08-RingSolids: Restore the shared fixed centre, independent names and radii, blind depth and profile history through the SDK. Construct a closed annular solid from the proven dimensions. Require regenerated stream agreement, design-only and full reads, parameter edits and refusal of conflicting evidence. Exclude saved inputs, selection inference, publication and native measurements.</title></rect>
 <text x="16" y="1324">B08-RingBoss · Prepare a fresh two-loop blind ring boss from an editable ne…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>

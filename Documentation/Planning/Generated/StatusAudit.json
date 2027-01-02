@@ -248,7 +248,8 @@
     1028,
     1029,
     1030,
-    1031
+    1031,
+    1032
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -257,7 +258,7 @@
       "Boundary": "Recover complete circle loops and verify their common fixed centre before deriving the generated annular solid.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -267,7 +268,7 @@
       "Boundary": "Only the generated annular sketch and its first blind boss on the Front Plane. No saved selection or native claim.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

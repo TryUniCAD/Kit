@@ -6960,10 +6960,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T06:35:56Z"
+      "updatedAt": "2027-01-02T06:39:39Z"
+    },
+    {
+      "number": 1032,
+      "title": "feat(solidworks): read generated two-loop rings and reconstruct their solids",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1032",
+      "author": "fyoz",
+      "headBranch": "codex/sw-ring-solids-01a2d14d",
+      "headSha": "ea7b5ab3a829230ee1f45b006ab276008633c821",
+      "baseBranch": "codex/sw-ring-boss-01a2d14d",
+      "baseSha": "79a39bd1c050cf70c551b7d94250110254ab21d0",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T06:44:29Z"
     }
   ],
-  "ObservedAt": "2027-01-02T06:36:47Z",
+  "ObservedAt": "2027-01-02T06:44:42Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6977,7 +6991,7 @@
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 985,
     987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004, 1005,
     1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018,
-    1023, 1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031
+    1023, 1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032
   ],
   "CurrentMainRevision": "8003be1ec9f402eeefdad8566120e729de18196b",
   "IntegrationBase": "8003be1ec9f402eeefdad8566120e729de18196b",

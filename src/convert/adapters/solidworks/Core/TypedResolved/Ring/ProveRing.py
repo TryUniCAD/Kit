@@ -44,7 +44,7 @@ from interchange.Records.RecordParameter import Parameter, ParameterValue
 from interchange.Records.RecordSource import CadSource
 
 
-# a keyword name cannot establish that the extrusion owns the same profile or that the profile selects the actual Front plane
+# a keyword name cannot establish that the extrusion owns the same profile or that the profile selects the actual front plane
 def CheckRingModel(
     Model: NativeModel, Plane: ArchiveNode, Profile: ArchiveNode, Feature: ArchiveNode
 ) -> None:
@@ -133,7 +133,7 @@ def RingDesign(
     )
 
 
-# comparing every logical stream also checks the fixed centre, label geometry and the enabled merge request in the end record
+# comparing every logical stream also checks the fixed centre and label geometry and the enabled merge request in the end record
 def ProveRing(
     Archive: SldprtArchive, Model: NativeModel, Linked: NativeLink, Source: CadSource
 ) -> CadDocument:
