@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Run intake, ranking, an experiment request, its returned captures, a frozen rule and a repair under one supervisor, and check every progress report."""
 import argparse
-from collections import Counter
 from hashlib import sha256
 import json
 import os
@@ -212,12 +211,28 @@ def main():
         passed.append(message)
         print(message, flush=True)
 
+    def wait_live(condition, message, timeout):
+        deadline = time.monotonic() + timeout
+        while process.poll() is None:
+            if condition():
+                return
+            remaining = deadline - time.monotonic()
+            require(remaining > 0, message)
+            try:
+                process.wait(timeout=min(0.5, remaining))
+            except subprocess.TimeoutExpired:
+                continue
+        _, error = process.communicate(timeout=20)
+        raise RuntimeError(f'{message}: supervisor exited {process.returncode}: {error[-1500:]}')
+
     def settled():
-        workers = read(output / 'Supervisor.json').get('workers', {})
-        gaps, sent = workers.get('gap_progress', {}), workers.get('gap_repairs', {})
         current = read(store / 'GapProgress.json')
-        return (current and gaps.get('state') == 'waiting' and sent.get('state') == 'waiting' and not current.get('running') and not current.get('next_action')
-                and Counter(row['state'] for row in current['blocked'])['evidence_changed'] == 0 and current)
+        if not current or current.get('running') or current.get('next_action'):
+            return False
+        if any(row['state'] == 'evidence_changed' for row in current['blocked']):
+            return False
+        workers = supervisor().get('workers', {})
+        return all(workers.get(name, {}).get('state') == 'waiting' for name in ('gap_progress', 'gap_repairs'))
 
     def supervisor():
         return read(output / 'Supervisor.json')
@@ -225,8 +240,8 @@ def main():
     receipt = root / 'FirstSupervisor.json'
     process = launch(config, receipt)
     try:
-        wait_for(lambda: requests(cycle), 'no experiment was requested without help', 600)
-        wait_for(lambda: starts.is_file() and settled(), 'the repair did not run and settle without help', 900)
+        wait_live(lambda: requests(cycle), 'no experiment was requested without help', 600)
+        wait_live(lambda: starts.is_file() and settled(), 'the repair did not run and settle without help', 900)
         first = observe('experiment requested and repair finished')
         require(first['supervisor']['state'] == 'running', 'a running supervisor was reported as ' + first['supervisor']['state'])
         require(first['work_state'] == 'no_eligible_work', 'waiting for captures was reported as ' + first['work_state'])
@@ -281,8 +296,8 @@ def main():
         def replaced():
             current = verified_supervisor(process, read(receipt), supervisor())
             return current and current != identity
-        wait_for(replaced, 'no verified replacement supervisor', 60)
-        wait_for(lambda: any(row[1] == 'completed' and row[0].endswith('.design_decision') for row in jobs().values()) and settled(),
+        wait_live(replaced, 'no verified replacement supervisor', 60)
+        wait_live(lambda: any(row[1] == 'completed' and row[0].endswith('.design_decision') for row in jobs().values()) and settled(),
                  'the returned captures did not settle their gap', 600)
         value = observe('captures returned')
         after = jobs()
