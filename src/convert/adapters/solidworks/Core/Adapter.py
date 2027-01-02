@@ -209,6 +209,11 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     KCacheStation,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.BossSolid import BossSolid
+from convert.adapters.solidworks.Core.TypedResolved.Pockets.BindPocket import BindPocket
+from convert.adapters.solidworks.Core.TypedResolved.Pockets.PocketOwner import (
+    PocketOwner,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Pockets.ShowPocket import ShowPocket
 from convert.adapters.solidworks.Core.TypedResolved.Capsules.BindCapsule import (
     BindCapsule,
 )
@@ -470,6 +475,7 @@ def ReadNativePart(
         else ModelValue
     )
     Model, Capsule = ReadCapModel(Model, Archive, Settings)
+    Model, Pocket = BindPocket(Model, Archive, Settings)
     ConfigValues = Configurations(Model, Settings.configuration)
     UnresolvedTargets: list[Mapping[str, object]] = []
     ParamValues = (*Parameters(Model, UnresolvedTargets), *DensityParams(Model))
@@ -479,7 +485,12 @@ def ReadNativePart(
     SelectValues = Selections(Model)
     TimeValues = Timeline(Model, SelectValues)
     Payloads, PayloadDiags, Derived, NeedsSolid = PartBrepData(
-        Archive, Model, Settings, SketchValues, HasCapsule=Capsule is not None
+        Archive,
+        Model,
+        Settings,
+        SketchValues,
+        HasCapsule=Capsule is not None,
+        HasPocket=Pocket is not None,
     )
     ColdBrep = Derived.ModelValue if Derived is not None else None
     BrepValue, LocalOwner, LocalDiag, ActivePart = SelectPartBrep(
@@ -642,6 +653,7 @@ def ReadNativePart(
         NeedsSolid,
         not Payloads and not PayloadDiags,
         Capsule,
+        Pocket,
     )
     DocValue.assert_valid()
     ValidateSource(Label, False)
@@ -658,7 +670,10 @@ def ApplyPartSolid(
     NeedsSolid: bool,
     NoPayload: bool,
     Capsule: CapsuleOwner | None,
+    Pocket: PocketOwner | None,
 ) -> CadDoc:
+    if NoPayload and Pocket is not None:
+        return ShowPocket(Document, Pocket, Archive, Settings)
     if NoPayload and Capsule is not None:
         return ShowCapsule(Document, Capsule, Settings)
     if NoPayload and not Settings.extract_raw_brep and IsOffsetPart(Model, Archive):
@@ -725,6 +740,7 @@ def PartBrepData(
     SketchValues: tuple[SketchData, ...],
     *,
     HasCapsule: bool,
+    HasPocket: bool,
 ) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], PrismResult | None, bool]:
     Derived = None
     MayDerive = False
@@ -736,7 +752,9 @@ def PartBrepData(
         Derived = ColdPrism(Model, KPartBodyId)
         if Derived is None:
             Derived = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
-        if Derived is None and Model.StockBodies is not None:
+        if Derived is None and HasPocket:
+            MayDerive = True
+        elif Derived is None and Model.StockBodies is not None:
             MayDerive = len(Model.sketches) == 3 and len(Model.operations) == 3
         if Derived is None and len(Model.sketches) == 1:
             (Profile,) = Model.sketches

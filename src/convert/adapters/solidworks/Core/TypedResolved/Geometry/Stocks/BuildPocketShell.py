@@ -12,15 +12,30 @@ def MakePocketShell(
     PrefixValue: str,
     *,
     UpperOnly: bool = False,
+    LowerOnly: bool = False,
 ) -> BrepModel:
-    Entrances = (
-        {1: ToolValue.faces[1]}
-        if UpperOnly
-        else {0: ToolValue.faces[0], 1: ToolValue.faces[-1]}
-    )
+    if LowerOnly:
+        if UpperOnly:
+            raise ValueError("A blind pocket cannot open on both caps")
+        Entrances = {0: ToolValue.faces[0]}
+    elif UpperOnly:
+        Entrances = {1: ToolValue.faces[1]}
+    else:
+        Entrances = {0: ToolValue.faces[0], 1: ToolValue.faces[-1]}
     RimLoops = {
         LoopId for FaceValue in Entrances.values() for LoopId in FaceValue.loop_ids
     }
+    if LowerOnly and ToolValue.pcurves:
+        RimUses = {
+            UseId
+            for LoopValue in ToolValue.loops
+            if LoopValue.id in RimLoops
+            for UseId in LoopValue.coedge_ids
+        }
+        if any(
+            Coedge.id in RimUses and Coedge.pcurve_id for Coedge in ToolValue.coedges
+        ):
+            raise ValueError("Pocket rim pcurves require the stock plane origin")
     RimFaces = {FaceValue.id for FaceValue in Entrances.values()}
     RimSurfaces = {FaceValue.surface_id for FaceValue in Entrances.values()}
     Faces = tuple(
