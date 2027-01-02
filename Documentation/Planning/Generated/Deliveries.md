@@ -464,3 +464,4 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1052](https://github.com/TryUniCAD/Kit/pull/1052) | Feat - Count verified original gaps once across the queue | Stephen316 | codex/verified-gap-counts → codex/batch-part-evidence (stack parent #1051) |
 | [#1053](https://github.com/TryUniCAD/Kit/pull/1053) | Feat - Select authorized repair effort within call and unit budgets | Stephen316 | codex/gap-model-effort → codex/verified-gap-counts (stack parent #1052) |
 | [#1054](https://github.com/TryUniCAD/Kit/pull/1054) | Feat - Run six native writer observations under pinned owner approval | Stephen316 | codex/live-writer-provider → codex/compose-writer-owner-dispatch (stack parent #935) |
+| [#1056](https://github.com/TryUniCAD/Kit/pull/1056) | Feat - Run the trusted completion assessment when the gap queue drains | Stephen316 | codex/assess-queue-drain → codex/gap-model-effort (stack parent #1053) |
