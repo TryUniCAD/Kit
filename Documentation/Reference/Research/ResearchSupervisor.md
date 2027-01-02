@@ -830,3 +830,8 @@ qualification. See [recovery evidence](../../Changes/Research/ProjectionRecovery
 The [training return wake signal](../../Changes/Research/Working/Offline/Experiments/TrainingReturnWake.md) also watches the current request and training receipts. The full custody check still runs before reuse.
 
 For a stopped installation, the [gap rollout preflight](Supervisor/GapRolloutPreflight.md) inspects deployment and rollback evidence without changing state.
+
+## Whole-part evidence
+
+Use the [whole-part status procedure](../../Changes/Research/Working/Status/WholePartEvidence.md) to check one independently reviewed SOLIDWORKS part and retain the evidence report.
+The controller requires a matching final ranking, verified native comparisons and owner-pinned audits. A drained queue alone cannot establish completion.

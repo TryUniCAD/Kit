@@ -232,6 +232,8 @@ def current_running(report, session_rows):
 
 
 def queue_depth(store, selection, snapshot, blocked, uncertain):
+    if not selection['decisions'] and snapshot is None:
+        return {}
     stages = {decision['gap']: decision.get('stage') or 'unknown' for decision in selection['decisions']}
     pin = digest({'ranking': snapshot['ranking_sha256'], 'selection': snapshot['selection_sha256']})
     database = (store / 'ledger.sqlite3').resolve()
@@ -431,6 +433,45 @@ def hold_groups(rows):
             for (decision, reason), count in counts.most_common()]
 
 
+def whole_part(args, info, problems):
+    from WholePartEvidence import assess, ERRORS, require
+    report = assess(args.whole_part, args.owner_sha256, args.revision)
+    info['whole_part'] = report
+    info['complete'] = False
+    if problems:
+        report['blockers']['register'] = 'repair the pipeline register before acceptance'
+    if args.config:
+        try:
+            cfg, paths, items, pins, _ = GapProgress.reported(args.config)
+            require(info.get('store') == str(paths['store']) and not paths['stop_marker'].exists()
+                    and paths['selection'].parent.name == GapProgress.GapIntake.survey(cfg['intake'])['key'],
+                    'controller or intake batch changed')
+            require(info.get('source') == 'current controller verification' and info['status'] == 'waiting'
+                    and not info['running'] and not info['blocked'] and not items
+                    and not info.get('intake_changed_since_batch'), 'controller is stale or has unresolved work')
+            now = GapProgress.GapIntake.survey(cfg['intake'])
+            require(not now['held'] and list(now['files'].values()) == [report['identity']['source_sha256']]
+                    and pins['ranking'] == report['audits']['regression']['after']['sha256']
+                    and pins['reader_revision'] == args.revision
+                    and now['runner']['reader']['revision'] == args.revision
+                    and not GapProgress.GapIntake.pending(cfg['intake']), 'require a matching fresh single-part intake')
+            require(GapProgress.reported(args.config)[3] == pins, 'controller pins changed during assessment')
+            report['controller'] = pins
+        except ERRORS + (sqlite3.Error, GapProgress.EmptyIntake) as error:
+            report['blockers']['controller'] = str(error)
+    report['complete'] = report['complete'] and not report['blockers']
+    if args.config:
+        info['complete'] = report['complete']
+        if info['complete']:
+            info['investigations']['original_gaps_closed'] = report['audits']['regression']['comparison']['closed']
+            info['accepted_note'] = 'one pinned part only; no general capability promotion'
+            info.update(native_acceptance='verified_for_pinned_part', completion_reason='all part requirements verified',
+                        wait=None, next_action=None, work_state='complete', status='complete')
+        else:
+            info['completion_reason'] = 'whole-part evidence blocked'
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     source = parser.add_mutually_exclusive_group()
@@ -442,7 +483,13 @@ def main():
     parser.add_argument('--limit', type=int, default=12, help='maximum blocked entries shown in text')
     parser.add_argument('--model-calls', action='store_true', help='reconcile reservations against local usage records and logs')
     parser.add_argument('--json', action='store_true', help='print full machine-readable report')
+    parser.add_argument('--whole-part', type=Path, help='independently reviewed whole-part manifest')
+    parser.add_argument('--owner-sha256', help='manifest digest retained by the independent evidence owner')
+    parser.add_argument('--revision', help='expected full Kit revision for whole-part evidence')
     args = parser.parse_args()
+    if any((args.whole_part, args.owner_sha256, args.revision)):
+        if not all((args.whole_part, args.owner_sha256, args.revision)) or args.store:
+            parser.error('whole-part assessment requires --whole-part, --owner-sha256 and --revision; cached stores cannot qualify')
     if args.limit < 0:
         parser.error('--limit must not be negative')
     try:
@@ -461,6 +508,14 @@ def main():
                 info['model_calls'] = model_calls(info.get('store'))
             except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError, RecursionError) as error:
                 info['model_calls'] = dict(status='unknown', reason=type(error).__name__)
+        if args.whole_part:
+            report = whole_part(args, info, problems)
+            if args.json:
+                print(json.dumps(info if args.config else report, indent=2, ensure_ascii=False))
+            else:
+                print('All part requirements verified:', report['complete'])
+                print(json.dumps(report, indent=2, ensure_ascii=False))
+            return 1 if problems else 0 if report['complete'] else 3
         result = {'register': {'path': str(args.register), 'items': len(register['items']), 'errors': problems}, 'pipeline': info}
         if args.json:
             print(json.dumps(result, indent=2, ensure_ascii=False))
