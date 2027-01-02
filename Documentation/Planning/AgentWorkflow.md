@@ -22,7 +22,9 @@ acceptance. Forecast windows do not qualify a feature or reserve a CAD host.
    owner claimed it concurrently, coordinate before proceeding. Project edits are
    not atomic execution leases; native capture still uses the controller lease.
    Set the project's native **Status** to **In Progress before starting work**.
-7. Add explicit catalogue/task links in `Links.json`. A related PR title does not
+7. Search `Links.json` and `SupplementalLinks.json` for existing scope links and
+   task IDs. Edit existing records where they live. Add new catalogue/task links
+   in `Links.json`. A related PR title does not
    assign an entire feature family to its author.
 
 ## Restore project access
@@ -93,7 +95,8 @@ Audit stale disagreements instead of overwriting newer progress from an old snap
 3. Refresh the dated PR collision inventory when selecting or changing delivery.
    Never stamp a new date onto an old snapshot.
 4. Export local schedule edits as a draft `Links.json`, review against the current
-   repo version and apply only intended changes. Update shared project dates
+   repo version and apply only intended changes. Retain the separate
+   `SupplementalLinks.json` input unchanged for schedule edits. Update shared project dates
    explicitly; the offline board is not an automatic two-way sync service.
 5. Rebuild pinned React assets if their source changed, then run:
 

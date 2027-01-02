@@ -7,6 +7,9 @@ from pytest import mark as MarkTests, raises as RaisesError
 
 from convert import write_document as WriteDocument
 from convert.adapters.base.WriteOptions import WriteOptions
+from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
+    PartCandidate,
+)
 from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNative
 from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
     KPartMeasureOpt,
@@ -40,6 +43,7 @@ def CheckMeasGuard(RoleName: str, IsDirect: bool) -> None:
     Candidate = PrepareNative(
         Reverse, BytesIO(), 1794973072, WriteOptions(values=Settings)
     )
+    assert isinstance(Candidate, PartCandidate)
     assert (
         Candidate.PlanValue.IsReversed
         and HashBytes(Candidate.BytesValue).hexdigest() != Digest

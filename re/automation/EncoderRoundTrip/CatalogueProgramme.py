@@ -209,6 +209,9 @@ def repair_directory(directory, plan):
 
 def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None):
     root = Path(root).resolve(strict=True)
+    if not (pause or stop):
+        from RuntimeMetadata import require_metadata
+        require_metadata(root)
     directory = Path(directory).resolve()
     plan_path = directory / PLAN
     result_path = directory / RESULT
