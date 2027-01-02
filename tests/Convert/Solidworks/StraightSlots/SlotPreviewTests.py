@@ -166,3 +166,28 @@ def TestBadSlot() -> None:
     ):
         with RaisesError(ValueError):
             _ = PreviewSlot(Invalid)
+
+
+# a centre at an oblique heading must survive the same projection on hosts with different cosine libraries
+def TestSlotAxis() -> None:
+    Design = StraightSlot(PlaneVector(0, 0), 8, 32, "centers", 2 * HalfTurn / 3, 5)
+    Result = PreviewSlot(Design)
+    assert Result.EndCenter.x == -16.0 + 2.0**-47
+    Bounds = Result.Topology.bounding_box
+    assert Bounds is not None
+    assert Bounds.minimum.x == Result.EndCenter.x - 4.0
+    assert Bounds.maximum.x == 4.0
+    AssertSlotBody(Result, 32.0)
+
+
+# an otherwise resolvable solid must not silently round its independent depth driver
+def TestSlotInteger() -> None:
+    Design = StraightSlot(PlaneVector(0, 0), 64, 32, "centers", 0, 2**53)
+    Result = PreviewSlot(Design)
+    Bounds = Result.Topology.bounding_box
+    assert Bounds is not None
+    assert Bounds.maximum.z == Design.Depth
+    with RaisesError(ValueError, match="loses precision"):
+        _ = PreviewSlot(ReplaceValue(Design, Depth=2**53 + 1))
+    with RaisesError(ValueError, match="loses precision"):
+        _ = PreviewSlot(ReplaceValue(Design, StartCenter=PlaneVector(2**53 + 1, 0)))

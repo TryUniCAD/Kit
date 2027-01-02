@@ -17,6 +17,8 @@ def BuildTrimEdges(
     LowerMm: float,
     UpperMm: float,
     Tolerance: float,
+    *,
+    StableAngles: bool = False,
 ) -> tuple[tuple[BrepVertex, ...], tuple[BrepCurve, ...], tuple[BrepEdge, ...]]:
     Count = len(Points)
     Stations = (LowerMm, UpperMm)
@@ -48,6 +50,7 @@ def BuildTrimEdges(
                 First,
                 Second,
                 Tolerance,
+                StableAngles=StableAngles,
             )
             Curves.append(Curve)
             Edges.append(EdgeValue)

@@ -2,6 +2,7 @@ from itertools import combinations as PointPairs
 from math import dist as Distance, isfinite as IsFinite, pi as HalfTurn
 
 from convert.Commands.Qualified.Slots.BuildSlotSketch import BuildSlotSketch
+from convert.Commands.Qualified.Slots.ReadSlotNum import ReadSlotNum
 from convert.Commands.Qualified.Slots.SlotPoints import SlotPoints
 from convert.Commands.Qualified.Slots.SlotPreview import SlotPreview
 from convert.Commands.Qualified.Slots.StraightSlot import StraightSlot
@@ -9,9 +10,6 @@ from convert.Geometry.Extrude.Trimmed.TrimOperand import ReadOperand
 from convert.Geometry.Extrude.Trimmed.TrimOrder import JoinTolerance, MatchTrimEnds
 from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.CheckCapsule import (
     CheckCapsule,
-)
-from convert.adapters.solidworks.Archive.Construction.Styles.ReadStyleNum import (
-    ReadStyleNum,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Capsules.CapsuleBody import (
     CapsuleBody,
@@ -35,7 +33,7 @@ def CheckLengthMode(ModeValue: object) -> None:
 
 # the declared length mode selects the independent driver before any arc centres are placed
 def SlotLengths(Design: StraightSlot, Width: float) -> tuple[float, float]:
-    Length = ReadStyleNum(Design.Length, "slot length", 0.0)
+    Length = ReadSlotNum(Design.Length, "slot length", 0.0)
     CheckLengthMode(Design.LengthMode)
     if Design.LengthMode == "centers":
         Spacing, Overall = Length, Length + Width
@@ -50,9 +48,9 @@ def SlotLengths(Design: StraightSlot, Width: float) -> tuple[float, float]:
 
 # solid construction requires representable tangent joins and a distinct top face at the requested depth
 def MakeSlotPreview(Design: StraightSlot) -> SlotPreview:
-    Width = ReadStyleNum(Design.Width, "slot width", 0.0)
-    Depth = ReadStyleNum(Design.Depth, "slot depth", 0.0)
-    Heading = ReadStyleNum(Design.Heading, "slot heading")
+    Width = ReadSlotNum(Design.Width, "slot width", 0.0)
+    Depth = ReadSlotNum(Design.Depth, "slot depth", 0.0)
+    Heading = ReadSlotNum(Design.Heading, "slot heading")
     if abs(Heading) > HalfTurn:
         raise ValueError("Slot heading must be between minus pi and pi radians")
     Spacing, Overall = SlotLengths(Design, Width)
@@ -66,7 +64,9 @@ def MakeSlotPreview(Design: StraightSlot) -> SlotPreview:
     if min(Radius, Spacing, Depth) <= JoinTolerance(RimValues):
         raise ValueError("The slot is too small to resolve distinct edges")
     CheckCapsule(Points, Right, LeftArc, 1.0)
-    Curves = tuple(ReadOperand(Entry.Geometry) for Entry in RimValues)
+    Curves = tuple(
+        ReadOperand(Entry.Geometry, StableAngles=True) for Entry in RimValues
+    )
     Endpoints = tuple(
         Point for Curve in Curves for Point in (Curve.Start, Curve.Finish)
     )
@@ -74,7 +74,7 @@ def MakeSlotPreview(Design: StraightSlot) -> SlotPreview:
     if Matches != (7, 2, 1, 4, 3, 6, 5, 0):
         raise ValueError("Slot sides and arcs must close in perimeter order")
     Model, Topology, Centroid = CapsuleBody(
-        "slot/body", Transform(), Points, Depth, Radius, Start
+        "slot/body", Transform(), Points, Depth, Radius, Start, PlanarSlot=True
     )
     Tolerance = max(EdgeValue.tolerance for EdgeValue in Model.edges)
     if min(Radius, Spacing, Depth) <= Tolerance or any(

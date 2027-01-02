@@ -1,13 +1,12 @@
 from dataclasses import dataclass as MakeDataClass
 from math import (
-    cos as Cosine,
     dist as Distance,
     isfinite as IsFinite,
-    sin as SineValue,
     tau as FullTurn,
 )
 from typing import cast as CastValue
 
+from convert.Geometry.Planar.RoundTrig import TrimDirection
 from interchange.geometry.Models.GeometryCurves import ArcGeometry, LineGeometry
 from interchange.geometry.Models.VectorPlane import PlaneVector
 
@@ -25,7 +24,9 @@ KTrimUse = tuple[TrimOperand, bool]
 
 
 # bounded operands reject full turns and singular or nonfinite endpoint calculations
-def ReadOperand(Geometry: LineGeometry | ArcGeometry) -> TrimOperand:
+def ReadOperand(
+    Geometry: LineGeometry | ArcGeometry, *, StableAngles: bool = False
+) -> TrimOperand:
     if isinstance(Geometry, LineGeometry):
         Start, Finish = Geometry.start, Geometry.end
     elif isinstance(CastValue(object, Geometry), ArcGeometry):
@@ -41,10 +42,11 @@ def ReadOperand(Geometry: LineGeometry | ArcGeometry) -> TrimOperand:
                 "Extrude arc requires a finite positive radius and bounded turn"
             )
         Start, Finish = (
-            PlaneVector(
-                Center.x + Radius * Cosine(Angle), Center.y + Radius * SineValue(Angle)
+            PlaneVector(Center.x + Radius * AlongX, Center.y + Radius * AlongY)
+            for AlongX, AlongY in (
+                TrimDirection(Lower, StableAngles),
+                TrimDirection(Upper, StableAngles),
             )
-            for Angle in (Lower, Upper)
         )
     else:
         raise ValueError("Extrude trim requires line or circular arc geometry")

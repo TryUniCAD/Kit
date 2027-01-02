@@ -1,8 +1,9 @@
-from math import cos as Cosine, dist as Distance, hypot as Hypot
-from math import isfinite as IsFinite, sin as SineValue, ulp as UnitPlace
+from math import dist as Distance, hypot as Hypot
+from math import isfinite as IsFinite, ulp as UnitPlace
 
 from convert.Geometry.Extrude.Polygon.PrismFrame import PlacePrismPoint
 from convert.Geometry.Extrude.Trimmed.TrimOperand import TrimOperand
+from convert.Geometry.Planar.RoundTrig import TrimDirection
 from convert.Geometry.Revolve.SweepVector import OffsetVector
 from interchange.brep.Curves.BrepCurves import BrepCurve, CircleCurve, LineCurve
 from interchange.brep.Topology.BrepTopology import BrepEdge, BrepVertex
@@ -69,6 +70,8 @@ def MakeTrimRim(
     First: BrepVertex,
     Second: BrepVertex,
     Tolerance: float,
+    *,
+    StableAngles: bool = False,
 ) -> tuple[BrepCurve, BrepEdge]:
     CurveId = f"{Identity}-curve"
     Geometry = Operand.Geometry
@@ -82,11 +85,14 @@ def MakeTrimRim(
         Lower, Upper = Geometry.start_angle, Geometry.end_angle
         Start, Finish = (
             OffsetVector(
-                OffsetVector(Center, FrameValue.x_axis, Radius * Cosine(Angle)),
+                OffsetVector(Center, FrameValue.x_axis, Radius * AlongX),
                 FrameValue.y_axis,
-                Radius * SineValue(Angle),
+                Radius * AlongY,
             )
-            for Angle in (Lower, Upper)
+            for AlongX, AlongY in (
+                TrimDirection(Lower, StableAngles),
+                TrimDirection(Upper, StableAngles),
+            )
         )
     else:
         LineValue, Upper, Finish = MakeTrimLine(CurveId, Operand, FrameValue, Height)

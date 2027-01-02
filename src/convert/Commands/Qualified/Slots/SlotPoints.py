@@ -1,8 +1,5 @@
-from math import cos as Cosine, sin as SineValue
-
-from convert.adapters.solidworks.Archive.Construction.Styles.ReadStyleNum import (
-    ReadStyleNum,
-)
+from convert.Commands.Qualified.Slots.ReadSlotNum import ReadSlotNum
+from convert.Geometry.Planar.RoundTrig import RoundTrig
 from interchange.geometry.Models.VectorPlane import PlaneVector
 
 
@@ -10,10 +7,9 @@ from interchange.geometry.Models.VectorPlane import PlaneVector
 def SlotPoints(
     Origin: PlaneVector, Spacing: float, Heading: float, Radius: float
 ) -> tuple[tuple[float, float], ...]:
-    StartX = ReadStyleNum(Origin.x, "slot center x")
-    StartY = ReadStyleNum(Origin.y, "slot center y")
-    AlongX = Cosine(Heading)
-    AlongY = SineValue(Heading)
+    StartX = ReadSlotNum(Origin.x, "slot center x")
+    StartY = ReadSlotNum(Origin.y, "slot center y")
+    AlongX, AlongY = RoundTrig(Heading)
     FinishX = StartX + Spacing * AlongX
     FinishY = StartY + Spacing * AlongY
     NormalX = -Radius * AlongY

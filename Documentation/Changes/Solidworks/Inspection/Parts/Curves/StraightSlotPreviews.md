@@ -26,6 +26,8 @@ Both initial designs have a 30 mm axis and a 40 mm overall length. With a 6 mm w
 
 `Profile` contains a construction line and its midpoint, then one closed perimeter of two sides and two outward semicircles. The midpoint is a construction aid chosen for this sketch. `Model`, `Topology` and `Centroid` describe the six-face solid. Edit the immutable `Design` and call the function again to regenerate all three. No recorded geometry is required.
 
+[Slot driver precision](../../../../../Gotchas/Conversion/Solidworks/Readers/Sketch/SlotDriverPrecision.md) covers an exact integer boundary and the effect of host cosine differences. The preview rejects integers that would change value. Its centre and rim projections use the same decimal angle calculation as the spline caps, now shared under `convert.Geometry.Planar`. Planar bounds come from the two centres and the radius. Other trim and capsule callers retain their existing defaults. The Windows results below predate this change.
+
 ## Evidence
 
 Windows SDK fe8803ad584a490ee337518fb084d630a0c909bd produced 70 previews on each of Python 3.13.0 and 3.14.6. All 70 SHA-256 pairs and ten restores per runtime matched. At 30 mm centre spacing the 10 to 6 mm width edit retained that spacing. Holding the 40 mm overall length moved the far centre to 34 mm. This covers authored geometry only. No native session, saved slot inference or catalogue credit. SDK efbe51149c3f983175b2328818e43c0f19e9c625 reproduced all 140 files byte for byte with the spatial precision and sketch closure checks.
