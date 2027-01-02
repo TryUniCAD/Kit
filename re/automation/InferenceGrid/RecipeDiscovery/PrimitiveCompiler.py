@@ -13,28 +13,35 @@ SNAPSHOT = Path(__file__).resolve().parents[4] / "re/solidworks/PlannerCatalog/S
 API_PIN = "41dce9b373864e2d432257f4907dea72c74465951852fbe2241041110b6d0f22"
 
 
-def constructors():
+def inventory():
     raw = SNAPSHOT.read_bytes()
     if sha256(raw).hexdigest() != API_PIN:
         raise ValueError("unreviewed API inventory")
-    methods = {}
+    methods, held = {}, []
     for library in json.loads(raw)["libraries"]:
         for interface in library["types"]:
             if interface["name"] != "ISketchManager":
                 continue
             for method in interface["functions"]:
                 name, args = method["name"], method["parameters"]
+                if not name.startswith("Create"):
+                    continue
                 if (not re.fullmatch(r"Create[A-Za-z0-9]+", name) or not args
                         or method["invkind"] != 1 or method["optional_count"]
                         or not all(p["type"] == {"vartype": 5} and p["flags"] == 1
                                    and re.fullmatch(r"[XYZ][A-Za-z0-9]*|Radius", p["name"])
                                    for p in args)):
+                    held.append({"name": name, "id": method["id"], "reason": "requires non-coordinate operation or unsupported signature"})
                     continue
                 names = [p["name"] for p in args]
                 if name in methods or len(names) != len(set(names)):
                     raise ValueError("ambiguous native signature")
                 methods[name] = names
-    return methods
+    return {"constructors": methods, "held": held, "api_sha256": API_PIN}
+
+
+def constructors():
+    return inventory()["constructors"]
 
 
 def number(value):

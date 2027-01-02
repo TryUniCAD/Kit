@@ -15,7 +15,7 @@ from InferenceGrid.BuilderDevelopment.NativePlane.RunPlaneCases import RunPlaneP
 from InferenceGrid.BuilderDevelopment.Verification.CheckSessions import CheckControls, CheckSessions
 from InferenceGrid.BuilderDevelopment.Verification.FreezeExpectations import DefaultControl, VerifierPins
 from InferenceGrid.BuilderDevelopment.Verification.ReportChecks import ReportChecks
-from InferenceGrid.RecipeDiscovery.PrimitiveCompiler import compile_primitive, native_source
+from InferenceGrid.RecipeDiscovery.PrimitiveCompiler import compile_primitive, inventory, native_source
 from InferenceGrid.RecipeDiscovery.PrimitiveGeometry import inspect_program
 from Records import canonical, digest
 
@@ -45,7 +45,7 @@ def freeze(draft, build):
         pins.append({"path": relative, "sha256": pin(path)})
     if not build.strip():
         raise ValueError("require the expected native build")
-    return dict(program=program, geometry=geometry, source_revision=revision, sources_sha256=digest(pins),
+    return dict(program=program, geometry=geometry, inventory=inventory(), source_revision=revision, sources_sha256=digest(pins),
                 application_build=build, controls=cases, expected=expected,
                 candidate_sha256=sha256(source.encode()).hexdigest(), control=DefaultControl(),
                 verifier=VerifierPins(), draft_sha256=digest(draft),
