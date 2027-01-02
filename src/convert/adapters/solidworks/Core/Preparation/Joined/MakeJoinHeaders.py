@@ -22,7 +22,7 @@ def MakeJoinHeaders(
     Graph: JoinGraph, Recipe: PartBuildInput
 ) -> tuple[ArchiveNode, ArchiveNode, ArchiveNode]:
     System = Graph.SystemValue
-    Features = tuple(Boss.FeatureValue for Boss in Graph.BossValues)
+    Features = tuple(BossValue.FeatureValue for BossValue in Graph.BossValues)
     if len(set(Features)) != 2 or any(
         Owner.FieldsValue.get("owner") is not System.RootValue
         or Graph.Allocator.Allocations.get((Owner, "f08"))
