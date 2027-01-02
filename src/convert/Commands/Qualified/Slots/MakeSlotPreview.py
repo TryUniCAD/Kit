@@ -24,14 +24,19 @@ from interchange.geometry.Models.Transform import Transform
 from interchange.geometry.Models.VectorPlane import PlaneVector
 
 
-# the declared length mode selects the independent driver before any arc centres are placed
-def SlotLengths(Design: StraightSlot, Width: float) -> tuple[float, float]:
-    Length = ReadStyleNum(Design.Length, "slot length", 0.0)
-    if type(Design.LengthMode) is not str or Design.LengthMode not in (
+# external callers can supply arbitrary values despite the two static length choices
+def CheckLengthMode(ModeValue: object) -> None:
+    if type(ModeValue) is not str or ModeValue not in (
         "centers",
         "overall",
     ):
         raise ValueError("Slot length must specify centers or overall")
+
+
+# the declared length mode selects the independent driver before any arc centres are placed
+def SlotLengths(Design: StraightSlot, Width: float) -> tuple[float, float]:
+    Length = ReadStyleNum(Design.Length, "slot length", 0.0)
+    CheckLengthMode(Design.LengthMode)
     if Design.LengthMode == "centers":
         Spacing, Overall = Length, Length + Width
     else:
@@ -62,8 +67,12 @@ def MakeSlotPreview(Design: StraightSlot) -> SlotPreview:
         raise ValueError("The slot is too small to resolve distinct edges")
     CheckCapsule(Points, Right, LeftArc, 1.0)
     Curves = tuple(ReadOperand(Entry.Geometry) for Entry in RimValues)
-    Ends = tuple(Point for Curve in Curves for Point in (Curve.Start, Curve.Finish))
-    MatchTrimEnds(Ends, JoinTolerance(Curves))
+    Endpoints = tuple(
+        Point for Curve in Curves for Point in (Curve.Start, Curve.Finish)
+    )
+    Matches = MatchTrimEnds(Endpoints, JoinTolerance(Curves))
+    if Matches != (7, 2, 1, 4, 3, 6, 5, 0):
+        raise ValueError("Slot sides and arcs must close in perimeter order")
     Model, Topology, Centroid = CapsuleBody(
         "slot/body", Transform(), Points, Depth, Radius, Start
     )

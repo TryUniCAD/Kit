@@ -194,7 +194,6 @@
     789,
     941,
     958,
-    957,
     954,
     952,
     948,
@@ -204,14 +203,12 @@
     942,
     963,
     967,
-    966,
     964,
     962,
     961,
     971,
     972,
     974,
-    985,
     987,
     988,
     989,
@@ -253,7 +250,11 @@
     1037,
     1038,
     1039,
-    1040
+    1040,
+    1041,
+    1042,
+    1043,
+    1044
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -262,7 +263,7 @@
       "Boundary": "Front plane straight slot profile and analytic extrusion from authored dimensions only. No saved record inference or publication.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
