@@ -15,3 +15,7 @@ class SavedSheet:
     ScaleDenominator: float
     Views: tuple[SavedView, ...]
     FormatPath: str | None = None
+    NameIndex: int | None = None
+    CustomPropertyView: str | None = None
+    TemplateName: str | None = None
+    PaperLabel: str = ""
