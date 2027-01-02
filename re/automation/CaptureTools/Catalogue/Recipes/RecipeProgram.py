@@ -7,10 +7,94 @@
 # to you under it immediately and permanently.
 
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlBindings
+
+
 # native consumers receive explicit typed geometry extents owners and references instead of recipe switches
 def RecipeProgram(CaseValue, Descriptor):
     if "document_kind" in Descriptor:
         return DocumentProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "feature_insert":
+        from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import insert_program
+
+        return insert_program(CaseValue, Descriptor)
+    if Descriptor["operation"] in ("sheet_base", "sheet_parameters", "sheet_tab", "sheet_convert", "sheet_cross_break", "sheet_edge_flange", "sheet_flat_pattern", "sheet_flat_config", "sheet_fold_operation", "sheet_break_corner", "sheet_sketched_bend", "sheet_jog"):
+        from CaptureTools.Catalogue.Recipes.SheetProgram import SheetProgram
+        return SheetProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "sketch_block":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"block_rectangle","width_mm":10,"height_mm":5},
+                "operation":{"kind":"sketch_block","mode":"instances" if CaseValue["recipe"]=="sk-block-instance" else "definition","effect":"none","feature_name":"Tab"},"bindings":{}}
+    if Descriptor["operation"] == "thin_sweep":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"sweep_circle","diameter_mm":6,"path_length_mm":30},
+                "operation":{"kind":"thin_sweep","thickness_mm":1,"effect":"none","feature_name":"ThinSweepFeature"},"bindings":{}}
+    if Descriptor["operation"] == "surface_sweep":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"sweep_lines","profile_length_mm":10,"path_length_mm":30},
+                "operation":{"kind":"surface_sweep","effect":"none","feature_name":"SurfaceSweepFeature"},"bindings":{}}
+    if Descriptor["operation"] == "boss_sweep":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"sweep_circle","diameter_mm":CaseValue["parameters"]["diameter_mm"],"path_length_mm":30},
+                "operation":{"kind":"boss_sweep","effect":"none","feature_name":"SweepFeature","twist_deg":CaseValue["parameters"]["twist_deg"]},
+                "bindings":ControlBindings(Descriptor)}
+    if Descriptor["operation"] == "revolve_surface":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"radial_line","radius_mm":10,"height_mm":10},
+                "operation":{"kind":"revolve_surface","angle_deg":360,"effect":"none","feature_name":"RevolvedSurfaceFeature"},"bindings":{}}
+    if Descriptor["operation"] == "extrude_surface":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"open_line","length_mm":40},
+                "operation":{"kind":"extrude_surface","depth_mm":10,"effect":"none","feature_name":"ExtrudedSurfaceFeature"},"bindings":{}}
+    if Descriptor["operation"] == "thicken_surface":
+        from CaptureTools.Catalogue.Recipes.SurfaceThickenProgram import SurfaceThickenProgram
+        return SurfaceThickenProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "extend_surface":
+        from CaptureTools.Catalogue.Recipes.SurfaceExtendProgram import SurfaceExtendProgram
+        return SurfaceExtendProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "offset_surface":
+        from CaptureTools.Catalogue.Recipes.SurfaceOffsetProgram import SurfaceOffsetProgram
+        return SurfaceOffsetProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "planar_surface":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"rectangle","width_mm":CaseValue["parameters"]["width_mm"],"height_mm":20},
+                "operation":{"kind":"planar_surface","effect":"none","feature_name":"PlanarSurfaceFeature","boundary_choice":CaseValue["parameters"]["boundary_choice"]},
+                "bindings":ControlBindings(Descriptor)}
+    if Descriptor["operation"] in ("face_edit", "face_delete", "face_sketch", "center_of_mass_reference", "convert_face_edges", "cut_sweep"):
+        from CaptureTools.Catalogue.Recipes.FaceEditProgram import FaceEditProgram
+        return FaceEditProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "circular_loft":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"loft_circles","recipe":CaseValue["recipe"]},
+                "operation":{"kind":"circular_loft","method":CaseValue["recipe"].split("-",1)[1],"effect":"none","feature_name":"CircularLoftFeature"},"bindings":{}}
+    if Descriptor["operation"] == "square_patch":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"patch_square","recipe":CaseValue["recipe"]},
+                "operation":{"kind":"square_patch","method":"filled" if CaseValue["recipe"]=="surface-filled" else "boundary","effect":"none","feature_name":"PatchFeature"},"bindings":{}}
+    if Descriptor["operation"] in ("loft_pair","boundary_pair"):
+        from CaptureTools.Catalogue.Recipes.LoftProgram import LoftProgram
+        return LoftProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "reference_curve":
+        from CaptureTools.Catalogue.Recipes.CurveProgram import CurveProgram
+        return CurveProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "guided_pattern":
+        from CaptureTools.Catalogue.Recipes.GuidedPatternProgram import GuidedPatternProgram
+        return GuidedPatternProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "feature_pattern":
+        from CaptureTools.Catalogue.Recipes.PatternProgram import PatternProgram
+        return PatternProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "fixed_fillet":
+        from CaptureTools.Catalogue.Recipes.FixedFilletProgram import FixedFilletProgram
+        return FixedFilletProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "fixed_chamfer":
+        from CaptureTools.Catalogue.Recipes.FixedChamferProgram import FixedChamferProgram
+        return FixedChamferProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "body_operation":
+        from CaptureTools.Catalogue.Recipes.BodyOpsProgram import BodyOpsProgram
+        return BodyOpsProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "combine":
+        from CaptureTools.Catalogue.Recipes.CombineProgram import CombineProgram
+        return CombineProgram(CaseValue, Descriptor)
     if Descriptor["operation"] == "reference":
         from CaptureTools.Catalogue.Recipes.ReferenceProgram import ReferenceProgram
 
@@ -24,6 +108,7 @@ def RecipeProgram(CaseValue, Descriptor):
 
         return SketchProgram(CaseValue, Descriptor)
     Parameters, Options = CaseValue["parameters"], CaseValue["options"]
+    HoleHeight = Options.get("seed_height_mm", 10.0) if Descriptor["operation"] == "simple_hole" else 10.0
     Profile = {
         "kind": Descriptor["profile"],
         "support": "plane",
@@ -44,7 +129,7 @@ def RecipeProgram(CaseValue, Descriptor):
             height_mm=Parameters["height_mm"],
         )
     elif Descriptor["operation"] == "simple_hole":
-        Profile.update(support="seed_top_face", origin_mm=[10.0, 10.0, 10.0], diameter_mm=Parameters["diameter_mm"])
+        Profile.update(support="seed_top_face", origin_mm=[10.0, 10.0, HoleHeight], diameter_mm=Parameters["diameter_mm"])
     elif Profile["kind"] == "circle":
         Profile.update(
             support="seed_top_face",
@@ -65,6 +150,8 @@ def RecipeProgram(CaseValue, Descriptor):
         Seed = {"kind": "block", "width_mm": 40.0, "depth_mm": 20.0, "height_mm": 10.0}
     elif Descriptor["seed"] == "cylinder":
         Seed = {"kind": "cylinder", "diameter_mm": 20.0, "height_mm": 10.0}
+    if Descriptor["operation"] == "simple_hole":
+        Seed["height_mm"] = HoleHeight
     if Descriptor["operation"] == "mirror_body":
         Seed["width_mm"] = Parameters["seed_width_mm"]
     Offset = Parameters.get("offset_mm", 0.0)
@@ -97,8 +184,10 @@ def RecipeProgram(CaseValue, Descriptor):
         "angle2_deg": Parameters.get("angle2_deg", 0.0),
         "thin": Thin,
     }
+    if "merge_result" in Parameters:
+        Operation["merge_result"] = Parameters["merge_result"]
     if Descriptor["operation"] == "mirror_body":
-        Operation.update(plane="YZ", merge=False, knit=False, mirror_features=False, scope_options=0,
+        Operation.update(plane="YZ", knit=False, mirror_features=False, scope_options=0,
             selector={"kind":"single_seed_body", "seed_owner":"SeedFeature", "body_name":"SeedBody", "plane_owner":"Right Plane"})
     if Descriptor["operation"] == "draft_neutral":
         Operation.update(angle_deg=Parameters["angle_deg"], inward=True,
@@ -143,10 +232,10 @@ def RecipeProgram(CaseValue, Descriptor):
         Operation.update(
             diameter_mm=Parameters["diameter_mm"],
             bottom="flat",
-            center_mm=[10.0, 10.0, 10.0],
+            center_mm=[10.0, 10.0, HoleHeight],
             selector={"kind": "seed_top_plane", "seed_owner": "SeedFeature"},
         )
-        End.update(kind="through_all" if Options["variant"] == "through-all" else "blind", depth1_mm=5.0)
+        End.update(kind="through_all" if Options["variant"] == "through-all" else "blind", depth1_mm=Options.get("hole_depth_mm",5.0))
     Bindings = {
         ParamName: {"owner": Owner, "field": Field}
         for ParamName, (Owner, Field) in Descriptor["native_fields"].items()
@@ -165,10 +254,16 @@ def DocumentProgram(CaseValue, Descriptor):
     Parameters = CaseValue["parameters"]
     Kind = Descriptor["document_kind"]
     if Kind == "assembly":
-        return {"schema": 1, "document_kind": Kind, "components": [
+        result = {"schema": 1, "document_kind": Kind, "components": [
             {"parameter": "first_component", "position_mm": [0.0, 0.0, 0.0]},
-            {"parameter": "second_component", "position_mm": [Parameters["offset_mm"], 0.0, 0.0]},
+            {"parameter": "second_component", "position_mm": [Parameters["offset_mm"], 0.0, 5.0 if CaseValue["recipe"] == "assembly-coincident-face-qualification" else 0.0]},
         ]}
+        if CaseValue["recipe"] == "assembly-concentric-face-qualification":
+            result["components"][1]["position_mm"] = [-10.0, 0.0, Parameters["offset_mm"]]
+        if "fixed" in Parameters:
+            result["components"][0]["fixed"]=True
+            result["components"][1]["fixed"]=Parameters["fixed"]["value"]
+        return result
     FirstAngle = Parameters["orientation"]["value"] == "first_angle"
     return {"schema": 1, "document_kind": Kind, "model_parameter": "model", "sheets": [{
         "name": Parameters["sheet_name"]["value"], "width_m": 0.297, "height_m": 0.210,

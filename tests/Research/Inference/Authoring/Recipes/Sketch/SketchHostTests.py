@@ -12,12 +12,14 @@ from pathlib import Path as FilePath
 from pytest import mark as CaseMark
 
 from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
-from tests.Research.Inference.Authoring.Recipes.SketchTargets import KSketchTargets
+from tests.Research.Inference.Authoring.Recipes.Sketch.SketchTargets import (
+    KSketchTargets,
+)
 from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import CompileCapture
 
 
 # actual interop compilation and native preflight must accept every reviewed standalone sketch without calling cad
-@CaseMark.parametrize("BatchIndex", (0, 1))
+@CaseMark.parametrize("BatchIndex", range((len(KSketchTargets) + 11) // 12))
 def CheckSketchHost(TmpPath: FilePath, BatchIndex: int) -> None:
     Cases: list[dict[str, str]] = []
     for Recipe in tuple(KSketchTargets)[BatchIndex * 12 : (BatchIndex + 1) * 12]:

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "id": "curve-helix-revolution",
+      "name": "Helix defined by pitch and revolution",
+      "entries": {
+        "solidworks": [
+          "family:curves:helix"
+        ]
+      },
+      "seed": "cylinder",
+      "build": [
+        "On the top face sketch a circle of diameter 20.",
+        "Create a constant-pitch helix defined by pitch and revolution: pitch_mm and 5 revolutions, start angle 0, clockwise."
+      ],
+      "parameters": {
+        "pitch_mm": 2
+      },
+      "expect": {
+        "bodies": 1,
+        "volume_mm3": "pi*10**2*10",
+        "effect": "keeps",
+        "check": "Record the definition type, pitch, revolutions, height and handedness. Height 5*pitch_mm. Length 5*sqrt((20*pi)**2 + pitch_mm**2)."
+      },
+      "variations": [
+        "Inch units."
+      ],
+      "edit": {
+        "parameter": "pitch_mm",
+        "value": 3
+      }
+    }
+  ]
+}

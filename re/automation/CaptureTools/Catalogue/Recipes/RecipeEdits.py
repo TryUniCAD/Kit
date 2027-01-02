@@ -8,6 +8,7 @@
 
 from math import nextafter
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlDomain
 from CaptureTools.Catalogue.Recipes.RecipeProgram import RecipeProgram
 from CaptureTools.Catalogue.Recipes.RecipeRules import RecipeRules
 
@@ -15,8 +16,22 @@ from CaptureTools.Catalogue.Recipes.RecipeRules import RecipeRules
 # dynamic edits stay legal for overridden radii angles and signed offsets rather than copying baseline values
 def EditValue(ParamName, Parameters, Descriptor):
     Current = Parameters[ParamName]
-    Lower, Upper = Descriptor["domains"][ParamName]
-    if ParamName == "inner_radius_mm":
+    if ParamName=="count" and Descriptor["operation"]=="feature_pattern":
+        Lower,Upper=Descriptor["domains"][ParamName]
+        return float(Lower if Current==Upper else Upper)
+    if Descriptor["units"][ParamName] == "choice":
+        Default, Written = Descriptor["defaults"][ParamName], Descriptor["written_edit"]
+        if Current != Default:
+            return float(Default)
+        if Written is not None and Written[0] == ParamName:
+            return float(Written[1])
+        return float(next(Value for Value in ControlDomain(Descriptor, ParamName) if Value != Default))
+    Lower, Upper = ControlDomain(Descriptor, ParamName)
+    if ParamName == "minor_mm":
+        Upper = min(Upper, nextafter(Parameters["major_mm"], Lower))
+    elif ParamName == "major_mm":
+        Lower = max(Lower, nextafter(Parameters["minor_mm"], Upper))
+    elif ParamName == "inner_radius_mm":
         Upper = min(Upper, nextafter(Parameters["outer_radius_mm"], Lower))
     elif ParamName == "outer_radius_mm":
         Lower = max(Lower, nextafter(Parameters["inner_radius_mm"], Upper))
@@ -70,7 +85,11 @@ def DocumentEdits(CaseValue, Descriptor):
     for Name, Spec in Descriptor["parameters"].items():
         if "edit" not in Spec:
             continue
-        Inputs = {"recipe": CaseValue["recipe"], "parameters": {**CaseValue["parameters"], Name: Spec["edit"]}}
+        Target = not CaseValue["parameters"][Name]["value"] if Name=="fixed" and CaseValue["recipe"]=="assembly-component-state" else Spec["edit"]
+        if CaseValue["recipe"] in ("assembly-parallel-face-qualification", "assembly-coincident-face-qualification", "assembly-concentric-face-qualification", "assembly-perpendicular-face-qualification") and Name == "offset_mm":
+            Current = CaseValue["parameters"][Name]
+            Target = 60 if Current <= 50 else 80 if Current < 80 else 70
+        Inputs = {"recipe": CaseValue["recipe"], "parameters": {**CaseValue["parameters"], Name: Target}}
         Changed, _ = RecipeRules(Inputs)
         if Changed["parameters"][Name] == CaseValue["parameters"][Name]:
             continue

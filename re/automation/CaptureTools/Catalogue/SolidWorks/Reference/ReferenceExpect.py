@@ -4,7 +4,29 @@ from math import cos, pi, sin
 from CaptureTools.Catalogue.SolidWorks.Reference.ReferenceCases import CheckReference, RECIPES
 
 
-def ReferenceExpect(case, edited=False):
+def ChosenPlane(recipe, params, geometry):
+    first, second = (geometry['reference_entities'] + [None])[:2]
+    if recipe in ('plane-tangent', 'plane-projected'):
+        radius, middle = params['seed_radius_mm'], params['seed_height_mm'] / 2
+        if recipe == 'plane-tangent':
+            return {'point_mm': [-radius, 0, middle], 'solution_flips': 256 | 8192}
+        return {'point_mm': [0, radius, middle], 'normal': [0, 1, 0],
+            'reference_entities': [{'kind': 'sketch_point', 'point_mm': [0, radius * 3, middle]}, second]}
+    width, depth, height = (params[name] for name in ('seed_width_mm', 'seed_depth_mm', 'seed_height_mm'))
+    if recipe == 'plane-coincident':
+        return {'point_mm': [0, 0, 0], 'reference_entities': [{'kind': 'face', 'point_mm': [0, 0, 0], 'normal': [0, 0, -1]}]}
+    if recipe == 'plane-mid':
+        return {'point_mm': [0, depth / 2, 0], 'normal': [0, 1, 0], 'reference_entities': [
+            {'kind': 'face', 'point_mm': [0, 0, 0], 'normal': [0, -1, 0]},
+            {'kind': 'face', 'point_mm': [0, depth, 0], 'normal': [0, 1, 0]}]}
+    if recipe == 'plane-parallel':
+        return {'point_mm': [0, 0, 0], 'reference_entities': [first, {'kind': 'vertex', 'point_mm': [width, depth, 0]}]}
+    if recipe == 'plane-perpendicular':
+        return {'point_mm': [0, 0, 0], 'reference_entities': [first, {'kind': 'vertex', 'point_mm': [0, 0, 0]}]}
+    raise ValueError('reference recipe has no second choice')
+
+
+def ReferenceExpect(case, edited=False, choice=0):
     case = CheckReference(case)
     params = deepcopy(case['parameters'])
     if edited:
@@ -44,8 +66,8 @@ def ReferenceExpect(case, edited=False):
         point = [0, 0, height]
         normal = [0, 0, 1]
         constraints = {'ref-plane-three-points': [4, 4, 4], 'plane-coincident': [4], 'plane-offset': [8],
-            'plane-mid': [128, 128], 'plane-angle': [16, 4], 'plane-parallel': [1, 4],
-            'plane-perpendicular': [2, 4], 'plane-tangent': [32, 1], 'plane-projected': [64 | 1028, 32], 'plane-view': [4096 | 4]}[recipe]
+            'plane-mid': [128, 128], 'plane-angle': [16 | 256, 4], 'plane-parallel': [1, 4],
+            'plane-perpendicular': [2, 4], 'plane-tangent': [32 | 256, 1], 'plane-projected': [64 | 1024, 32], 'plane-view': [4096]}[recipe]
         if recipe == 'plane-offset':
             point = [0, 0, params['offset_mm']]
             if params['offset_mm'] < 0:
@@ -85,6 +107,8 @@ def ReferenceExpect(case, edited=False):
         else:
             references = [{'kind':'vertex','point_mm':[width,depth,height]}]
         geometry['reference_entities'] = references
+        if choice:
+            geometry.update(ChosenPlane(recipe, params, geometry))
     bindings = {}
     for key, value in params.items():
         native_name = 'seed_diameter_mm' if key == 'seed_radius_mm' else key
