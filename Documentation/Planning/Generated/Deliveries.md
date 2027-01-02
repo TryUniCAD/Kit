@@ -467,3 +467,4 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1056](https://github.com/TryUniCAD/Kit/pull/1056) | Feat - Run the trusted completion assessment when the gap queue drains | Stephen316 | codex/assess-queue-drain → codex/gap-model-effort (stack parent #1053) |
 | [#1057](https://github.com/TryUniCAD/Kit/pull/1057) | Feat - Isolate interrupted sources across offline intake restarts | Stephen316 | codex/isolate-gap-intake → codex/assess-queue-drain (stack parent #1056) |
 | [#1058](https://github.com/TryUniCAD/Kit/pull/1058) | Feat - Generate editable composed candidates in the SOLIDWORKS encoder | Stephen316 | codex/composed-writer-candidates → codex/solidworks-2026-native (stack parent #121) |
+| [#1060](https://github.com/TryUniCAD/Kit/pull/1060) | Feat - Compile unfamiliar sections into signed solid captures | Stephen316 | codex/primitive-feature-captures → codex/isolate-gap-intake (stack parent #1057) |

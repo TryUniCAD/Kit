@@ -144,6 +144,15 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-SlotDocument
+
+Status is checking. [Task 366145859](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366145859) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-slot-document-01a2d14d`. [PR #1045](https://github.com/TryUniCAD/Kit/pull/1045) opened at `799c581f3025ebd8dccc0c4ead2eea88fb214f9d` ([delivery 366150498](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366150498)). Work on 2027-01-02 depends on [#1043](https://github.com/TryUniCAD/Kit/pull/1043) at `b69292957c79b33d6da7610283a754aef7fdce0c`.
+#1043 b69292957c79b33d6da7610283a754aef7fdce0c provides the six-member authored sketch and solid. #1014 supplies the analytic BREP. Integration follows both. Separate from #1015 generated capsule edits and #121 native research. No native resource.
+Represent both length conventions, five numeric sketch dimensions and D1, construction members, support, history and body in a Kit document. Restore JSON, validate regeneration, edit and undo with or without the analytic BREP. Reject stale or foreign data. No saved slot record interpretation, SLDPRT publication, new native session or catalogue acceptance.
+[Document measurements](../Changes/Solidworks/Inspection/Parts/Curves/StraightSlotDocuments.md#evidence) · Windows SDK 1536c7adf0d123a9c27c88735b2b19083cce804d exported and reopened 160 Kit JSON documents per runtime on Python 3.13.0 and 3.14.6. All 160 cross-runtime pairs and all 320 JSON re-encodings matched by SHA-256. All seven drivers, the volume, surface area and centroid matched the input designs and corresponding previews. All 20 restorations per runtime recovered the original bytes. No native session, saved slot interpretation, SLDPRT publication or catalogue qualification.
+On 2027-01-02, integrate [#1043](https://github.com/TryUniCAD/Kit/commit/0c3508f5d45d4ad4b091fa91d16b5e102ac1f3e3). Preserve both slot length modes and all seven owned drivers on the revised preview. Prior SDK observations apply only to the recorded revisions. Native acceptance remains open.
+
 ### B08-StraightSlot
 
 Status is checking. [Task 366116896](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366116896) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
