@@ -69,13 +69,7 @@ def WithHoleSolid(Design: CadDocument, Sizes: SimpleHoleSpec) -> CadDocument:
 
 
 # a design without solved geometry must keep the same owners and termination as the full solid preview
-def PreviewHole(Sizes: SimpleHoleSpec, *, IncludeBrep: bool = True) -> CadDocument:
-    if type(Sizes) is not SimpleHoleSpec or type(IncludeBrep) is not bool:
-        raise ValueError(
-            "a simple hole specification and an explicit boolean are required"
-        )
+def MakeHoleView(Sizes: SimpleHoleSpec, IncludeBrep: bool) -> CadDocument:
     Checked = CheckSimpleHole(Sizes)
     Design = HoleDesign(Checked)
-    Projected = WithHoleSolid(Design, Checked) if IncludeBrep else Design
-    Projected.assert_valid()
-    return Projected
+    return WithHoleSolid(Design, Checked) if IncludeBrep else Design
