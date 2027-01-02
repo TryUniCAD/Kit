@@ -513,6 +513,10 @@ Use the [sweep receipt](../../../re/solidworks/measurements/2026/SdkStandardSwee
 It can prepare one rectangle block with an inward open shell. SOLIDWORKS has not measured one, so none is published.
 [Shell scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedShell.md)
 
+The SDK can also prepare an unpublished pair of joined rectangular bosses.
+Both depths start at the Front plane. The smaller rectangle must rise above the plate.
+[Joined boss inputs and offline measurements](../../Changes/Solidworks/Construction/StandaloneJoinedBoss.md)
+
 [What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
 [What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 
