@@ -1,0 +1,316 @@
+{
+  "revision": "30689962a87e804d6711ce49355c6bb71d547fde",
+  "python": "3.14.6",
+  "origins": "354e443f662586f8104da3589f4f95f2d28275e7",
+  "drawings": [
+    {
+      "name": "angled.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "6589374b33a1cd22adfa220868724e8129bc004ed7dc44a437924c54e200b278",
+      "stream": "79d873356b89fcf7a7201b3bc9825a8f2f651b34f8882736699b7e48bae3ded5",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 3,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0,
+            1,
+            2
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "coincident.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "4fec078b7a8a3a896f049f1e91d50e1419101c8990b4c64bf7fe0193821e948b",
+      "stream": "61966d458d70fd8cae30ff7ae3a61f7154325abcb5b6968c2195591b46ec070a",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 2,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0,
+            1
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "large.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "352b2fa5c195f42b7436195fc8566937de85353cfb7645de150bc28383d72f8a",
+      "stream": "4fcf0972f3488908fa0c3f5d6d7d50a91fd8971b9acf32509fdaeaf049e74f29",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 1,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "minimal.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "0ee3050574c37cea9e09fdf9ed5c9c463bd89608f325098ec1cb58d5bd8fcd91",
+      "stream": "3395cacf91c65aa8fd32da7f4a270aafb867db85b95c79b43a13abaae866afc6",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 2,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0,
+            1
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "multisheet.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "75069d8d44d2ade72431dba0930d2bd8fbe7c657543221dd53c549570e00186f",
+      "stream": "ddfff8798daff0d321a42420731d0cd36084e714c5104ec74f41934b7ad27462",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 2,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0,
+            1
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "orient-front.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "265d43ab8e9afcf2a9468f2ae7284ba77621b400498c634a2a5f0a5203395404",
+      "stream": "0685a26b7946ab2833396621883b0f9693eb3a9a6e612b023b980e5b5032b538",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 1,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "orient-iso.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "6817e4c4add13e20b376f9a3a66d9ced6f38a596d5e083630e10a20d1991e29d",
+      "stream": "82cb278ec1eb5a50cf181562233e29e8a6f2cea900c8fcc3d63fe838e940bc25",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 1,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "orient-right.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "037c941d72e024dbd14db9b95c9524803f8699ed5978ba0fed1d9960af3aad81",
+      "stream": "7f439f530435be48d9715f8ce15635e2a7be42446754578e22d25d196069c809",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 1,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "orient-top.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "46f81a8a3dea768bbb589ffe79cabe77f15f37e618f05fc16a65f6d174a9a01a",
+      "stream": "c00f356c9f84816e19f3c98d3bf5c00c09b11e9058d9bbe66578771c646f3702",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 1,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "projected.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "15dfd01ea6f1070db57e6cc570acd2ebfc73b62bfa1fe916b7469a9674da3bbd",
+      "stream": "d6c9b1527ace4908854c9e2d4a93ae06db39e5f8bc8d6066f47e77d712b98d3f",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 2,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0,
+            1
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "scale3.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "cc74500c995489fb3979d28374778a3a5635032e7447dfa189adf9b697ce2432",
+      "stream": "75c0e1e933c627c82401297a0a8fa3f24e6c6fe3e72e70673efa4a3f28e680e8",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 1,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0
+          ],
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "name": "standard.SLDDRW",
+      "directory": "moExtObjectList_c",
+      "emptyPath": true,
+      "hasName": true,
+      "source": "83f1d2ffa2b4cd3002fcf8072997b6ebfb2faaf8482338b8a462331d5e87e173",
+      "stream": "08ca0e65b89bff7435bfcd3240ff28d2ed2774b17e88d07b44798ce8ffd8316a",
+      "kind": 4,
+      "suffix": "",
+      "stem": false,
+      "config": false,
+      "views": 4,
+      "files": [
+        {
+          "kind": 2,
+          "match": true,
+          "suffix": ".SLDPRT",
+          "config": false,
+          "indexed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "absolute": true
+        }
+      ]
+    }
+  ]
+}

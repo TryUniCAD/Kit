@@ -12,6 +12,10 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayo
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Written.AdmitLayouts import (
     AdmitLayouts,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Written.AxisFields import (
+    KAxisFields,
+    KAxisSchemas,
+)
 
 # the shared line reference connects the chosen construction axis to the revolution and its angular end
 KRevolveTypes = (
@@ -63,7 +67,7 @@ KWrittenSketches = (
 )
 
 # only object classes with a model derived constructor may leave the reader table for emission
-KWrittenClasses = KWrittenFeatures + KWrittenSketches
+KWrittenClasses = KWrittenFeatures + KWrittenSketches + tuple(KAxisFields)
 
 # inline sketch entities and the body map have field rows but no archive class of their own
 KWrittenRecords = (
@@ -78,15 +82,17 @@ KWrittenLayouts = MappingProxyType(
     {
         **KResolvedLayouts,
         **AdmitLayouts(
-            KWrittenClasses + KWrittenRecords, KSavedLayouts, KResolvedLayouts
+            KWrittenClasses + KWrittenRecords,
+            KSavedLayouts | KAxisFields,
+            KResolvedLayouts,
         ),
     }
 )
 
-# schema numbers come from the same reader roster as their field rows
+# existing schema numbers stay bound to the reader roster when adding intersection data
 KWrittenSchemas = MappingProxyType(
     {
-        NameValue: (KSavedAuxTypes | KSavedSchemas)[NameValue]
+        NameValue: (KSavedAuxTypes | KSavedSchemas | KAxisSchemas)[NameValue]
         for NameValue in KWrittenClasses
     }
 )
