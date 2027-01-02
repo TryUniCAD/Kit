@@ -1,0 +1,2649 @@
+{
+  "revision": "0b1cb3806379fab3abb5d0da3b31bf857ade951d",
+  "origin": "7b99aaeb5b82c65f2f5897211e5a213321f90f86",
+  "runtime": "3.14.6",
+  "mode": "offline generated archives",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 18.0,
+      "output": "b45292733c38d5ac4742049accd8ebc4fea3c8be14474b8f3f190042b39d4f66",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.0820019996012085,
+        6.4077432785385975,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 28.625,
+      "output": "61146f6aa10e5181123d9288f85ca11f18f58dc4488e966db2b7502a9d98b8b3",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.227767170435159,
+        5.914002480846708,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 45.0,
+      "output": "70da6e2dc3ddd903cc774fcd7fac0812aa2ccd15426759e371325d8fd41e8232",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.764131938244365,
+        4.764131938244365,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 61.875,
+      "output": "a69aa3f40fd26c000b5eaf7edbfd834b94aac73f6fb9ffbd345184800761a18f",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.941944518547042,
+        3.176035514365159,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 72.0,
+      "output": "13bc51a2e0942e26a5506fca09ec815e148e9c003ea85c3c7ae4c59b94f4f179",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        6.4077432785385975,
+        2.082001999601209,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 18.0,
+      "output": "b45292733c38d5ac4742049accd8ebc4fea3c8be14474b8f3f190042b39d4f66",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.0820019996012085,
+        6.4077432785385975,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 28.625,
+      "output": "61146f6aa10e5181123d9288f85ca11f18f58dc4488e966db2b7502a9d98b8b3",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.227767170435159,
+        5.914002480846708,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 45.0,
+      "output": "70da6e2dc3ddd903cc774fcd7fac0812aa2ccd15426759e371325d8fd41e8232",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.764131938244365,
+        4.764131938244365,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 61.875,
+      "output": "a69aa3f40fd26c000b5eaf7edbfd834b94aac73f6fb9ffbd345184800761a18f",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.941944518547042,
+        3.176035514365159,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 72.0,
+      "output": "13bc51a2e0942e26a5506fca09ec815e148e9c003ea85c3c7ae4c59b94f4f179",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        6.4077432785385975,
+        2.082001999601209,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 18.0,
+      "output": "b45292733c38d5ac4742049accd8ebc4fea3c8be14474b8f3f190042b39d4f66",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.0820019996012085,
+        6.4077432785385975,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 28.625,
+      "output": "61146f6aa10e5181123d9288f85ca11f18f58dc4488e966db2b7502a9d98b8b3",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.227767170435159,
+        5.914002480846708,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 45.0,
+      "output": "70da6e2dc3ddd903cc774fcd7fac0812aa2ccd15426759e371325d8fd41e8232",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.764131938244365,
+        4.764131938244365,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 61.875,
+      "output": "a69aa3f40fd26c000b5eaf7edbfd834b94aac73f6fb9ffbd345184800761a18f",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.941944518547042,
+        3.176035514365159,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "98f50b4977423a39787a80d44950051a39d72097bf961813924697a4c8e01b58",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 72.0,
+      "output": "13bc51a2e0942e26a5506fca09ec815e148e9c003ea85c3c7ae4c59b94f4f179",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        6.4077432785385975,
+        2.082001999601209,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 18.0,
+      "output": "b45292733c38d5ac4742049accd8ebc4fea3c8be14474b8f3f190042b39d4f66",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.0820019996012085,
+        6.4077432785385975,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 28.625,
+      "output": "61146f6aa10e5181123d9288f85ca11f18f58dc4488e966db2b7502a9d98b8b3",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.227767170435159,
+        5.914002480846708,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 45.0,
+      "output": "70da6e2dc3ddd903cc774fcd7fac0812aa2ccd15426759e371325d8fd41e8232",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.764131938244365,
+        4.764131938244365,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 61.875,
+      "output": "a69aa3f40fd26c000b5eaf7edbfd834b94aac73f6fb9ffbd345184800761a18f",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.941944518547042,
+        3.176035514365159,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeEnvelope",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "270455ac9f624aa15841a5a182eb235ecab60a596d6fa005f19b866654cce6b3",
+      "part": "25e2cd530f63cd1b03e7ba34119f0c53ab1abe92964b9874e6e4d26bfe2bbbfe",
+      "angle": 72.0,
+      "output": "13bc51a2e0942e26a5506fca09ec815e148e9c003ea85c3c7ae4c59b94f4f179",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        6.4077432785385975,
+        2.082001999601209,
+        6.125
+      ],
+      "borders_mm": [
+        1.2862500000000003,
+        -13.53625,
+        14.148750000000001,
+        -0.6737500000000001
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 18.0,
+      "output": "8bed6d1c881d79b23e7b20724812159cf109bcb7ea9e30e1aca07ef7a1365e3b",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        1.465899367066157,
+        4.511574349175136,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 28.625,
+      "output": "e739b5826ab5285781e1c3388841301473d9be8d338425d82247474d75a62626",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.272611579183939,
+        4.163940522228807,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 45.0,
+      "output": "244386bfc8bdac6ea8afcce32f32b1573e93af0bfddea766f153377294e31a00",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.354337793253686,
+        3.354337793253686,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 61.875,
+      "output": "d357b6456ec2312e82cbc44701917b4391c6a8312463da0d9b8546222db62de5",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.183613997752511,
+        2.236188270318327,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 72.0,
+      "output": "15b0beea1adb2ce6a527cac68a357b2963b7046e2d9f357593a1ff8b4a330d5e",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.511574349175136,
+        1.4658993670661575,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 18.0,
+      "output": "8bed6d1c881d79b23e7b20724812159cf109bcb7ea9e30e1aca07ef7a1365e3b",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        1.465899367066157,
+        4.511574349175136,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 28.625,
+      "output": "e739b5826ab5285781e1c3388841301473d9be8d338425d82247474d75a62626",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.272611579183939,
+        4.163940522228807,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 45.0,
+      "output": "244386bfc8bdac6ea8afcce32f32b1573e93af0bfddea766f153377294e31a00",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.354337793253686,
+        3.354337793253686,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 61.875,
+      "output": "d357b6456ec2312e82cbc44701917b4391c6a8312463da0d9b8546222db62de5",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.183613997752511,
+        2.236188270318327,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 72.0,
+      "output": "15b0beea1adb2ce6a527cac68a357b2963b7046e2d9f357593a1ff8b4a330d5e",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.511574349175136,
+        1.4658993670661575,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 18.0,
+      "output": "8bed6d1c881d79b23e7b20724812159cf109bcb7ea9e30e1aca07ef7a1365e3b",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        1.465899367066157,
+        4.511574349175136,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 28.625,
+      "output": "e739b5826ab5285781e1c3388841301473d9be8d338425d82247474d75a62626",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.272611579183939,
+        4.163940522228807,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 45.0,
+      "output": "244386bfc8bdac6ea8afcce32f32b1573e93af0bfddea766f153377294e31a00",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.354337793253686,
+        3.354337793253686,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 61.875,
+      "output": "d357b6456ec2312e82cbc44701917b4391c6a8312463da0d9b8546222db62de5",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.183613997752511,
+        2.236188270318327,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "d5532d0e4a825f3b6cc7a9145b9fe0c740f5361e2fc9f0c61d0faf0306c5cc27",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 72.0,
+      "output": "15b0beea1adb2ce6a527cac68a357b2963b7046e2d9f357593a1ff8b4a330d5e",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.511574349175136,
+        1.4658993670661575,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 18.0,
+      "output": "8bed6d1c881d79b23e7b20724812159cf109bcb7ea9e30e1aca07ef7a1365e3b",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        1.465899367066157,
+        4.511574349175136,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 28.625,
+      "output": "e739b5826ab5285781e1c3388841301473d9be8d338425d82247474d75a62626",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.272611579183939,
+        4.163940522228807,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 45.0,
+      "output": "244386bfc8bdac6ea8afcce32f32b1573e93af0bfddea766f153377294e31a00",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.354337793253686,
+        3.354337793253686,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 61.875,
+      "output": "d357b6456ec2312e82cbc44701917b4391c6a8312463da0d9b8546222db62de5",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.183613997752511,
+        2.236188270318327,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeShort",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "a84a30c2833bc9b38a0aee0751619920228a194440af6925054e5aaed8ede024",
+      "part": "b402ea01fb7136e608ad1df8a7afd9af75b568de0d20c89815ad2a0b3c9e65bd",
+      "angle": 72.0,
+      "output": "15b0beea1adb2ce6a527cac68a357b2963b7046e2d9f357593a1ff8b4a330d5e",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        4.511574349175136,
+        1.4658993670661575,
+        4.312500000000001
+      ],
+      "borders_mm": [
+        0.9056250000000003,
+        -9.530625000000002,
+        9.961875000000003,
+        -0.47437500000000016
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 18.0,
+      "output": "48d944a85e19c07fa4dd5c20241d8f42f422ec00f5fc11ead09300058b5ab5f4",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.462921693214255,
+        10.657777085732564,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 28.625,
+      "output": "676244d937ef6cf3d69f14fb72f1d96617f98ad3eabe118ccf0926261511a620",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.368633150825824,
+        9.836555146714423,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 45.0,
+      "output": "afd04411c414398f0b1b58b0421b61daf36038ae19c7992cc38fc31fe7b043da",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.92401536667175,
+        7.92401536667175,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 61.875,
+      "output": "bf3a3dca73ecb0f60ef6a592a406353b83876bd12d0fc6471fdd96e666012226",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        9.883030168603753,
+        5.282589682056336,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 72.0,
+      "output": "1d7f4deb9d31ffdc490360387823c0338f1a58dda991616d5c7356dbe08e0de4",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        10.657777085732564,
+        3.4629216932142555,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 18.0,
+      "output": "48d944a85e19c07fa4dd5c20241d8f42f422ec00f5fc11ead09300058b5ab5f4",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.462921693214255,
+        10.657777085732564,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 28.625,
+      "output": "676244d937ef6cf3d69f14fb72f1d96617f98ad3eabe118ccf0926261511a620",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.368633150825824,
+        9.836555146714423,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 45.0,
+      "output": "afd04411c414398f0b1b58b0421b61daf36038ae19c7992cc38fc31fe7b043da",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.92401536667175,
+        7.92401536667175,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 61.875,
+      "output": "bf3a3dca73ecb0f60ef6a592a406353b83876bd12d0fc6471fdd96e666012226",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        9.883030168603753,
+        5.282589682056336,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 72.0,
+      "output": "1d7f4deb9d31ffdc490360387823c0338f1a58dda991616d5c7356dbe08e0de4",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        10.657777085732564,
+        3.4629216932142555,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 18.0,
+      "output": "48d944a85e19c07fa4dd5c20241d8f42f422ec00f5fc11ead09300058b5ab5f4",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.462921693214255,
+        10.657777085732564,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 28.625,
+      "output": "676244d937ef6cf3d69f14fb72f1d96617f98ad3eabe118ccf0926261511a620",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.368633150825824,
+        9.836555146714423,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 45.0,
+      "output": "afd04411c414398f0b1b58b0421b61daf36038ae19c7992cc38fc31fe7b043da",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.92401536667175,
+        7.92401536667175,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 61.875,
+      "output": "bf3a3dca73ecb0f60ef6a592a406353b83876bd12d0fc6471fdd96e666012226",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        9.883030168603753,
+        5.282589682056336,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "ccb3d2b07923b1d4bb82f7539cb6025dbbfa3110f99b776de92976826f5c4d18",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 72.0,
+      "output": "1d7f4deb9d31ffdc490360387823c0338f1a58dda991616d5c7356dbe08e0de4",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        10.657777085732564,
+        3.4629216932142555,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 18.0,
+      "output": "48d944a85e19c07fa4dd5c20241d8f42f422ec00f5fc11ead09300058b5ab5f4",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.462921693214255,
+        10.657777085732564,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 28.625,
+      "output": "676244d937ef6cf3d69f14fb72f1d96617f98ad3eabe118ccf0926261511a620",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.368633150825824,
+        9.836555146714423,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 45.0,
+      "output": "afd04411c414398f0b1b58b0421b61daf36038ae19c7992cc38fc31fe7b043da",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.92401536667175,
+        7.92401536667175,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 61.875,
+      "output": "bf3a3dca73ecb0f60ef6a592a406353b83876bd12d0fc6471fdd96e666012226",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        9.883030168603753,
+        5.282589682056336,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeTall",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "252e30803e46a65c0fad2ca60deb699a26d96b00863f95e0b190a44512a6ee38",
+      "part": "9b38fcc447292d26d2c7ad04059296ba583224b02a6904d5c2551f856b03171e",
+      "angle": 72.0,
+      "output": "1d7f4deb9d31ffdc490360387823c0338f1a58dda991616d5c7356dbe08e0de4",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        10.657777085732564,
+        3.4629216932142555,
+        10.187500000000002
+      ],
+      "borders_mm": [
+        2.1393750000000007,
+        -22.514375,
+        23.533125000000002,
+        -1.120625
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 18.0,
+      "output": "0fe29639f91f3d4c8e2cc687002edad1a36a067b8163f621f1191dd41e34f4ba",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.5493902035933163,
+        7.846216259435015,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 28.625,
+      "output": "81982a27b512c15e9be9ed3ea23d03de47f54b9f51be1107e6bd071900e603d7",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.952367963798152,
+        7.2416356908327035,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 45.0,
+      "output": "94561f64d03d9d542563c244e46cd969059c4a49ae80c579e43cd9a650000a71",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.833630944789018,
+        5.833630944789018,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 61.875,
+      "output": "a4a7814871b58e5512f0c3921f71fb48c2d26c9a85858fb12a5ffe9d718b71fa",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.275850430873929,
+        3.8890230788144797,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 72.0,
+      "output": "363837d7ea6f18fb1e866d8debccbf038db01133b7f5322541b4b6c9493314e6",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.846216259435015,
+        2.5493902035933167,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 18.0,
+      "output": "0fe29639f91f3d4c8e2cc687002edad1a36a067b8163f621f1191dd41e34f4ba",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.5493902035933163,
+        7.846216259435015,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 28.625,
+      "output": "81982a27b512c15e9be9ed3ea23d03de47f54b9f51be1107e6bd071900e603d7",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.952367963798152,
+        7.2416356908327035,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 45.0,
+      "output": "94561f64d03d9d542563c244e46cd969059c4a49ae80c579e43cd9a650000a71",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.833630944789018,
+        5.833630944789018,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 61.875,
+      "output": "a4a7814871b58e5512f0c3921f71fb48c2d26c9a85858fb12a5ffe9d718b71fa",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.275850430873929,
+        3.8890230788144797,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "millimetres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 72.0,
+      "output": "363837d7ea6f18fb1e866d8debccbf038db01133b7f5322541b4b6c9493314e6",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.846216259435015,
+        2.5493902035933167,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 18.0,
+      "output": "0fe29639f91f3d4c8e2cc687002edad1a36a067b8163f621f1191dd41e34f4ba",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.5493902035933163,
+        7.846216259435015,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 28.625,
+      "output": "81982a27b512c15e9be9ed3ea23d03de47f54b9f51be1107e6bd071900e603d7",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.952367963798152,
+        7.2416356908327035,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 45.0,
+      "output": "94561f64d03d9d542563c244e46cd969059c4a49ae80c579e43cd9a650000a71",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.833630944789018,
+        5.833630944789018,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 61.875,
+      "output": "a4a7814871b58e5512f0c3921f71fb48c2d26c9a85858fb12a5ffe9d718b71fa",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.275850430873929,
+        3.8890230788144797,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Design",
+      "source": "773b249459a83319b63cff4735d236aca22a46ac119a0a568fd85897998184b1",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 72.0,
+      "output": "363837d7ea6f18fb1e866d8debccbf038db01133b7f5322541b4b6c9493314e6",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.846216259435015,
+        2.5493902035933167,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 18.0,
+      "output": "0fe29639f91f3d4c8e2cc687002edad1a36a067b8163f621f1191dd41e34f4ba",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        2.5493902035933163,
+        7.846216259435015,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.9510565162951538,
+        -0.30901699437494745,
+        0.0
+      ],
+      "direction": [
+        0.9510565162951535,
+        -0.3090169943749474,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 28.625,
+      "output": "81982a27b512c15e9be9ed3ea23d03de47f54b9f51be1107e6bd071900e603d7",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        3.952367963798152,
+        7.2416356908327035,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ],
+      "direction": [
+        0.8777740231312368,
+        -0.4790749047028064,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 45.0,
+      "output": "94561f64d03d9d542563c244e46cd969059c4a49ae80c579e43cd9a650000a71",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        5.833630944789018,
+        5.833630944789018,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "direction": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 61.875,
+      "output": "a4a7814871b58e5512f0c3921f71fb48c2d26c9a85858fb12a5ffe9d718b71fa",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.275850430873929,
+        3.8890230788144797,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ],
+      "direction": [
+        0.4713967368259976,
+        -0.881921264348355,
+        0.0
+      ]
+    },
+    {
+      "name": "HingeResize",
+      "variant": "metres",
+      "mode": "Full",
+      "source": "35a7b15b36735ad111c0371b830997a5497a42036812f850d1b948507ef5446c",
+      "part": "3a10b4ab9b2c74e9e5f43a762cb615b8b4d565567ee2760cb9370d6eec0a1353",
+      "angle": 72.0,
+      "output": "363837d7ea6f18fb1e866d8debccbf038db01133b7f5322541b4b6c9493314e6",
+      "axis": "sldprt:feature:24",
+      "top": "sldprt:plane:15",
+      "right": "sldprt:plane:16",
+      "center_mm": [
+        7.846216259435015,
+        2.5493902035933167,
+        7.5
+      ],
+      "borders_mm": [
+        1.5750000000000008,
+        -16.575,
+        17.325,
+        -0.8250000000000001
+      ],
+      "normal": [
+        0.3090169943749475,
+        -0.9510565162951538,
+        0.0
+      ],
+      "direction": [
+        0.30901699437494745,
+        -0.9510565162951535,
+        0.0
+      ]
+    }
+  ]
+}
