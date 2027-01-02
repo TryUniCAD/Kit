@@ -15,15 +15,22 @@ The [workflow diagram](SolidWorksAutomation.mmd) shows the complete process.
 
 ## Implementation on 2 January 2027
 
-The [observatory](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) and diagram count 35 scoped implementations, eight partial steps and two unproven whole-part outcomes.
-Green includes code in open PRs. Dashed amber marks incomplete coverage. Dashed grey means the outcome remains unproven.
+The [observatory](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) and diagram count 37 scoped implementations and eight partial steps.
+Green includes code in open PRs. Dashed amber marks incomplete coverage.
 Arrows show intended handoffs. Offline checks do not establish native acceptance.
 
 - **Experiment routing.** Shared builders can be extended. [The queue](https://github.com/TryUniCAD/Kit/blob/651dfa35eb8cee52459b4598411c02a099cd0f6c/re/automation/InferenceGrid/Authoring/Independent/ExperimentQueue.py#L260) accepts competing design explanations. Missing primitives and incomplete controls can still stop at a draft or request.
 - **Rule implementation.** [The deterministic generator](https://github.com/TryUniCAD/Kit/blob/651dfa35eb8cee52459b4598411c02a099cd0f6c/re/automation/InferenceGrid/Authoring/Independent/RuleToReader.py#L38) covers a single-join midplane restriction. Model-assisted repairs exist. [Writer correction](https://github.com/TryUniCAD/Kit/blob/6b53478e841b340b65532c55cb22b48291985c21/re/automation/BuildWriterRequest.py) requires a documented rule.
-- **Original replay.** [Replay](https://github.com/TryUniCAD/Kit/blob/651dfa35eb8cee52459b4598411c02a099cd0f6c/re/automation/InferenceGrid/Authoring/Independent/RuleWorker.py#L197-L198) detects individual closures. [Regression comparisons](https://github.com/TryUniCAD/Kit/pull/908) remain separate. [Supervisor totals](https://github.com/TryUniCAD/Kit/blob/651dfa35eb8cee52459b4598411c02a099cd0f6c/re/automation/InferenceGrid/Authoring/Independent/PipelineStatus.py#L173-L200) can report zero or unknown original closures.
+- **Original replay.** [Replay](https://github.com/TryUniCAD/Kit/blob/651dfa35eb8cee52459b4598411c02a099cd0f6c/re/automation/InferenceGrid/Authoring/Independent/RuleWorker.py#L197-L198) detects individual closures. [Regression comparisons](https://github.com/TryUniCAD/Kit/pull/908) remain separate. The general queue still reports zero or unknown original closures. A fully assessed single-part intake can now report a positive count.
 - **Model selection.** [PR #924](https://github.com/TryUniCAD/Kit/pull/924) supports owner-selected high effort for eligible saved-file repairs. Automatic routing across all levels remains partial.
-- **Offline checks.** The [evidence dashboard](../../Changes/Research/Automation/AutomationEvidenceDashboard.md) covers frozen inventory, source matching, six writer charges and paired recovery rehearsals. Full acceptance and a report covering every part requirement remain unconfirmed.
+- **Offline checks.** The [evidence dashboard](../../Changes/Research/Automation/AutomationEvidenceDashboard.md) covers frozen inventory, source matching, six writer charges and paired recovery rehearsals. Real native acceptance remains unconfirmed.
+
+### Whole-part decision and report
+
+[PR #1044](https://github.com/TryUniCAD/Kit/pull/1044) adds the two final steps to the controller in [PR #974](https://github.com/TryUniCAD/Kit/pull/974).
+The [status procedure](https://github.com/TryUniCAD/Kit/blob/1254e67a6ec2a786a44b61c768ff2e0ed7dd4a87/Documentation/Changes/Research/Working/Status/WholePartEvidence.md) covers a single-body SOLIDWORKS part with an original gap.
+The decision checks C1 through C11 and regression evidence. The report lists each result, measured edits, controls, file hashes and blockers.
+Both steps passed simulated process checks. A real part still requires an independently reviewed bundle and native measurements. No general conversion capability is claimed.
 
 ## Historical status on 27 December 2026
 

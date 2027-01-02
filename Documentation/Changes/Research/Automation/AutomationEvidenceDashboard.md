@@ -4,9 +4,10 @@ The [part plan](../../../Reference/Research/SolidWorksAutomation.md) and [Mermai
 
 ## Diagram refresh on 2 January 2027
 
-The [implementation snapshot](../../../Reference/Research/SolidWorksAutomation.md#implementation-on-2-january-2027) separates partial routing and closure reporting from unproven whole-part outcomes.
-The [hosted diagram](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) includes a dated PR inventory. Its five route and consistency checks passed at site revision `1f9f2991633cea9f882904dd9d55e72c904ec295`.
-All 45 node classifications match the repository diagram. Refresh both snapshots when the implementation changes.
+The [implementation snapshot](../../../Reference/Research/SolidWorksAutomation.md#implementation-on-2-january-2027) counts the whole-part decision and evidence report as scoped implementations in [PR #1044](https://github.com/TryUniCAD/Kit/pull/1044).
+The two nodes describe software behavior. A real part still needs independent acceptance.
+The controller process checks used simulated native receipts and a temporary ledger.
+The [hosted diagram](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) includes a dated PR inventory. Refresh both snapshots when the implementation changes.
 
 ## Evidence on 27 December 2026
 

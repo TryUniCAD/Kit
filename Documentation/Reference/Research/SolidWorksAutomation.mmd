@@ -34,12 +34,12 @@ flowchart TD
     S --> U["Checkpoint outcome, evidence and next action<br/>Done (scoped)"]
     T --> Match["Match originals and compare worker decisions<br/>Keep ambiguous and reserved inputs on hold<br/>Done (scoped)"]
     Match --> Retry["Retry the original files<br/>Compare fields, history and links<br/>Done (scoped)"]
-    Retry --> Proof{"Did replay close the gap?<br/>Regression reporting remains separate<br/>Partly done"}
+    Retry --> Proof{"Did replay close the gap?<br/>Positive counts for one assessed part<br/>Partly done"}
     Proof -->|Yes| U
     Proof -->|No| S
     H --> U
-    U --> Done{"All part requirements verified?<br/>Unproven"}
-    Done -->|Yes| EndGoal["Report evidence for the full scope<br/>Unproven"]
+    U --> Done{"Did one part pass C1 to C11?<br/>Native proof pending<br/>Done (scoped)"}
+    Done -->|Yes| EndGoal["Report evidence and blockers<br/>One part at a time<br/>Done (scoped)"]
     Done -->|No| SelectNext{"Eligible unfinished work?<br/>Done (scoped)"}
     SelectNext -->|Yes| A
     SelectNext -->|No| WaitForChange["Record blockers and wait for<br/>new evidence or access<br/>Done (scoped)"]
@@ -62,8 +62,6 @@ flowchart TD
     U ~~~ Z
     classDef done fill:#effbf3,stroke:#15803d,stroke-width:2px,color:#14291c
     classDef partial fill:#fff7ed,stroke:#c2410c,stroke-dasharray:8 5,stroke-width:2px,color:#502008
-    classDef planned fill:#f4f6f8,stroke:#64748b,stroke-width:2px,stroke-dasharray:6 4,color:#334155
     style Policy fill:#f5f7fb,stroke:#8694aa,color:#172c47
-    class IN,A,C,D,E,F,G,I,FX,RP,H,J,L,O,P,WCheck,Private,Frozen,Attest,S,T,U,Match,Retry,SelectNext,WaitForChange,Resume,Reconcile,Backup,Z,W,V,B,AA,AB done
+    class IN,A,C,D,E,F,G,I,FX,RP,H,J,L,O,P,WCheck,Private,Frozen,Attest,S,T,U,Match,Retry,Done,EndGoal,SelectNext,WaitForChange,Resume,Reconcile,Backup,Z,W,V,B,AA,AB done
     class X,K,M,N,Q,R,Proof,Y partial
-    class Done,EndGoal planned
