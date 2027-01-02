@@ -21,8 +21,12 @@ def AssertMoved(Baseline: CadDocument, Edited: CadDocument) -> None:
     assert tuple(Profile.id for Profile in Edited.sketches) == tuple(
         Profile.id for Profile in Baseline.sketches
     )
-    AssertProfile(Edited.sketches[0], (*KOuter, 20.0))
-    AssertProfile(Edited.sketches[1], (*KInner, 28.0))
+    AssertProfile(
+        Edited.sketches[0], (KOuter[0], KOuter[1], KOuter[2], KOuter[3], 20.0)
+    )
+    AssertProfile(
+        Edited.sketches[1], (KInner[0], KInner[1], KInner[2], KInner[3], 28.0)
+    )
     for Prior, Driver, Owner, Depth in zip(
         Baseline.parameters,
         Edited.parameters,

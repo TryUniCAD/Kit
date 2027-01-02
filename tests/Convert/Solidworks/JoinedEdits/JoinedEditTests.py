@@ -73,6 +73,6 @@ def TestJoinedSteps() -> None:
     assert Changed.parameters == Taller.parameters and Changed.sketches[0] == Plate
     Preview = PreviewJoined(Changed)
     assert Preview.brep is not None
-    AssertProfile(Preview.sketches[1], (*Shift, 25.0))
+    AssertProfile(Preview.sketches[1], (Shift[0], Shift[1], Shift[2], Shift[3], 25.0))
     AssertShell(Preview.brep, Preview.bodies[0])
     assert RestoreJoined(Changed).to_json() == Baseline.to_json()
