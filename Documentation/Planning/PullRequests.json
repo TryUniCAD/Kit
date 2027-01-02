@@ -6828,13 +6828,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1022",
       "author": "fyoz",
       "headBranch": "codex/sw-joined-solids-01a2d14d",
-      "headSha": "d7d3f71578fedc37d98a369164351d5e92186667",
+      "headSha": "7302324d1508d55de2d42e137b1e4c6cdea53d6f",
       "baseBranch": "main",
       "baseSha": "3c05335716e0b3706b49766f27e41eea138ee299",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T05:17:01Z"
+      "updatedAt": "2027-01-02T05:30:34Z"
     },
     {
       "number": 1023,
@@ -6844,7 +6844,7 @@
       "headBranch": "codex/sw-joined-edits-01a2d14d",
       "headSha": "0c361c254fb5e59d9312565916247699db1faff1",
       "baseBranch": "codex/sw-joined-solids-01a2d14d",
-      "baseSha": "d7d3f71578fedc37d98a369164351d5e92186667",
+      "baseSha": "7302324d1508d55de2d42e137b1e4c6cdea53d6f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6884,16 +6884,30 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1026",
       "author": "fyoz",
       "headBranch": "codex/sw-assembly-mesh-owners-01a2d14d",
-      "headSha": "7de6a0f46ea385651b12350119489d8434a27f67",
+      "headSha": "eae1e36bcd2287cc28680e5afa2614fa9e50a0b9",
       "baseBranch": "main",
       "baseSha": "3c05335716e0b3706b49766f27e41eea138ee299",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T05:25:23Z"
+      "updatedAt": "2027-01-02T05:30:49Z"
+    },
+    {
+      "number": 1027,
+      "title": "feat(solidworks): preserve drawing sheet indexes and saved property captions",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1027",
+      "author": "fyoz",
+      "headBranch": "codex/sw-sheet-properties-01a2d14d",
+      "headSha": "0ee925dcd83b9f73c6d52a4b8a3ae9ad2035458a",
+      "baseBranch": "main",
+      "baseSha": "3c05335716e0b3706b49766f27e41eea138ee299",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T05:32:23Z"
     }
   ],
-  "ObservedAt": "2027-01-02T05:26:14Z",
+  "ObservedAt": "2027-01-02T05:32:36Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6907,7 +6921,7 @@
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 985,
     987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004, 1005,
     1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018,
-    1022, 1023, 1024, 1025, 1026
+    1022, 1023, 1024, 1025, 1026, 1027
   ],
   "CurrentMainRevision": "3c05335716e0b3706b49766f27e41eea138ee299",
   "IntegrationBase": "3c05335716e0b3706b49766f27e41eea138ee299",

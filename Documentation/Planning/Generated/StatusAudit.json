@@ -244,7 +244,8 @@
     1023,
     1024,
     1025,
-    1026
+    1026,
+    1027
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -253,7 +254,7 @@
       "Boundary": "Read literal saved sheet property captions without inferring application preference or model configuration.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -263,7 +264,7 @@
       "Boundary": "Expose the saved name index and preserve keyword order.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -273,7 +274,7 @@
       "Boundary": "Read stored template text separately from the format path, without resolving either.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
