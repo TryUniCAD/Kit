@@ -39,9 +39,9 @@ def RequirePocket(DocumentValue: CadDocument) -> None:
         *(Feature.id for Feature in DocumentValue.feature_timeline),
         *(Driver.id for Driver in DocumentValue.parameters),
     )
-    if any(not ReadStyleText(Key, "pocket id").strip() for Key in Identifiers) or len(
-        set(Identifiers)
-    ) != len(Identifiers):
+    if any(
+        not ReadStyleText(Identity, "pocket id").strip() for Identity in Identifiers
+    ) or len(set(Identifiers)) != len(Identifiers):
         raise ValueError("pocket owner and driver ids must be distinct and nonempty")
     Names = (
         Support.name,

@@ -67,7 +67,7 @@ def TestPocketAlias() -> None:
 
 
 # a millimetre tangent may appear to leave a positive gap when converted to metres
-def TestPocketTangent() -> None:
+def TestCutTangent() -> None:
     Label = "SdkPocketFree"
     Model = KPocketCases[Label]._replace(
         Width=26.0, Height=33.0, Center=(2.0, 0.0), Radius=11.0
@@ -125,7 +125,7 @@ def TestToolDrive() -> None:
 
 
 # distinct millimetre driver values can round to the same metre length
-def TestPocketRadial() -> None:
+def TestCutRadial() -> None:
     Label = "SdkPocketA"
     Model = KPocketCases[Label]._replace(Radius=7.8203125)
     Document = MakePocketCase(Label, Model)

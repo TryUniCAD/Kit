@@ -239,7 +239,8 @@
     1011,
     1013,
     1014,
-    1015
+    1015,
+    1016
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -248,7 +249,7 @@
       "Boundary": "Internal generation of one blind circular pocket inside a single rectangular boss from neutral inputs. No native or saved-source trials.",
       "Stages": {
         "write": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
