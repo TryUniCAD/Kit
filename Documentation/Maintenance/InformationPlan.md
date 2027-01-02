@@ -8,14 +8,12 @@ The [standards register](../Standards/Scope.md) identifies the applicable editio
 
 ## Readers and tasks
 
-| Reader                   | Required knowledge                      | Main task                             | Entry point                                                    |
-| ------------------------ | --------------------------------------- | ------------------------------------- | -------------------------------------------------------------- |
-| Python integrator        | Python environments and file operations | Install Kit and call the API          | [Getting started](../GettingStarted.md)                        |
-| Conversion operator      | CAD files and the intended output       | Select a format and evaluate a result | [Convert a document](../Tasks/ConvertDocument.md)              |
-| Adapter developer        | Python contracts and the source format  | Trace the read and write boundaries   | [Architecture](../Reference/Architecture/Overview.md)          |
-| CAD researcher           | Vendor tools and experimental controls  | Record format evidence                | [Research method](../Reference/Research/Methodology.md)        |
-| Contributor              | Git and PR review                       | Submit a documented change            | [Contribution workflow](../Reference/Overview/Contributing.md) |
-| Documentation maintainer | Product behavior and technical writing  | Review and publish information        | [Review procedure](Review.md)                                  |
+- **Python integrator.** Use [getting started](../GettingStarted.md) to install Kit and call its API. This requires Python environment and file management skills.
+- **Conversion operator.** [Convert a sample part](../Tasks/FirstConversion.md) to select formats and evaluate a result. This requires familiarity with CAD files and the intended output.
+- **Adapter developer.** Use the [architecture guide](../Reference/Architecture/Overview.md) to trace reads and writes. This requires knowledge of Python contracts and the source format.
+- **CAD researcher.** Follow the [research method](../Reference/Research/Methodology.md) to record format evidence. This requires experience with vendor tools and experimental controls.
+- **Contributor.** Use the [contribution workflow](../Reference/Overview/Contributing.md) to submit a documented change. This requires Git and PR review skills.
+- **Documentation maintainer.** Follow the [review procedure](Review.md) before publication. This requires product knowledge and technical writing skills.
 
 No page assumes that the reader has access to a private conversation.
 Each task states its files, tools, permissions, and expected result.
@@ -23,25 +21,23 @@ Examples use public API names and do not require internal implementation imports
 
 ## Information structure
 
-| Location                     | Content                                            | Maintenance rule                        |
-| ---------------------------- | -------------------------------------------------- | --------------------------------------- |
-| `README.md`                  | Product entry point and principal limits           | Link to task information                |
-| `Documentation/Tasks/`       | Procedures for user outcomes                       | Include failure recovery                |
-| `Documentation/Reference/`   | API, model, adapter, and research explanations     | Link to owning source                   |
-| `Documentation/Standards/`   | Language rules, terminology, and conformance scope | Keep evidence gaps visible              |
-| `Documentation/Maintenance/` | Planning, review, and delivery procedures          | Record process evidence                 |
-| `Documentation/Changes/`     | Behavior changes and historical verification       | Preserve event meaning and source links |
-| `Documentation/Gotchas/`     | Unexpected behavior and workarounds                | Link to the current guide               |
+Link the principal tasks and limits from `README.md`.
+Keep the following sections under `Documentation/`.
+
+- `Tasks/` gives procedures for user outcomes. Include failure recovery.
+- `Reference/` explains APIs, models, adapters and research. Link to the owning source.
+- `Standards/` defines language rules, terminology and conformance scope. Keep evidence gaps visible.
+- `Maintenance/` describes planning, review and delivery. Record process evidence.
+- `Changes/` records behavior changes and historical verification. Preserve the event meaning and source links.
+- `Gotchas/` describes unexpected behavior and workarounds. Link to the current guide.
 
 ## Responsibilities
 
-| Role                     | Responsibility                                      | Required record                          |
-| ------------------------ | --------------------------------------------------- | ---------------------------------------- |
-| Change author            | Update affected information with the product change | PR and change entry                      |
-| Technical reviewer       | Compare statements with source behavior             | Findings tied to a revision              |
-| Language reviewer        | Check terms, grammar, and procedure structure       | Scope and unresolved words               |
-| Documentation maintainer | Resolve defects and control publication             | Release record                           |
-| Repository administrator | Authorize queue enrollment or merge                 | Explicit request and verified permission |
+- The change author updates affected information with the product change. Link the change entry in the PR.
+- The technical reviewer compares statements with source behavior. Tie findings to a revision.
+- The language reviewer checks terminology, grammar and procedure structure. Record the scope and unresolved words.
+- The documentation maintainer resolves defects and controls publication. Keep the release record.
+- The repository administrator authorizes queue enrollment or merge. Verify permission and record the explicit request.
 
 One contributor can perform more than one role.
 Record who performed each review.

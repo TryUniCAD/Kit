@@ -37,3 +37,17 @@ def ReadCircleInput(CaseName: str) -> bytes:
     assert len(SourceBytes) == Pinned["size_bytes"]
     assert HashBytes(SourceBytes).hexdigest() == Pinned["sha256"]
     return SourceBytes
+
+
+# display systems must agree with the independent native reopen of the same captured bytes
+def ReadUnitSystem(CaseName: str) -> str:
+    Receipt = LoadJson((KCohort / "receipt.json").read_bytes())
+    Payload = (KCohort / "measurements.json").read_bytes()
+    assert HashBytes(Payload).hexdigest() == Receipt["measurement_receipt_sha256"]
+    Evidence = LoadJson(Payload)
+    assert Evidence["saves"] == Receipt["native_files"]
+    NameValue = f"P02-solidworks-{CaseName}.SLDPRT"
+    Reopened = Evidence["observations"]["reopened_files"][NameValue]
+    System = Evidence["measurement_units"]["units_code"][str(Reopened["units_code"])]
+    assert isinstance(System, str)
+    return System

@@ -1,5 +1,6 @@
 from hashlib import sha256
 from io import BytesIO
+from math import nextafter
 import json
 import sys
 from zlib import ZLIB_RUNTIME_VERSION
@@ -108,6 +109,16 @@ def check_family(family, classic):
                         "edits": check_edits(family, model, values)})
         models.append((model, payload, values))
     report = {"family": family, "cases": results, "classic": classic}
+    if family == "circle":
+        source, _, values = models[0]
+        depth, = set(ReadPartSizes(source)).difference(source.sketches[0].parameter_ids)
+        canonical = 15.626
+        requested = nextafter(canonical, float("inf"))
+        demand(requested != canonical and requested * 0.001 == canonical * 0.001, "distinct native length")
+        edited = EditPartSizes(source, {depth: requested})
+        demand(ReadPartSizes(edited)[depth] == requested, "edit silently rounded before regeneration")
+        check_native(edited, values, None)
+        report["same_metre"] = requested
     if family == "sweep":
         source = models[0][0]
         target, payload, values = models[1]

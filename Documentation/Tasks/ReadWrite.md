@@ -8,44 +8,54 @@ Use this procedure when your application must inspect the neutral document befor
 ## Before you start
 
 - Complete the [installation procedure](Install.md).
-- Supply a real source file at `bracket.SLDPRT`.
-- Select an unused destination named `bracket.json`.
+- Copy the [sample cuboid](../../re/Fusion/WriterMeasurement/edited.f3d) into an empty working directory.
+- Use Python in the SDK environment. Reserve `Saved.json` for the new model.
 - Identify the document information required by the task.
 
-JSON output is Kit interchange data.
-It is not a native CAD application document.
-When exporting a SOLIDWORKS source, require explicit decoded sketch support references and resolved inch dimensions and equation dependencies.
-A successful read can retain unresolved evidence and remain ineligible for writing.
-See [the source support restriction](../Changes/Research/SolidWorksSupportWriteGate.md).
+JSON output is Kit interchange data. It supplies no independent evidence about a native CAD application.
 
 ## Procedure
 
-1. Read the source into a neutral document.
+Read the part and inspect its [document model](../Reference/Model/Document.md) before writing.
+Run the examples in the same Python session.
 
-   ```python
-   from convert import open_document as OpenDoc
+```python
+from convert import (
+    open_document,
+    write_document,
+)
 
-   DocumentData = OpenDoc("bracket.SLDPRT")
-   ```
+# inspect the model before use
+Model = open_document(
+    "edited.f3d"
+)
+print(len(Model.bodies))
+```
 
-2. Inspect the [document model](../Reference/Model/Document.md).
-3. Write the document to the selected interchange format.
+Expect one body. Stop if the count differs.
+Write the model to the unused destination.
 
-   ```python
-   from convert import write_document as WriteDoc
+```python
+# keep evidence for each write
+Result = write_document(
+    Model,
+    "Saved.json",
+    allow_carrier=False,
+)
+print(Result.adapter)
+```
 
-   WriteResult = WriteDoc(
-       DocumentData,
-       "bracket.json",
-       destination_format="interchange.json",
-       allow_carrier=False,
-   )
-   ```
+The writer should report `interchange.json`.
+[Evaluate the returned result](InspectResult.md#read-a-python-result) before using the output.
 
-4. Evaluate the returned `WriteResult`.
+For SOLIDWORKS input, require explicit decoded sketch supports and resolved inch dimensions and equation dependencies.
+A successful read can retain unresolved evidence that prevents writing.
+See [the source support restriction](../Changes/Research/SolidWorksSupportWriteGate.md).
 
-Expected result: the writer returns its output record for an eligible document, or refuses unresolved source semantics before output mutation.
-The example preserves the separation between the source model and the output attestation.
+For an already measured straight-line Boss, follow the
+[typed SOLIDWORKS procedure](../Changes/Solidworks/Construction/MeasuredDocumentWrites.md)
+to write the editable Kit JSON model or rebuild its measured native part.
+Use `convert` for external JSON that still needs checks on its original fields.
 
 ## Options
 
@@ -65,18 +75,26 @@ The JSON adapter accepts a text destination.
 Binary formats require a compatible binary destination.
 
 ```python
-from io import StringIO as TextStream
-from convert import write_document as WriteDoc
+from io import StringIO
 
-OutputStream = TextStream()
-WriteResult = WriteDoc(
-    DocumentData,
-    OutputStream,
-    destination_format="interchange.json",
+# keep this write in memory
+Stream = StringIO()
+
+# check the stream writer too
+Result = write_document(
+    Model,
+    Stream,
+    destination_format=(
+        "interchange.json"
+    ),
     allow_carrier=False,
 )
-JsonText = OutputStream.getvalue()
+print(Result.adapter)
+print(len(Stream.getvalue()))
 ```
+
+Expect `interchange.json` and a positive character count.
+A character count can differ from the encoded byte count.
 
 The stream write uses temporary storage before the output policy check.
 After that check, the final write uses the caller's stream.

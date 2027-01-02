@@ -113,7 +113,27 @@ def edit_sizes(sizes, name, driver):
     return {**sizes, driver: sizes[driver] * step if name == "circle" else round(sizes[driver] * step, 4)}
 
 
+def check_sketch_sizes(model, values, locator, epoch):
+    sizes = ReadPartSizes(model)
+    for profile in model.sketches:
+        for driver in profile.parameter_ids:
+            if driver not in sizes:
+                continue
+            for length in (sizes[driver] * 1.1, round(sizes[driver] * 1.01, 3)):
+                wanted = {**sizes, driver: length}
+                edited = read_text(ToJson(SetPartSizes(model, wanted)))
+                rebuilt = RestorePart(edited, locator, values)
+                readback = ProjectPartJson(rebuilt, locator, epoch)
+                actual = ReadPartSizes(readback)
+                demand(actual[driver] * 0.001 == length * 0.001, "sketch metre word changed")
+                demand(generate(rebuilt, locator, epoch) == generate(RestorePart(
+                    read_text(ToJson(SetPartSizes(model, actual))), locator, values), locator, epoch),
+                    "sketch size changed the regenerated archive")
+
+
 def check_edits(family, model, receipt, locator, epoch):
+    if family in ("circle", "sized"):
+        check_sketch_sizes(model, values_for(receipt, epoch, locator), locator, epoch)
     sizes = ReadPartSizes(model)
     owners = {row.id: row for row in model.parameters}
     edits = {}
