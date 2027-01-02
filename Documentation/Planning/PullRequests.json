@@ -6940,13 +6940,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1030",
       "author": "fyoz",
       "headBranch": "codex/sw-joined-axis-read-01a2d14d",
-      "headSha": "a7f95e469fdaebf4a5aec256b2966dc0f1b81b96",
+      "headSha": "b8b1c7e4b8e778c2b9e473069cf28bcc3b0b10f6",
       "baseBranch": "main",
       "baseSha": "b915be6391cdb79542501131fd113bdfd0a12bd4",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T07:29:45Z"
+      "updatedAt": "2027-01-02T08:28:01Z"
     },
     {
       "number": 1031,
@@ -7012,14 +7012,14 @@
       "headBranch": "codex/sw-hinge-plane-01a2d14d",
       "headSha": "f977fd6e03dc4b3d1a3939bfffd9134ae2f5faff",
       "baseBranch": "codex/sw-joined-axis-read-01a2d14d",
-      "baseSha": "a7f95e469fdaebf4a5aec256b2966dc0f1b81b96",
+      "baseSha": "b8b1c7e4b8e778c2b9e473069cf28bcc3b0b10f6",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
       "updatedAt": "2027-01-02T07:56:37Z"
     }
   ],
-  "ObservedAt": "2027-01-02T08:27:30Z",
+  "ObservedAt": "2027-01-02T08:28:30Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

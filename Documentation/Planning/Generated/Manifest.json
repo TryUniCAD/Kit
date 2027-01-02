@@ -2,12 +2,12 @@
   "MainRevision": "b915be6391cdb79542501131fd113bdfd0a12bd4",
   "ObservedOn": "2027-01-02",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "d0004e1137ffa33dba1348352ba0d8a75fc9642655896067b281f4baa28c4bdf",
+    "Documentation/Planning/Links.json": "8d01c95b2a969c00e163274d622ef8f19bd2b9d57cecd30fcd9ba7cc7cb07f9a",
     "Documentation/Planning/SupplementalLinks.json": "134debf9e7d8d1221f5dce4333f683563851d07e7167cdf0a54a6bf9ea68e20c",
-    "Documentation/Planning/PullRequests.json": "211a174c7bfffc572ee4bd54f1fa4762d5028fc68dd85131f9569b448e6f6151",
+    "Documentation/Planning/PullRequests.json": "8e321bd28d87e7099d83f6acdb2b170996e5a8bfaa069748fab42ac909358c53",
     "Documentation/Planning/SdkScopes.json": "3881e7e691d50afa7529b4325982e28b8e04fe546457085dd69cf46234bcf555",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
-    "Documentation/Maintenance/ConversionBacklog.md": "b31de60a47ee97bce9593c0c72af691baddaeac4b1cbb5aece007ef39a52e34b",
+    "Documentation/Maintenance/ConversionBacklog.md": "d2e8231740dd0a57ef86339f9f42f96bbbb229d3628272d4efcbd4b9f71d560c",
     "Documentation/Reference/Research/AutomationSteps.md": "212ad999c7af1275e73ff64ebbc126938a545f6f5d2faa09644fa78e24282ad3",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
@@ -21,10 +21,10 @@
     "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
     "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 173,
+  "ParentTasks": 174,
   "RegisterRows": 90,
   "Scopes": 4580,
   "OpenPullRequests": 188,
   "DeliveryRecords": 441,
-  "ProseClaims": 157
+  "ProseClaims": 158
 }

@@ -255,6 +255,16 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:reference:reference-axis",
+      "TaskId": "B08-JoinedAxisEdits",
+      "Boundary": "Regenerate the finite Top and Right axis above an edited origin plate and raised boss, preserving both ordered selections. Exclude saved and patterned axes.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:reference-axis",
       "TaskId": "B08-JoinedAxisRead",
       "Boundary": "Recover the generated finite intersection axis above two joined profiles on the Front plane. Keep saved data and all native campaigns separate. No publication or catalogue qualification.",
       "Stages": {
