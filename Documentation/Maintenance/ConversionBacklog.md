@@ -149,7 +149,9 @@ This task does not change the supported format boundary or close B14 release qua
 Status is active. [Task 365781562](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365781562) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
 Branch `codex/sw-pocket-edits-01a2d14d`. Delivery PR pending. Work on 2027-01-02 builds on [#1017](https://github.com/TryUniCAD/Kit/pull/1017) at `75c08242753fa23778b82b1a56ee2128aa34e6f1`.
 Edit the stock depth, independent cut depth and any radial driver in millimetres. Reconstruct the original from editable JSON alone, reject inconsistent histories and invalid clearances, preview the new solid and restore the baseline. Require shared checks. No native writing.
-Use the [verified generated pocket reader](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedPocketSolids.md) and their disclosed designs. No reserved data or native resource. The campaign, original source selection and measured publication remain separate.
+Use the [verified generated pocket reader](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedPocketSolids.md) and its disclosed designs. No reserved data or native resource. The campaign, original source selection and measured publication remain separate.
+
+[Offline edits](../Changes/Commands/Parts/SolidworksPocketEdits.md#evidence) at `0789e37ec509888a02aedfbd213fe8e5febd2731` and `df1625189037ec05d2fa717ac3343b654baf2f7d` cover 44 paired-mode edits plus three combined changes with default Windows compression. All restored the original JSON. No native attempts.
 
 ### B08-PocketSolids
 

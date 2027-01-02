@@ -1,0 +1,129 @@
+{
+  "files": [
+    {
+      "actual": {
+        "sldprt:parameter:19:D1": 25.25,
+        "sldprt:parameter:25:D1": 4.625,
+        "sldprt:parameter:27:D1": 22.125
+      },
+      "area": 7784.9465715112365,
+      "centroid": [
+        -0.1578529005371679,
+        0.11838967540287593,
+        12.686661289272331
+      ],
+      "compression": "host",
+      "initial": {
+        "sldprt:parameter:19:D1": 18.0,
+        "sldprt:parameter:25:D1": 5.6,
+        "sldprt:parameter:27:D1": 4.2
+      },
+      "json": "80858be9431e78c7514a94f30d3d64602a6f622f0a54a023c21fc395fba88d79",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketA.SLDPRT",
+      "name": "SdkPocketA",
+      "projection": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+      "requested": {
+        "sldprt:parameter:19:D1": 25.25,
+        "sldprt:parameter:25:D1": 4.625,
+        "sldprt:parameter:27:D1": 22.125
+      },
+      "sha256": "c7b0adfa24f7a63de6e9e055aef8d6afa53adb2a00fff6f5a3436149e1778e30",
+      "solid": "13e810151f5ddca7260865886936787399e75fc893c9fba2896e6c26f1399e9e",
+      "topology": [
+        1,
+        1,
+        8,
+        10,
+        14,
+        10,
+        28
+      ],
+      "undo": "e083f75a6415b092b3a0e2cb3f2b7989af74a72f715fdbee84ed2647cc04486b",
+      "volume": 37675.93605338027
+    },
+    {
+      "actual": {
+        "sldprt:parameter:19:D1": 25.25,
+        "sldprt:parameter:25:D1": 9.25,
+        "sldprt:parameter:27:D1": 22.125
+      },
+      "area": 10053.686571511238,
+      "centroid": [
+        0.2045145504387089,
+        -0.04090291008774177,
+        12.670650569294354
+      ],
+      "compression": "host",
+      "initial": {
+        "sldprt:parameter:19:D1": 11.7,
+        "sldprt:parameter:25:D1": 6.8,
+        "sldprt:parameter:27:D1": 2.3
+      },
+      "json": "296fc98c4550bdbfeb21e9879e8e81268db0332d6613ba1b5e5c3952f4baf5dd",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketWideBeta.SLDPRT",
+      "name": "SdkPocketWideBeta",
+      "projection": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+      "requested": {
+        "sldprt:parameter:19:D1": 25.25,
+        "sldprt:parameter:25:D1": 9.25,
+        "sldprt:parameter:27:D1": 22.125
+      },
+      "sha256": "5f66f79c5bc1eb04837bb7dba8deb4e99acef5a8ad52cd9b4cdada34a7ad7a32",
+      "solid": "ea151e0ec675debebfd46c68f8205fd09734a091805da02cf7ff2619d053b21f",
+      "topology": [
+        1,
+        1,
+        8,
+        10,
+        14,
+        10,
+        28
+      ],
+      "undo": "5855db2891455a8367af5e1e9d19ef4cff6c92588feff04a0a17ca6fb6bc016b",
+      "volume": 50889.76605338027
+    },
+    {
+      "actual": {
+        "sldprt:parameter:19:D1": 25.25,
+        "sldprt:parameter:26:D1": 22.125
+      },
+      "area": 10276.623447177528,
+      "centroid": [
+        -0.14939191021655515,
+        -0.08479000309588265,
+        12.656543899961266
+      ],
+      "compression": "host",
+      "initial": {
+        "sldprt:parameter:19:D1": 14.3,
+        "sldprt:parameter:26:D1": 3.8
+      },
+      "json": "c1a5891a33fafaf1754be1ec520faf5f452819b6fa465fce3d56021ca2819751",
+      "locator": "C:\\Kit\\Pockets\\SdkPocketFree.SLDPRT",
+      "name": "SdkPocketFree",
+      "projection": "5d75be14cd0e8eea1d90d8a15ec75797a143d50ea22b899c403d6bdf74f847b4",
+      "requested": {
+        "sldprt:parameter:19:D1": 25.25,
+        "sldprt:parameter:26:D1": 22.125
+      },
+      "sha256": "93075e724d0d7c0de11e3d31f820037d340e9c5bfb51ca663413a63b3431e350",
+      "solid": "118eed65fe1753b1c688d7c0f8fade752b547ca7c92b3e15bf357ff4607d81b6",
+      "topology": [
+        1,
+        1,
+        8,
+        10,
+        14,
+        10,
+        28
+      ],
+      "undo": "5d75be14cd0e8eea1d90d8a15ec75797a143d50ea22b899c403d6bdf74f847b4",
+      "volume": 57876.93243328606
+    }
+  ],
+  "platform": "Windows",
+  "python": "3.14.6",
+  "revision": "df1625189037ec05d2fa717ac3343b654baf2f7d",
+  "session": "offline",
+  "zlib": "1.3.1.zlib-ng"
+}

@@ -91,6 +91,8 @@ keep validation enabled and supply the envelope in `values["solidworks_native_me
 Native stream output also needs `values["final_destination"]`.
 `convert` always constructs writer options with validation enabled.
 
+For [generated blind pockets](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedPocketSolids.md), use [pocket edits](../../Changes/Commands/Parts/SolidworksPocketEdits.md) with `EditPartSizes` and `PreviewPart`. Select the stock depth, optional radius or diameter and cut depth by parameter ID in millimetres. The returned design can be saved as JSON. Native publication remains unqualified.
+
 For [generated capsule bosses](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedCapsuleSolids.md), `open_document` returns the ordered closed sketch, forward depth in millimetres and six-face solid. Set `include_brep=False` to omit the solid. Both read modes verify every logical stream. Arbitrary mixed profiles and public capsule writing remain outside this path.
 
 Use [capsule depth editing](../../Changes/Commands/Parts/SolidworksCapsuleDepth.md) to set the single D1 by parameter ID with `EditPartSizes`. Save the returned design as JSON. `PreviewPart` derives a separate solid from the current depth and the verified original sketch.
