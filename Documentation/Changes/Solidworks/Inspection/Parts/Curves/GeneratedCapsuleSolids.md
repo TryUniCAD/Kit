@@ -35,3 +35,7 @@ The [shared cases](../../../../../../tests/Convert/Solidworks/CapsuleReading) co
 ## Limits
 
 The diagnostic about the missing native name record for Lights and Cameras remains. This work covers generated parts only. It adds no general mixed contour, native slot tool, geometric constraints, radius or length dimensions, public export or measured SOLIDWORKS acceptance. Native controls, edits, rebuilds and fresh reopen remain outstanding. No reserved input was opened. Rank 14 remains incomplete.
+
+## Round-trip guard
+
+Use the same arc reconstruction as preparation and verify design-only reads against the complete archive. Exercise three short translated centre lines in both read modes. [Details](../../../../../Gotchas/Conversion/Solidworks/Readers/Sketch/CapsuleDesignCache.md). Shared execution of the new cases is pending.

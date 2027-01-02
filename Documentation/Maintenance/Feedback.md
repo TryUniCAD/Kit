@@ -14,8 +14,8 @@ For a security vulnerability, use the [private reporting procedure](../../.githu
 
 ## Report the defect
 
-1. Open the [repository issue list](https://github.com/TryUniCAD/Kit/issues).
-2. Check for an existing report about the same defect.
+1. Find the relevant change in the [repository pull requests](https://github.com/TryUniCAD/Kit/pulls).
+2. Check the discussion for an existing report about the same defect.
 3. Identify the page and section.
 4. State the task you attempted.
 5. Quote the shortest text needed to identify the problem.
@@ -23,7 +23,9 @@ For a security vulnerability, use the [private reporting procedure](../../.githu
 7. State the observed result.
 8. Include a public reproduction only when disclosure is permitted.
 
-The issue is the feedback record.
+Use the relevant PR discussion for public feedback when repository issues are disabled.
+If no suitable discussion exists, retain a sanitized record for the maintainer.
+Keep individual [first-use observations](FirstUseEvaluation.md) private.
 A report does not establish that the product or documentation caused the failure.
 
 ## Triage the report
@@ -46,7 +48,7 @@ Do not convert an unsupported feature into a documentation promise.
 5. Identify the revision that contains the correction.
 
 Expected result: the report points to a reviewed correction and states any remaining limitation.
-An issue closure alone does not prove that a published wiki contains the correction.
+A closed report alone does not prove that a published wiki contains the correction.
 
 ## Related information
 

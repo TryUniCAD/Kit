@@ -1,3 +1,4 @@
+from interchange.Features.Mirrors.BoundMirror import BoundMirror
 from interchange.Features.Offsets.FaceOffset import FaceOffset
 from interchange.Features.Distance.DistanceCut import DistanceCut
 from interchange.document.Models.DocumentModel import CadDocument
@@ -17,6 +18,10 @@ KOperations = frozenset(Value.value for Value in BooleanOp)
 def FeatureFindings(Document: CadDocument) -> tuple[str, ...]:
     Findings: list[str] = []
     for StepValue in Document.feature_timeline:
+        if isinstance(StepValue.definition, BoundMirror):
+            Findings.append(
+                f"{Document.source.path}: mirror {StepValue.id} has no qualified writer"
+            )
         if isinstance(StepValue.definition, FaceOffset):
             Findings.append(
                 f"{Document.source.path}: face offset {StepValue.id} has no qualified geometry evaluator"

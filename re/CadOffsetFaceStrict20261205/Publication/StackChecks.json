@@ -1,0 +1,29 @@
+{
+  "SourceRevision": "c15688837bd2a3fa16210a9faf51d99bcb66b91a",
+  "AcceptedParent": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
+  "Source025PinsPreserved": 4916,
+  "SdkChanges": 0,
+  "SourcePinRefreshNeeded": false,
+  "OffsetArchiveProcess": {
+    "passed": 42,
+    "seconds": 21.78,
+    "receipt": "StackIntegrationResults.xml",
+    "sha256": "1ccbd8f4f955b4893650c70e8cc1518e3fe4ba9281fbd80d6b298ed88d7b9eb0"
+  },
+  "PlanningBuildCheck": "passed",
+  "PathPolicy": {
+    "mode": "full tree",
+    "paths": 23697,
+    "result": "passed"
+  },
+  "Formatter": "6pages and JSON files passed",
+  "LinksBytes": 159406,
+  "PullRequestsBytes": 154256,
+  "SourceLimitsUnchanged": true,
+  "ParentRowsValueIdentical": true,
+  "AllOriginal35ClaimsPreserved": true,
+  "PolicyPreflights": "RejectedPolicyPreflights.json; neither invocation executed; no indirect retry",
+  "Review": "No configured review requested; root final stack base and policy coordination required",
+  "NativeCalls": 0,
+  "CompletedFeatures": 0
+}

@@ -1,3 +1,6 @@
+from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.ReadCapArcs import (
+    ReadCapArcs,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Capsules.Owners.CapsuleOwner import (
     CapsuleOwner,
 )
@@ -6,9 +9,6 @@ from convert.adapters.solidworks.Core.TypedResolved.Capsules.Owners.CheckCapEdge
 )
 from convert.adapters.solidworks.Core.TypedResolved.Capsules.Owners.CheckCapSketch import (
     CheckCapSketch,
-)
-from convert.adapters.solidworks.Core.TypedResolved.Capsules.Owners.ReadCapArcs import (
-    ReadCapArcs,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Capsules.Owners.ReadCapFeatures import (
     ReadCapFeatures,

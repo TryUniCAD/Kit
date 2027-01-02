@@ -1,6 +1,6 @@
 from dataclasses import replace as ReplaceValue
 
-from convert.adapters.solidworks.Core.Preparation.Readback.ExactMm import ExactMm
+from convert.adapters.solidworks.Core.Preparation.Readback.ExactMm import SketchMm
 from interchange.Core.Common import FreezeMapping
 from interchange.Enums.EnumGeometry import GeometryKind
 from interchange.geometry.Models.GeometryCurves import LineGeometry, PointGeometry
@@ -18,10 +18,11 @@ from interchange.Records.RecordParameter import Parameter
 def ReadColdCorner(Point: PlaneVector, Sizes: tuple[Parameter, ...]) -> PlaneVector:
     Values: list[float] = []
     for Coordinate, Driver in zip((Point.x, Point.y), Sizes, strict=True):
-        if Coordinate not in (0.0, Driver.value.value):
+        Length = float(Driver.value.value)
+        if Coordinate not in (0.0, Length, round(Length * 0.001 * 1000, 12)):
             raise ValueError("SOLIDWORKS cold rectangle corner disagrees with its size")
         Values.append(
-            ExactMm(Driver.attributes.get("native_value"), Coordinate)
+            SketchMm(Driver.attributes.get("native_value"), Length)
             if Coordinate
             else 0.0
         )
@@ -162,7 +163,7 @@ def ReadColdDims(
                 owner_id=Original.id,
                 value=ReplaceValue(
                     Driver.value,
-                    value=ExactMm(
+                    value=SketchMm(
                         Driver.attributes.get("native_value"),
                         float(Driver.value.value),
                     ),

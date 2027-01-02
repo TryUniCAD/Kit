@@ -25,12 +25,15 @@ flowchart TD
     O --> Q["Generate the part without donor data"]
     Q --> WCheck["Check writer evidence<br/>Edit, rebuild, reopen and final control"]
     P --> Private["Check private capture receipts<br/>and paired measurements"]
-    Private --> R{"Do unseen cases and<br/>regressions pass?"}
-    WCheck --> R
+    Private --> Frozen["Check the training inventory and missing files<br/>Reserve fresh cases before comparison"]
+    Frozen --> R{"Do unseen cases and<br/>regressions pass?"}
+    WCheck --> Attest["Match six dispatches to charges and replay both builds<br/>Require independent native evidence"]
+    Attest --> R
     R -->|No| S["Save the counterexample<br/>Reserve new blind cases"]
     R -->|Yes| T["Apply the verified rule<br/>within its reviewed scope"]
     S --> U["Checkpoint outcome, evidence and next action"]
-    T --> Retry["Retry the original files<br/>Compare fields, history and links"]
+    T --> Match["Match originals and compare worker decisions<br/>Keep ambiguous and reserved inputs on hold"]
+    Match --> Retry["Retry the original files<br/>Compare fields, history and links"]
     Retry --> Proof{"Did the original gap close<br/>without regressions?"}
     Proof -->|Yes| U
     Proof -->|No| S
@@ -42,7 +45,8 @@ flowchart TD
     SelectNext -->|No| WaitForChange["Record blockers and wait for<br/>new evidence or access"]
     WaitForChange -->|Changed| A
     Resume["Restart"] --> Reconcile["Reconcile attempts, holds and operator controls"]
-    Reconcile --> U
+    Reconcile --> Backup["Rehearse paired configuration and exposure recovery<br/>Reconcile later reservations before reuse"]
+    Backup --> U
 
     subgraph Policy["At every stage"]
       Z["Level 0 · Deterministic · 90% target<br/>Search, plan, run, compare and accept"]
@@ -60,7 +64,7 @@ flowchart TD
     classDef model fill:#f2eaff,stroke:#8862bc,color:#432368
     classDef gate fill:#fff2d6,stroke:#bd8526,color:#55370b
     classDef record fill:#def5eb,stroke:#34876a,color:#164938
-    class IN,A,D,E,F,I,O,P,Q,Z,AA,Private,Retry,WCheck auto
+    class IN,A,D,E,F,I,O,P,Q,Z,AA,Private,Retry,WCheck,Frozen,Match,Attest,Backup auto
     class X,K,N,W,V,B,RP model
     class C,G,J,M,R,Y,FX,Done,SelectNext,Proof gate
     class H,L,S,T,U,AB,EndGoal,WaitForChange,Resume,Reconcile record
@@ -68,6 +72,6 @@ flowchart TD
     classDef built stroke:#16a34a,stroke-width:5px
     classDef partial stroke:#d97706,stroke-width:4px,stroke-dasharray:8 5
     classDef todo stroke:#9ca3af,stroke-width:1px
-    class A,AA,AB,C,D,E,F,FX,G,H,I,IN,J,K,L,O,P,Private,Retry,T,WCheck,RP,Reconcile,Resume,S,SelectNext,U,V,W,WaitForChange,X,Z built
-    class M,N,Q,R,Y partial
+    class A,AA,AB,C,D,E,F,FX,G,H,I,IN,J,K,L,O,P,Private,Retry,T,WCheck,RP,Reconcile,Resume,S,SelectNext,U,V,W,WaitForChange,X,Z,Frozen,Match built
+    class M,N,Q,R,Y,Attest,Backup partial
     class B,Done,EndGoal,Proof todo
