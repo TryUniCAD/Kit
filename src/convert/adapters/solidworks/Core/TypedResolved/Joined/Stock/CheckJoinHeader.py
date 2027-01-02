@@ -14,7 +14,11 @@ from convert.adapters.solidworks.Core.TypedResolved.RequireNative import Require
 
 # the model header must bind the document and both feature creation events to their actual native owners
 def CheckJoinHeader(
-    Linked: NativeLink, Filename: str, First: ArchiveNode, Second: ArchiveNode
+    Linked: NativeLink,
+    Filename: str,
+    First: ArchiveNode,
+    Second: ArchiveNode,
+    *Following: ArchiveNode,
 ) -> str:
     PartValue = RequireNative(Linked.ConfigValue.RootValue, "moPart_c")
     Fields = RequireNative(Linked.ConfigValue.HeaderValue, "moHeader_c").FieldsValue
@@ -31,7 +35,9 @@ def CheckJoinHeader(
     ):
         raise ValueError("joined part header disagrees with its model identity")
     Events = ReadLogItems(Fields.get("f20"), "moLogs_c")
-    for Owner, Event in zip((PartValue, First, Second), Events, strict=True):
+    for Owner, Event in zip(
+        (PartValue, First, Second, *Following), Events, strict=True
+    ):
         (Stamp,) = ReadLogItems(Event, "moStamp_c")
         if (
             FieldInt(Event.FieldsValue, "id") != NativeNodeId(Owner)

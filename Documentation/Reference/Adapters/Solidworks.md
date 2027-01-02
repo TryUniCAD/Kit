@@ -523,6 +523,8 @@ Both depths start at the Front plane. The smaller rectangle must rise above the 
 
 The internal [finite intersection axis](../../Changes/Solidworks/Construction/JoinedIntersectionAxis.md)
 can follow the origin-based joined pair. It retains Top and Right references and the clipped line.
+The [axis reader](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md)
+retains both ordered selections. The raised boss still owns the single solid.
 These candidates have no native publication evidence.
 
 Read these [generated joins](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md)

@@ -90,6 +90,9 @@ flowchart LR
   A12d-SharedPartFeatures --> B10-GeneratedPartJson
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-JoinedAxisRead["B08-JoinedAxisRead: Recover the generated finite axis and its support planes on joined stock"]
+  B08-JoinedAxis --> B08-JoinedAxisRead
+  B08-JoinedSolids --> B08-JoinedAxisRead
   B08-JoinedEdits["B08-JoinedEdits: Edit joined boss placement and independent depths with an analytic solid preview"]
   B08-JoinedSolids --> B08-JoinedEdits
   B08-JoinedAxis["B08-JoinedAxis: Prepare the finite Top and Right intersection axis on two joined rectangular bosses"]

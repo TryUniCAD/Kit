@@ -240,7 +240,6 @@
     1016,
     1017,
     1018,
-    1023,
     1024,
     1026,
     1027,
@@ -267,12 +266,24 @@
       }
     },
     {
+      "ScopeId": "sw:family:reference:reference-axis",
+      "TaskId": "B08-JoinedAxisRead",
+      "Boundary": "Recover the generated finite intersection axis above two joined profiles on the Front plane. Keep saved data and all native campaigns separate. No publication or catalogue qualification.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:extrude:boss-base-extrude",
       "TaskId": "B08-JoinedEdits",
       "Boundary": "Depth and sketch placement edits on one generated joined plate and boss. No vendor saves, public writing or generic booleans.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53268946099",
+          "Revision": "b915be6391cdb79542501131fd113bdfd0a12bd4"
         }
       }
     },
