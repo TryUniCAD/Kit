@@ -1,4 +1,7 @@
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
+from convert.adapters.solidworks.Archive.Bodies.Fields.SweepGhostRows import (
+    SweepGhostRows,
+)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 from convert.adapters.solidworks.Archive.Bodies.ReadBodyRows import ReadBodyRows
 from convert.adapters.solidworks.Archive.Bodies.ReadScopeValue import ReadScopeValue
@@ -24,6 +27,8 @@ def WriteGhostMut(FrameValue: WriteFrame, RuleValue: NativeField) -> None:
     Count = len(ReadBodyRows(Scope, RuleValue.CountValue))
     if Count > KGhostCountMask:
         raise BodyUnsupported("SOLIDWORKS ghost rows exceed their packed count")
+    if Count and (Count != 2 or not isinstance(Scope.FieldsValue, SweepGhostRows)):
+        raise BodyUnsupported("unqualified populated SOLIDWORKS ghost rows")
     Flags = ReadScopeValue(Scope, RuleValue.OtherName)
     if type(Flags) is not int or not KGhostFlagMin <= Flags <= KGhostFlagMax:
         raise ValueError("native ghost flags require a signed four bit integer")

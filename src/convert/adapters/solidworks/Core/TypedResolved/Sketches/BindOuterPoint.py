@@ -115,4 +115,15 @@ def BindOuterPoint(
         )
     except (TypeError, ValueError):
         return Marker
-    return Replace(Marker, ProxyMetres=Metres, ProxyOwner=Owner)
+    IsOrigin = any(
+        Feature.object_id == Owner[0]
+        and Feature.native_stream == Sketch.native_stream
+        and Feature.class_name == "moOriginProfileFeature_c"
+        for Feature in Features
+    )
+    return Replace(
+        Marker,
+        ProxyMetres=Metres,
+        ProxyOwner=Owner,
+        construction=Marker.construction or IsOrigin,
+    )
