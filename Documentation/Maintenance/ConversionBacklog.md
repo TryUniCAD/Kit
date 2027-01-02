@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-StraightSlot
+
+Status is active. [Task 366116896](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366116896) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-straight-slot-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1014](https://github.com/TryUniCAD/Kit/pull/1014) at `0c15e79083fcd3ccb8ac6e920eb38ccf1d8bef25`. Integration must follow that analytic body.
+Derive the two sides, two caps, construction segment and midpoint on the Front plane. Rebuild an analytic blind extrusion from width, length, heading and depth edits. Confirm exact restoration, centre and overall length conventions, translated and rotated cases and refusal of degenerate data. No interpretation of the saved length_type, vendor slot feature, file publication, new native session or catalogue acceptance.
+[Rank 17](../Reference/Research/SolidworksWriterCoverage.md#ranked-table) needs independent slot geometry. Reuse the [#756 membership evidence](../Changes/Solidworks/Archive/Sketches/SavedSketchPatternRecords.md) without assigning meanings to stored cap order. Keep the saved reader, #1015 depth editor and native slot record separate. No native resource.
+
 ### B08-CapsuleRead
 
 Status is checking. [Task 365651801](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365651801) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
