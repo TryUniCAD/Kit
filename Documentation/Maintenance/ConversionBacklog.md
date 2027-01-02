@@ -144,6 +144,15 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-SharedPocket
+
+Status is checking. [Task 365754606](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365754606) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-shared-pocket-01a2d14d`. [PR #1016](https://github.com/TryUniCAD/Kit/pull/1016) opened at `1a84a1c2895260e5c45c240c5b890096f45b2989` ([delivery 365765783](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365765783)). Work on 2027-01-02 builds on [#1015](https://github.com/TryUniCAD/Kit/pull/1015) at `b39496ede2e31e2ceac539919f725f363f7d4bef`.
+Construct a rectangular boss and interior blind circular cut with separate depths on the Front Plane. Support radius, diameter and free circles, refuse invalid or unowned cuts, verify typed results on the disclosed designs and pass shared checks. No native qualification.
+Use the disclosed [B04-SW2026-CUT research](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/SdkBlindPocket2026.md) for shared construction only. No sealed sources or native resource. The existing campaign, original source selection and measured publication remain separate.
+[Offline evidence](../Changes/Solidworks/Construction/SharedBlindPockets.md#evidence) at `34d31ed7f0a9042d993e313fd91fc7ca07e815aa` covers twelve Windows SDK archives, three designs and six depth comparisons across two compression modes. Geometry and native verification remain open.
+On 2027-01-02, integrate [#1015](https://github.com/TryUniCAD/Kit/commit/c55eb482a83ff6fc466cb0cb1492c60689402bf4). Keep the joined stock evidence alongside single-stock blind pocket preparation. Shared cases still require both clearance checks and both encodings. Earlier Windows results apply to the recorded revision only. Native acceptance remains open.
+
 ### B08-CapsuleDepth
 
 Status is checking. [Task 365667014](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365667014) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

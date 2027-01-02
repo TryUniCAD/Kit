@@ -64,7 +64,7 @@ def MakeStockBoss(
         SettingsValue.DesignIntent,
         SettingsValue.SelectedLeader,
         Allocator,
-        IndependentStock=IndependentStock,
+        IceOwner=IndependentStock,
     )
     EndValue = MakeEndSpec(
         "blind",

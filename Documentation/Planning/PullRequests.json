@@ -6708,7 +6708,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T15:08:34Z"
+      "updatedAt": "2027-01-02T15:11:25Z"
     },
     {
       "number": 1014,
@@ -6730,13 +6730,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1015",
       "author": "fyoz",
       "headBranch": "codex/sw-capsule-edits-01a2d14d",
-      "headSha": "b39496ede2e31e2ceac539919f725f363f7d4bef",
+      "headSha": "c55eb482a83ff6fc466cb0cb1492c60689402bf4",
       "baseBranch": "codex/sw-capsule-read-01a2d14d",
       "baseSha": "73cbaeae2cfb34a7c821c31f977618d34fa89431",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T01:12:23Z"
+      "updatedAt": "2027-01-02T15:12:05Z"
     },
     {
       "number": 1016,
@@ -6746,7 +6746,7 @@
       "headBranch": "codex/sw-shared-pocket-01a2d14d",
       "headSha": "6fe04093ceb1618c727bff20337f5ae260a996e1",
       "baseBranch": "codex/sw-capsule-edits-01a2d14d",
-      "baseSha": "b39496ede2e31e2ceac539919f725f363f7d4bef",
+      "baseSha": "c55eb482a83ff6fc466cb0cb1492c60689402bf4",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7324,10 +7324,10 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T15:08:22Z"
+      "updatedAt": "2027-01-02T15:11:58Z"
     }
   ],
-  "ObservedAt": "2027-01-02T15:10:49Z",
+  "ObservedAt": "2027-01-02T15:12:37Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
