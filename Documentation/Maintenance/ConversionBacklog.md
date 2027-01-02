@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-RingBoss
+
+Status is active. [Task 365931751](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365931751) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-ring-boss-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1029](https://github.com/TryUniCAD/Kit/pull/1029) at `5cf9ff0740c2f47fa57b26eb4e8d66c2d1f1d26e` for development and its acceptance for integration.
+Admit one fixed centre, two circles and separately owned radius and depth drivers. Serialize the generated first-body blind graph and recover the actual stream owners, exercising coherent edits and refusals. Exclude inferred region selections, exact saved caches, publication and native acceptance.
+Use [the published annular model](../../re/solidworks/WriterResearch/AnnularBoss/AnnularModel.py) from [#440](https://github.com/TryUniCAD/Kit/pull/440). Keep the explicit Merge request separate from the first-body effect. Preserve Stephen316’s measured writer scope, SwarmSolidworksClosure, saved partitions, #749 and #239. No discovery, reserved data or native resource.
+
 ### B08-PairedRadii
 
 Status is checking. [Task 365920137](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365920137) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

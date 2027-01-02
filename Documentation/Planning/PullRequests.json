@@ -6926,16 +6926,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1029",
       "author": "fyoz",
       "headBranch": "codex/sw-paired-radii-01a2d14d",
-      "headSha": "0ed0d07b9aff0d970fc67107349ff4c842aed350",
+      "headSha": "5cf9ff0740c2f47fa57b26eb4e8d66c2d1f1d26e",
       "baseBranch": "main",
       "baseSha": "3c05335716e0b3706b49766f27e41eea138ee299",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T05:58:45Z"
+      "updatedAt": "2027-01-02T06:02:02Z"
     }
   ],
-  "ObservedAt": "2027-01-02T05:58:55Z",
+  "ObservedAt": "2027-01-02T06:05:23Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
