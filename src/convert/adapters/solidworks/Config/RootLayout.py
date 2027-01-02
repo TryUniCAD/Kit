@@ -15,6 +15,10 @@ KConfigGen = 19000
 KRootClass = "moPart_c"
 
 
+# cold publication must reparse the packaged grammar without opening files during a write
+KLayoutData = ReadPackage("convert.adapters.solidworks.Config", "RootLayout.json")
+
+
 # staged layout scopes prevent early wildcard children from seeing later definitions
 @DataClass(frozen=True, slots=True)
 class PartLayouts:
@@ -25,10 +29,9 @@ class PartLayouts:
 
 # the format grammar must remain available when the package is installed alone
 def LoadPartLayouts() -> PartLayouts:
-    Resource = ReadPackage("convert.adapters.solidworks.Config", "RootLayout.json")
-    if Resource is None:
+    if KLayoutData is None:
         raise ArchiveError("missing packaged configuration layout")
-    Value: object = JsonModule.loads(Resource.decode("utf-8"))
+    Value: object = JsonModule.loads(KLayoutData.decode("utf-8"))
     if not IsLayoutObject(Value):
         raise ArchiveError("invalid packaged configuration layout")
     return PartLayouts(
