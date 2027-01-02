@@ -14,6 +14,7 @@ from interchange.geometry.Models.GeometryCurves import CircleGeometry
 from interchange.geometry.Models.VectorSpace import SpaceVector
 from tests.Convert.Solidworks.PocketWriting.MakePocketDoc import (
     KPocketCases,
+    MakePocketCase,
     MakePocketDoc,
 )
 
@@ -47,6 +48,31 @@ def TestCutOwners() -> None:
         RefusePocket(Replace(Document, parameters=(Changed, Length, Radial)))
     Solid = Replace(Document.bodies[0], final_feature_id=Stock.id)
     RefusePocket(Replace(Document, bodies=(Solid,)))
+
+
+# the radial and depth dimensions must not share an owner even if the driver ids are unique
+def TestPocketAlias() -> None:
+    Document = MakePocketDoc("SdkPocketA")
+    Outline, Profile = Document.sketches
+    Stock, Cutter = Document.feature_timeline
+    Driver, Length, Radial = Document.parameters
+    RefusePocket(
+        Replace(
+            Document,
+            sketches=(Outline, Replace(Profile, id=Cutter.id)),
+            feature_timeline=(Stock, Replace(Cutter, sketch_id=Cutter.id)),
+            parameters=(Driver, Length, Replace(Radial, owner_id=Cutter.id)),
+        )
+    )
+
+
+# a millimetre tangent may appear to leave a positive gap when converted to metres
+def TestPocketTangent() -> None:
+    Label = "SdkPocketFree"
+    Model = KPocketCases[Label]._replace(
+        Width=26.0, Height=33.0, Center=(2.0, 0.0), Radius=11.0
+    )
+    RefusePocket(MakePocketCase(Label, Model))
 
 
 # a blind pocket must leave a real floor and advance along the stock normal
@@ -95,6 +121,16 @@ def TestToolDrive() -> None:
         RefusePocket(Replace(Document, sketches=(Outline, Changed)))
     Driver, Length, Radius = Document.parameters
     Wrong = Replace(Radius, owner_id=Outline.id)
+    RefusePocket(Replace(Document, parameters=(Driver, Length, Wrong)))
+
+
+# distinct millimetre driver values can round to the same metre length
+def TestPocketRadial() -> None:
+    Label = "SdkPocketA"
+    Model = KPocketCases[Label]._replace(Radius=7.8203125)
+    Document = MakePocketCase(Label, Model)
+    Driver, Length, Radial = Document.parameters
+    Wrong = Replace(Radial, value=Replace(Radial.value, value=7.820312500000001))
     RefusePocket(Replace(Document, parameters=(Driver, Length, Wrong)))
 
 

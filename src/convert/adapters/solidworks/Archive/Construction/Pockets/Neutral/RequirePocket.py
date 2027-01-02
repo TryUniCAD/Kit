@@ -33,6 +33,16 @@ def RequirePocket(DocumentValue: CadDocument) -> None:
     Config = DocumentValue.configurations[0]
     if Support.name != "Front Plane" or Config.active is not True:
         raise ValueError("pocket requires the active configuration and Front Plane")
+    Identifiers = (
+        Support.id,
+        *(Sketch.id for Sketch in DocumentValue.sketches),
+        *(Feature.id for Feature in DocumentValue.feature_timeline),
+        *(Driver.id for Driver in DocumentValue.parameters),
+    )
+    if any(not ReadStyleText(Key, "pocket id").strip() for Key in Identifiers) or len(
+        set(Identifiers)
+    ) != len(Identifiers):
+        raise ValueError("pocket owner and driver ids must be distinct and nonempty")
     Names = (
         Support.name,
         *(Sketch.name for Sketch in DocumentValue.sketches),

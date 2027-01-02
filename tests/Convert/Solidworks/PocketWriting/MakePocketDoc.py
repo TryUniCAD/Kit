@@ -81,7 +81,13 @@ def MakeToolSketch(
 
 # placing the cut driver first forces depth resolution by actual ownership instead of timeline position
 def MakePocketDoc(Label: str, CutDepth: float | None = None) -> CadDocument:
-    Model = KPocketCases[Label]
+    return MakePocketCase(Label, KPocketCases[Label], CutDepth)
+
+
+# independent stock and cutter values expose tangent cases at the unit conversion boundary
+def MakePocketCase(
+    Label: str, Model: PocketCase, CutDepth: float | None = None
+) -> CadDocument:
     Right, Upper = Model.Width / 2, Model.Height / 2
     Corners = ((-Right, -Upper), (Right, -Upper), (Right, Upper), (-Right, Upper))
     Original = MakePlainDoc(Label, Corners, Model.StockDepth)

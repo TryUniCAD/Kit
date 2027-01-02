@@ -9,6 +9,12 @@ from convert.adapters.solidworks.Archive.Construction.Part.Neutral.ReadCircGeom 
 from convert.adapters.solidworks.Archive.Construction.Part.Neutral.ReadLength import (
     ReadLength,
 )
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.ReadRectSketch import (
+    ReadRectSketch,
+)
+from convert.adapters.solidworks.Archive.Construction.Pockets.Neutral.CheckPocketWall import (
+    CheckPocketWall,
+)
 from convert.adapters.solidworks.Archive.Construction.Pockets.Neutral.PocketPlan import (
     PocketPlan,
 )
@@ -38,6 +44,7 @@ def ProjectPocket(DocumentValue: CadDocument) -> PocketPlan:
     Definition = Stock.definition
     if (
         type(Definition) is not ExtrudeFeature
+        or Definition.length != StockDepth.value
         or Definition.symmetric is not False
         or Definition.reversed is not False
     ):
@@ -54,7 +61,9 @@ def ProjectPocket(DocumentValue: CadDocument) -> PocketPlan:
     BossValue = ProjectPlain(StockDocument)
     if ReadLength(StockDepth.value) != BossValue.DepthValue:
         raise ValueError("pocket stock depth must match its driving length")
+    Authored = ReadCircGeom(Profile, 1.0)
+    CheckPocketWall(ReadRectSketch(Outline, 1.0), Authored)
     Circle = ReadCircGeom(Profile, 0.001)
-    ModeValue = ReadPocketMode(Profile, Circle, Radial)
+    ModeValue = ReadPocketMode(Profile, Circle, Radial, Authored.RadiusValue)
     EndValue = ReadPocketEnd(Stock, Pocket, CutDepth)
     return PocketPlan(BossValue, Profile.name, Pocket.name, Circle, EndValue, ModeValue)

@@ -97,7 +97,7 @@ def CheckCutEnd(Cutter: ArchiveNode) -> ArchiveNode:
 
 # independent decoding must recover the ordered profiles and separate live depths from the compressed archive
 def VerifyPocket(Archive: SldprtArchive, Model: PocketCase, Depth: float) -> None:
-    Linked = ReadNativeLink(Archive, 0, ReadSource=True)
+    Linked = ReadNativeLink(Archive, 0)
     Features = IndexFeatures(Linked)
     Nodes = tuple(Features.values())
     Roots = Nodes[-4:]

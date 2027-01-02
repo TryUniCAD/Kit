@@ -15,7 +15,7 @@ from interchange.Records.RecordParameter import Parameter
 
 # free circles must remain editable without acquiring a centre fix or an invented radial dimension
 def ReadPocketMode(
-    Profile: Sketch, Circle: CircleInput, Radial: Parameter | None
+    Profile: Sketch, Circle: CircleInput, Radial: Parameter | None, RadiusMm: float
 ) -> Literal["radius", "diameter"] | None:
     if Radial is None:
         if Profile.constraints:
@@ -31,6 +31,11 @@ def ReadPocketMode(
     IsDiameter = IsCircDiameter(Profile, Profile.entities[0].id, Radial.id)
     if len({Relation.id for Relation in Profile.constraints}) != 2:
         raise ValueError("pocket radial and centre relations require distinct ids")
-    if ReadLength(Radial.value) != Circle.RadiusValue * (2 if IsDiameter else 1):
+    Factor = 2 if IsDiameter else 1
+    if (
+        Radial.value.unit != "mm"
+        or Radial.value.value != RadiusMm * Factor
+        or ReadLength(Radial.value) != Circle.RadiusValue * Factor
+    ):
         raise ValueError("pocket radial dimension disagrees with its actual circle")
     return "diameter" if IsDiameter else "radius"
