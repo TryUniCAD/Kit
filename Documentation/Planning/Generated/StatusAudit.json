@@ -238,7 +238,6 @@
     1009,
     1010,
     1011,
-    1012,
     1013,
     1014,
     1015
@@ -305,6 +304,56 @@
       }
     },
     {
+      "ScopeId": "sw:family:document:drawing-document",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved 2026 metadata inspection only.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:drawing-sheet",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Named non-format sheets only.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-size",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved paper dimensions in metres.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-scale",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved sheet scale ratio only.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:baseview:model-view",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved view names and model references only.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:ellipse",
       "TaskId": "A12d-SharedPartFeatures",
       "Boundary": "One free Front-plane full ellipse boss with a driving depth",
@@ -334,7 +383,9 @@
       "Boundary": "Bind nested mate source bytes to the linked child revision and report failed sibling imports.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53203040519",
+          "Revision": "34ee9fc80b237a0bf35d7e9902976deee84c1e30"
         }
       }
     },
@@ -344,7 +395,9 @@
       "Boundary": "Isolate nested mate source failures without changing the #236 assembly writer or selecting alternate roots.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53203040519",
+          "Revision": "34ee9fc80b237a0bf35d7e9902976deee84c1e30"
         }
       }
     },
