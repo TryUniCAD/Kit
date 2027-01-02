@@ -18,6 +18,12 @@ from convert.adapters.solidworks.Archive.Construction.Part.MakePlannedPart impor
 from convert.adapters.solidworks.Archive.Construction.Part.Neutral.CirclePlan import (
     CirclePlan,
 )
+from convert.adapters.solidworks.Archive.Construction.Shells.MakeShellPart import (
+    MakeShellPart,
+)
+from convert.adapters.solidworks.Archive.Construction.Shells.OpenShellPlan import (
+    OpenShellPlan,
+)
 from convert.adapters.solidworks.Archive.Header.HeaderFields import KHeaderVersion
 from convert.adapters.solidworks.Archive.Header.ReadFileTable import GetFileRef
 from convert.adapters.solidworks.Archive.Header.ReadNativeHeader import ReadHeaderGraph
@@ -49,7 +55,13 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 # only profiles whose solid builders consume every geometric choice may leave regeneration
 KBossPlan: TypeAlias = (
-    CirclePlan | EllipsePlan | SizedPlan | ChmfPlan | SweepIntent | TwoStockPlan
+    CirclePlan
+    | EllipsePlan
+    | SizedPlan
+    | ChmfPlan
+    | SweepIntent
+    | TwoStockPlan
+    | OpenShellPlan
 )
 
 
@@ -76,7 +88,15 @@ def ProveBoss(
     PlanValue = PlanNative(Design)
     if not isinstance(
         PlanValue,
-        (CirclePlan, EllipsePlan, SizedPlan, ChmfPlan, SweepIntent, TwoStockPlan),
+        (
+            CirclePlan,
+            EllipsePlan,
+            SizedPlan,
+            ChmfPlan,
+            SweepIntent,
+            TwoStockPlan,
+            OpenShellPlan,
+        ),
     ):
         raise ValueError("Unsupported generated boss profile")
     Labels = ReadPartLabels(PlanValue)
@@ -89,6 +109,8 @@ def ProveBoss(
         Ordered = tuple(MakeStockPart(Design, Settings, PlanValue).StreamsValue.items())
     elif isinstance(PlanValue, ChmfPlan):
         Ordered = tuple(MakeChmfPart(Design, Settings, PlanValue).StreamsValue.items())
+    elif isinstance(PlanValue, OpenShellPlan):
+        Ordered = tuple(MakeShellPart(Design, Settings, PlanValue).StreamsValue.items())
     else:
         Ordered = tuple(
             MakePlannedPart(Design, Settings, PlanValue).StreamsValue.items()

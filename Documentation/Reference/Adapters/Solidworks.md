@@ -520,6 +520,7 @@ The [default reader](../../Changes/Solidworks/Inspection/Model/SolidworksGenerat
 [Sweep scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSweep.md)
 
 It can prepare one rectangle block with an inward open shell. SOLIDWORKS has not measured one, so none is published.
+The [default reader](../../Changes/Solidworks/Inspection/Model/SolidworksGeneratedShellSolid.md) returns a single solid with the end opening, uniform walls and floor after regenerating all ordered streams.
 [Shell scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedShell.md)
 
 A part of each of these families can be read, converted to Kit JSON, edited in its driving dimensions and written again.

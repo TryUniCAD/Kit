@@ -44,6 +44,13 @@ def near(actual, expected):
 def check_model(payload, case):
     name = case.NameValue
     model = open_document(payload, source_format=FORMAT, strict=True, include_brep=False)
+    solid = open_document(payload, source_format=FORMAT)
+    demand(model.brep is None and solid.brep is not None and not solid.brep_payloads
+           and len(solid.brep.faces) == 11 and model.feature_timeline == solid.feature_timeline
+           and model.parameters == solid.parameters and model.selections == solid.selections,
+           f"{name}: shell solid and design differ")
+    rebuilt = PrepareNative(solid, BytesIO(), case.WrittenAt, WriteOptions(values=options(case)))
+    demand(rebuilt.BytesValue == payload, f"{name}: strict readback changed the archive")
     boss, shell = (row for row in model.feature_timeline if str(row.kind) in ("extrusion", "shell"))
     sketch, = (row for row in model.sketches if row.id == boss.sketch_id)
     plane, = (row for row in model.support_planes if row.id == sketch.support_plane_id)

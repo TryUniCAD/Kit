@@ -185,7 +185,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:offset-face-chamfer | Offset face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:face-face-chamfer | Face face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:rib | Rib | Unmapped — check current claims |
-| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures, PR255, A08c-FinishExtentOwnership |
+| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | B08-GeneratedShellSolid, B08-GeneratedPartSdk, A12-PartWriterNative47, A12d-SharedPartFeatures, PR255, A08c-FinishExtentOwnership |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:neutral-plane-draft | Neutral plane draft | A08c-NeutralDraft |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:parting-line-draft | Parting line draft | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:step-draft | Step draft | Unmapped — check current claims |
