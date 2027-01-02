@@ -24,7 +24,7 @@ from EncoderRoundTrip.ToolingCheck import run_probe
 MODULE = "re/automation/InferenceGrid/Authoring/NativeReport.py"
 
 
-def repair_tooling(root, source, digest, store, profile, state, native_base, stop, *, reader=None, guard=None):
+def repair_tooling(root, source, digest, store, profile, state, native_base, stop, *, reader=None, guard=None, waiting=None):
     report = parse_metadata(pinned_file(source, digest))
     if not report.get("supervisor_failures"):
         return None
@@ -116,7 +116,7 @@ def repair_locked(root, source, digest, store, profile, state, native_base, stop
                            "frames": baseline.get("frames", [])}
                 reserved = reserve_profile(state, scope, request,
                     {"base": base, "native_base": native_base, "max_calls": profile["max_calls"],
-                     "modules": [MODULE], "finding": finding}, profile["max_calls"], stop)
+                     "modules": [MODULE], "finding": finding}, profile["max_calls"], stop, guard, waiting)
                 if reserved is None:
                     return {**result, "status": "blocked", "reason": "call_budget_exhausted"}
                 try:

@@ -60,3 +60,5 @@ Full current-head CI, configured approval and merge-group acceptance remain unav
 The motivating desktop run recorded 34 completed model calls and no patch proposals before native capture began.
 The retained profile had selected a historical catalogue as a synchronous prerequisite.
 This observation establishes the scheduling problem, not acceptance of the changed controller.
+
+See [shared reservation waits](../../Runtime/SharedReservationWait.md) for status and source checks during contention.
