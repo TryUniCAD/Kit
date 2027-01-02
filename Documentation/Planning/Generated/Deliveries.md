@@ -429,3 +429,4 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1017](https://github.com/TryUniCAD/Kit/pull/1017) | feat(solidworks): read blind pockets into editable designs and analytic solids | fyoz | codex/sw-pocket-solids-01a2d14d → codex/sw-shared-pocket-01a2d14d (stack parent #1016) |
 | [#1018](https://github.com/TryUniCAD/Kit/pull/1018) | feat(solidworks): edit and preview generated blind pocket dimensions | fyoz | codex/sw-pocket-edits-01a2d14d → codex/sw-pocket-solids-01a2d14d (stack parent #1017) |
 | [#1019](https://github.com/TryUniCAD/Kit/pull/1019) | feat(solidworks): verify drawing part references across views and sheets | fyoz | codex/sw-drawing-references-01a2d14d → main |
+| [#1020](https://github.com/TryUniCAD/Kit/pull/1020) | fix(solidworks): isolate ambiguous nested mate paths during partial assembly reads | fyoz | codex/sw-nested-mate-paths-01a2d14d → main |

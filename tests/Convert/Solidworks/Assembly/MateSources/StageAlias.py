@@ -12,7 +12,7 @@ from tests.Convert.Solidworks.Assembly.NestedInputs import KPinList
 
 
 # change only the final matching label inside its own mate record without shifting any later offsets
-def RedirectMate(
+def RedirectMateMut(
     Streams: dict[str, bytes], Record: ProvenanceSpan, Before: str, After: str
 ) -> None:
     Stream = Record.stream.rsplit("::", 1)[-1]
@@ -80,7 +80,7 @@ def StageAlias(Source: FilePath, Baseline: AssemblyData, Reference: int) -> str:
         if Staged == Child:
             OwnerId = Elements(TreeValue, "swConfiguration")[0].attrib["swModelRef"]
             if Reference == 1:
-                RedirectMate(Streams, Entity.provenance.spans[0], Segment, Changed)
+                RedirectMateMut(Streams, Entity.provenance.spans[0], Segment, Changed)
         AddMateAlias(
             TreeValue,
             OwnerId,

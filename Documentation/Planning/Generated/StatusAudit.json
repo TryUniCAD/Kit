@@ -240,7 +240,8 @@
     1016,
     1017,
     1018,
-    1019
+    1019,
+    1020
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -249,7 +250,7 @@
       "Boundary": "Diagnostic isolation by child source, no alternate configuration selection.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -259,7 +260,7 @@
       "Boundary": "Refuse ambiguous nested mate labels without retaining incomplete owners.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
