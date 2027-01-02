@@ -27,7 +27,7 @@ def CheckSheetRoot(Archive: SldprtArchive) -> None:
         or any(Label.startswith("Kit/") for Label in Names)
     ):
         raise ValueError("drawing contains competing document streams")
-    BodyBounds(Archive.Require("Contents/Definition"))
+    _ = BodyBounds(Archive.Require("Contents/Definition"))
 
 
 # a record cannot consume the root descriptor or the reserved drawing trailer
