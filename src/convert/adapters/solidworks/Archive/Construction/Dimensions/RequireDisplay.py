@@ -1,4 +1,14 @@
 from typing import cast as CastValue
+
+from convert.adapters.solidworks.Archive.Construction.Circles.RequireRadial import (
+    RequireRadial,
+)
+from convert.adapters.solidworks.Archive.Construction.Dimensions.RequireChmfView import (
+    RequireChmfView,
+)
+from convert.adapters.solidworks.Archive.Construction.Dimensions.RequireWallView import (
+    RequireWallView,
+)
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
 from convert.adapters.solidworks.Archive.Construction.SketchDimensions.CheckViewArgs import (
@@ -19,17 +29,32 @@ def RequireDisplay(
 ) -> ArchiveNode:
     if isinstance(
         CastValue(object, HandleValue), ArchiveNode
+    ) and HandleValue.ClassValue == RuntimeClass("moSkDimHandleRadial_c", 1):
+        OwnerValue = RequireRadial(HandleValue, TextKind)
+        CheckViewArgs(DesignIntent, SelectedLeader)
+        return OwnerValue
+    if isinstance(
+        CastValue(object, HandleValue), ArchiveNode
     ) and HandleValue.ClassValue == RuntimeClass("moSkDimHandleValG2_c", 1):
         OwnerValue = RequireSketch(HandleValue, TextKind)
         CheckViewArgs(DesignIntent, SelectedLeader)
         return OwnerValue
     _ = RequireNode(HandleValue, "moFeatureDimHandle_c")
     OwnerValue = ArchiveNode.RequireNode(HandleValue.FieldsValue.get("owner"))
+    if OwnerValue.ClassValue == RuntimeClass("Chamfer_c", 1):
+        RequireChmfView(OwnerValue, HandleValue, TextKind)
+        CheckViewArgs(DesignIntent, SelectedLeader)
+        return OwnerValue
+    if OwnerValue.ClassValue == RuntimeClass("moShell_c", 1):
+        RequireWallView(OwnerValue, HandleValue, TextKind)
+        CheckViewArgs(DesignIntent, SelectedLeader)
+        return OwnerValue
     if (
         OwnerValue.ClassValue
         not in (
             RuntimeClass("moMateDistanceDim_c", 1),
             RuntimeClass("moExtrusion_c", 1),
+            RuntimeClass("moICE_c", 1),
         )
         or FieldInt(OwnerValue.FieldsValue, "f2b0") != 19000
     ):
@@ -54,7 +79,7 @@ def RequireDisplay(
         type(CastValue(object, TextKind)) is not int
         or TextKind != ExpectedKind
         or IsAngular
-        and ExpectedKind == 18
+        and OwnerValue.ClassValue != RuntimeClass("moExtrusion_c", 1)
     ):
         raise ValueError(
             "display text kind disagrees with its verified native factory and dimension owner"

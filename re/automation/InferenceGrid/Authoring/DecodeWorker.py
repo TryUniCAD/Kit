@@ -10,7 +10,9 @@ from argparse import ArgumentParser
 from hashlib import sha256
 from json import dumps
 from pathlib import Path
+from os import getpid
 from sys import path
+from time import monotonic_ns
 
 path[:0] = [
     str(Path(__file__).resolve().parents[2]),
@@ -66,7 +68,8 @@ def RunDecode(SessionPath, ResultPath=None):
             from InferenceGrid.Authoring.AssemblyInputs import AssemblyInputs
             if JobValue["options"]["application"] != "solidworks":
                 raise ValueError("assembly dependencies require SOLIDWORKS")
-            Sources, parts, reopened = AssemblyInputs(SessionPath, PacketValue)
+            assembly_packet = dict(PacketValue, inputs={k: v for k, v in PacketValue["inputs"].items() if k != "native.report"})
+            Sources, parts, reopened = AssemblyInputs(SessionPath, assembly_packet)
         else:
             Sources = ReadNative(SessionPath, PacketValue)
         from InferenceGrid.Authoring.EditDifferentials import CollectRecords, CompareRecords, BoundCase
@@ -75,6 +78,7 @@ def RunDecode(SessionPath, ResultPath=None):
         NativeEvidence = ReadNativeEvidence(SessionPath, PacketValue, Sources)
         Cache = DecodeCache(Path(__file__).resolve().parents[4], Recovery)
         RecordsValue, Artifacts = [], {}
+        Started = monotonic_ns()
         for IndexValue, (NameValue, Content) in enumerate(sorted(Sources.items())):
             if parts is not None or NameValue.lower().endswith((".sldasm", ".slddrw")):
                 ReportValue, Neutral = DecodeCapture(
@@ -96,7 +100,8 @@ def RunDecode(SessionPath, ResultPath=None):
                 RawValue = Neutral.encode("utf-8")
                 Role = (
                     "neutral"
-                    if ReportValue.get("portable_complete") is True
+                    if ReportValue["status"] == "read"
+                    and ReportValue.get("portable_complete") is True
                     else "research.partial-neutral"
                 )
                 if Role == "research.partial-neutral":
@@ -123,10 +128,6 @@ def RunDecode(SessionPath, ResultPath=None):
                     "sha256": sha256(RawValue).hexdigest(),
                     "size_bytes": len(RawValue),
                 }
-        state=None
-        if parts is not None:
-            from InferenceGrid.Authoring.AssemblyStateDiscovery import StateEvidence
-            state=StateEvidence(Sources,reopened,NativeEvidence)
         differentials = []
         if pool:
             from InferenceGrid.Authoring.ProjectEdits import ProjectDraft
@@ -146,9 +147,13 @@ def RunDecode(SessionPath, ResultPath=None):
                         else "decode_unresolved"
                     ),
                     "samples": RecordsValue,
-                    **({"assembly_state":state} if state else {}),
                     **({"edit_differentials": differentials} if pool else {}),
                     "execution": Execution,
+                    "decoder_execution": {
+                        "pid": getpid(),
+                        "started_monotonic_ns": Started,
+                        "finished_monotonic_ns": monotonic_ns(),
+                    },
                     "portable_complete": False,
                     "failure_cache": Cache.stats,
                 },

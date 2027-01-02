@@ -3,7 +3,7 @@ from math import isclose as IsClose
 from typing import Mapping as TypeMap
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
-from convert.adapters.solidworks.Core.RectSource import RectSource
+from convert.adapters.solidworks.Core.Rectangle.RectSource import RectSource
 from convert.adapters.solidworks.Resolved.BossDepth import DepthParam
 from convert.adapters.solidworks.Resolved.Cut.ScopeTypes import ScopedCut, ScopeOwner
 from convert.adapters.solidworks.Resolved.Scope.Boss import ScopeBoss

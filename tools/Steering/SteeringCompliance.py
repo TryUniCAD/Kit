@@ -13,6 +13,7 @@ if not __package__:
     System.path.insert(0, str(FilePath(__file__).resolve().parents[2]))
 
 from tools.Steering.LicenseNotice import GetNoticeLines
+from tools.Steering.WorkingVendor import WorkingVendor
 
 # generated and third party folders stay excluded because repository scans must remain actionable
 KSkipFolders = frozenset(
@@ -1256,8 +1257,18 @@ def HasSkippedPart(SourcePath: FilePath, RootPath: FilePath) -> bool:
 def ResolvePaths(PathValues: list[FilePath | str]) -> list[FilePath]:
     ResolvedFiles: list[FilePath] = []
     SeenFiles: set[FilePath] = set()
+    RootPath = FilePath.cwd().resolve()
+    VendorRoot = RootPath / "modules" / "PolicySentry"
+    VendorInput = FilePath.cwd().absolute() / "modules" / "PolicySentry"
+    NeedsVendor = False
     for PathValue in PathValues:
-        InputPath = FilePath(PathValue).expanduser().resolve()
+        RawPath = FilePath(PathValue).expanduser().absolute()
+        NeedsVendor = (
+            NeedsVendor
+            or RawPath.is_relative_to(VendorRoot)
+            or RawPath.is_relative_to(VendorInput)
+        )
+        InputPath = RawPath.resolve()
         if not InputPath.exists():
             raise FileNotFoundError(f"path does not exist: {PathValue}")
         if InputPath.is_file():
@@ -1274,6 +1285,15 @@ def ResolvePaths(PathValues: list[FilePath | str]) -> list[FilePath]:
             if SourcePath not in SeenFiles:
                 SeenFiles.add(SourcePath)
                 ResolvedFiles.append(SourcePath)
+    if NeedsVendor or any(
+        SourcePath.is_relative_to(VendorRoot) for SourcePath in ResolvedFiles
+    ):
+        VerifiedPaths = WorkingVendor(RootPath)
+        ResolvedFiles = [
+            SourcePath
+            for SourcePath in ResolvedFiles
+            if SourcePath not in VerifiedPaths
+        ]
     return sorted(ResolvedFiles)
 
 

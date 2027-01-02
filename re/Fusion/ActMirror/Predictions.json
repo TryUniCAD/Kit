@@ -1,0 +1,13 @@
+{
+  "base": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+  "scope": "Offline discovery and quarantine only. No product holdouts.",
+  "controls": [
+    "re/Fusion/Study/mirrorassemblydatum-700af16e9fc6/nested_occurrence_rotated_parent_xz.f3d",
+    "re/Fusion/Study/mirrorassemblydatum-65c867cc41d9/plane_xz_negative_offset.f3d",
+    "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d"
+  ],
+  "mirror": "All five older registered field sets occur, including inherited component and nested path groups. Current wire layouts will not reproduce all old values. Empty path sequences could mask the change.",
+  "storage": "Compare all 26 control and re-emitted resave pairs in ReaderCoverage/NativeAcceptance.json. Where the complete typed ACT stream matches, retained bytes can differ. The length alone does not determine their values.",
+  "owners": "Every revision map is referenced exactly once by the local ACT table or an instance through its referenced table. Resolve linked targets in asset context, not by their repeated identifier.",
+  "edit": "Removing only the suffix leaves metadata, record identities and typed data unchanged. Removing one additional byte must fail. No inference of native tolerance."
+}

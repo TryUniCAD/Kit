@@ -48,8 +48,7 @@ class ExposureStore:
         Require(digest(record) == identity, "frozen baseline changed")
         return record
 
-    def Reserve(self, worker, tokens, owner, *, all_or_none=False):
-        tokens = tuple(tokens)
+    def Reserve(self, worker, tokens, owner):
         self.db.execute("BEGIN IMMEDIATE")
         try:
             conflicts = []
@@ -58,9 +57,6 @@ class ExposureStore:
                                       (worker, token)).fetchone()
                 if row is not None and row[0] != owner:
                     conflicts.append(token)
-            if conflicts and all_or_none:
-                self.db.execute("ROLLBACK")
-                return conflicts
             self.db.executemany("INSERT OR IGNORE INTO exposure VALUES (?, ?, ?)",
                                 [(worker, token, owner) for token in tokens])
             self.db.execute("COMMIT")

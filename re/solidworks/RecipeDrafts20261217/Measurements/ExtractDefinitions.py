@@ -71,6 +71,7 @@ def merge_normalised(scopes, gaps):
 
 def main():
     scopes = {}
+    examples = {}
     gaps = []
     for path in sorted(DRAFTS.glob('*.draft.json')):
         draft = json.loads(path.read_text(encoding='utf-8'))
@@ -79,6 +80,7 @@ def main():
                 continue
             definitions = []
             scopes[scope] = definitions
+            examples[scope] = [case['id'] for case in entry['examples']]
             controls = {c['name'] for c in entry['controls']}
             for field, phase in FIELDS.items():
                 for index, observation in enumerate(entry[field]):
@@ -188,7 +190,8 @@ def main():
                                  'source_sha256': hashlib.sha256(observations[index].encode('utf-8')).hexdigest(),
                                  'reason': reason})
     write(HERE / 'PhaseDispositions.json', {'schema_version': 1, 'missing_phases': dispositions})
-    write(HERE / 'Definitions.json', {'schema_version': 1, 'scopes': scopes})
+    case_ids = {scope: examples[scope] for scope, rows in scopes.items() if any('cases' in row for row in rows)}
+    write(HERE / 'Definitions.json', {'schema_version': 1, 'scopes': scopes, 'case_ids': case_ids})
     rows = [json.dumps(gap, ensure_ascii=False, allow_nan=False) for gap in gaps]
     (HERE / 'Gaps.json').write_text('{\n  "schema_version": 1,\n  "gaps": [\n    ' +
                                     ',\n    '.join(rows) + '\n  ]\n}\n', encoding='utf-8')

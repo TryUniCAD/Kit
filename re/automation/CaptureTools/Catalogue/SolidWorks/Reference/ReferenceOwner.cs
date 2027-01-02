@@ -8,6 +8,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Diagnostics;
 using System.ComponentModel;
 using System.IO;
@@ -33,13 +34,12 @@ public static class ReferenceOwner
         int Session=Process.GetCurrentProcess().SessionId;
         var Clock=Stopwatch.StartNew();
         while(Clock.Elapsed.TotalSeconds<120) {
-            if(Owned.HasExited || Owned.StartTime.ToUniversalTime().ToFileTimeUtc()!=Created || Owned.SessionId!=Session ||
-                !String.Equals(Path.GetFullPath(Owned.MainModule.FileName),Path.GetFullPath(Executable),StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Owned reference process identity changed before attachment");
+            SolidOwner.Verify(Owned,Executable,Created,Session);
             IRunningObjectTable Table=null; IMoniker Moniker=null; object Found=null;
             try {
                 Marshal.ThrowExceptionForHR(GetRunningObjectTable(0,out Table));
                 Marshal.ThrowExceptionForHR(CreateItemMoniker(null,"SolidWorks_PID_"+Owned.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),out Moniker));
+                if(Table==null || Moniker==null) throw new InvalidOperationException("Running object table or process moniker is unavailable");
                 Marshal.ThrowExceptionForHR(Table.GetObject(Moniker,out Found));
                 var Application=Found as ISldWorks;
                 if(Application==null || Application.GetProcessID()!=Owned.Id || Owned.HasExited || Owned.StartTime.ToUniversalTime().ToFileTimeUtc()!=Created)
@@ -111,14 +111,14 @@ public static class ReferenceOwner
     {
         if(ExpectedHash==null || !System.Text.RegularExpressions.Regex.IsMatch(ExpectedHash,"\\A[0-9a-f]{64}\\z"))
             throw new InvalidOperationException("Lifetime settings digest is invalid");
-        byte[] Raw=ReadBounded(Path.Combine(Output,Phase+"-lifetime-settings.json"),16384);
+        byte[] Raw=ReadBounded(SketchOutputPaths.Child(Output,Phase+"-lifetime-settings.json"),16384);
         if(Hash(Raw)!=ExpectedHash) throw new InvalidOperationException("Lifetime settings digest changed");
         var Json=new JavaScriptSerializer();
         var Settings=Json.DeserializeObject(Encoding.UTF8.GetString(Raw)) as Dictionary<string,object>;
         string[] Keys={"schema_version","phase","observe_lifetime","exit_wait_seconds","nominal_sample_seconds","maximum_windows","maximum_depth",
             "maximum_enumeration_visits","maximum_caption_utf16","source_revision","source_receipt_sha256","manifest_sha256"};
         if(Settings==null || Settings.Count!=Keys.Length) throw new InvalidOperationException("Lifetime settings roster changed");
-        foreach(string Key in Keys) if(!Settings.ContainsKey(Key)) throw new InvalidOperationException("Lifetime settings field missing");
+        if(Keys.Any(Key=>!Settings.ContainsKey(Key))) throw new InvalidOperationException("Lifetime settings field missing");
         if(!Object.Equals(Settings["schema_version"],1) || !Object.Equals(Settings["phase"],Phase) || !Object.Equals(Settings["observe_lifetime"],true) ||
             !Object.Equals(Settings["exit_wait_seconds"],180) || !Object.Equals(Settings["maximum_windows"],256) ||
             !Object.Equals(Settings["maximum_depth"],8) || !Object.Equals(Settings["maximum_enumeration_visits"],8192) || !Object.Equals(Settings["maximum_caption_utf16"],4096))
@@ -126,10 +126,12 @@ public static class ReferenceOwner
         var Samples=Settings["nominal_sample_seconds"] as object[]; int[] Expected={0,5,10,20,30,45,60,90,120,150,180};
         if(Samples==null || Samples.Length!=Expected.Length) throw new InvalidOperationException("Lifetime observation schedule changed");
         for(int Index=0;Index<Expected.Length;Index++) if(!Object.Equals(Samples[Index],Expected[Index])) throw new InvalidOperationException("Lifetime observation timing changed");
-        var Receipt=Json.DeserializeObject(Encoding.UTF8.GetString(ReadBounded(Path.Combine(Output,"SourceReceipt.json"),4*1024*1024))) as Dictionary<string,object>;
-        if(Receipt==null || !Receipt.ContainsKey("source_revision") || !Receipt.ContainsKey("manifest_sha256") ||
-            !Object.Equals(Settings["source_revision"],Receipt["source_revision"]) || !Object.Equals(Settings["manifest_sha256"],Receipt["manifest_sha256"]) ||
-            !Object.Equals(Settings["source_receipt_sha256"],Hash(ReadBounded(Path.Combine(Output,"SourceReceipt.json"),4*1024*1024))) ||
+        var Receipt=Json.DeserializeObject(Encoding.UTF8.GetString(ReadBounded(SketchOutputPaths.Child(Output,"SourceReceipt.json"),4*1024*1024))) as Dictionary<string,object>;
+        object BoundRevisionValue;
+        object BoundManifestValue;
+        if(Receipt==null || !Receipt.TryGetValue("source_revision",out BoundRevisionValue) || !Receipt.TryGetValue("manifest_sha256",out BoundManifestValue) ||
+            !Object.Equals(Settings["source_revision"],BoundRevisionValue) || !Object.Equals(Settings["manifest_sha256"],BoundManifestValue) ||
+            !Object.Equals(Settings["source_receipt_sha256"],Hash(ReadBounded(SketchOutputPaths.Child(Output,"SourceReceipt.json"),4*1024*1024))) ||
             !Object.Equals(Settings["manifest_sha256"],Hash(ReadBounded(Manifest,4*1024*1024))))
             throw new InvalidOperationException("Lifetime settings do not bind this exact source and manifest");
     }
@@ -138,9 +140,14 @@ public static class ReferenceOwner
     {
         Owned.Refresh();
         if(Owned.HasExited) return false;
-        if(Owned.StartTime.ToUniversalTime().ToFileTimeUtc()!=Created || Owned.SessionId!=Session ||
-            !String.Equals(Path.GetFullPath(Owned.MainModule.FileName),Path.GetFullPath(Executable),StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("Owned lifetime observation identity changed");
+        try { SolidOwner.Verify(Owned,Executable,Created,Session); }
+        catch(Win32Exception) {
+            if(Owned.HasExited) return false;
+            throw;
+        } catch(InvalidOperationException Error) {
+            if(Owned.HasExited) return false;
+            throw new InvalidOperationException("Owned lifetime observation identity changed",Error);
+        }
         return true;
     }
 
@@ -294,7 +301,7 @@ public static class ReferenceOwner
                 try { Marshal.FinalReleaseComObject(Application); } catch(Exception Error) { Errors.Add(Error.ToString()); }
             }
             Directory.CreateDirectory(Output);
-            using(var Stream=new FileStream(Path.Combine(Output,Phase+"-native.json"),FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
+            using(var Stream=new FileStream(SketchOutputPaths.Child(Output,Phase+"-native.json"),FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
                 byte[] Raw=new UTF8Encoding(false).GetBytes(new JavaScriptSerializer().Serialize(Record)+"\n");
                 Stream.Write(Raw,0,Raw.Length); Stream.Flush(true);
             }

@@ -1,0 +1,22 @@
+{
+  "source_revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
+  "sdk_sources_sha256": "ab2360f9e3d30e3cd19ef385299ba089202dc66870631e70a13e6d9a327cf1be",
+  "cwd": "/private/tmp/KitHoleStrict20261205",
+  "environment": {
+    "PYTHONPATH": "src:Cli"
+  },
+  "command": [
+    "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/Convert/Integration/Fusion/Offset",
+    "tests/Convert/Integration/Fusion/HoleStrict",
+    "tests/Convert/Api/HoleIntentTests.py",
+    "tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py"
+  ],
+  "exit_code": 0,
+  "stdout": "........................................................................ [ 73%]\n..........................                                               [100%]\n98 passed in 29.81s\n",
+  "native_calls": 0,
+  "origin": "Recorded from root exec session12933, completed exit0"
+}
