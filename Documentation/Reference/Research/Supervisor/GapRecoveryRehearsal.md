@@ -29,6 +29,8 @@ python -IB re/automation/InferenceGrid/Authoring/Independent/GapRecoveryBackup.p
 
 The command checks the complete set with the rehearsal, rechecks source and backup bytes, then publishes the private directory. It preserves the manifest and configuration bytes without modifying the installation. Keep source files stable until publication and retain the independent manifest digest outside the backup. A failure leaves no published backup; a process interruption can leave a private temporary directory in the destination parent.
 
+Use a private destination parent on Windows or Linux. Linux requires libc and filesystem support for `renameat2` with `RENAME_NOREPLACE`. If another process creates the destination before publication, the command returns exit 2 and preserves that directory.
+
 ## Run
 
 Choose a trusted, access-controlled parent outside both the backup and installation. The destination must not exist. On Windows the new directory uses a protected owner-only access control list; on other systems it is created with mode 0700, subject to a more restrictive umask.

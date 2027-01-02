@@ -1,4 +1,6 @@
 import argparse
+import ctypes
+import errno
 import json
 import os
 import shutil
@@ -8,6 +10,25 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from GapRecoveryRehearsal import absolute, hex_pin, parse, pin, private_directory, read_regular, run
+
+
+def rename_exclusive(source, destination):
+    if os.name == 'nt':
+        os.rename(source, destination)
+        return
+    if sys.platform != 'linux':
+        raise OSError(errno.ENOTSUP, 'exclusive backup publication is unavailable')
+    try:
+        renameat2 = ctypes.CDLL(None, use_errno=True).renameat2
+    except AttributeError as error:
+        raise OSError(errno.ENOTSUP, 'libc renameat2 is unavailable') from error
+    renameat2.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+    renameat2.restype = ctypes.c_int
+    at_fdcwd = -100
+    rename_noreplace = 1
+    if renameat2(at_fdcwd, os.fsencode(source), at_fdcwd, os.fsencode(destination), rename_noreplace) != 0:
+        error_number = ctypes.get_errno()
+        raise OSError(error_number, os.strerror(error_number), source, None, destination)
 
 
 def create(manifest_path, manifest_hash, live, destination):
@@ -58,7 +79,7 @@ def create(manifest_path, manifest_hash, live, destination):
                 raise ValueError(f'source or backup changed during publication: {source}')
         if read_regular(backup / 'Manifest.json') != raw:
             raise ValueError('backup manifest changed during publication')
-        os.rename(backup, destination)
+        rename_exclusive(backup, destination)
         try:
             if read_regular(manifest_path) != raw or read_regular(destination / 'Manifest.json') != raw:
                 raise ValueError('manifest changed during publication')
