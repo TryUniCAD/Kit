@@ -4,6 +4,7 @@ from io import BytesIO
 from pytest import mark as MarkTests, raises as ExpectError
 
 from convert import open_document as OpenDocument
+from convert.adapters.base.ReadOptions import ReadOptions
 from convert.adapters.solidworks.Archive.Construction.OffsetPlane.MakeOffPart import (
     MakeOffPart,
 )
@@ -16,6 +17,7 @@ from convert.adapters.solidworks.Container.Format import (
     KGhostPartition,
     KResolvedFeaturesStream,
 )
+from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
 from convert.adapters.solidworks.Core.Preparation.MakePartRecipe import MakePartRecipe
 from convert.adapters.solidworks.Core.Preparation.OffsetPlane.PlanOffPart import (
     PlanOffPart,
@@ -25,6 +27,20 @@ from convert.adapters.solidworks.Core.Preparation.OffsetPlane.PrepareOffPart imp
 )
 from tests.Convert.Solidworks.OffsetSolids.AlterOffMut import AlterOffMut
 from tests.Convert.Solidworks.SharedOffset.ReadOffsetCase import ReadOffsetCase
+
+
+# a reordered feature stream must invalidate the offset design even when raw extraction cannot load any bodies
+def AssertOffOrder(Control: bytes, Changed: bytes) -> None:
+    DesignOnly = ReadOptions(include_brep=False, extract_raw_brep=True)
+    Reader = SldprtAdapter()
+    Design = Reader.read(Control, DesignOnly)
+    assert Design.brep is None and not Design.brep_payloads
+    assert (
+        Design.support_planes
+        == Reader.read(Control, ReadOptions(include_brep=False)).support_planes
+    )
+    with ExpectError(SldprtFormatError):
+        _ = Reader.read(Changed, DesignOnly)
 
 
 # a readable container with conflicting ownership or history cannot prove the generated design or its derived body
@@ -48,6 +64,8 @@ def TestOffStreams(Change: str, Quick: bool) -> None:
         Streams[KResolvedFeaturesStream] = AlterOffMut(Prepared, Change)
     Changed = BuildSldprt(Streams, Template=Payload)
     assert Changed != Control
+    if Change == "order":
+        AssertOffOrder(Control, Changed)
     for Geometry in (False, True):
         with ExpectError(SldprtFormatError):
             _ = OpenDocument(
