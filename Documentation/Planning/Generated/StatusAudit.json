@@ -242,7 +242,8 @@
     1018,
     1021,
     1022,
-    1023
+    1023,
+    1024
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -251,7 +252,7 @@
       "Boundary": "Compose decoded rigid placements in root space with translation in millimetres. No flexible resolution, native qualification or writing.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -261,7 +262,7 @@
       "Boundary": "Address repeated components using verified expanded instance identities.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

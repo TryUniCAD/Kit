@@ -433,3 +433,4 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1021](https://github.com/TryUniCAD/Kit/pull/1021) | feat(solidworks): prepare two joined rectangular bosses from editable sketches | fyoz | codex/sw-joined-boss-01a2d14d → main |
 | [#1022](https://github.com/TryUniCAD/Kit/pull/1022) | feat(solidworks): read joined bosses as editable profiles and a connected solid | fyoz | codex/sw-joined-solids-01a2d14d → codex/sw-joined-boss-01a2d14d (stack parent #1021) |
 | [#1023](https://github.com/TryUniCAD/Kit/pull/1023) | feat(solidworks): move and resize joined bosses with exact undo | fyoz | codex/sw-joined-edits-01a2d14d → codex/sw-joined-solids-01a2d14d (stack parent #1022) |
+| [#1024](https://github.com/TryUniCAD/Kit/pull/1024) | feat(solidworks): resolve expanded assembly placements in root space | fyoz | codex/sw-assembly-placement-01a2d14d → main |

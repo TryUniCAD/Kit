@@ -6842,16 +6842,30 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1023",
       "author": "fyoz",
       "headBranch": "codex/sw-joined-edits-01a2d14d",
-      "headSha": "5b8eac2cfdc3b0348e15e1b7c99794bd846c93bc",
+      "headSha": "0c361c254fb5e59d9312565916247699db1faff1",
       "baseBranch": "codex/sw-joined-solids-01a2d14d",
       "baseSha": "169df651442ba0bd754dd3abdd1f65eba9646310",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T04:03:50Z"
+      "updatedAt": "2027-01-02T04:20:21Z"
+    },
+    {
+      "number": 1024,
+      "title": "feat(solidworks): resolve expanded assembly placements in root space",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1024",
+      "author": "fyoz",
+      "headBranch": "codex/sw-assembly-placement-01a2d14d",
+      "headSha": "2161b009e384281c5cb8b6ef3fb38171e8a37fc9",
+      "baseBranch": "main",
+      "baseSha": "c6437e861ebe025403701e71b44b9f97fbea4e76",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T04:20:50Z"
     }
   ],
-  "ObservedAt": "2027-01-02T04:06:40Z",
+  "ObservedAt": "2027-01-02T04:21:03Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6865,7 +6879,7 @@
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 985,
     987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004, 1005,
     1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018,
-    1021, 1022, 1023
+    1021, 1022, 1023, 1024
   ],
   "CurrentMainRevision": "c6437e861ebe025403701e71b44b9f97fbea4e76",
   "IntegrationBase": "c6437e861ebe025403701e71b44b9f97fbea4e76",
