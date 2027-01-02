@@ -113,7 +113,6 @@
     771,
     770,
     769,
-    768,
     939,
     938,
     937,
@@ -256,6 +255,26 @@
     1046
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:sketch:closed-contour",
+      "TaskId": "B08-RingBoss",
+      "Boundary": "Explicitly closed circular loops sharing one fixed centre. No profile discovery or general contour qualification.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketch:multiple-contours",
+      "TaskId": "B08-RingBoss",
+      "Boundary": "Only the two one-circle loops of a fresh Front sketch as input to a forward blind boss. No saved selection or native claim.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "B08-PairedRadii",

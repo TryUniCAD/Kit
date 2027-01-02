@@ -15,6 +15,9 @@ from convert.adapters.solidworks.Archive.Construction.Circles.MakeRadialVal impo
 from convert.adapters.solidworks.Archive.Construction.Circles.MakeRadialView import (
     MakeRadialView,
 )
+from convert.adapters.solidworks.Archive.Construction.Dimensions.DimensionGraph import (
+    DimensionGraph,
+)
 from convert.adapters.solidworks.Archive.Construction.Model.GraphValue import (
     FieldInt,
     RequireRecord,
@@ -64,6 +67,35 @@ def MakeRingPairMut(
     DesignIntent: bool,
     InnerFirst: bool = False,
 ) -> ArchiveNode:
+    Graphs, _ = MakeRingSetMut(
+        NameValue,
+        OwnerValue,
+        PlaneValue,
+        Outer,
+        Inner,
+        Labels,
+        TargetValue,
+        Allocator,
+        DesignIntent=DesignIntent,
+        InnerFirst=InnerFirst,
+    )
+    return Graphs[0].ProfileValue
+
+
+# preserve the concrete local dimensions for the part keywords and the common sketch profile for its first boss
+def MakeRingSetMut(
+    NameValue: str,
+    OwnerValue: ArchiveNode,
+    PlaneValue: ArchiveNode,
+    Outer: CircleInput,
+    Inner: CircleInput,
+    Labels: tuple[RadiusLabel, RadiusLabel],
+    TargetValue: FeatureTarget,
+    Allocator: PersistentIds,
+    *,
+    DesignIntent: bool,
+    InnerFirst: bool = False,
+) -> tuple[tuple[ProfileGraph, ...], tuple[DimensionGraph, ...]]:
     AnnotationId = ReadPairIndex(
         OwnerValue, Outer, Inner, Labels, InnerFirst, DesignIntent
     )
@@ -80,7 +112,7 @@ def MakeRingPairMut(
         for Index, Graph in enumerate(Graphs)
     )
     BindRingDimsMut(Curves, Values, Scratch)
-    Displays: list[dict[str, ArchiveNode]] = []
+    Dimensions: list[DimensionGraph] = []
     for SlotValue in ((1, 0) if InnerFirst else (0, 1)):
         Graph = Graphs[SlotValue]
         Label = Labels[SlotValue]
@@ -95,19 +127,22 @@ def MakeRingPairMut(
             Label.SelectedLeader,
         )
         Display.FieldsValue.update(
-            f58=AnnotationId + len(Displays),
+            f58=AnnotationId + len(Dimensions),
             fa38=dict(RequireRecord(Display.FieldsValue["f880"])),
         )
-        Displays.append({"o": Display})
+        ValueNode = Values[SlotValue]
+        Parameter = ArchiveNode.RequireNode(ValueNode.FieldsValue["f28"])
+        Dimensions.append(DimensionGraph(Parameter, ValueNode, Handle, Display))
+    Displays = tuple({"o": Entry.DisplayValue} for Entry in Dimensions)
     DisplayList = ArchiveNode.RequireNode(
         RequireRecord(Sketch.FieldsValue["dims"])["f118"]
     )
-    DisplayList.FieldsValue.update(items=tuple(Displays), n=len(Displays))
+    DisplayList.FieldsValue.update(items=Displays, n=len(Displays))
     _ = Scratch.NextValue
     Allocator.Allocations.update(Scratch.Allocations)
     Allocator.CounterValue = Scratch.CounterValue
     OwnerValue.FieldsValue["fd44"] = AnnotationId + len(Displays)
-    return Profile
+    return Graphs, tuple(Dimensions)
 
 
 # validate both labels and the available display indices before allocating the first sketch identity

@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-RingBoss["B08-RingBoss: Prepare a fresh two-loop blind ring boss from an editable neutral part"]
+  B08-PairedRadii --> B08-RingBoss
   B08-PairedRadii["B08-PairedRadii: Construct two driving radii on one fixed sketch centre"]
   A12c-SharedCircleWriter --> B08-PairedRadii
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]

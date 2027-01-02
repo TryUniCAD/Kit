@@ -1,0 +1,897 @@
+{
+  "revision": "aea33d6014ce24e44ebaf40e990926c81761e150",
+  "runtime": "3.14.6",
+  "zlib": "1.3.1.zlib-ng",
+  "mode": "offline generated archives",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "Annulus01",
+      "inputs": [
+        2,
+        -3,
+        4,
+        9,
+        8
+      ],
+      "archive": "ab3e4f72696d70e6a141c6a970b242949a28672786ace24f6089597c3125056e",
+      "document": "8e915aaf2c937ac01320c90e625a28b846c0a8ffecc4c557428eeb941df3eb1b",
+      "streams": {
+        "Header2": "1f006272d1c6af560c61ee67b1d4d423631adeea4dba5a9e5f2a408544bc8db3",
+        "Contents/Config-0-ModelHeader": "84eec01009eb0e4011d398b2b328ef112bd15cd652f28b7f8901498471232262",
+        "Contents/Config-0": "9cba1a5abe1567f45cf9927dc7b53a5e70712b1a9713aafb0a36dcd95c84a834",
+        "Contents/CMgr": "e46c9b09f120a50a31d23771610931548a29b80569a297fbbffc0cbe86662e94",
+        "Contents/CMgrHdr2": "bf5bd2ae1c8ea9d2afc07537c09bda4c62c9c190592bc3e91a4f84e179178b78",
+        "Contents/Config-0-ResolvedFeatures": "1818294bdb882e7c04daaf95313dac32d752043ee2682785cd499a42edfff16d",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "c106e48b19c86c23f87026679e176569162bc46e3053f9a8b2be7a8f9ee98ebb",
+        "swXmlContents/KeyWords": "a4b667757c703e40f38ddf99209737cc0d73f32162f6b7c64f0b37dda2234d59"
+      },
+      "roots": 19,
+      "profile": "RingProfile",
+      "profile_id": 18,
+      "boss_id": 21,
+      "boss": "RingBoss",
+      "parent": true,
+      "support": true,
+      "merge": 1,
+      "depth": 0.008,
+      "depth_id": 22,
+      "fixed": 1,
+      "points": [
+        {
+          "x": 0.002,
+          "y": -0.003
+        },
+        {
+          "x": 0.011000000000000001,
+          "y": -0.003
+        },
+        {
+          "x": 0.006,
+          "y": -0.003
+        }
+      ],
+      "values": [
+        {
+          "name": "OuterRadius",
+          "radius": 0.009000000000000001,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "InnerRadius",
+          "radius": 0.004,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "length": 0.009000000000000001
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "length": 0.004
+        }
+      ],
+      "keywords": [
+        [
+          "Sketch",
+          "18",
+          "RingProfile",
+          [
+            [
+              "OuterRadius",
+              9
+            ],
+            [
+              "InnerRadius",
+              4
+            ]
+          ]
+        ],
+        [
+          "Extrusion",
+          "21",
+          "RingBoss",
+          [
+            [
+              "D1",
+              8
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "missing": []
+    },
+    {
+      "name": "Annulus02",
+      "inputs": [
+        2,
+        -3,
+        4,
+        12.5,
+        8
+      ],
+      "archive": "bcb2d0654c46a8a9610896f16d0a9ed8c1bf9350e943ffc2d8c4d13ed68a9c8b",
+      "document": "24086242eeaaf129ccd3b57a903ade67707e6f7c515770e02f263bb6ca4d7a15",
+      "streams": {
+        "Header2": "e01afcda2f612203797b1c4e4890b5b61040c8dd3d01d73c96b1e2be964905b1",
+        "Contents/Config-0-ModelHeader": "acf3f1d09b49a983cb589098585510a19a518dde866f8471e482e2719d1b18a4",
+        "Contents/Config-0": "ed0b23d61241d3b2c9c39858e11d271dcc323d4881d3c75fc7b721a0d06ee59c",
+        "Contents/CMgr": "0e0840019a4706d0bc0df33613747d67483c5c63fc515ec575e1439f7b781a03",
+        "Contents/CMgrHdr2": "3ae9a1986c7e4b571d7a0df15e230c3d9426146dc03be145981c6ccaadab1210",
+        "Contents/Config-0-ResolvedFeatures": "33c6d1f09833e2fda84d5a1f20355355d3e9b850912736daf426ad7fc165e6ed",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "e8e91d04c00d03e4b30ccdfa4c211b0591eed7707d52219c7008cd9d87eb165e",
+        "swXmlContents/KeyWords": "e84a423538b69a00cf8aedde9b552445896df335bcef2a0c28b3ace37fbd4d8a"
+      },
+      "roots": 19,
+      "profile": "RingProfile",
+      "profile_id": 18,
+      "boss_id": 21,
+      "boss": "RingBoss",
+      "parent": true,
+      "support": true,
+      "merge": 1,
+      "depth": 0.008,
+      "depth_id": 22,
+      "fixed": 1,
+      "points": [
+        {
+          "x": 0.002,
+          "y": -0.003
+        },
+        {
+          "x": 0.0145,
+          "y": -0.003
+        },
+        {
+          "x": 0.006,
+          "y": -0.003
+        }
+      ],
+      "values": [
+        {
+          "name": "OuterRadius",
+          "radius": 0.0125,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "InnerRadius",
+          "radius": 0.004,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "length": 0.0125
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "length": 0.004
+        }
+      ],
+      "keywords": [
+        [
+          "Sketch",
+          "18",
+          "RingProfile",
+          [
+            [
+              "OuterRadius",
+              12.5
+            ],
+            [
+              "InnerRadius",
+              4
+            ]
+          ]
+        ],
+        [
+          "Extrusion",
+          "21",
+          "RingBoss",
+          [
+            [
+              "D1",
+              8
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "missing": []
+    },
+    {
+      "name": "Annulus03",
+      "inputs": [
+        2,
+        -3,
+        5.25,
+        9,
+        8
+      ],
+      "archive": "6a56c336582b0340e7ddbadf54dcbb3b2e010951f018b783282779fc81bfc095",
+      "document": "704e9d2f0cb8eec9b581031b93a0a0216eea85a6a54c2205c0a3a04a67ed6c42",
+      "streams": {
+        "Header2": "fc4362f05bbf73947e41348076086e7ae83be53f33f678e5d6402b00282f972d",
+        "Contents/Config-0-ModelHeader": "faae3d37c61a18012dcce28babc3a27b768f44f4d29759168ab58ae4174dd692",
+        "Contents/Config-0": "2846c0417c856c0b49b9ece9b9654115658032401517dcc49ce1e77ddc1ba646",
+        "Contents/CMgr": "d7159fdd5e9ac1342f0c8236c73501f5338b408cd37c64604aac63cacd3f7658",
+        "Contents/CMgrHdr2": "f003ce732673e5174585488425cc2b409d34a48436b1fdb4fdf32a4900bfa202",
+        "Contents/Config-0-ResolvedFeatures": "1f91eb45145476125c126c150eea96af635e365b6ae6c81b2c554807f3880609",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "d345d09250dcabe9d0c27c737b9858f22352f4df5903697cc4da334ffd106c6e",
+        "swXmlContents/KeyWords": "adf40fc8965dcaba6ae01ca06419bde56d6ed9e673b6c03fc8ee3d7a271aa79e"
+      },
+      "roots": 19,
+      "profile": "RingProfile",
+      "profile_id": 18,
+      "boss_id": 21,
+      "boss": "RingBoss",
+      "parent": true,
+      "support": true,
+      "merge": 1,
+      "depth": 0.008,
+      "depth_id": 22,
+      "fixed": 1,
+      "points": [
+        {
+          "x": 0.002,
+          "y": -0.003
+        },
+        {
+          "x": 0.011000000000000001,
+          "y": -0.003
+        },
+        {
+          "x": 0.00725,
+          "y": -0.003
+        }
+      ],
+      "values": [
+        {
+          "name": "OuterRadius",
+          "radius": 0.009000000000000001,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "InnerRadius",
+          "radius": 0.00525,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "length": 0.009000000000000001
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "length": 0.00525
+        }
+      ],
+      "keywords": [
+        [
+          "Sketch",
+          "18",
+          "RingProfile",
+          [
+            [
+              "OuterRadius",
+              9
+            ],
+            [
+              "InnerRadius",
+              5.25
+            ]
+          ]
+        ],
+        [
+          "Extrusion",
+          "21",
+          "RingBoss",
+          [
+            [
+              "D1",
+              8
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "missing": []
+    },
+    {
+      "name": "Annulus04",
+      "inputs": [
+        2,
+        -3,
+        4,
+        9,
+        11.25
+      ],
+      "archive": "33fb8d5ac036be9950281631ac07d94169a040873936693d64fd742e36f4e7a7",
+      "document": "7c25fa6e9e420fc2192bcfb6971707d4ce8fa5eacea07c0260d781e7b2902efb",
+      "streams": {
+        "Header2": "108eec935a07bd00fad1c07857a3e7ebb0bfc35ae2c43007c4da20a6b9c73724",
+        "Contents/Config-0-ModelHeader": "9dce021c93179d0a58bc46da1a760c9760e47b48b48851ae17b87020d6e622b8",
+        "Contents/Config-0": "dacf5fe2944fbd8c8b00738e5608267815d77945aaa7ae56b3fda569428fd2c0",
+        "Contents/CMgr": "bc551c95e1e4a57d163a797aae6489e5690fe76534109c95ba02ab37806d824d",
+        "Contents/CMgrHdr2": "08d494a48645a305bd6411622fc0d9e8be62a65360b640e7a3c7340a2bdaafb1",
+        "Contents/Config-0-ResolvedFeatures": "80b8071e05abf764ccdc0acf8ce9a8cd633bbe4ab64a043edc93adb27206cb1a",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "41d088833da983be240b9ab60e1a6d7cc75b72a5420308af429d599aa41bfb6b",
+        "swXmlContents/KeyWords": "59295ec9a4225f5620a894df19398a93ca31cbbf43da37029582c1a3ea6c1220"
+      },
+      "roots": 19,
+      "profile": "RingProfile",
+      "profile_id": 18,
+      "boss_id": 21,
+      "boss": "RingBoss",
+      "parent": true,
+      "support": true,
+      "merge": 1,
+      "depth": 0.01125,
+      "depth_id": 22,
+      "fixed": 1,
+      "points": [
+        {
+          "x": 0.002,
+          "y": -0.003
+        },
+        {
+          "x": 0.011000000000000001,
+          "y": -0.003
+        },
+        {
+          "x": 0.006,
+          "y": -0.003
+        }
+      ],
+      "values": [
+        {
+          "name": "OuterRadius",
+          "radius": 0.009000000000000001,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "InnerRadius",
+          "radius": 0.004,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "length": 0.009000000000000001
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "length": 0.004
+        }
+      ],
+      "keywords": [
+        [
+          "Sketch",
+          "18",
+          "RingProfile",
+          [
+            [
+              "OuterRadius",
+              9
+            ],
+            [
+              "InnerRadius",
+              4
+            ]
+          ]
+        ],
+        [
+          "Extrusion",
+          "21",
+          "RingBoss",
+          [
+            [
+              "D1",
+              11.25
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "missing": []
+    },
+    {
+      "name": "Annulus05",
+      "inputs": [
+        0,
+        0,
+        3.75,
+        16,
+        6.5
+      ],
+      "archive": "fb8429234fa89b8ede6e412295488f4379656447e63d0b7b1036af9c0b3971fc",
+      "document": "84a397fe05e17eadcb535f6ac91e475bc2aaf4c37ae050b560db87a5966668c2",
+      "streams": {
+        "Header2": "dd5dc3b6caf9c3227a36ee999a11ad351b7ce5f3ed25ee6ba851061e383f13b1",
+        "Contents/Config-0-ModelHeader": "0596a4160159b6b35c93ef137ea57bdc40ed2fc5ef7c4653591bf57b126f65e3",
+        "Contents/Config-0": "ebfb8c98ff4d1d4dc6e977848e5db76975c32d8fced01e6d9a7c0b01ee91b83f",
+        "Contents/CMgr": "66a967d4d80db2a75ea9fdc34dd3b0b8e07e5b340ea660e3dc372864c1e35e22",
+        "Contents/CMgrHdr2": "07ccb2c28ab9055552ee3fe9590faca60e5c010ab7733eedb73a8880394bc919",
+        "Contents/Config-0-ResolvedFeatures": "b38b2b4b980b1c46e7414c9263f9bb982310f57d0dbff1c5df7e32d3feaadad5",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "f91b707c6e5c177cf513545e792c64aa1d0a3e1d4631d5bf87170b0aba206f4d",
+        "swXmlContents/KeyWords": "dfa658a524ba66e2582583a154dbd61cffb7555230db060c5e55ec78e0e54369"
+      },
+      "roots": 19,
+      "profile": "RingProfile",
+      "profile_id": 18,
+      "boss_id": 21,
+      "boss": "RingBoss",
+      "parent": true,
+      "support": true,
+      "merge": 1,
+      "depth": 0.006500000000000001,
+      "depth_id": 22,
+      "fixed": 1,
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0.016,
+          "y": 0
+        },
+        {
+          "x": 0.00375,
+          "y": 0
+        }
+      ],
+      "values": [
+        {
+          "name": "OuterRadius",
+          "radius": 0.016,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "InnerRadius",
+          "radius": 0.00375,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "length": 0.016
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "length": 0.00375
+        }
+      ],
+      "keywords": [
+        [
+          "Sketch",
+          "18",
+          "RingProfile",
+          [
+            [
+              "OuterRadius",
+              16
+            ],
+            [
+              "InnerRadius",
+              3.75
+            ]
+          ]
+        ],
+        [
+          "Extrusion",
+          "21",
+          "RingBoss",
+          [
+            [
+              "D1",
+              6.5
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "missing": []
+    },
+    {
+      "name": "Annulus06",
+      "inputs": [
+        -24,
+        5,
+        6.25,
+        17.5,
+        15
+      ],
+      "archive": "1bf9dc2128993ac6e4296222bacc1acc48e3a6def83b82652fbe2390fb6f6629",
+      "document": "c5fc8f84ce917431be701794991e0f1c746b9e44f5122f28791f52f8d19edf37",
+      "streams": {
+        "Header2": "772c601a2de8fbc2d8f350f3753465ea56c6206de599ab21fa03575446143e77",
+        "Contents/Config-0-ModelHeader": "27f3fb0e9cb4a1a6e6eb8b6e5d16d64c63fb6f354c9bba3e2827e5a6b773a5b0",
+        "Contents/Config-0": "a3c395627a5d009491ebd92cd2100dfb0c39afd9479397a574ab9c31de58fe7a",
+        "Contents/CMgr": "0cc414df0204eeb279353fe91c93f49c3b3c546ef79df1b9e7f14b1c7a2f5794",
+        "Contents/CMgrHdr2": "0eae3bb4f760ae6561a76559036142a26084c593e589a3ad5f1028c3906ca8e3",
+        "Contents/Config-0-ResolvedFeatures": "d815318443fb6bc32c8f9fe3dfd368aba270ff49b1e45b243e365ab5290c130e",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "b3a371ff1a60373d9dffef882b296b7bd02f0b82a137d39f9eb257d60e6b3ce9",
+        "swXmlContents/KeyWords": "f26c35036c8012f86123da572d0f3a4d7117e39d2b9005b5d1e5bb67b8d2b197"
+      },
+      "roots": 19,
+      "profile": "RingProfile",
+      "profile_id": 18,
+      "boss_id": 21,
+      "boss": "RingBoss",
+      "parent": true,
+      "support": true,
+      "merge": 1,
+      "depth": 0.015,
+      "depth_id": 22,
+      "fixed": 1,
+      "points": [
+        {
+          "x": -0.024,
+          "y": 0.005
+        },
+        {
+          "x": -0.006499999999999999,
+          "y": 0.005
+        },
+        {
+          "x": -0.017750000000000002,
+          "y": 0.005
+        }
+      ],
+      "values": [
+        {
+          "name": "OuterRadius",
+          "radius": 0.0175,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "InnerRadius",
+          "radius": 0.00625,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "length": 0.0175
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "length": 0.00625
+        }
+      ],
+      "keywords": [
+        [
+          "Sketch",
+          "18",
+          "RingProfile",
+          [
+            [
+              "OuterRadius",
+              17.5
+            ],
+            [
+              "InnerRadius",
+              6.25
+            ]
+          ]
+        ],
+        [
+          "Extrusion",
+          "21",
+          "RingBoss",
+          [
+            [
+              "D1",
+              15
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "missing": []
+    },
+    {
+      "name": "Annulus07",
+      "inputs": [
+        13,
+        -2.125,
+        2.75,
+        19,
+        1.5
+      ],
+      "archive": "986520361d0d5b42374655ae3c8ebb47d120abd5b748b0588255076231be8e66",
+      "document": "1081f7698df1ad3d4bed0f6bf83a412329e52413e1cb2267d96ee8e8219420ad",
+      "streams": {
+        "Header2": "333385578dbc197f4b914cf33893c994fc4bc099fe537fdac65ce30f8dc6baaa",
+        "Contents/Config-0-ModelHeader": "862c4eb2a89d1a67ceac826b433f4f7745b741beb69241f4e28f42a5fb9acaa3",
+        "Contents/Config-0": "1d8c27c11849c9b9197ce2012ba3d77eda15462b28dbfe457e6d69ffd7eb9cbe",
+        "Contents/CMgr": "9bfdd9e720ec616c4da6a85246b6d82d586c54de9774eb06ed3f569ffcba7df3",
+        "Contents/CMgrHdr2": "9acae1d5f3a99648defd8147eca6c5cada45beaaa542c1663f6f67cd9d4abc13",
+        "Contents/Config-0-ResolvedFeatures": "0961f656c78d9fa6a3c22aaa14e0c0aac7cf5361847cc0562a05b5e247126b0b",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "8f2ee2b12007801c5b7cadcc35db25d7755ac76235175c098f9c2de490f1787a",
+        "swXmlContents/KeyWords": "0cf4960f14a66fd4f59f107b966f15332836d19ac050754938374fa331dd83ef"
+      },
+      "roots": 19,
+      "profile": "RingProfile",
+      "profile_id": 18,
+      "boss_id": 21,
+      "boss": "RingBoss",
+      "parent": true,
+      "support": true,
+      "merge": 1,
+      "depth": 0.0015,
+      "depth_id": 22,
+      "fixed": 1,
+      "points": [
+        {
+          "x": 0.013000000000000001,
+          "y": -0.002125
+        },
+        {
+          "x": 0.032,
+          "y": -0.002125
+        },
+        {
+          "x": 0.01575,
+          "y": -0.002125
+        }
+      ],
+      "values": [
+        {
+          "name": "OuterRadius",
+          "radius": 0.019,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "InnerRadius",
+          "radius": 0.00275,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "length": 0.019
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "length": 0.00275
+        }
+      ],
+      "keywords": [
+        [
+          "Sketch",
+          "18",
+          "RingProfile",
+          [
+            [
+              "OuterRadius",
+              19
+            ],
+            [
+              "InnerRadius",
+              2.75
+            ]
+          ]
+        ],
+        [
+          "Extrusion",
+          "21",
+          "RingBoss",
+          [
+            [
+              "D1",
+              1.5
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "missing": []
+    },
+    {
+      "name": "Annulus08",
+      "inputs": [
+        -6,
+        -9,
+        4,
+        5,
+        32
+      ],
+      "archive": "c628e1026b372f7ed83b644dc34139ea77361d5202a985f81ab66bcd8675fbc4",
+      "document": "9fd0a1b31dd8ab987ab02c7021eb325d820ae6e8f0505b8b7ea887251898f79a",
+      "streams": {
+        "Header2": "020d44f0c696a421c0fd35022a0e5411e6cdb413ba746cbbb72ff30a3ce07087",
+        "Contents/Config-0-ModelHeader": "2ded6fa1afd0ea3d1a5af7af6050fd891198162aabc79ddfa68a989d6842b036",
+        "Contents/Config-0": "1eedadf764cfc2855937de24654565b4c386e8527300cb022676a0a0b2ce37e6",
+        "Contents/CMgr": "a7155b497d9901c40c294964d08b2a87ee759d1dde341cc045a83c2fd4178eae",
+        "Contents/CMgrHdr2": "be3184ac1c7a0f1a9388606eeab6d1584148b8a7f13078d9ca00d19aa24c1e3c",
+        "Contents/Config-0-ResolvedFeatures": "9a87bb659218d9c2df959a5a2f096e6c93fc3ed4883f090447572d2ed52bc795",
+        "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+        "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+        "_MO_VERSION_19000/History": "3d0573bc75af4b0a46056ab893cc95f0a2e7e8c1ca230eb8db6d435b854fbc89",
+        "swXmlContents/KeyWords": "97459e9566e18aa8948f6a937c03125651849061c26beb596f1207c72d5265a6"
+      },
+      "roots": 19,
+      "profile": "RingProfile",
+      "profile_id": 18,
+      "boss_id": 21,
+      "boss": "RingBoss",
+      "parent": true,
+      "support": true,
+      "merge": 1,
+      "depth": 0.032,
+      "depth_id": 22,
+      "fixed": 1,
+      "points": [
+        {
+          "x": -0.006,
+          "y": -0.009000000000000001
+        },
+        {
+          "x": -0.001,
+          "y": -0.009000000000000001
+        },
+        {
+          "x": -0.002,
+          "y": -0.009000000000000001
+        }
+      ],
+      "values": [
+        {
+          "name": "OuterRadius",
+          "radius": 0.005,
+          "identity": 19,
+          "arc": 0,
+          "seam": 1,
+          "end": 1,
+          "center": 0
+        },
+        {
+          "name": "InnerRadius",
+          "radius": 0.004,
+          "identity": 20,
+          "arc": 1,
+          "seam": 2,
+          "end": 2,
+          "center": 0
+        }
+      ],
+      "views": [
+        {
+          "slot": 0,
+          "sketch": true,
+          "length": 0.005
+        },
+        {
+          "slot": 1,
+          "sketch": true,
+          "length": 0.004
+        }
+      ],
+      "keywords": [
+        [
+          "Sketch",
+          "18",
+          "RingProfile",
+          [
+            [
+              "OuterRadius",
+              5
+            ],
+            [
+              "InnerRadius",
+              4
+            ]
+          ]
+        ],
+        [
+          "Extrusion",
+          "21",
+          "RingBoss",
+          [
+            [
+              "D1",
+              32
+            ]
+          ]
+        ]
+      ],
+      "completed": true,
+      "missing": []
+    }
+  ]
+}

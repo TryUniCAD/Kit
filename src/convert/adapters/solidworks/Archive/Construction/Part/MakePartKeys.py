@@ -1,3 +1,5 @@
+from typing import Protocol
+
 from convert.adapters.solidworks.Archive.Construction.Metadata.KeywordConfig import (
     KeywordConfig,
 )
@@ -9,9 +11,6 @@ from convert.adapters.solidworks.Archive.Construction.Metadata.KeywordFeature im
 )
 from convert.adapters.solidworks.Archive.Construction.Metadata.MakeKeywords import (
     MakeKeywords,
-)
-from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
-    KPartPlan,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import (
     PartBuildInput,
@@ -26,12 +25,26 @@ from convert.adapters.solidworks.Assembly.PlanarMates.GraphValue import (
 )
 
 
+# a simple extrusion contributes only its document title and active depth to the shared keyword encoder
+class BossKeyInputs(Protocol):
+
+    # the file title must follow the actual modeled document
+    @property
+    def NameValue(self) -> str:
+        raise NotImplementedError
+
+    # the keyword projection converts this driving length from metres to the document unit
+    @property
+    def DepthValue(self) -> float:
+        raise NotImplementedError
+
+
 # part keyword rows must project the actual generated feature and configuration identities with the driving depth in explicit presentation units
 def MakePartKeys(
     SystemValue: PartSystem,
     FeatureValues: tuple[ArchiveNode, ...],
     InputValue: PartBuildInput,
-    PlanValue: KPartPlan,
+    PlanValue: BossKeyInputs,
     SketchDims: tuple[KeywordDim, ...] = (),
     AdditionalRows: tuple[KeywordFeature, ...] = (),
 ) -> bytes:
