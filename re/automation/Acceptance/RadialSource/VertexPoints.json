@@ -1,0 +1,42 @@
+{
+  "reader": "7e077768fa6f20bec83112f117cba1ab4d0e4a61",
+  "baseline": "0cfbfbc5302be42e6ea87074058a6e0509998f11",
+  "parts": 58,
+  "prior_sketch_sha256": "52e0eb8762c8d0282cd38f8229bbec64d8819396593e817acfdb1dc6346eec68",
+  "current_sketch_sha256": "f644f767a077c2c5c4ec4ff00cdd445f6405b9030ea552636ad742b225d4cf76",
+  "same_sketch_coordinate_matches": 94,
+  "no_coordinate_match": 7,
+  "distance_conflicts": 7,
+  "process_checks": 23,
+  "refused_bit_zero_flips_in_biela_resolved_stream": [
+    81255,
+    81247,
+    81271,
+    81598,
+    81643,
+    82044,
+    82050,
+    82360,
+    82405
+  ],
+  "native_acceptance": "not_established",
+  "added_points": {
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BIELA.SLDPRT": 4,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT": 35,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT": 5,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT": 7,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT": 3,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT": 2,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT": 2,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PLATO DEL COMPRESOR.SLDPRT": 2,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RUEDA DE TURBINA.SLDPRT": 1,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 18mm.SLDPRT": 3,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 36mm.SLDPRT": 3,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 38mm.SLDPRT": 3,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOMBRERETE DE BIELA.SLDPRT": 3,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT": 9,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT": 12,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT": 5,
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TURBINA.SLDPRT": 2
+  }
+}

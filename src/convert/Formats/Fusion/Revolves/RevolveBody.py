@@ -1,3 +1,4 @@
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.RecordSpan import RecordSpan
 from convert.Formats.Fusion.Revolves.BuildRevBody import BuildRevBody
 from convert.Formats.Fusion.Revolves.JoinRevModels import JoinRevModels
@@ -27,7 +28,7 @@ def ProjectRevBody(
         isinstance(Value.definition, (AngularRevolve, PlaneRevolve)) for Value in Steps
     ):
         return (), None, ()
-    Owners = {Value.ObjectId: Value for Value in Spans if Value.IsPrimary}
+    Owners = PrimarySpans(Spans)
     try:
         Creators = FindRevCreators(Steps)
         Links, CollectionId, ComponentId = ReadRevBodies(BulkData, Owners, Creators)

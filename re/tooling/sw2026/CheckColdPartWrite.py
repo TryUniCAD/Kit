@@ -54,6 +54,26 @@ def worker(job, folder):
         lookup(codec)
     import_module("interchange.document.Models.DocumentProvenance")
     document = CadDocument.from_json(job["document"])
+    if job.get("archive_free") is True:
+        require("solidworks_source_bytes" not in job["document"] and "$bytes" not in job["document"]
+                and document.metadata["solidworks.part_locator"] == native,
+                "editable input contains an archive or has a different locator")
+        require(document.source.sha256 == job["output_sha256"], "editable source digest differs")
+        audit.phase = "write"
+        sink = BytesIO()
+        values = {OPTION: job["evidence"], "final_destination": native}
+        outcomes = [write_document(document, dest, destination_format=FORMAT, allow_carrier=False, values=values)
+                    for dest in (sink, target)]
+        audit.phase = "done"
+        digest = sha256(sink.getvalue()).hexdigest()
+        require(digest == job["output_sha256"] and sink.getvalue() == target.read_bytes(),
+                "editable source changed the measured archive")
+        require(all(r.vendor_loadable and r.application_usable and not r.dropped for r in outcomes),
+                "editable restoration did not attest both routes")
+        require(not audit.denied and audit.target_opens == 1, "editable file boundary changed")
+        return {"role": job["role"], "sha256": digest, "archive_free": True, "normal_routes": len(outcomes),
+                "runtime_input_reads": len(audit.denied), "staged_file_writes": audit.target_opens}
+
     driver, = document.parameters
     selection, = document.selections
     axis, = selection.path
@@ -65,10 +85,10 @@ def worker(job, folder):
             "strict input lacks its editable typed owner or cold solid")
     options = {"final_destination": native, OPTION: job["evidence"], "require_native_transfers": True}
 
-    def transfer(model, sink, direct=False, format_id=FORMAT):
+    def transfer(model, sink, direct=False):
         if direct:
             return SldprtWriter().write(model, sink, WriteOptions(values=options))
-        return write_document(model, sink, destination_format=format_id, allow_carrier=False, values=options)
+        return write_document(model, sink, destination_format=FORMAT, allow_carrier=False, values=options)
 
     rejected = []
     audit.phase = "write"
@@ -85,12 +105,21 @@ def worker(job, folder):
         rejected.append(label)
     other = BytesIO(b"unchanged")
     try:
-        transfer(document, other, format_id="interchange.json")
+        write_document(document, other, destination_format="interchange.json", allow_carrier=False)
     except ValueError as error:
         require("native-only feature definitions" in str(error), str(error))
     else:
         raise ValueError("another destination bypassed its native-only guard")
     require(other.getvalue() == b"unchanged" and other.tell() == 0, "other destination changed bytes")
+    editable = BytesIO()
+    export = write_document(document, editable, destination_format="interchange.json",
+                            allow_carrier=False, values={OPTION: job["evidence"]})
+    data = editable.getvalue()
+    require(not export.dropped and b"solidworks_source_bytes" not in data and b"$bytes" not in data,
+            "measured export did not produce an archive-free document")
+    projected = CadDocument.from_json(data.decode("utf-8"))
+    require(projected.source.sha256 == job["output_sha256"] and projected.metadata["solidworks.part_locator"] == native,
+            "measured export lost the part identity")
     candidate = PrepareNative(document, BytesIO(), options[OPTION]["written_at"], WriteOptions(values=options))
     registry, direct = BytesIO(), BytesIO()
     outcomes = (transfer(document, registry), transfer(document, direct, True), transfer(document, target))
@@ -107,7 +136,8 @@ def worker(job, folder):
     return {"role": job["role"], "sha256": digest, "bytes": len(payload), "native_transfers": len(document.capabilities),
             "editor_depth_mm": driver.value.value, "authored_depth_mm": job["authored_depth_mm"],
             "native_direction": axis.subelement, "point_count": len(document.sketches[0].entities),
-            "refusals_both_routes": rejected, "other_destination_refused": True, "normal_routes": 3,
+            "refusals_both_routes": rejected, "other_destination_refused": True, "measured_json_export": True,
+            "normal_routes": 3,
             "runtime_input_reads": len(audit.denied), "staged_file_writes": audit.target_opens}
 
 

@@ -96,6 +96,9 @@ describes the offline sketch checks and the command diagnostics to inspect after
 [Guided pattern preselection](../../Changes/Research/Workers/SolidWorks/NativeControlCapture/GuidedPatternPreselection.md)
 describes seed selection for curve-, sketch-, and table-driven catalogue captures.
 
+[Matched curve pattern direction study](../../Changes/Research/Workers/SolidWorks/PatternDirectionStudy/MatchedPatternDirection.md)
+specifies the explicit training case that uses an independent sketch as the direction.
+
 [Fillet tangent propagation](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/FilletTangentPropagation.md) reads the loader-owned switch and prepares guarded contrast controls.
 
 [Adjacent-tangent fillet fixture](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/AdjacentTangentFilletFixture.md) describes the generated witness for a rebuild that traverses a line?arc?line tangent chain.
@@ -191,12 +194,21 @@ arc coordinates do not produce example-difference warnings. See the
 The [warning triage inventory](SolidWorksPreflightWarningTriage.md) records the
 baseline groups and the remaining unreviewed calls.
 
+Before desktop launch, registry qualification checks the full request ID and the selected
+cases again under the oracle mutex. If a request is withdrawn or edited during the wait,
+the batch holds before launch. The owner releases that batch's provisional charges and
+keeps earlier receipts and charges. See the [experiment admission change](../../Changes/Research/Capture/SolidWorks/OwnerAdmission/RegistryExperimentAdmission.md).
+
 Registry capture records checker exceptions and capture infrastructure failures as
 per-case rejections with diagnostic tracebacks. A failure with unconfirmed owned
 cleanup still stops the owner. See [checker isolation](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryCheckerIsolation.md).
 
 Registry qualification caches results by reader, learning sources, receipts, and
 referenced archive bytes; see [result input caching](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryResultInputs.md).
+
+Choices can also qualify against the saved feature graph when the native
+capture identifies the control owner and its selected parents. See
+[reference choice qualification](../../Changes/Research/Capture/SolidWorks/RegistryReferenceChoices.md).
 
 ### Registry coverage census
 

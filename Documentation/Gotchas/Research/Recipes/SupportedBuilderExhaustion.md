@@ -13,5 +13,5 @@ Retain `supported_builders_exhausted` as a bounded planning state.
 Send unsupported entries to the separately owned implementation workflow.
 Preserve reserved modes and owner exclusions.
 
-The [guide](../../../Reference/Research/SolidWorksRecipeDiscovery.md) defines the report contract.
+The [guide](../../../Reference/Research/Planner/SolidWorksRecipeDiscovery.md) defines the report contract.
 The [change entry](../../../Changes/Research/Recipes/SolidWorksRecipeDiscovery.md) records process evidence and acceptance limits.

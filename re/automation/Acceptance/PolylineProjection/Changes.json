@@ -1,0 +1,87 @@
+{
+  "counts": {
+    "parts": 58,
+    "reversed": 9,
+    "loops": 5,
+    "bindings": 1
+  },
+  "changes": [
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:sketch:239",
+      [
+        "sldprt:sketch:239:profile:0:edge:0",
+        "sldprt:sketch:239:profile:0:edge:1",
+        "sldprt:sketch:239:profile:0:edge:2",
+        "sldprt:sketch:239:profile:0:edge:3",
+        "sldprt:sketch:239:profile:0:edge:4",
+        "sldprt:sketch:239:profile:0:edge:5"
+      ]
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:sketch:424",
+      [
+        "sldprt:sketch:424:profile:0:edge:0",
+        "sldprt:sketch:424:profile:0:edge:1",
+        "sldprt:sketch:424:profile:0:edge:2",
+        "sldprt:sketch:424:profile:0:edge:3",
+        "sldprt:sketch:424:profile:0:edge:4",
+        "sldprt:sketch:424:profile:0:edge:5"
+      ]
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENGRANE ARBOL DE LEVAS.SLDPRT",
+      "sldprt:sketch:50",
+      [
+        "sldprt:sketch:50:profile:0:edge:0",
+        "sldprt:sketch:50:profile:0:edge:1",
+        "sldprt:sketch:50:profile:0:edge:2",
+        "sldprt:sketch:50:profile:0:edge:3",
+        "sldprt:sketch:50:profile:0:edge:4",
+        "sldprt:sketch:50:profile:0:edge:5"
+      ]
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENGRANE CIGUEN\u0303AL.SLDPRT",
+      "sldprt:sketch:70",
+      [
+        "sldprt:sketch:70:profile:0:edge:0",
+        "sldprt:sketch:70:profile:0:edge:1",
+        "sldprt:sketch:70:profile:0:edge:2",
+        "sldprt:sketch:70:profile:0:edge:3",
+        "sldprt:sketch:70:profile:0:edge:4",
+        "sldprt:sketch:70:profile:0:edge:5"
+      ]
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/VA\u0301LVULA.SLDPRT",
+      "sldprt:sketch:23",
+      [
+        "sldprt:sketch:23:profile:0:edge:0",
+        "sldprt:sketch:23:profile:0:edge:1",
+        "sldprt:sketch:23:profile:0:edge:2",
+        "sldprt:sketch:23:profile:0:edge:3",
+        "sldprt:sketch:23:profile:0:edge:4",
+        "sldprt:sketch:23:profile:0:edge:5"
+      ]
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/VA\u0301LVULA.SLDPRT",
+      "sldprt:constraint:23:dimension:D3",
+      "distance_x",
+      [
+        {
+          "$type": "ConstraintReference",
+          "entity_id": "sldprt:sketch:23:native:7882",
+          "point": ""
+        },
+        {
+          "$type": "ConstraintReference",
+          "entity_id": "sldprt:sketch:23:native:8044",
+          "point": ""
+        }
+      ]
+    ]
+  ]
+}

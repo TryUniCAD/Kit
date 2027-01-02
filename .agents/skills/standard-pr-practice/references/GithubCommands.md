@@ -79,7 +79,7 @@ GitHub review submissions carry `commit_id`, comments can link their original/cu
 
 ## Trigger, answer, and resolve
 
-Review is mention only. When a PR is nearly ready, needs approval, or is being prepared for merge, post one whole configured mention as a new PR comment. Check for an existing request on the same head first. The commenter needs current write, maintain, or admin permission. Verify the resulting workflow and reviewed revision. Opening or updating the PR does not request review. A manual dispatch retry accepts only input `comment` naming an authorized unhandled mention.
+Opening a PR starts one review. Check the opening run and any existing request before posting a mention. For reassessment, the PR author or a repository collaborator posts one complete configured command in a new PR comment. Verify the resulting workflow and reviewed revision. A manual dispatch retry accepts only input `comment` naming an authorized unhandled mention.
 
 ```sh
 jq -je '.AccountReview.MentionCommands[0] | select(type == "string" and length > 0)' .agents/skills/standard-pr-practice/ReviewBot.json > /tmp/kit-review-comment.txt
@@ -124,7 +124,7 @@ gh pr merge 123 --repo base-owner/base-repo --squash --match-head-commit verifie
 gh api repos/base-owner/base-repo/pulls/123
 ```
 
-The REST merge endpoint accepts `sha` as the expected PR head; never omit this guard when using that endpoint. Refresh head/base and gate evidence before the action and reverify on any mismatch. On a branch requiring a merge queue, `gh pr merge` enrolls a ready PR without requiring a merge strategy; verify the queue's supported path and follow merge-group checks until GitHub reports the PR merged. Queue enrollment and merging require an explicit request from a verified repository administrator. An admin override must never bypass pending or failing merge-group acceptance; follow the administrator-requested merge exception only for independently established remaining protections. Read back `merged`, `merge_commit_sha`, and `base.ref`; an accepted request or queue entry is not completion.
+The REST merge endpoint accepts `sha` as the expected PR head; never omit this guard when using that endpoint. Refresh head/base and gate evidence before the action and reverify on any mismatch. On a branch requiring a merge queue, `gh pr merge` enrolls a ready PR without requiring a merge strategy; verify the queue's supported path and follow merge-group checks until GitHub reports the PR merged. Queue enrollment and merging require an explicit request from a user with verified repository merge permission. Never use an admin override or bypass pending or failing merge-group acceptance. Read back `merged`, `merge_commit_sha`, and `base.ref`; an accepted request or queue entry is not completion.
 
 ## Official references
 

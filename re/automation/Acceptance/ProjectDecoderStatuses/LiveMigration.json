@@ -1,0 +1,54 @@
+{
+  "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+  "ObservedOn": "2026-12-09",
+  "Cards": 5029,
+  "Categories": {
+    "Tracking": 7,
+    "Blocked": 78,
+    "Planned": 4659,
+    "Todo": 2,
+    "Done": 148,
+    "Needs Triage": 75,
+    "Verification": 28,
+    "In Review": 27,
+    "Cancelled": 4,
+    "In Progress": 1
+  },
+  "Claim": {
+    "PVTI_lADOFJcHKs4BtfoKzhP7Lps": {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhP7Lps",
+      "updated": "2026-12-09T16:45:08Z",
+      "fields": {
+        "Title": "ProjectDecoderStatuses \u00b7 Automatic decoder workflow categories",
+        "Status": "In Progress",
+        "Scope ID": "ProjectDecoderStatuses",
+        "Agent": "T3 Code Codex /root feat/project-decoder-statuses",
+        "Runner": "OpenAI",
+        "Recorded status": "active",
+        "Scope type": "Research task"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgMC00I",
+        "assignees": {
+          "nodes": [
+            {
+              "id": "MDQ6VXNlcjYyNDI5ODYw",
+              "login": "Stephen316"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Migration": "Native option identities preserved; historical active claims triaged; live PR states refreshed; each mutation read back; existing Done and native assignees retained",
+  "Audit": "External transient audit and snapshot retained in operator temp directory; categories include partial-response reconciliation",
+  "BaseRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+  "ObservedCodeHashes": {
+    "re/automation/Planning/StatusSync.py": "35528ac8dba9afcfa594e4dbdffa2d8ba78858ab76e4f3d6c41a946c4648e508",
+    "re/automation/Planning/Status/Api.py": "c244d808d450b900c8c4e41f1c7d0b6587365a6f9e6b4cea7e099d123b094b66",
+    "re/automation/Planning/Status/Category.py": "a053627aea2ecd15ef8e6a22971c74e5404794cc28dc67f6b80ee1df901c42fa",
+    "re/automation/Planning/Status/Observe.py": "725d264a174cad5439bc7608dedd1a0b06f9a209cb27d5ffc2e9910676164508",
+    "re/automation/Planning/Status/Remote.py": "c38344edd12dec5a9274a2e0507a9540f2a0219ef648690440342fbea389d5a5"
+  },
+  "Limits": "Live project status observations; current-head automated process coverage and review remain pending. Category counts are an observation, not CAD qualification."
+}
