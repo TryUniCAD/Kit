@@ -4308,7 +4308,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:47:54Z",
+      "updatedAt": "2027-01-02T00:50:40Z",
       "observedAt": "2026-12-30T19:53:09Z"
     },
     {
@@ -6188,7 +6188,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:45:49Z"
+      "updatedAt": "2027-01-02T00:48:52Z"
     },
     {
       "number": 976,
@@ -6196,13 +6196,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/976",
       "author": "Stephen316",
       "headBranch": "codex/prove-parametric-conversion",
-      "headSha": "4bb792280cd6473fb119f0064cd9c0549d6658d4",
+      "headSha": "885ef384017f68c8483f0f8f031ab89ea7e121cf",
       "baseBranch": "codex/solidworks-part-writer-2",
       "baseSha": "a0588fd3c99268a4d3f34d39fd7d90bc9b2078b0",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:18:41Z"
+      "updatedAt": "2027-01-02T00:51:44Z"
     },
     {
       "number": 978,
@@ -6246,7 +6246,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:47:58Z"
+      "updatedAt": "2027-01-02T00:50:48Z"
     },
     {
       "number": 981,
@@ -6312,7 +6312,7 @@
       "headBranch": "codex/sw-retain-measurements-01a2d14d",
       "headSha": "274dad29f9782e924442c0ebd55a40b03f90ff93",
       "baseBranch": "codex/prove-parametric-conversion",
-      "baseSha": "4bb792280cd6473fb119f0064cd9c0549d6658d4",
+      "baseSha": "885ef384017f68c8483f0f8f031ab89ea7e121cf",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6576,13 +6576,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1004",
       "author": "fyoz",
       "headBranch": "codex/sw-shared-revolve-01a2d14d",
-      "headSha": "00215cd62881cf3c5104ead32416016bb02df038",
+      "headSha": "d64eb9469a58db71da4f9191cfb75db8310c08d9",
       "baseBranch": "codex/sw-part-edit-geometry-01a2d14d",
       "baseSha": "24fcdf78d6e0eceda1b2fb07832e87b285072153",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:43:29Z"
+      "updatedAt": "2027-01-02T00:55:36Z"
     },
     {
       "number": 1005,
@@ -6604,13 +6604,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1006",
       "author": "fyoz",
       "headBranch": "codex/sw-revolve-solids-01a2d14d",
-      "headSha": "0002597bd2845a07cd54065aeff09cdba387e275",
+      "headSha": "0469c363b7b8b5a1067f1210614a1e8fd24b9da4",
       "baseBranch": "codex/sw-shared-revolve-01a2d14d",
-      "baseSha": "00215cd62881cf3c5104ead32416016bb02df038",
+      "baseSha": "d64eb9469a58db71da4f9191cfb75db8310c08d9",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:44:53Z"
+      "updatedAt": "2027-01-02T00:56:49Z"
     },
     {
       "number": 1007,
@@ -6618,13 +6618,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1007",
       "author": "fyoz",
       "headBranch": "codex/sw-revolve-preview-01a2d14d",
-      "headSha": "bcd1275bac7c73d58072320dc8e17bcb2769188d",
+      "headSha": "41386b686a4812319a79f3b12956225920b15cea",
       "baseBranch": "codex/sw-revolve-solids-01a2d14d",
-      "baseSha": "0002597bd2845a07cd54065aeff09cdba387e275",
+      "baseSha": "0469c363b7b8b5a1067f1210614a1e8fd24b9da4",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:47:44Z"
+      "updatedAt": "2027-01-02T00:57:27Z"
     },
     {
       "number": 1008,
@@ -6646,13 +6646,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1009",
       "author": "fyoz",
       "headBranch": "codex/sw-shared-offset-01a2d14d",
-      "headSha": "1b57df01c1fcf242bee1a1de848423af829e5e86",
+      "headSha": "616a57c584c151fa30b9352c5de3f0f921658db4",
       "baseBranch": "codex/sw-revolve-preview-01a2d14d",
-      "baseSha": "bcd1275bac7c73d58072320dc8e17bcb2769188d",
+      "baseSha": "41386b686a4812319a79f3b12956225920b15cea",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-01T21:36:53Z"
+      "updatedAt": "2027-01-02T00:51:31Z"
     },
     {
       "number": 1010,
@@ -6660,13 +6660,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1010",
       "author": "fyoz",
       "headBranch": "codex/sw-offset-solids-01a2d14d",
-      "headSha": "ad2fa41ec41c4b3b389f3f7941600e967c386395",
+      "headSha": "84c8ac4133a812f7574f5e234ce0c7c7c669002e",
       "baseBranch": "codex/sw-shared-offset-01a2d14d",
-      "baseSha": "1b57df01c1fcf242bee1a1de848423af829e5e86",
+      "baseSha": "616a57c584c151fa30b9352c5de3f0f921658db4",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-01T21:53:26Z"
+      "updatedAt": "2027-01-02T00:52:48Z"
     },
     {
       "number": 1011,
@@ -6676,7 +6676,7 @@
       "headBranch": "codex/sw-offset-preview-01a2d14d",
       "headSha": "8171d33bd53c86af3f4230e17189f61db1f44837",
       "baseBranch": "codex/sw-offset-solids-01a2d14d",
-      "baseSha": "ad2fa41ec41c4b3b389f3f7941600e967c386395",
+      "baseSha": "84c8ac4133a812f7574f5e234ce0c7c7c669002e",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6739,7 +6739,7 @@
       "updatedAt": "2027-01-01T23:29:39Z"
     }
   ],
-  "ObservedAt": "2027-01-02T00:48:21Z",
+  "ObservedAt": "2027-01-02T00:58:02Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
