@@ -16,3 +16,16 @@ configured session. Running an investigation requires separate authorization.
 Both registered Python entry points imported successfully in the working tree.
 Full CLI compatibility remains for the merge queue. Replay does not establish
 native acceptance or portable completeness.
+
+## Queue dependencies
+
+The first research delivery now includes the lease servicing, independent
+rule selection, owner scope and Windows fallback modules used by its process
+checks. Catalogue startup checks runtime metadata before creating output.
+An unconfirmed startup failure leaves the worker count unchanged and records
+the schedule and lifetime hashes without credit for a clean batch.
+
+Local process checks passed for cancellation during a slow claim, missing
+metadata, owner scope refusal, Windows fallback, recovery promotion and the
+five independent rule cases. The full queue suite still needs to pass,
+including investigator diagnostics and the Windows nested assembly reader.
