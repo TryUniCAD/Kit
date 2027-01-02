@@ -198,6 +198,9 @@ from convert.adapters.solidworks.Core.TimelineOrder import TimelineOrder
 from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import (
     BindAxisSources,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Joined.ReadJoinedPart import (
+    ReadJoinedPart,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
     ColdRectangle,
@@ -424,6 +427,20 @@ def ReadNativePart(
         else ModelValue
     )
     ConfigValues = Configurations(Model, Settings.configuration)
+    OriginValue = CadSource(
+        format_id=KFormatId,
+        path=Label,
+        sha256=Hashlib.sha256(DataValue).hexdigest(),
+        container_version=str(Archive.format_version),
+        attributes=FrozenMapping(
+            {"file_id": Archive.file_id, "stream_count": len(Archive.records)}
+        ),
+    )
+    Joined = ReadJoinedPart(Archive, Model, OriginValue, ConfigValues, Settings)
+    if Joined is not None:
+        Joined.assert_valid()
+        ValidateSource(Label, False)
+        return RetainSource(WithPartProps(Joined, Archive), DataValue)
     UnresolvedTargets: list[Mapping[str, object]] = []
     ParamValues = (*Parameters(Model, UnresolvedTargets), *DensityParams(Model))
     PlaneValues, SketchValues = PartSketchData(
@@ -537,15 +554,7 @@ def ReadNativePart(
         + ((LocalDiag,) if LocalDiag is not None else ())
     )
     DocValue = CadDoc(
-        source=CadSource(
-            format_id=KFormatId,
-            path=Label,
-            sha256=Hashlib.sha256(DataValue).hexdigest(),
-            container_version=str(Archive.format_version),
-            attributes=FrozenMapping(
-                {"file_id": Archive.file_id, "stream_count": len(Archive.records)}
-            ),
-        ),
+        source=OriginValue,
         configurations=ConfigValues,
         parameters=ParamValues,
         support_planes=PlaneValues,
