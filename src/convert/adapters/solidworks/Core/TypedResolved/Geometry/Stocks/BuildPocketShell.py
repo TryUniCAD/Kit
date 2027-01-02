@@ -1,6 +1,7 @@
 from dataclasses import replace as ReplaceValue
 
 from convert.Geometry.Revolve.SweepModel import BuildSweepModel
+from interchange.brep.Surfaces.BrepSurfaces import PlaneSurface
 from interchange.brep.Topology.BrepModel import BrepModel
 
 
@@ -19,13 +20,27 @@ def MakePocketShell(
             raise ValueError("A blind pocket cannot open on both caps")
         Entrances = {0: ToolValue.faces[0]}
     elif UpperOnly:
-        Entrances = {1: ToolValue.faces[1]}
+        (UpperPlane,) = (
+            Surface
+            for Surface in StockValue.surfaces
+            if isinstance(Surface, PlaneSurface)
+            and Surface.id == StockValue.faces[1].surface_id
+        )
+        (UpperTool,) = (
+            Surface
+            for Surface in ToolValue.surfaces
+            if isinstance(Surface, PlaneSurface) and Surface.normal == UpperPlane.normal
+        )
+        (Opening,) = (
+            Panel for Panel in ToolValue.faces if Panel.surface_id == UpperTool.id
+        )
+        Entrances = {1: Opening}
     else:
         Entrances = {0: ToolValue.faces[0], 1: ToolValue.faces[-1]}
     RimLoops = {
         LoopId for FaceValue in Entrances.values() for LoopId in FaceValue.loop_ids
     }
-    if LowerOnly and ToolValue.pcurves:
+    if ToolValue.pcurves:
         RimUses = {
             UseId
             for LoopValue in ToolValue.loops

@@ -18,7 +18,7 @@ from interchange.geometry.Models.VectorSpace import SpaceVector
 from interchange.Records.RecordTopology import TopologyCounts
 
 
-# the pocket floor replaces the missing entrance disc while the cavity shifts mass away from the cutter
+# the cavity shifts mass away from the entry face and a through opening removes both cap discs
 def PocketBody(
     BodyId: str,
     Frame: Transform,
@@ -26,9 +26,16 @@ def PocketBody(
     Depth: float,
     Center: tuple[float, float],
     Radius: float,
-    CutDepth: float,
+    CutDepth: float | None,
+    *,
+    FromUpper: bool = False,
 ) -> tuple[BrepModel, TopologyCounts, SpaceVector]:
-    if not BodyId.strip() or len(Points) != 4 or not 0.0 < CutDepth < Depth:
+    if (
+        not BodyId.strip()
+        or len(Points) != 4
+        or (CutDepth is None and not FromUpper)
+        or (CutDepth is not None and not 0.0 < CutDepth < Depth)
+    ):
         raise ValueError("A blind pocket requires a rectangular body with a floor")
     XValues, YValues = zip(*Points, strict=True)
     CenterX, CenterY = Center
@@ -43,11 +50,13 @@ def PocketBody(
         BodyId, Frame, CloseBlock(Points), 0.0, Depth
     )
     Circle = CircleGeometry(PlaneVector(CenterX, CenterY), Radius)
+    Length = Depth if CutDepth is None else CutDepth
+    Lower, Upper = (Depth - Length, Depth) if FromUpper else (0.0, Length)
     ToolValue, Removed, _, _ = BuildCircular(
-        f"{BodyId}-tool", Frame, Circle, 0.0, CutDepth, Radius, Radius
+        f"{BodyId}-tool", Frame, Circle, Lower, Upper, Radius, Radius
     )
     Volume = Original - Removed
-    AreaValue += FullTurn * Radius * CutDepth
+    AreaValue += FullTurn * Radius * (Length - Radius if CutDepth is None else Length)
     if Volume <= 0.0 or not IsFinite(AreaValue):
         raise ValueError("Pocket measures exceed the supported range")
     Ratio = Removed / Volume
@@ -57,12 +66,18 @@ def PocketBody(
         MiddleX + Ratio * (MiddleX - CenterX),
         MiddleY + Ratio * (MiddleY - CenterY),
     )
-    Height = Depth / 2.0 + Ratio * ((Depth - CutDepth) / 2.0)
+    Shift = Ratio * ((Depth - Length) / 2.0)
+    Height = Depth / 2.0 - Shift if FromUpper else Depth / 2.0 + Shift
     Centroid = PlacePrismPoint(Frame, Middle, Height)
     if not IsFiniteSpace(Centroid):
         raise ValueError("Pocket centroid exceeds the supported range")
     Model = MakePocketShell(
-        Stock, ToolValue, BodyId, f"{BodyId}-pocket", LowerOnly=True
+        Stock,
+        ToolValue,
+        BodyId,
+        f"{BodyId}-pocket",
+        UpperOnly=FromUpper and CutDepth is not None,
+        LowerOnly=not FromUpper,
     )
     Summary = TopologyCounts(
         solid_count=len(Model.bodies),
