@@ -68,6 +68,9 @@ For SOLIDWORKS assemblies, `include_tessellation=False` omits meshes and their
 definition links from the returned assembly and its linked documents.
 Component source resolution and its diagnostics remain available.
 See [assembly tessellation control](../../Changes/Solidworks/Inspection/Assemblies/SolidworksAssemblyTessellation.md).
+A [cached assembly mesh](../../Changes/Solidworks/Inspection/Assemblies/AssemblyMeshOwners.md)
+can cover repeated links to one definition. Ambiguous display paths cannot satisfy
+a missing component, including on reads with tessellation disabled.
 
 When multiple components have the same filename and configuration,
 [nested mate ownership](../../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md)
