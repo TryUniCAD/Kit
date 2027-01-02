@@ -152,6 +152,7 @@ Build a closed two-line and two-arc sketch with shared endpoints and a blind dep
 Use only the [disclosed capsule rules](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/CapsuleExtrusionSynthesis2026.md) and shared writer. No held-out payloads or CAD resource. Existing owner assignments, native lifecycle and production publication remain separate.
 Reconstruct the two arc intervals from the six stored points before emission. Choose direction from the longer span so a short translated centre line can retain its original tangent joins.
 On 2027-01-02, integrate [#1011](https://github.com/TryUniCAD/Kit/pull/1011) at `c57ac7575b54cf69e3a02791805df9997da8c67e`. Check the authored and reconstructed tangent intervals in metres on the integrated part path. Keep the two arcs and four joins independently addressable.
+On 2027-01-02, integrate [#1011](https://github.com/TryUniCAD/Kit/pull/1011) at `e2e63c83d3da071f6dcbf1e6a6f8fcc58bbc853c`. Use the revised shared integration case names without changing the reconstructed profile or geometry.
 
 ### B08-OffsetPreview
 
@@ -160,6 +161,7 @@ Branch `codex/sw-offset-preview-01a2d14d`. [PR #1011](https://github.com/TryUniC
 Change the plane distance, circle radius, extrusion depth or side, verify the baseline and preview a fresh solid. Require reversible design edits, stale input refusals, shared integration cases, candidate execution and review. No native writing.
 Use the generated candidates from [#1009](https://github.com/TryUniCAD/Kit/pull/1009). No exclusive CAD resource requested. Original-save semantics, reserved requests and native qualification remain separate.
 On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `ba4dc4bbb9de9fa4aedd13d8fcf5aa6343a1b72e`. Verify the original offset archive before editing depth, radius or distance. Keep the unrounded millimetre candidate for exact regeneration.
+On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `25d6614d04ca2c101fa04141f583cc6963d7f739`. Carry the corrected integration case names through the preview path. Keep the unrounded dimension and distinct owner checks.
 
 ### B08-OffsetSolids
 
