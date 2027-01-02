@@ -238,7 +238,8 @@
     1013,
     1014,
     1015,
-    1016
+    1016,
+    1017
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -247,7 +248,7 @@
       "Boundary": "Typed circular blind pocket on a single rectangular boss from Kit-generated archives only. No vendor saves, new construction or publication.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

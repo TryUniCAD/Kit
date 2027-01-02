@@ -6340,7 +6340,7 @@
       "headBranch": "codex/sw-generated-sdk-01a2d14d",
       "headSha": "94ba05d4f4d391c44eae1f532ba8d5e9947e2de6",
       "baseBranch": "codex/sw-retain-measurements-01a2d14d",
-      "baseSha": "274dad29f9782e924442c0ebd55a40b03f90ff93",
+      "baseSha": "f66184a9c6e39a93d35a4e5362d89ddbf7d181f3",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6751,9 +6751,23 @@
       "isDraft": false,
       "observedOn": "2027-01-02",
       "updatedAt": "2027-01-02T01:35:38Z"
+    },
+    {
+      "number": 1017,
+      "title": "feat(solidworks): read blind pockets into editable designs and analytic solids",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1017",
+      "author": "fyoz",
+      "headBranch": "codex/sw-pocket-solids-01a2d14d",
+      "headSha": "f490fa6ed542f927c486ecd57e01fe71826509f5",
+      "baseBranch": "codex/sw-shared-pocket-01a2d14d",
+      "baseSha": "6fe04093ceb1618c727bff20337f5ae260a996e1",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T01:50:04Z"
     }
   ],
-  "ObservedAt": "2027-01-02T01:48:41Z",
+  "ObservedAt": "2027-01-02T01:50:28Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6766,7 +6780,7 @@
     931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942, 944, 945, 946, 948,
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 980,
     985, 987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004,
-    1005, 1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016
+    1005, 1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017
   ],
   "CurrentMainRevision": "1c93332e94d02290f7b6c4b08f0c5878b00faa2b",
   "IntegrationBase": "1c93332e94d02290f7b6c4b08f0c5878b00faa2b",

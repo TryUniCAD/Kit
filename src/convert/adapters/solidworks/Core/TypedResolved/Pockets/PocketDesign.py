@@ -57,7 +57,7 @@ def ToolProfile(
     )
 
 
-# the same public D1 names refer to different feature identities and typed dimension handles
+# identical public driver names refer to different feature identities and typed dimension handles
 def PocketDrivers(
     Values: tuple[Parameter, ...], Owner: PocketOwner
 ) -> tuple[Parameter, ...]:
@@ -92,10 +92,10 @@ def PocketDesign(Document: CadDocument, Owner: PocketOwner) -> CadDocument:
         if Entry.id == Outline.support_plane_id
     )
     (Stock,) = (
-        Step for Step in Document.feature_timeline if Step.id == Drivers[0].owner_id
+        Entry for Entry in Document.feature_timeline if Entry.id == Drivers[0].owner_id
     )
     (Cutter,) = (
-        Step for Step in Document.feature_timeline if Step.id == Drivers[-1].owner_id
+        Entry for Entry in Document.feature_timeline if Entry.id == Drivers[-1].owner_id
     )
     if (
         Plane.transform != Owner.FrameValue
@@ -128,6 +128,7 @@ def PocketDesign(Document: CadDocument, Owner: PocketOwner) -> CadDocument:
         sketches=(Outline, ToolValue),
         bodies=(ReplaceValue(BodyValue, name=Stock.name),),
         feature_timeline=tuple(
-            CutValue if Step is Cutter else Step for Step in Document.feature_timeline
+            CutValue if Entry is Cutter else Entry
+            for Entry in Document.feature_timeline
         ),
     )

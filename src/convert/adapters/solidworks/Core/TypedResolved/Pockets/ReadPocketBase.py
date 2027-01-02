@@ -23,8 +23,8 @@ def ReadPocketBase(
     Sketch = RequireNative(Outline.FieldsValue.get("pd_f80"), "sgSketch")
     Lines = ReadLineLoop(Sketch, Linked)
     Positions = tuple(
-        NativeRecord(Lines.PointsValue[Line.StartValue].FieldsValue.get("pos"))
-        for Line in Lines.LinesValue
+        NativeRecord(Lines.PointsValue[Segment.StartValue].FieldsValue.get("pos"))
+        for Segment in Lines.LinesValue
     )
     Corners = tuple(
         (RequireScalar(Point.get("x")), RequireScalar(Point.get("y")))
@@ -37,8 +37,8 @@ def ReadPocketBase(
         or len(set(Across)) != 2
         or len(set(Upward)) != 2
         or any(
-            Line.EndValue != Lines.LinesValue[(Index + 1) % 4].StartValue
-            for Index, Line in enumerate(Lines.LinesValue)
+            Segment.EndValue != Lines.LinesValue[(Index + 1) % 4].StartValue
+            for Index, Segment in enumerate(Lines.LinesValue)
         )
         or any(
             (Start[0] == Finish[0]) == (Start[1] == Finish[1])

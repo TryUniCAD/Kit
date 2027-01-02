@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
 from convert.adapters.solidworks.Assembly.PlanarMates.GraphValue import FieldInt
@@ -24,13 +25,8 @@ from convert.adapters.solidworks.Core.TypedResolved.ReadNativeName import ReadNa
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
 
 
-# a free circle has no relation while a driven circle requires one centre fix and one local radial display
-def ReadToolDrive(
-    Profile: ArchiveNode, Sketch: ArchiveNode, Linked: NativeLink
-) -> NativeDimension | None:
-    Groups = NativeRecord(Sketch.FieldsValue.get("dims"))
-    if IsLineState(Groups):
-        return None
+# the centre fix must belong to this circle and no extra group can control the same sketch
+def CheckToolFix(Groups: Mapping[str, object]) -> None:
     if any(
         not IsLineState(Value)
         for Field, Value in Groups.items()
@@ -47,6 +43,16 @@ def ReadToolDrive(
         or ReadDimHandle(Fixed.get("h1"), "sgPointHandle") != 0
     ):
         raise ValueError("pocket driving relation requires a fixed local centre")
+
+
+# a free circle has no relation while a driven circle requires one centre fix and one local radial display
+def ReadToolDrive(
+    Profile: ArchiveNode, Sketch: ArchiveNode, Linked: NativeLink
+) -> NativeDimension | None:
+    Groups = NativeRecord(Sketch.FieldsValue.get("dims"))
+    if IsLineState(Groups):
+        return None
+    CheckToolFix(Groups)
     (ValueRow,) = ReadDimRows(Groups, "ng1", "val_g1")
     Dimension = RequireNative(ValueRow.get("d"), "sgCircleDim")
     Fields = Dimension.FieldsValue
