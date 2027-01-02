@@ -1902,4 +1902,4 @@ Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #53
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
 
 AUTO-05 (Codex, after #121) adds [composed writer candidates](../../Changes/Research/Solidworks/ComposedWriterCandidates.md).
-The exit requires independent native edit, rebuild and reopen evidence.
+#1058 regenerated two sweeps and two boss/chamfer combinations byte for byte against independent native edit, rebuild and reopen records. Eight new designs including all three patterns still need native measurements.
