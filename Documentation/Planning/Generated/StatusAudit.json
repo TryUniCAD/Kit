@@ -212,7 +212,6 @@
     972,
     974,
     976,
-    980,
     985,
     987,
     988,
@@ -239,9 +238,31 @@
     1014,
     1015,
     1016,
-    1017
+    1017,
+    1018,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:holes:simple-hole",
+      "TaskId": "B08-HoleSolids",
+      "Boundary": "Offline reconstruction and analytic geometry for explicit simple holes on the upper end of one rectangular stock. No saved-source interpretation or native qualification.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:extrude:cut-extrude",
       "TaskId": "B08-PocketSolids",

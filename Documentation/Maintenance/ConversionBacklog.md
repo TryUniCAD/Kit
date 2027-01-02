@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-HoleSolids
+
+Status is active. [Task 365964394](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365964394) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-hole-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1017](https://github.com/TryUniCAD/Kit/pull/1017) at `75c08242753fa23778b82b1a56ee2128aa34e6f1` for development and its acceptance for integration.
+Given explicit rectangular seed and upper-face hole inputs, build a neutral design with owned dimensions and reconstruct a closed blind or through solid. Compare topology, mass, centroid and edited dimensions with documented measurements and additional authored designs. Exclude native identity inference, saved data extraction, publication and native measurements.
+Use only the disclosed [simple-hole witness dimensions and formula](https://github.com/TryUniCAD/Kit/blob/4ce3123081e39790a0d4ac098aeb236d9d4b3d4f/re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md) from [#498](https://github.com/TryUniCAD/Kit/pull/498). Keep the saved-source ownership in #923 and #925, the original catalogue window and all native controller work separate. No saved records, reserved data or native resource.
+
 ### B08-PocketSolids
 
 Status is checking. [Task 365767818](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365767818) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
