@@ -84,7 +84,7 @@ Omit `--advisor` and leave `--codex-on-stall` disabled.
 A stalled job retains its evidence while independent work continues. See the [research CLI procedure](../Tasks/ResearchCommandLine.md).
 
 Consider one authorized advisory call only when a named gap blocks progress and all applicable deterministic experiments are exhausted.
-When new controls or rules become available, automatically retry affected findings.
+When new controls or rules become available, automatically retry affected findings. Use the [selective replay rules](../Reference/Research/AutomationPlan.md#selective-rule-qualification-and-replay) to preserve unchanged evidence and include unresolved records.
 If advice is disabled or yields no testable prediction, keep the finding parked and continue independent work.
 If advice is necessary, request one experiment and a prediction for each explanation.
 Record the advice against the finding to avoid duplicate calls. Run the experiment through the same independent verification process.

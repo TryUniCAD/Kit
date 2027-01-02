@@ -11,6 +11,7 @@ import math
 from pathlib import PurePosixPath
 import re
 
+from CodecPromotion.Composition import CheckComposed
 from CodecPromotion.MeasuredPart import requires_measurement, validate_measurement
 
 
@@ -24,7 +25,7 @@ def relative(path):
 
 
 def validate(contract, discovery):
-    if set(contract) - {"writer_stage"} != {"mode", "target_suffix", "cases"} or contract["mode"] not in ("reader", "writer"):
+    if set(contract) - {"writer_stage"} != {"mode", "target_suffix", "cases", "composed_cases"} or contract["mode"] not in ("reader", "writer"):
         raise ValueError("invalid qualification contract")
     stage = contract.get("writer_stage", "public")
     if stage not in {"public", "research_candidate"} or stage == "research_candidate" and (
@@ -39,13 +40,16 @@ def validate(contract, discovery):
     cases = contract["cases"]
     if not isinstance(cases, list) or not 2 <= len(cases) <= 16:
         raise ValueError("require two to sixteen independent qualification cases")
+    Composed = contract["composed_cases"]
+    if not isinstance(Composed, list) or not 1 <= len(Composed) <= 16:
+        raise ValueError("require one to sixteen composed cases")
     pins = set(discovery)
     archive_pins = set()
     measured = requires_measurement(contract)
     case_keys = {"file", "sha256", "expect"}
     if measured:
         case_keys.add("native_measurement")
-    for case in cases:
+    for case in cases + Composed:
         if not isinstance(case, dict) or set(case) != case_keys:
             raise ValueError("unexpected qualification case fields for the selected writer stage")
         if not relative(case["file"]).startswith(("re/", "examples/", "tests/")):
@@ -73,6 +77,8 @@ def validate(contract, discovery):
             if not path.startswith("/document/") or len(path) > 512 or not isinstance(value, (str, int, float, bool)) or isinstance(value, float) and not math.isfinite(value):
                 raise ValueError("expected a document pointer and a finite scalar measurement")
 
+    for Example in Composed:
+        CheckComposed(Example["expect"], cases)
     if contract["mode"] == "writer" and not any(
         path in other["expect"] and distinct_measurements(value, other["expect"][path])
         for index, case in enumerate(cases)

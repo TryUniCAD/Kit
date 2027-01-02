@@ -73,7 +73,7 @@ def RunDecode(SessionPath, ResultPath=None):
         from InferenceGrid.Authoring.EditContrasts import RULE
         pool = {}
         NativeEvidence = ReadNativeEvidence(SessionPath, PacketValue, Sources)
-        Cache = DecodeCache(Path(__file__).resolve().parents[4], Recovery)
+        Cache = DecodeCache(Path(__file__).resolve().parents[4], Recovery, JobValue["options"]["application"])
         RecordsValue, Artifacts = [], {}
         for IndexValue, (NameValue, Content) in enumerate(sorted(Sources.items())):
             if parts is not None or NameValue.lower().endswith((".sldasm", ".slddrw")):

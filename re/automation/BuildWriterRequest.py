@@ -80,7 +80,7 @@ def build_case(root, base, case):
 
 
 def build_request(root, spec):
-    fields = {"name", "base", "scope", "reference", "rule", "modules", "cases", "discovery_sha256"}
+    fields = {"name", "base", "scope", "reference", "rule", "modules", "cases", "composed_cases", "discovery_sha256"}
     if set(spec) != fields or not isinstance(spec["name"], str) or not re.fullmatch("[A-Z][A-Za-z]{3,18}", spec["name"]):
         raise ValueError("invalid writer request inputs or patch name")
     base = head(root)
@@ -106,9 +106,13 @@ def build_request(root, spec):
     cases = spec["cases"]
     if not isinstance(cases, list) or not 2 <= len(cases) <= 16:
         raise ValueError("require two to sixteen independent qualification cases")
+    Composed = spec["composed_cases"]
+    if not isinstance(Composed, list) or not 1 <= len(Composed) <= 16:
+        raise ValueError("require one to sixteen composed cases")
     contract = {
         "mode": "writer", "writer_stage": "public", "target_suffix": ".sldprt",
         "cases": [build_case(root, base, case) for case in cases],
+        "composed_cases": [build_case(root, base, case) for case in Composed],
     }
     validate(contract, pins)
     request = {key: spec[key] for key in ("name", "base", "scope", "reference", "rule", "modules")}

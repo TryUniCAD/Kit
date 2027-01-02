@@ -400,6 +400,9 @@ def ReadPart(path, entry, folder, revision, digest_file, identity_cache=None):
         gap["occurrences"] += 1
         if step:
             gap["features"].add(step["id"])
+            ObjectId = (step.get("attributes") or {}).get("native_object_id")
+            if ObjectId is not None and "rule_dependencies" in entry:
+                gap.setdefault("objects", set()).add(str(ObjectId))
         if len(gap["evidence"]) < 4 and evidence not in gap["evidence"]:
             gap["evidence"].append(evidence)
     for gap in gaps.values():
@@ -444,6 +447,8 @@ def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256
                                path=row['path'], state=row['state'], value_sha256=digest(row['value']))
                           for app in receipt['applications'] for row in app['fields']]
                 part['reviewed_fields'] = dict(before=receipt['timeline_before'], after=part['timeline_after'], fields=fields)
+            if reviewed_roster_sha256 is not None and "rule_dependencies" in entry:
+                part["rule_dependencies"] = entry["rule_dependencies"]
             known = parts.setdefault(pin, part)
             if known.get('reviewed_fields') != part.get('reviewed_fields'):
                 raise ValueError('identical sources produced different reviewed fields')
@@ -477,6 +482,8 @@ def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256
             row["blocked"] += gap["blocked"]
             row["occurrences"] += gap["occurrences"]
             row["sources"][pin] = dict(features=gap["features"], evidence=gap["evidence"])
+            if "objects" in gap:
+                row["sources"][pin]["objects"] = sorted(gap["objects"])
     for row in groups.values():
         row["designs"] = len(row["designs"])
         row["files"] = len(row["sources"])
@@ -495,11 +502,14 @@ def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256
                                  relationship_evidence=p.get("relationship_evidence", False),
                                  representations=p.get("representations", {}), class_identities=p.get("class_identities", {}),
                                  gaps=sorted(g[:16] for g in p["gaps"]),
-                                 **({'reviewed_fields': p['reviewed_fields']} if 'reviewed_fields' in p else {}))
+                                 **({"rule_dependencies": p["rule_dependencies"]} if "rule_dependencies" in p else {}),
+                                 **({'reviewed_fields':  p['reviewed_fields']} if 'reviewed_fields' in p else {}))
                        for pin, p in sorted(parts.items())},
                 designs=len({p["design"] for p in parts.values()}), unavailable=unavailable, ranked=ranked)
     if reviewed_roster_sha256 is not None:
         result["reviewed_roster_sha256"] = reviewed_roster_sha256
+        from Dependencies.AffectedCases import AffectedCases
+        result["dependency_index"] = AffectedCases(result)
     return result
 
 

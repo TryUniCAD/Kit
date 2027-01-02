@@ -616,7 +616,7 @@ def refresh(value, atomic):
             path.unlink(missing_ok=True)
         return None
     # A reused ranking names these files too, so they are restored even when nothing is read again.
-    cache = dict(now["runner"], **reviewed)
+    cache = now["runner"]
     home = state / ("Reads-" + digest(cache)[:16])
     inputs = home / "Parts"
     inputs.mkdir(parents=True, exist_ok=True)

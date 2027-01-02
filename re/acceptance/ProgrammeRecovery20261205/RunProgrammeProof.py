@@ -58,7 +58,7 @@ receipt['phases']['warm_process']=run(supervisor,'Warm');receipt['phases']['warm
 cluster=receipt['phases']['warm']['cluster'];receipt['phases']['unchanged']=run([*controller,'failure-replay','--cluster',cluster],'Unchanged');assert all(not x['jobs'] for x in json.loads(receipt['phases']['unchanged']['stdout'])['batches'])
 sdk=root/'src/convert/__init__.py';sdk_previous=sdk.read_bytes();sdk.write_bytes(sdk_previous+b'\n# private sdk invalidation proof\n')
 queued=run([*controller,'failure-replay','--cluster',cluster],'SdkRevision');ids=[j for b in json.loads(queued['stdout'])['batches'] for j in b['jobs']];assert len(ids)==1
-receipt['phases']['sdk_queue']=queued;receipt['phases']['sdk_process']=run(supervisor,'SdkProcess');receipt['phases']['sdk']=collect(ids[0]);assert receipt['phases']['sdk']['cache']['public_decode_document']=={'hits':0,'misses':expected_samples};assert receipt['phases']['sdk']['cache']['research_evidence']=={'hits':0,'misses':expected_samples}
+receipt['phases']['sdk_queue']=queued;receipt['phases']['sdk_process']=run(supervisor,'SdkProcess');receipt['phases']['sdk']=collect(ids[0]);assert receipt['phases']['sdk']['cache']['public_decode_document']=={'hits':0,'misses':expected_samples};assert receipt['phases']['sdk']['cache']['research_evidence']=={'hits':expected_samples,'misses':0}
 receipt['phases']['dedup']=run([*controller,'failure-replay','--cluster',cluster],'Dedup');assert all(b['deduplicated'] for b in json.loads(receipt['phases']['dedup']['stdout'])['batches'])
 comparison=root/'re/automation/FailureRecovery/CompareDocument.py';comparison_previous=comparison.read_bytes();comparison.write_bytes(comparison_previous+b'\n# private comparison invalidation proof\n')
 queued=run([*controller,'failure-replay','--cluster',receipt['phases']['sdk']['cluster']],'ComparisonRevision');ids=[j for b in json.loads(queued['stdout'])['batches'] for j in b['jobs']];assert len(ids)==1
@@ -66,8 +66,9 @@ receipt['phases']['comparison_queue']=queued;receipt['phases']['comparison_proce
 sdk.write_bytes(sdk_previous);comparison.write_bytes(comparison_previous)
 spec=root/'re/automation/FeatureRecipeSpecs.json';previous=spec.read_bytes();spec.write_bytes(previous+b'\n')
 try:
+ comparison.write_bytes(comparison_previous+b'\n\n')
  receipt['phases']['spec_refusal']=run([*controller,'failure-replay','--cluster',cluster],'SpecRefusal',False);assert 'canonical native validator, specification or control differs from captured source pins' in receipt['phases']['spec_refusal']['stderr']
-finally:spec.write_bytes(previous)
+finally:spec.write_bytes(previous);comparison.write_bytes(comparison_previous)
 custom_value=read_record(config);custom_value['state']=str(out/'CustomLayout/State');custom_config=out/'CustomSupervisor.json';write_private(custom_config,custom_value)
 custom_supervisor=[sys.executable,'-B',str(root/'re/automation/Supervisor.py'),'--config',str(custom_config),'run','--idle-seconds','1','--max-seconds','150']
 with Ledger(store) as ledger:ledger.submit({**job,'id':'cache-schema-proof:custom-layout'})

@@ -8,7 +8,32 @@ from pathlib import Path
 from Records import digest
 
 
-def SourceFingerprint(root, stage):
+# retain shared helpers while excluding only known independent format and writer trees
+def ReaderSource(Relative, Application):
+    if Application is None:
+        return True
+    if Application not in ("solidworks", "fusion"):
+        raise ValueError("unsupported reader scope")
+    Excluded = (
+        "adapters/freecad/",
+        "adapters/catia/",
+        "adapters/json/",
+        "adapters/Fusion/Writer.py",
+        "adapters/solidworks/Core/Writing/",
+        "adapters/solidworks/Archive/Bodies/Writing/",
+    )
+    Other = (
+        ("adapters/Fusion/", "Formats/Fusion/")
+        if Application == "solidworks"
+        else ("adapters/solidworks/",)
+    )
+    return not Relative.startswith(
+        tuple("src/convert/" + Name for Name in Excluded + Other)
+    )
+
+
+# stage identities must remain stable when unrelated implementations change
+def SourceFingerprint(root, stage, application=None):
     root = Path(root).resolve(strict=True)
     if stage == "public_decode_document":
         paths = [
@@ -17,6 +42,7 @@ def SourceFingerprint(root, stage):
             if path.is_file()
             and "__pycache__" not in path.parts
             and path.suffix != ".pyc"
+            and ReaderSource(path.relative_to(root).as_posix(), application)
         ]
         paths.extend(root / name for name in ("pyproject.toml", "uv.lock"))
         paths.append(root / "re/automation/FailureRecovery/PublicDocument.py")
@@ -26,11 +52,17 @@ def SourceFingerprint(root, stage):
         )
     elif stage == "research_evidence":
         paths = [
-            path
-            for path in (root / "re/automation").rglob("*.py")
-            if "__pycache__" not in path.parts
+            root / "re/automation" / Name
+            for Name in (
+                "ReaderEvidence.py",
+                "NativeSourceEvidence.py",
+                "Records.py",
+                "FailureRecovery/CompareDocument.py",
+                "FailureRecovery/DecodeCache.py",
+                "FailureRecovery/Store.py",
+                "FailureRecovery/Schema.sql",
+            )
         ]
-        paths.append(root / "re/automation/FeatureRecipeSpecs.json")
     elif stage == "native_validator":
         paths = []
         pending = ["CaptureTools.Catalogue.SolidWorks.VerifySolid"]

@@ -14,10 +14,31 @@ from Records import digest
 
 
 class DecodeCache:
-    def __init__(self, root, store=None):
+    def __init__(self, root, store=None, application=None):
+        if application is not None:
+            from convert.api.ApiContext import GetRegistry
+
+            Format, Module, Reader = {
+                "solidworks": (
+                    "solidworks.sldprt",
+                    "convert.adapters.solidworks.Core.Adapter",
+                    "SldprtAdapter",
+                ),
+                "fusion": (
+                    "fusion.f3d",
+                    "convert.adapters.Fusion.Adapter",
+                    "FusionReader",
+                ),
+            }[application]
+            Selected = type(GetRegistry().GetReader(Format))
+            if (Selected.__module__, Selected.__name__) != (Module, Reader):
+                raise ValueError("unexpected reader for scoped cache")
+        self.application = application
         self.root = Path(root)
         self.store = store
-        self.document = SourceFingerprint(self.root, "public_decode_document")
+        self.document = SourceFingerprint(
+            self.root, "public_decode_document", application
+        )
         self.evidence = SourceFingerprint(self.root, "research_evidence")
         self.stats = {
             "available": store is not None,
@@ -28,6 +49,7 @@ class DecodeCache:
             ),
             "public_decode_document": {"hits": 0, "misses": 0},
             "research_evidence": {"hits": 0, "misses": 0},
+            "comparison_provenance": [],
             "seconds": 0.0,
             "saved_compute_seconds": 0.0,
             "source_pins": {
@@ -63,6 +85,19 @@ class DecodeCache:
             }
         )
         record = None if self.store is None else self.store.get(key)
+        if stage == "research_evidence":
+            self.stats["comparison_provenance"].append(
+                {
+                    "input_sha256": source,
+                    "executed_decoder": (
+                        record["decoder_revision"]
+                        if record is not None
+                        else self.document["source_sha256"]
+                    ),
+                    "validated_decoder": self.document["source_sha256"],
+                    "reused": record is not None,
+                }
+            )
         if record is not None:
             self.stats[stage]["hits"] += 1
             self.stats["saved_compute_seconds"] += record["compute_seconds"]
@@ -81,12 +116,18 @@ class DecodeCache:
                 stage,
                 revision["source_sha256"],
                 source,
-                {"payload": payload, "compute_seconds": seconds},
+                {
+                    "payload": payload,
+                    "compute_seconds": seconds,
+                    "decoder_revision": self.document["source_sha256"],
+                },
             )
         return payload, seconds, False
 
     def decode(self, content, application, name, evidence, identity):
         started = monotonic()
+        if self.application is not None and application != self.application:
+            raise ValueError("reader differs from cache scope")
         pin = sha256(content).hexdigest()
 
         def decode():
@@ -110,6 +151,14 @@ class DecodeCache:
             decode,
         )
 
+        Receipt = document["document"]
+        if (
+            Receipt["status"] == "parsed"
+            and sha256(document["neutral"].encode()).hexdigest()
+            != Receipt["neutral_sha256"]
+        ):
+            raise ValueError("neutral bytes differ from decode receipt")
+
         def compare():
             return {
                 "report": CompareDocument(
@@ -123,13 +172,17 @@ class DecodeCache:
             self.evidence,
             pin,
             {
-                "document": digest(document),
-                "document_revision": self.document["source_sha256"],
+                "application": application,
+                "document": digest(Receipt),
                 "native_evidence": digest(evidence),
             },
             compare,
         )
         report = {"file": name, **compared["report"]}
+        if report["source_sha256"] != pin or report.get(
+            "neutral_sha256"
+        ) != Receipt.get("neutral_sha256"):
+            raise ValueError("comparison belongs to another document")
         if self.store is not None and report["status"] != "read":
             reasons = [entry["reason"] for entry in report.get("unresolved", [])] or [
                 report.get("reason", "unresolved decode")
@@ -192,7 +245,7 @@ class DecodeCache:
             ("public_decode_document", self.document),
             ("research_evidence", self.evidence),
         ):
-            if SourceFingerprint(self.root, stage) != expected:
+            if SourceFingerprint(self.root, stage, self.application) != expected:
                 raise ValueError(
                     "decoder source/specification changed during cached execution"
                 )

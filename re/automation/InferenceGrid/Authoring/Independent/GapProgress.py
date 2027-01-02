@@ -20,6 +20,7 @@ from Processes import finish_process, group_running, process_start, start_proces
 from Records import StaleLease, canonical, digest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import GapIntake
+from Dependencies.JobScope import JobScope, StaleReview
 
 OFFLINE = frozenset({'retained_controls', 'investigate_reader', 'repair_tool', 'identify_class',
                      'design_decision', 'missing_primitive', 'incomplete_controls', 'irrelevant_contrast',
@@ -41,7 +42,7 @@ def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_k
             'sources': sorted(decision['sources']), 'experiment': digest((experiments or {}).get(recipe) or {}),
             'worker': worker, 'evidence': digest({k: decision.get(k) for k in ('stage', 'reason', 'owner', 'field', 'usable_sources')})}
     if 'reviewed_roster_sha256' in ranking:
-        result['reviewed_roster_sha256'] = ranking['reviewed_roster_sha256']
+        result.update(JobScope(ranking, result['sources'], decision['decision']))
     if phase == RULE and rule_key and rule_key.startswith('stage:'):
         result['rule_key'] = rule_key
     if rerun:
@@ -348,7 +349,11 @@ def repeat_changed(ledger, items, workers):
         row = ledger.db.execute("SELECT * FROM jobs WHERE id=?", (item['id'],)).fetchone()
         if row is None or repeats(ledger, item) >= RERUNS:
             continue
-        if not (item["decision"] in workers and stale_reader(ledger, item, row)) and (row['state'] != 'completed' or intact(ledger, row)):
+        if StaleReview(ledger, item, row) or (item["decision"] in workers and stale_reader(ledger, item, row)):
+            changed_input = True
+        else:
+            changed_input = row['state'] == 'completed' and not intact(ledger, row)
+        if not changed_input:
             continue
         ledger.db.execute('INSERT INTO gap_reruns VALUES (?,1,1) ON CONFLICT(base) DO UPDATE SET count=count+1,repeats=repeats+1', (item['base'],))
         changed = True
@@ -536,6 +541,10 @@ def status(store, items, workers, stop_marker, busy=None):
                     repeat = repeat or entry
                 else:
                     entry['reason'] = f'input changes exhausted {RERUNS} repeats; inspect the ranking'
+                blocked.append(entry)
+            elif row and StaleReview(ledger, item, row) and repeats(ledger, item) < RERUNS:
+                entry['reason'] = 'reviewed roster changed during settlement; the next wake repeats it'
+                repeat = repeat or entry
                 blocked.append(entry)
             elif why:
                 entry['reason'] = why

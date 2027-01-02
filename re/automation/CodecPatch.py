@@ -125,7 +125,7 @@ def produce(args):
         snapshot(tree, base, research=contract.get("writer_stage") == "research_candidate")
         originals = {p: (read_file(tree / p, 128 * 1024).decode() if (tree / p).exists() else "") for p in modules}
         inputs = []
-        for index, case in enumerate(contract["cases"]):
+        for index, case in enumerate(contract["cases"] + contract["composed_cases"]):
             path = case["file"]
             blob = f"{base}:{path}"
             if int(git(ROOT, "cat-file", "-s", blob, stdout=subprocess.PIPE).stdout) > 128 * 1024 * 1024:
@@ -139,7 +139,7 @@ def produce(args):
         reference = work / "reference" if contract["mode"] == "writer" else tree
         if reference != tree:
             snapshot(reference, base)
-        before = [observe(tree, sample, contract, case, args.image, reference) for sample, case in inputs]
+        before = [observe(tree, sample, contract, case, args.image, reference) for sample, case in inputs[:len(contract["cases"])]]
         if all(before):
             raise ValueError("existing codec already passes every independent case")
         if args.candidate is not None:
@@ -177,7 +177,7 @@ def produce(args):
             contract_path: json.dumps(contract, indent=2) + "\n",
             f"Documentation/Changes/Research/{category}/Promotion/{name}.md": (
                 f"# {name}\n\n{spec['rule']}\n\n{contract.get('writer_stage', 'public')} {contract['mode']} qualification passed "
-                f"{len(inputs)} pinned cases. The original codec passed {sum(before)}. "
+                f"{len(before)} holdouts and {len(inputs)-len(before)} composed cases. The original codec passed {sum(before)} holdouts. "
                 f"Format evidence: `{note}`. Base `{base}`, evidence receipt `{args.receipt}`, qualification image `{args.image}`.\n"
             ),
         }
@@ -205,7 +205,7 @@ def produce(args):
                 target = replay_tree / path
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(staged_source)
-            for (sample, _), case in zip(inputs, generated["cases"], strict=True):
+            for (sample, _), case in zip(inputs, generated["cases"] + generated["composed_cases"], strict=True):
                 if not observe(replay_tree, sample, generated, case, args.image, reference):
                     raise ValueError("generated contract failed sandboxed replay: " + case["file"])
             patch = git(tree, "diff", "--no-ext-diff", "--no-textconv", "--binary", base_tree, proposed_tree,

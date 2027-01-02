@@ -26,7 +26,7 @@ def main():
     validate(contract, ())
     with TemporaryDirectory() as directory:
         envelope = Path(directory) / "NativeMeasurement.json"
-        for case in contract["cases"]:
+        for case in contract["cases"] + contract["composed_cases"]:
             sample = root / case["file"]
             verify_file(sample, case["sha256"])
             inputs = None

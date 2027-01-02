@@ -168,7 +168,7 @@ def QueueOne(store, cluster, signature, original, *, owner=None, retry_receipt=N
     if (retry_receipt is None) != (retry_authority is None):
         raise ValueError("failed replay recovery requires explicit pinned authority")
     approval = BoundAuthority(root, store, cluster, checksum(retry_receipt), retry_authority) if retry_receipt else None
-    document = SourceFingerprint(root, "public_decode_document")
+    document = SourceFingerprint(root, "public_decode_document", original.get("options", {}).get("application"))
     revision = digest([document, SourceFingerprint(root, "research_evidence")])
     request = digest([cluster, original["inputs"]["bundle"], revision] if retry_receipt is None
                      else ["replay_lock_recovery", cluster, retry_receipt])

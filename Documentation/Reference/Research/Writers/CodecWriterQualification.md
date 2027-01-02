@@ -14,13 +14,13 @@ Run the measured cases in a POSIX environment. The qualification container alrea
 The measurement envelope has a `written_at` creation epoch and a `receipt` object.
 Use the passing receipt for the exact archive generated in step 4.
 
-| Field under `native_measurement` | Value |
-| --- | --- |
-| `file` | Repository-relative path to the measurement envelope |
-| `sha256` | SHA-256 digest of the complete envelope file |
-| `output_basename` | Exact destination filename used for the measurement |
-| `native_locator` | Exact encoded locator under `C:\KitSdkCandidates\` |
-| `archive_sha256` | Digest of the measured archive in the envelope's `receipt.builds` list |
+| Field under `native_measurement` | Value                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------- |
+| `file`                           | Repository-relative path to the measurement envelope                   |
+| `sha256`                         | SHA-256 digest of the complete envelope file                           |
+| `output_basename`                | Exact destination filename used for the measurement                    |
+| `native_locator`                 | Exact encoded locator under `C:\KitSdkCandidates\`                     |
+| `archive_sha256`                 | Digest of the measured archive in the envelope's `receipt.builds` list |
 
 Each case must select a distinct archive digest. Cases can reference the same envelope when the receipt covers several archives.
 Qualification reads the committed envelope and mounts a verified copy read-only. Regression replay verifies and stages the checkout copy.
@@ -38,12 +38,12 @@ Keep the output directory outside `src/` and create its parent before running th
 
 Supply a separate expectations JSON file from the owner.
 
-| Field | Value |
-| --- | --- |
-| `control` | Original control with its absolute Windows `native_locator` and lowercase `sha256` |
-| `edited_control` | Independently authored edited control with the same fields |
-| `initial_depth_mm` | Expected original blind depth in millimetres |
-| `edit` | Object with `dimension` set to `depth` and `value_mm` set to the expected absolute edited depth |
+| Field              | Value                                                                                           |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| `control`          | Original control with its absolute Windows `native_locator` and lowercase `sha256`              |
+| `edited_control`   | Independently authored edited control with the same fields                                      |
+| `initial_depth_mm` | Expected original blind depth in millimetres                                                    |
+| `edit`             | Object with `dimension` set to `depth` and `value_mm` set to the expected absolute edited depth |
 
 Use distinct part locators for the candidate and the two controls.
 The adapter checks the depth against the neutral model and verifies that the edit changes the driving dimension.
@@ -170,22 +170,25 @@ The checkout can be sparse if its local Git object database contains these files
 
 Create an input JSON object with the following fields.
 
-| Field | Value |
-| --- | --- |
-| `name` | Patch name with 4 to 19 ASCII letters and an initial capital |
-| `base` | Full commit ID at the research checkout's HEAD |
-| `scope` | Scope of the independently recorded finding |
-| `reference` | Repository-relative path to the format rule's research Markdown under `re/` |
-| `rule` | Independently documented format rule, up to 3,200 characters after trimming |
-| `modules` | One to twelve distinct Python paths under `src/convert/adapters/` or `src/convert/Formats/` |
-| `discovery_sha256` | Nonempty list of discovery sample SHA-256 digests |
-| `cases` | Two to sixteen independently supplied qualification cases |
+| Field              | Value                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| `name`             | Patch name with 4 to 19 ASCII letters and an initial capital                                 |
+| `base`             | Full commit ID at the research checkout's HEAD                                               |
+| `scope`            | Scope of the independently recorded finding                                                  |
+| `reference`        | Repository-relative path to the format rule's research Markdown under `re/`                  |
+| `rule`             | Independently documented format rule, up to 3,200 characters after trimming                  |
+| `modules`          | One to twelve distinct Python paths under `src/convert/adapters/` or `src/convert/Formats/`  |
+| `discovery_sha256` | Nonempty list of discovery sample SHA-256 digests                                            |
+| `cases`            | Two to sixteen independently supplied holdouts                                               |
+| `composed_cases`   | One to sixteen additional designs with linked active features and separate measured archives |
 
 Supply `file`, `expect`, and `native_measurement` for each case.
 Use repository-relative paths for both files.
 For `expect`, supply the independently recorded scalar values keyed by their document pointers.
 Include a feature history pointer and a parameter pointer in each case.
-At least one shared pointer must have distinct values between cases.
+At least one shared pointer must have distinct values between holdouts.
+Follow the [composed-design measurement requirements](../../../Tasks/ResearchCommandLine.md#export-a-qualified-codec-change).
+The baseline runs on the holdouts. The candidate must pass the holdouts before the composed designs run. Sandbox replay checks both groups.
 For `native_measurement`, supply the table fields above except for `sha256`.
 Select the exact archive digest, filename, and locator from the retained measurement evidence.
 
