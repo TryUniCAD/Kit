@@ -15,9 +15,6 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
 from convert.adapters.solidworks.Core.TypedResolved.Joined.Geometry.JoinedBody import (
     JoinedBody,
 )
-from convert.adapters.solidworks.Core.TypedResolved.Joined.ProveJoined import (
-    ProveJoined,
-)
 from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
 from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNativeLink
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
@@ -83,6 +80,10 @@ def ReadJoinedPart(
     Linked = FindJoined(Archive, Model)
     if Linked is None:
         return None
+    from convert.adapters.solidworks.Core.TypedResolved.Joined.ProveJoined import (
+        ProveJoined,
+    )
+
     try:
         Design, Plate, Raised = ProveJoined(Archive, Model, Linked, Source)
         Properties = FreezeMapping(
