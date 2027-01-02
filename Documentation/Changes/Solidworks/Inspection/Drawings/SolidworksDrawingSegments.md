@@ -31,7 +31,11 @@ Each supported section has a single four-byte aligned count from 2 through 5,000
 
 The observations establish no persistent [model topology identity](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/DrawingEdgeCorrespondence2026.md), occlusion, hidden-line state, drawing regeneration or conversion. Multiple views can return model edges. Mapping those edges into sheet coordinates remains open until display ownership is established independently.
 
+The [sheet inventory](../../../../../src/convert/adapters/solidworks/SheetInventory/ViewOwners.py) rejects repeated view names across sheets, including case variants. The edge join also checks for an existing owner before inserting a name into its lookup table. A single block cannot disambiguate two owners.
+
 ## Evidence
+
+Windows SDK `268c525c66c1e7a309dce5d4b46b39d9a3e95f78` reproduced all 30 edge and projection documents from `5900cab166b0b4589516d9eed3541ad6735696ff` with identical bytes. Both sets of 12 inventory outcomes and label observations matched. Two-sheet regression cases for exact and case-only duplicates are pending candidate execution.
 
 Pinned comparison at 5900cab166b0b4589516d9eed3541ad6735696ff on Windows Python 3.13.0 and 3.14.6 matches 246ab24072c1cedb9a43ae92811e6af51bee0bfb on 12 inventory outcomes, 18 counted labels, 125 stored segments, 36 projected segments and two refusals per runtime. Reject partial UTF-16 names and exclude the header from coordinate data. Native acceptance remains open.
 

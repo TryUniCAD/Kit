@@ -210,6 +210,7 @@ On 2027-01-02, integrate [#1038](https://github.com/TryUniCAD/Kit/pull/1038) at 
 
 [Edge evidence](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingSegments.md#evidence) Windows SDK 089cc2affb6c8760a9f8c1b5e52e400fec070c79 read 125 stored model segments in 18 views on 10 of 12 original #108 drawings. The large and minimal controls were refused. All nine published counts and first points matched exactly. Five sole views projected 36 segments with endpoint differences below 1.4e-17 m against a separate calculation using #1038 frames. Python 3.13.0 and 3.14.6 exports agreed. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
 Pinned comparison at 5900cab166b0b4589516d9eed3541ad6735696ff on Windows Python 3.13.0 and 3.14.6 matches 246ab24072c1cedb9a43ae92811e6af51bee0bfb on 12 inventory outcomes, 18 counted labels, 125 stored segments, 36 projected segments and two refusals per runtime. Reject partial UTF-16 names and exclude the header from coordinate data. Native acceptance remains open.
+The explicit owner check at `268c525c66c1e7a309dce5d4b46b39d9a3e95f78` preserves all 30 edge and projection files from both Windows runtimes. The shared suite covers conflicting names across two sheets.
 
 ### B08-ViewOrientation
 
