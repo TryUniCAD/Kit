@@ -21,7 +21,6 @@ from CaptureTools.Catalogue.SolidWorks.SolidRecovery import (
     CAPTURE_CONTRACT_FAILURE, SolidRecovery, UNSAFE_NATIVE_EXIT,
 )
 from CaptureTools.Catalogue.SolidWorks.DesktopStandby import DesktopStandby
-from CaptureTools.Catalogue.SolidWorks.OwnedHang import HungWindows
 from Records import digest, read_record
 from Sessions import write_private
 
@@ -91,6 +90,8 @@ class CatalogueDesktop:
         self.standby=DesktopStandby(self,host.get("desktop_standby",0))
 
     def observe_hang(self,cad,created):
+        from CaptureTools.Catalogue.SolidWorks.OwnedHang import HungWindows
+
         windows=HungWindows(cad.pid)
         now=monotonic()
         observed=time()

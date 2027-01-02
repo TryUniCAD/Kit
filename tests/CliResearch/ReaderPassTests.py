@@ -36,6 +36,7 @@ def CheckHoldout(TmpPath: FilePath) -> None:
             "/re/Fusion/Study/*.py",
             "!/re/Fusion/Study/*/",
             "/pyproject.toml",
+            "/uv.lock",
         ],
         cwd=Checkout,
         check=True,
