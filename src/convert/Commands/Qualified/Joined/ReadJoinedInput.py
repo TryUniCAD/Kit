@@ -19,7 +19,9 @@ def ReadJoinedInput(Document: CadDocument) -> tuple[CadDocument, str, int]:
     Fresh, Archive = ReadJoinSource(Document)
     (Config,) = Fresh.configurations
     (Result,) = Fresh.bodies
-    Plate, Raised = Fresh.feature_timeline
+    if len(Fresh.feature_timeline) not in (2, 3):
+        raise ValueError("joined edits require two producers and at most one axis")
+    Plate, Raised = Fresh.feature_timeline[:2]
     if (
         Config.name != "Default"
         or not Config.active
@@ -38,7 +40,7 @@ def ReadJoinedInput(Document: CadDocument) -> tuple[CadDocument, str, int]:
         Fresh.parameters,
         Fresh.support_planes,
         Fresh.sketches,
-        (),
+        Fresh.selections,
         Fresh.feature_timeline,
         (DesignBody(Result.id, Result.name, Result.final_feature_id),),
         metadata=FreezeMapping({"name": Fresh.metadata["name"]}),

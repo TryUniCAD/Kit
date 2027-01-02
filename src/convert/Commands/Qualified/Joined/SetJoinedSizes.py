@@ -1,13 +1,18 @@
 from collections.abc import Mapping
 from dataclasses import replace as ReplaceValue
 
+from convert.adapters.solidworks.Core.Preparation.JoinedAxis.CheckAxisStep import (
+    FiniteAxis,
+)
 from convert.Commands.Qualified.Joined.SplitBounds import (
     CheckJoinKeys,
     JoinScalar,
     SplitBounds,
 )
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Enums.EnumFeatures import FeatureKind
 from interchange.Features.FeatureExtrude import ExtrudeFeature
+from interchange.Features.FeaturePlaneAxis import PlaneAxis
 from interchange.Features.FeatureStep import FeatureStep
 from interchange.geometry.Models.GeometryCurves import LineGeometry
 from interchange.Records.RecordParameter import Parameter
@@ -31,13 +36,37 @@ def ReadJoinBounds(
     return Result
 
 
+# the last reference depends only on the absolute raised depth and never owns a blind driver
+def ResizeAxis(Document: CadDocument, Raised: Parameter) -> FeatureStep:
+    _, _, Hinge = Document.feature_timeline
+    First, Second = Document.selections
+    Definition = Hinge.definition
+    if (
+        Hinge.kind != FeatureKind.KReference
+        or type(Definition) is not PlaneAxis
+        or Hinge.parameter_ids
+        or Hinge.selection_ids != (First.id, Second.id)
+        or Definition.FirstPlaneSelectionId != First.id
+        or Definition.SecondPlaneSelectionId != Second.id
+    ):
+        raise ValueError(
+            "joined edits require the ordered finite axis after both bosses"
+        )
+    if Raised.value == Document.parameters[1].value:
+        return Hinge
+    Depth = JoinScalar(Raised.value.value)
+    return ReplaceValue(Hinge, definition=FiniteAxis(Document, Depth))
+
+
 # restoring native depths must bind the same exact metre value to the driver and its blind end
 def SetJoinMetres(Document: CadDocument, Metres: Mapping[str, float]) -> CadDocument:
     CheckJoinKeys(Metres, {Driver.id for Driver in Document.parameters})
+    if len(Document.parameters) != 2 or len(Document.feature_timeline) not in (2, 3):
+        raise ValueError("joined edits require two producers and at most one axis")
     Drivers: list[Parameter] = []
     Steps: list[FeatureStep] = []
     for Driver, Feature in zip(
-        Document.parameters, Document.feature_timeline, strict=True
+        Document.parameters, Document.feature_timeline[:2], strict=True
     ):
         Definition = Feature.definition
         if (
@@ -61,6 +90,8 @@ def SetJoinMetres(Document: CadDocument, Metres: Mapping[str, float]) -> CadDocu
             )
         Drivers.append(Driver)
         Steps.append(Feature)
+    if len(Document.feature_timeline) == 3:
+        Steps.append(ResizeAxis(Document, Drivers[1]))
     return ReplaceValue(
         Document, parameters=tuple(Drivers), feature_timeline=tuple(Steps)
     )

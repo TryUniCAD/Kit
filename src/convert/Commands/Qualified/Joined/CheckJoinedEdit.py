@@ -8,11 +8,14 @@ from convert.adapters.solidworks.Core.Adapter import ReadNativePart, SldprtAdapt
 from convert.adapters.solidworks.Core.Preparation.Joined.PrepareJoined import (
     PrepareJoined,
 )
-from convert.adapters.solidworks.Core.Preparation.Joined.PlanJoined import PlanJoined
+from convert.adapters.solidworks.Core.Preparation.JoinedAxis.PrepareAxis import (
+    PrepareAxis,
+)
 from convert.Commands.Qualified.Joined.JoinProjection import (
     BeforeJoined,
     CurrentJoined,
     JoinProjection,
+    JoinStocks,
     KJoinDepths,
 )
 from convert.Commands.Qualified.Joined.ReadJoinedInput import ReadJoinedInput
@@ -29,7 +32,8 @@ from interchange.document.Models.DocumentModel import CadDocument
 # matching a digest requires independently emitted bytes and a fresh read of their complete design
 def VerifyJoined(Plain: CadDocument, Locator: str, Epoch: int) -> CadDocument:
     Options = WriteOptions(values={"final_destination": Locator})
-    Payload = PrepareJoined(Plain, BytesIO(), Epoch, Options).BytesValue
+    Prepare = PrepareAxis if len(Plain.feature_timeline) == 3 else PrepareJoined
+    Payload = Prepare(Plain, BytesIO(), Epoch, Options).BytesValue
     if HashBytes(Payload).hexdigest() != Plain.source.sha256:
         raise ValueError(
             "the current encoder cannot reproduce the original joined part"
@@ -52,11 +56,11 @@ def VerifyJoined(Plain: CadDocument, Locator: str, Epoch: int) -> CadDocument:
     return JoinProjection(Restored, Locator, Epoch)
 
 
-# a revised design may differ from the original only in the two driver values and the two rectangular loops
+# the edited loops and depths must explain every change including any derived axis extent
 def MatchJoined(
     Original: CadDocument, Plain: CadDocument, Document: CadDocument
 ) -> None:
-    Plate, Raised = PlanJoined(Plain)
+    Plate, Raised = JoinStocks(Plain)
     Depths = {Entry.ParameterId: Entry.DepthValue for Entry in (Plate, Raised)}
     WithDepths = SetJoinMetres(Original, Depths)
     Expected = SetJoinedSizes(WithDepths, {}, ReadJoinBounds(Plain))

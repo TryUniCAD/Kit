@@ -2,8 +2,11 @@ from collections.abc import Mapping
 from dataclasses import replace as ReplaceValue
 from typing import cast as CastValue
 
-from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
+from convert.adapters.solidworks.Archive.Construction.ThroughAll.ThroughStock import (
+    ThroughStock,
+)
 from convert.adapters.solidworks.Core.Preparation.Joined.PlanJoined import PlanJoined
+from convert.adapters.solidworks.Core.Preparation.JoinedAxis.PlanAxis import PlanAxis
 from convert.adapters.solidworks.Core.TypedResolved.Joined.ReadJoinedPart import (
     JoinedSolid,
 )
@@ -12,6 +15,7 @@ from convert.Commands.Qualified.Joined.SetJoinedSizes import (
     SetJoinedSizes,
     SetJoinMetres,
 )
+from convert.Commands.Qualified.Joined.SplitBounds import JoinScalar
 from convert.Commands.Qualified.ProjectPartJson import KPartEpoch, KPartLocator
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
@@ -23,9 +27,17 @@ KJoinDepths = "solidworks.join_depths_m"
 KJoinBounds = "solidworks.join_bounds_mm"
 
 
+# validate the complete reference feature before any edit can replace its finite endpoints
+def JoinStocks(Plain: CadDocument) -> tuple[ThroughStock, ThroughStock]:
+    if len(Plain.feature_timeline) == 3:
+        Intent = PlanAxis(Plain)
+        return Intent.Plate, Intent.Raised
+    return PlanJoined(Plain)
+
+
 # an editable document carries original design inputs without retaining its solved geometry or archive
 def JoinProjection(Plain: CadDocument, Locator: str, Epoch: int) -> CadDocument:
-    Plate, Raised = PlanJoined(Plain)
+    Plate, Raised = JoinStocks(Plain)
     Depths = {Entry.ParameterId: Entry.DepthValue for Entry in (Plate, Raised)}
     return ReplaceValue(
         Plain,
@@ -56,7 +68,7 @@ def CurrentJoined(Document: CadDocument) -> CadDocument:
     Plain = ReplaceValue(
         Document, metadata=FreezeMapping({"name": Document.metadata["name"]})
     )
-    _ = PlanJoined(Plain)
+    _ = JoinStocks(Plain)
     return Plain
 
 
@@ -78,10 +90,10 @@ def OriginalBox(Record: object) -> tuple[float, float, float, float]:
         raise ValueError("joined source bounds require four ordered coordinates")
     LowerX, LowerY, UpperX, UpperY = CastValue(tuple[object, ...], Record)
     return (
-        RequireScalar(LowerX),
-        RequireScalar(LowerY),
-        RequireScalar(UpperX),
-        RequireScalar(UpperY),
+        JoinScalar(LowerX),
+        JoinScalar(LowerY),
+        JoinScalar(UpperX),
+        JoinScalar(UpperY),
     )
 
 
@@ -93,7 +105,7 @@ def BeforeJoined(Document: CadDocument, Plain: CadDocument) -> CadDocument:
     Bounds = JoinValues(
         Document.metadata[KJoinBounds], {Profile.id for Profile in Plain.sketches}
     )
-    BaseDepths = {OwnerId: RequireScalar(Value) for OwnerId, Value in Depths.items()}
+    BaseDepths = {OwnerId: JoinScalar(Value) for OwnerId, Value in Depths.items()}
     BaseBounds = {OwnerId: OriginalBox(Value) for OwnerId, Value in Bounds.items()}
     return SetJoinedSizes(SetJoinMetres(Plain, BaseDepths), {}, BaseBounds)
 
@@ -101,7 +113,7 @@ def BeforeJoined(Document: CadDocument, Plain: CadDocument) -> CadDocument:
 # the derived shell must use the same validated contours and depth owners as the edited design
 def JoinPreview(Current: CadDocument) -> CadDocument:
     Plain = CurrentJoined(Current)
-    Plate, Raised = PlanJoined(Plain)
+    Plate, Raised = JoinStocks(Plain)
     Preview = JoinedSolid(Plain, Plate, Raised)
     Preview.assert_valid()
     return Preview
