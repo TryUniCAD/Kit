@@ -1,5 +1,7 @@
+from codecs import lookup
 from dataclasses import replace
 from hashlib import sha256
+from importlib import import_module
 from io import BytesIO
 from math import nextafter
 import json
@@ -88,6 +90,16 @@ def check_family(family, classic):
     pins = {row["slot"]: {item["sha256"]: item["compressor"] for item in row["files"]}
             for row in requests if row["family"] == ("through-cut" if family == "cut" else family)}
     cases = family_cases(family)
+    for module in (
+        "interchange.document.Behavior.DocumentIo",
+        "interchange.document.Models.DocumentProvenance",
+        "interchange.document.Validation.DocumentAssemblyValidate",
+        "interchange.document.Validation.DocumentFeatureValidate",
+        "interchange.document.Validation.DocumentReferenceValidate",
+    ):
+        import_module(module)
+    for encoding in ("utf-8", "utf-16-le", "latin-1", "cp1252"):
+        lookup(encoding)
     preparing = False
     accesses = []
 
