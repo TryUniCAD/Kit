@@ -23,7 +23,7 @@ flowchart TD
     M -->|Reader| O["6 · Implement and verify<br/>Build deterministically and freeze the candidate<br/>Done (scoped)"]
     N --> O
     O --> P["Reader check<br/>Fields, history and links<br/>Done (scoped)"]
-    O --> Q["Generate donor-free parts<br/>Sweeps and chamfered bosses<br/>Partly done"]
+    O --> Q["Generate donor-free parts<br/>Sweeps and chamfered bosses<br/>Done (scoped)"]
     Q --> WCheck["Check writer evidence<br/>Edit, rebuild, reopen and final control<br/>Done (scoped)"]
     P --> Private["Check private capture receipts<br/>and paired measurements<br/>Done (scoped)"]
     Private --> Frozen["Check the training inventory and missing files<br/>Reserve fresh cases before comparison<br/>Done (scoped)"]
@@ -64,5 +64,5 @@ flowchart TD
     classDef done fill:#effbf3,stroke:#15803d,stroke-width:2px,color:#14291c
     classDef partial fill:#fff7ed,stroke:#c2410c,stroke-dasharray:8 5,stroke-width:2px,color:#502008
     style Policy fill:#f5f7fb,stroke:#8694aa,color:#172c47
-    class IN,A,C,D,E,F,G,I,FX,RP,H,J,L,O,P,WCheck,Private,Frozen,Attest,S,T,U,Match,Retry,Done,EndGoal,SelectNext,WaitForChange,Resume,Reconcile,Backup,Z,W,V,B,AA,AB,N,Proof,Y,K,M done
-    class X,Q,R partial
+    class IN,A,C,D,E,F,G,I,FX,RP,H,J,L,O,P,WCheck,Private,Frozen,Attest,S,T,U,Match,Retry,Done,EndGoal,SelectNext,WaitForChange,Resume,Reconcile,Backup,Z,W,V,B,AA,AB,N,Proof,Y,K,M,Q done
+    class X,R partial

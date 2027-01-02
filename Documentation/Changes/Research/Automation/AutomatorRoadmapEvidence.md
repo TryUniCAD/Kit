@@ -13,3 +13,8 @@ The January update records #1069 paired synthetic returns and #1070
 typed guard replay. Two saves share one two-direction design. The
 offset and thin-wall controls remained unchanged. Four roadmap criteria
 now have scoped evidence. Seven remain open, including native part edits.
+
+The next update moves Q to scoped completion. [PR #1058](https://github.com/TryUniCAD/Kit/pull/1058)
+records four exact archive matches to independent native edit, rebuild and
+reopen observations. Five milestones have evidence and six remain open.
+The eight additional generated parts still lack native evidence.

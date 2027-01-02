@@ -15,10 +15,10 @@ The [workflow diagram](SolidWorksAutomation.mmd) shows the complete process.
 
 ## Implementation on 2 January 2027
 
-The [observatory](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) and diagram count 42 scoped implementations and three partial steps.
+The [observatory](https://unicad-kit-observatory.waxyfawn32.chatgpt.site/automation) and diagram count 43 scoped implementations and two partial steps.
 The snapshot includes open PRs. Green means implemented within the stated scope.
-Four of eleven roadmap criteria have offline evidence. Seven remain open.
-The arrows show intended handoffs. No native acceptance is claimed.
+Five of eleven roadmap criteria have scoped evidence. Six remain open.
+The arrows show intended handoffs. End-to-end native acceptance remains open.
 
 | Step | Implementation | Evidence and limits |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ The arrows show intended handoffs. No native acceptance is claimed.
 | Compile unfamiliar profiles | [#1048](https://github.com/TryUniCAD/Kit/pull/1048), [#1060](https://github.com/TryUniCAD/Kit/pull/1060) | Generated six-line sketches and forward and reverse rail probes offline. Unsupported signatures, topology changes and unmeasurable solid sections stay held. |
 | Queue outstanding experiments | [#1049](https://github.com/TryUniCAD/Kit/pull/1049), [#1065](https://github.com/TryUniCAD/Kit/pull/1065), [#1066](https://github.com/TryUniCAD/Kit/pull/1066), [#1067](https://github.com/TryUniCAD/Kit/pull/1067), [#1068](https://github.com/TryUniCAD/Kit/pull/1068), [#1069](https://github.com/TryUniCAD/Kit/pull/1069) | Synthetic captures returned only training saves to the missing primitive and incomplete control gaps. Restart kept four charges. Unbound drafts stay held. Native returns remain unverified. |
 | Which rule is needed? | [#1050](https://github.com/TryUniCAD/Kit/pull/1050), [#1070](https://github.com/TryUniCAD/Kit/pull/1070) | Generated guards restored both two-direction saves, preserved offset and thin-wall reads and refused four unsupported conditions. No new rule was promoted. |
-| Generate donor-free parts | [#1058](https://github.com/TryUniCAD/Kit/pull/1058) | Three sweeps and two chamfered bosses were generated offline. The pattern path and independent native editing, rebuild and reopen still need evidence. |
+| Generate donor-free parts | [#1058](https://github.com/TryUniCAD/Kit/pull/1058) | Two sweeps and two chamfered bosses match independent native edit, rebuild and reopen records byte for byte. Eight other designs including three patterns still need measurements. |
 | Do all parts and bodies pass? | [#1051](https://github.com/TryUniCAD/Kit/pull/1051) | Per-part comparisons cover disjoint planar bodies. Unsupported geometry stays held. Independent multi-part regression evidence is pending. |
 | Any verified closures? | [#1052](https://github.com/TryUniCAD/Kit/pull/1052) | Aggregate original closures across verified jobs in the same pinned ranking pair. Retries and unverified repairs do not count. A multi-job return is pending. |
 | Choose model effort | [#1053](https://github.com/TryUniCAD/Kit/pull/1053) | Authorized gap work can escalate through high effort within call and cost caps. A live escalation run is pending. |
