@@ -24,12 +24,12 @@ Reply inside an existing review thread, then resolve it only after the finding i
 
 The account reviewer also accepts the exact commands in `AccountReview.MentionCommands` from the registry.
 For explicit reassessment on its current proposed head independently of CI status, post one command as the complete new PR comment.
-Only commenters with current write, maintain, or admin permission can start protected review jobs.
+The PR author and repository collaborators can request reassessment regardless of merge authority.
 Record the comment URL and resulting workflow separately; a posted mention is not proof that review started or approved.
 
-Follow the [review timing in the main skill](../SKILL.md#2-start-ci-and-schedule-review). Review is mention only. When work is nearly ready, needs approval, or is being prepared for merge, post one complete `AccountReview.MentionCommands` entry from [ReviewBot.json](../ReviewBot.json) as a new PR comment. First check for an existing current-head request or review. After material repairs are ready, request review of that revision. Code approval is independent of CI; all applicable CI must still pass before queue enrollment or merge. Request reassessment when a neutral review blocker is resolved. A workflow dispatch retry names an authorized unhandled comment through input `comment`; it never selects an arbitrary PR or CI run. Verify the responding app and reviewed revision. Never use removed reviewer commands.
+Follow the [review timing in the main skill](../SKILL.md#2-start-ci-and-schedule-review). Every new PR gets an opening review. Check the current opening run and any existing request first. Use one complete `AccountReview.MentionCommands` entry from [ReviewBot.json](../ReviewBot.json) as a new PR comment to request reassessment. After material repairs are ready, request review of that revision. Code approval is independent of CI; all applicable CI must still pass before queue enrollment or merge. Request reassessment when a neutral review blocker is resolved. A workflow dispatch retry names an authorized unhandled comment through input `comment`; it never selects an arbitrary PR or CI run. Verify the responding app and reviewed revision. Never use removed reviewer commands.
 
-An already queued or running request for the same head remains pending evidence. Follow it rather than posting duplicate requests. Opening, pushing, editing, or marking a PR ready does not itself request review. New commits invalidate stale approval but do not spend a model review until a new mention is posted.
+An already queued or running request for the same head remains pending evidence. Follow it rather than posting duplicate requests. Reopening, pushing, editing or marking a PR ready does not trigger another review. New commits invalidate stale approval but do not spend a model review until a new mention is posted.
 
 Poll in responsive intervals around 30–60 seconds and inspect new findings promptly. Do not manufacture commits to provoke a review. Report missing integration, inaccessible evidence, or a persistently unavailable result; do not install or reconfigure the service as part of repair.
 

@@ -1,0 +1,866 @@
+[
+  {
+    "agrees": true,
+    "display": "138.98",
+    "file": "P03-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 138.9825,
+    "recipe": "P03",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "35acf2a93d022b1055ceac9e22f2d3bca3f5d50a6443f025f0595c58ab1b79e8",
+    "width_mm": 138.9825
+  },
+  {
+    "agrees": true,
+    "display": "152.88",
+    "file": "P03-solidworks-edit-width_mm-152.88075.SLDPRT",
+    "measured_mm": 152.88075,
+    "recipe": "P03",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "6838992ba1b6eb205dfb3b5d225c81d16041218d6a44b477408b18558e7d27a7",
+    "width_mm": 152.88075
+  },
+  {
+    "agrees": true,
+    "display": "5.47",
+    "file": "P03-solidworks-units-inch.SLDPRT",
+    "measured_mm": 138.9825,
+    "recipe": "P03",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "546ad6b8065651d65556e9125d7bee4ca311f382470ac18aa6eb4f60aa7f075b",
+    "width_mm": 138.9825
+  },
+  {
+    "agrees": true,
+    "display": "138.98",
+    "file": "P03-solidworks-plane-yz.SLDPRT",
+    "measured_mm": 138.9825,
+    "recipe": "P03",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "435c9f78bffef7474a32bae7e12b26e9c9147378a9713e41b7d9c019e625124a",
+    "width_mm": 138.9825
+  },
+  {
+    "agrees": true,
+    "display": "139.46",
+    "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 139.462,
+    "recipe": "extrude-midplane",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "0dd4636b835840d96e57fd65b1aed325c9fd0561d302398d796aee4786613329",
+    "width_mm": 139.462
+  },
+  {
+    "agrees": true,
+    "display": "146.44",
+    "file": "extrude-midplane-solidworks-edit-width_mm-146.43509999999998.SLDPRT",
+    "measured_mm": 146.43509999999998,
+    "recipe": "extrude-midplane",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "bc04099cc18cf92a6ca6f69590bf63e8affe284550a78bc548f060c666e6ff65",
+    "width_mm": 146.43509999999998
+  },
+  {
+    "agrees": true,
+    "display": "5.49",
+    "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+    "measured_mm": 139.462,
+    "recipe": "extrude-midplane",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "d76d41cbf6635691a78926b2205ea803eaeaed3ef6fef920de7a021e9114f0e6",
+    "width_mm": 139.462
+  },
+  {
+    "agrees": true,
+    "display": "139.46",
+    "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+    "measured_mm": 139.462,
+    "recipe": "extrude-midplane",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "29c4610b88838d0790251528fbd3b81daccc7e9c376b8a3992de2b4dddba1cd7",
+    "width_mm": 139.462
+  },
+  {
+    "agrees": true,
+    "display": "139.19",
+    "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 139.188,
+    "recipe": "extrude-two-direction",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "4d3bf0dedb987527bbe7c71bba44bcb94b4daf000f3b473b1a4d160ef583a031",
+    "width_mm": 139.188
+  },
+  {
+    "agrees": true,
+    "display": "146.15",
+    "file": "extrude-two-direction-solidworks-edit-width_mm-146.14739999999998.SLDPRT",
+    "measured_mm": 146.14739999999998,
+    "recipe": "extrude-two-direction",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "374e31cc1d6cde04b8ef1f15a70ad6087e7b458c252f446afeb0fe9f02e0be11",
+    "width_mm": 146.14739999999998
+  },
+  {
+    "agrees": true,
+    "display": "5.48",
+    "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+    "measured_mm": 139.188,
+    "recipe": "extrude-two-direction",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "6d5e3653270e3575c7ca63b3482c20662be809151f626c15936440724fd062eb",
+    "width_mm": 139.188
+  },
+  {
+    "agrees": true,
+    "display": "139.19",
+    "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+    "measured_mm": 139.188,
+    "recipe": "extrude-two-direction",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "fab010c5123324e89751cc399a5074dab51a78470e6288ed0071348d8de866b6",
+    "width_mm": 139.188
+  },
+  {
+    "agrees": true,
+    "display": "139.01",
+    "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 139.0099,
+    "recipe": "extrude-offset-start",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "2495789365a8f2ec9102e76d45c2a7a29c6e28a06241e066c4c9332db2094417",
+    "width_mm": 139.0099
+  },
+  {
+    "agrees": true,
+    "display": "145.96",
+    "file": "extrude-offset-start-solidworks-edit-width_mm-145.96039499999998.SLDPRT",
+    "measured_mm": 145.960395,
+    "recipe": "extrude-offset-start",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "ef432a51df428c21b8bc0faeaf4ee6fc2dc7bb9eba2a210d9036521835dee663",
+    "width_mm": 145.960395
+  },
+  {
+    "agrees": true,
+    "display": "5.47",
+    "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+    "measured_mm": 139.0099,
+    "recipe": "extrude-offset-start",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "b7e7d37b300a878549425357ea623bb5962ad8decb16b1bf7dce87b46e8e8a4d",
+    "width_mm": 139.0099
+  },
+  {
+    "agrees": true,
+    "display": "139.01",
+    "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+    "measured_mm": 139.0099,
+    "recipe": "extrude-offset-start",
+    "run": 28,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "f667980690d7d88d54685ccb138b5a5d932479da997aad4a853dca1b7726907d",
+    "width_mm": 139.0099
+  },
+  {
+    "agrees": true,
+    "display": "158.38",
+    "file": "P03-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 158.3817,
+    "recipe": "P03",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "daab532461e4f4ce7433eae3fbc359a8c2666285ab680b95b9578b1d75e0bd2d",
+    "width_mm": 158.3817
+  },
+  {
+    "agrees": true,
+    "display": "174.22",
+    "file": "P03-solidworks-edit-width_mm-174.21987.SLDPRT",
+    "measured_mm": 174.21987000000001,
+    "recipe": "P03",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "ac8919fb7c27580fb6ab368bc90f0a931b13ab35bedb10997e3c4d83876756db",
+    "width_mm": 174.21987000000001
+  },
+  {
+    "agrees": true,
+    "display": "6.24",
+    "file": "P03-solidworks-units-inch.SLDPRT",
+    "measured_mm": 158.3817,
+    "recipe": "P03",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "a3c35c8bb0330270c7972ba5f3e78c92a5c2c8e731c328528f4805ca8255336d",
+    "width_mm": 158.3817
+  },
+  {
+    "agrees": true,
+    "display": "158.38",
+    "file": "P03-solidworks-plane-yz.SLDPRT",
+    "measured_mm": 158.3817,
+    "recipe": "P03",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "ef09a4fc8471dae53feeab57527034a23399a2cab1522adec7994c6f36367ad7",
+    "width_mm": 158.3817
+  },
+  {
+    "agrees": true,
+    "display": "158.86",
+    "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 158.8612,
+    "recipe": "extrude-midplane",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "53a3df3d7634b31cc851d8b4e99eb83496880580c12509257bdcf0dfa7d22ff5",
+    "width_mm": 158.8612
+  },
+  {
+    "agrees": true,
+    "display": "166.8",
+    "file": "extrude-midplane-solidworks-edit-width_mm-166.80426.SLDPRT",
+    "measured_mm": 166.80426,
+    "recipe": "extrude-midplane",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "65f1691f33db8ded79867172bbaf508884debbaa64d8b743bff3f22d66cc18ee",
+    "width_mm": 166.80426
+  },
+  {
+    "agrees": true,
+    "display": "6.25",
+    "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+    "measured_mm": 158.8612,
+    "recipe": "extrude-midplane",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "40023cd6ca7d4a200e2b24031e02d63cd87ecd5e4792f627f87f3dea0a2b9271",
+    "width_mm": 158.8612
+  },
+  {
+    "agrees": true,
+    "display": "158.86",
+    "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+    "measured_mm": 158.8612,
+    "recipe": "extrude-midplane",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "9c324551fac1de5fdeb20f55ecd3f195be04de5ee2afe21282b591c6855f5a92",
+    "width_mm": 158.8612
+  },
+  {
+    "agrees": true,
+    "display": "159.14",
+    "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 159.1352,
+    "recipe": "extrude-two-direction",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "e808376f06363720b7a432d78e47cfc9297de92ce6b962369d2487c2209a31d5",
+    "width_mm": 159.1352
+  },
+  {
+    "agrees": true,
+    "display": "167.09",
+    "file": "extrude-two-direction-solidworks-edit-width_mm-167.09196.SLDPRT",
+    "measured_mm": 167.09196,
+    "recipe": "extrude-two-direction",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "d8d19f2d86ff68f0e0b078b90e19c27a0e6e3c5c4c9d5ef7474b5f934b1a9102",
+    "width_mm": 167.09196
+  },
+  {
+    "agrees": true,
+    "display": "6.27",
+    "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+    "measured_mm": 159.1352,
+    "recipe": "extrude-two-direction",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "1f419527fce34f9f74c6a723870bcc8e2ccc43a5cee1caeb93a8544073265570",
+    "width_mm": 159.1352
+  },
+  {
+    "agrees": true,
+    "display": "159.14",
+    "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+    "measured_mm": 159.1352,
+    "recipe": "extrude-two-direction",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "590dabcb37176c7301c96e7e4092ae98517e64add876fc7fd8a37f948ca5268b",
+    "width_mm": 159.1352
+  },
+  {
+    "agrees": true,
+    "display": "158.74",
+    "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 158.7379,
+    "recipe": "extrude-offset-start",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "8072c653a371f3f26b2d5d33ef8f1a999177744bda6e06357aae8cb4de6ea0e9",
+    "width_mm": 158.7379
+  },
+  {
+    "agrees": true,
+    "display": "166.67",
+    "file": "extrude-offset-start-solidworks-edit-width_mm-166.674795.SLDPRT",
+    "measured_mm": 166.674795,
+    "recipe": "extrude-offset-start",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "31efd8966b2d06f8285041d24125ab09832ad9fe66f5463fe91d16d9b77623f5",
+    "width_mm": 166.674795
+  },
+  {
+    "agrees": true,
+    "display": "6.25",
+    "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+    "measured_mm": 158.7379,
+    "recipe": "extrude-offset-start",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "c723a0a4c16e8744242604356c7a7f533264a71b5c410fa9149cad897db0d84c",
+    "width_mm": 158.7379
+  },
+  {
+    "agrees": true,
+    "display": "158.74",
+    "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+    "measured_mm": 158.7379,
+    "recipe": "extrude-offset-start",
+    "run": 31,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "02ea0cc1d1a0cb32736dad546e33e78b4aea0577c374aa25502286a81cc74ffc",
+    "width_mm": 158.7379
+  },
+  {
+    "agrees": true,
+    "display": "178.11",
+    "file": "P03-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 178.1097,
+    "recipe": "P03",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "1c1f5588be53988d60fd2dc164056c0cc637abc0b702c5c01d33310ed170c87c",
+    "width_mm": 178.1097
+  },
+  {
+    "agrees": true,
+    "display": "195.92",
+    "file": "P03-solidworks-edit-width_mm-195.92067.SLDPRT",
+    "measured_mm": 195.92067000000006,
+    "recipe": "P03",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "35629beec7187f52a551aaf2f23df7f71c6004417c281dedfd8589ba94a923fb",
+    "width_mm": 195.92067000000006
+  },
+  {
+    "agrees": true,
+    "display": "7.01",
+    "file": "P03-solidworks-units-inch.SLDPRT",
+    "measured_mm": 178.1097,
+    "recipe": "P03",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "88b7ccdc26bd04d3441f60c87d0144931374d41a718d01ba466fdfcf759e7b50",
+    "width_mm": 178.1097
+  },
+  {
+    "agrees": true,
+    "display": "178.11",
+    "file": "P03-solidworks-plane-yz.SLDPRT",
+    "measured_mm": 178.1097,
+    "recipe": "P03",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7509,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "6bdf53cd225172a12ac8db27b420eba52b408d1cc6a66d1e1bdf30ca0eb44486",
+    "width_mm": 178.1097
+  },
+  {
+    "agrees": true,
+    "display": "177.93",
+    "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 177.9316,
+    "recipe": "extrude-midplane",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "3c3b3c2f98c2d8e4b551f0528eb7d3f4a237ad4cfe80673fcc4e7e552dcee1d3",
+    "width_mm": 177.9316
+  },
+  {
+    "agrees": true,
+    "display": "186.83",
+    "file": "extrude-midplane-solidworks-edit-width_mm-186.82818.SLDPRT",
+    "measured_mm": 186.82818,
+    "recipe": "extrude-midplane",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "cfea802c2a7c672f4d3bce137c55e57098e4703d17788aedb8172887a1d67907",
+    "width_mm": 186.82818
+  },
+  {
+    "agrees": true,
+    "display": "7.01",
+    "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+    "measured_mm": 177.9316,
+    "recipe": "extrude-midplane",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "721e4e610beca9693ef2a6f75f29fce288c14cf19e81b6ef16ec20579c34ff7f",
+    "width_mm": 177.9316
+  },
+  {
+    "agrees": true,
+    "display": "177.93",
+    "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+    "measured_mm": 177.9316,
+    "recipe": "extrude-midplane",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "88df3ffc1c4c2fe3bdedf443bb4500796825a0b5c77c79cc1c4ce6b35308c993",
+    "width_mm": 177.9316
+  },
+  {
+    "agrees": true,
+    "display": "177.88",
+    "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 177.8768,
+    "recipe": "extrude-two-direction",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "99b7eb1103be49119a92e7c68dec4357fd1b196f8147bdb314364aa0c208e575",
+    "width_mm": 177.8768
+  },
+  {
+    "agrees": true,
+    "display": "186.77",
+    "file": "extrude-two-direction-solidworks-edit-width_mm-186.77064.SLDPRT",
+    "measured_mm": 186.77064,
+    "recipe": "extrude-two-direction",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "995563bc1484cf2a92ba2c32bb76e8522dc996792a1ce616956e098b47fae8b4",
+    "width_mm": 186.77064
+  },
+  {
+    "agrees": true,
+    "display": "7",
+    "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+    "measured_mm": 177.8768,
+    "recipe": "extrude-two-direction",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "b928af322ddbdde9454a10a249d32a8ac55be7aa95b46946a29ff22fbd35ad4b",
+    "width_mm": 177.8768
+  },
+  {
+    "agrees": true,
+    "display": "177.88",
+    "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+    "measured_mm": 177.8768,
+    "recipe": "extrude-two-direction",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "bfba89a9779973067aa87783cbd189457005abfa34fb90f11bd45cec1e0742cb",
+    "width_mm": 177.8768
+  },
+  {
+    "agrees": true,
+    "display": "177.92",
+    "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+    "measured_mm": 177.91790000000003,
+    "recipe": "extrude-offset-start",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "48cd152164dce2997d1236e8de39d75dd3bd8d2b1120f5e31e9e6d4223edb583",
+    "width_mm": 177.91790000000003
+  },
+  {
+    "agrees": true,
+    "display": "186.81",
+    "file": "extrude-offset-start-solidworks-edit-width_mm-186.813795.SLDPRT",
+    "measured_mm": 186.813795,
+    "recipe": "extrude-offset-start",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "9ffab46995504a9d547941d9527459a94c45480719c4bc2c8e6a301fa08d7f72",
+    "width_mm": 186.813795
+  },
+  {
+    "agrees": true,
+    "display": "7",
+    "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+    "measured_mm": 177.91790000000003,
+    "recipe": "extrude-offset-start",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "2143e6a889f0954e938bc7843ee9e47f1854bdc7b41474c3b166312b0c2c9282",
+    "width_mm": 177.91790000000003
+  },
+  {
+    "agrees": true,
+    "display": "177.92",
+    "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+    "measured_mm": 177.91790000000003,
+    "recipe": "extrude-offset-start",
+    "run": 34,
+    "scalar_spans": [
+      [
+        "Contents/Config-0-ResolvedFeatures",
+        7505,
+        8,
+        "dimension-scalar"
+      ]
+    ],
+    "source": "af8c4c2d4dbbd5eaa092afeae4dbf3c7cad7c18ee25454c2e30ee2b570c179e0",
+    "width_mm": 177.91790000000003
+  }
+]

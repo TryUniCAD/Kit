@@ -24,6 +24,8 @@ async def GithubCall(
         redirect="manual",
     )
     SourceBytes = await Result.text()
+    if Result.status == 404 and Method == "GET" and "/collaborators/" in Route:
+        return False
     if not 200 <= Result.status < 300 or len(SourceBytes) > 1_000_000:
         raise RuntimeError("GitHub operation failed")
     return cast(object, loads(SourceBytes)) if SourceBytes else None

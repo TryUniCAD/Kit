@@ -103,7 +103,13 @@ def SubmitBatch(Directory, PlanValue, Resource):
                     {
                         **Common,
                         "id": DecodeJob,
-                        **({"rule_version": RULE} if PlanValue.get("mode") == "discovery" and Sample["case"].get("document_kind", "part") == "part" else {}),
+                        **(
+                            {"rule_version": RULE}
+                            if "native.report" in DecodeInputs
+                            and PlanValue.get("mode") == "discovery"
+                            and Sample["case"].get("document_kind", "part") == "part"
+                            else {}
+                        ),
                         "kind": "catalogue.decode",
                         "depends_on": [CaptureJob, *sorted({edge["dependency"] for edge in edges.values()})] if assembly else [CaptureJob],
                         "inputs": DecodeInputs,

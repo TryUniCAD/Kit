@@ -1,0 +1,92 @@
+{
+  "revision": "144e55be1f4af32900443a4623e100f0a7f8de79",
+  "corpus": "354e443f662586f8104da3589f4f95f2d28275e7",
+  "sources": [
+    "6589374b33a1cd22adfa220868724e8129bc004ed7dc44a437924c54e200b278",
+    "4fec078b7a8a3a896f049f1e91d50e1419101c8990b4c64bf7fe0193821e948b",
+    "352b2fa5c195f42b7436195fc8566937de85353cfb7645de150bc28383d72f8a",
+    "0ee3050574c37cea9e09fdf9ed5c9c463bd89608f325098ec1cb58d5bd8fcd91",
+    "75069d8d44d2ade72431dba0930d2bd8fbe7c657543221dd53c549570e00186f",
+    "265d43ab8e9afcf2a9468f2ae7284ba77621b400498c634a2a5f0a5203395404",
+    "6817e4c4add13e20b376f9a3a66d9ced6f38a596d5e083630e10a20d1991e29d",
+    "037c941d72e024dbd14db9b95c9524803f8699ed5978ba0fed1d9960af3aad81",
+    "46f81a8a3dea768bbb589ffe79cabe77f15f37e618f05fc16a65f6d174a9a01a",
+    "15dfd01ea6f1070db57e6cc570acd2ebfc73b62bfa1fe916b7469a9674da3bbd",
+    "cc74500c995489fb3979d28374778a3a5635032e7447dfa189adf9b697ce2432",
+    "83f1d2ffa2b4cd3002fcf8072997b6ebfb2faaf8482338b8a462331d5e87e173"
+  ],
+  "observations": [
+    {
+      "property": "SW-All Sheet Format Data",
+      "pid": "32",
+      "dictionary": [
+        [
+          "SW-All Sheet Format Data",
+          "32"
+        ]
+      ]
+    },
+    {
+      "property": "SW-All Sheet Names",
+      "pid": "29",
+      "dictionary": [
+        [
+          "SW-All Sheet Names",
+          "29"
+        ]
+      ]
+    },
+    {
+      "property": "SW-Config-Model-View-Sheet-List",
+      "pid": "30",
+      "dictionary": [
+        [
+          "SW-Config-Model-View-Sheet-List",
+          "30"
+        ]
+      ]
+    },
+    {
+      "property": "SW-Current Sheet",
+      "pid": "21",
+      "dictionary": [
+        [
+          "SW-Current Sheet",
+          "21"
+        ],
+        [
+          "SW-Current Sheet(Current Sheet)",
+          "21"
+        ]
+      ]
+    },
+    {
+      "property": "SW-Sheet Name",
+      "pid": "23",
+      "dictionary": [
+        [
+          "SW-Sheet Name",
+          "23"
+        ],
+        [
+          "SW-Sheet Name(Sheet Name)",
+          "23"
+        ]
+      ]
+    },
+    {
+      "property": "SW-Total Sheets",
+      "pid": "22",
+      "dictionary": [
+        [
+          "SW-Total Sheets",
+          "22"
+        ],
+        [
+          "SW-Total Sheets(Total Sheets)",
+          "22"
+        ]
+      ]
+    }
+  ]
+}

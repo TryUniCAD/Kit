@@ -25,19 +25,17 @@ public sealed partial class SolidWorksCapture
         object Value;
         return Program.TryGetValue("operation",out Value) && TextValue(MapValue(Value),"kind")=="fixed_chamfer";
     }
-    static void CheckFixedChamferProgram(Dictionary<string,object> Program,string Recipe,double Distance,bool Complete)
+    static void CheckFixedChamferCase(Dictionary<string,object> Case)
     {
-        var Keys=new[]{"bindings","operation","profile","recipe_sha256","schema","seed"};
-        if(Complete) Keys=Keys.Concat(new[]{"edits","variants"}).ToArray();
-        Check(Program.Keys.OrderBy(Value=>Value).SequenceEqual(Keys.OrderBy(Value=>Value)),"Invalid fixed chamfer program fields");
+        var Program=MapValue(MapValue(Case["options"])["program"]); string Recipe=TextValue(Case,"recipe");
+        Check(Program.Keys.OrderBy(Value=>Value).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"}),"Invalid fixed chamfer program fields");
         string Pin; Check(FixedChamferPins.TryGetValue(Recipe,out Pin) && TextValue(Program,"recipe_sha256")==Pin,"Unbound fixed chamfer source");
         var Seed=MapValue(Program["seed"]); var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]);
-        bool Face=Recipe=="chamfer-face-face" || Recipe=="chamfer-offset-face";
         bool Study=Recipe=="chamfer-distance-study-first" || Recipe=="chamfer-distance-study-second";
         Check(Program["schema"] is int && (int)Program["schema"]==1 && Seed.Count==2 && TextValue(Seed,"kind")=="block"
             && TextValue(Seed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd","Unbound block seed");
         Check(Profile.Count==2 && TextValue(Profile,"kind")=="block_seed" && TextValue(Profile,"recipe")==Recipe
-            && Op.Count==(Face?5:Study?6:4) && TextValue(Op,"kind")=="fixed_chamfer" && TextValue(Op,"method")==(Study?"distance-distance":Recipe.Substring(8))
+            && Op.Count==(Study?6:5) && TextValue(Op,"kind")=="fixed_chamfer" && TextValue(Op,"method")==(Study?"distance-distance":Recipe.Substring(8))
             && TextValue(Op,"effect")=="removes" && TextValue(Op,"feature_name")=="RecipeFeature","Invalid fixed chamfer operation");
         if(Study) {
             var Pair=Array(Op["study_distances_mm"]);
@@ -46,26 +44,6 @@ public sealed partial class SolidWorksCapture
             double A=Convert.ToDouble(Pair[0]), B=Convert.ToDouble(Pair[1]);
             Check((Recipe=="chamfer-distance-study-first" && A.Equals(4) && B.Equals(2)) || (Recipe=="chamfer-distance-study-second" && A.Equals(3) && B.Equals(1)),"Unapproved chamfer study pair");
         }
-        var Bindings=MapValue(Program["bindings"]);
-        if(Face) {
-            Check(Distance>=.5 && Distance<=4 && NumberValue(Op,"distance_mm").Equals(Distance) && Bindings.Count==1,"Invalid face chamfer distance");
-            var Binding=MapValue(Bindings["distance_mm"]);
-            Check(Binding.Count==2 && TextValue(Binding,"owner")=="RecipeFeature" && TextValue(Binding,"field")=="face_chamfer.distance","Invalid face chamfer binding");
-        } else Check(Bindings.Count==0,"Invalid fixed chamfer bindings");
-        if(!Complete) return;
-        var Edits=Array(Program["edits"]); Check(Array(Program["variants"]).Length==0 && Edits.Length==(Face?1:0),"Invalid fixed chamfer edits");
-        if(Face) {
-            var Edit=MapValue(Edits[0]); var Params=MapValue(Edit["parameters"]); double Other=NumberValue(Edit,"value");
-            Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm").Equals(Other) && Other>=.5 && Other<=4 && !Other.Equals(Distance),"Invalid face chamfer edit");
-            CheckFixedChamferProgram(MapValue(Edit["program"]),Recipe,Other,false);
-        }
-    }
-    static void CheckFixedChamferCase(Dictionary<string,object> Case)
-    {
-        var Options=MapValue(Case["options"]); var Params=MapValue(Case["parameters"]); string Recipe=TextValue(Case,"recipe");
-        bool Face=Recipe=="chamfer-face-face" || Recipe=="chamfer-offset-face";
-        Check(Params.Count==(Face?1:0) && Options.Count==4 && TextValue(Options,"basis")=="XY"
-            && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline","Invalid fixed chamfer case scope");
-        CheckFixedChamferProgram(MapValue(Options["program"]),Recipe,Face?NumberValue(Params,"distance_mm"):0,true);
+        CheckControlCase(Case);
     }
 }

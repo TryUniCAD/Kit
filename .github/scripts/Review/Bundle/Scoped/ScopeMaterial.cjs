@@ -1,9 +1,13 @@
+function SourcePath(name) {
+  return /\.(py|js|cjs|mjs|jsx|ts|tsx|c|cc|cpp|cxx|h|hpp|hxx|cs|java|kt|kts|rs|go|rb|php|swift|sh|bash|ps1)$/i.test(
+    name,
+  );
+}
+
 function MaterialPath(name) {
   return (
     Boolean(name) &&
-    (!/\.(py|js|cjs|mjs|jsx|ts|tsx|c|cc|cpp|cxx|h|hpp|hxx|cs|java|kt|kts|rs|go|rb|php|swift|sh|bash|ps1)$/i.test(
-      name,
-    ) ||
+    (!SourcePath(name) ||
       /acceptance|attestation|oracle|evidence|receipt|verification|measur/i.test(
         name,
       ))
@@ -39,4 +43,4 @@ function ScopeMaterial(manifest, files) {
   return { required, unconditional };
 }
 
-module.exports = { MaterialPath, ScopeMaterial };
+module.exports = { MaterialPath, ScopeMaterial, SourcePath };
