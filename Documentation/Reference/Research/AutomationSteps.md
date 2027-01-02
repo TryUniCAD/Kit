@@ -3249,3 +3249,10 @@ AUTO-03 (Codex, depends on #1048 and registry intake) adds
 [primitive and control routing](../../Changes/Research/Working/Offline/Experiments/OutstandingExperiments.md).
 The exit requires a budgeted request and verified return for the same gap.
 Native evidence remains pending.
+
+### Reader generation conditions
+
+AUTO-04 (Codex, after #1049) adds
+[typed operation conditions](../../Changes/Research/Working/Offline/TypedReaderConditions.md).
+The exit requires an eligible rule and unchanged unrelated reads on replay.
+No held family is released.
