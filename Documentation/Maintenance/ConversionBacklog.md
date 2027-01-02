@@ -144,6 +144,18 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-SharedRevolve
+
+Status is checking. [Task 365528687](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365528687) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-shared-revolve-01a2d14d`. [PR #1004](https://github.com/TryUniCAD/Kit/pull/1004) opened at `5c720956a11ac2448dc95f60c5cfd54bf7bf4c8d` ([delivery 365542678](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365542678)). [Shared principal revolutions](../Changes/Solidworks/Construction/SharedPrincipalRevolves.md#evidence) at `5c4f3e61c99a3e5c9c7f12500c9afed3eda134f7` matched both classic archive digests and all ten streams with either encoder. Shared candidate execution is pending. Work on 2027-01-01 builds on [#999](https://github.com/TryUniCAD/Kit/pull/999) at `6648f1ddfedf77b290bca1b0716d854add0897bb`.
+Construct the two disclosed one-sided revolve designs from neutral inputs using a single field table, verify generated archives against measured digests, reject unsupported shapes, and exercise the shared candidate. No publication or held-out claim.
+Use only disclosed construction, requests and receipts from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Keep its publication scope, [#247](https://github.com/TryUniCAD/Kit/pull/247), [#248](https://github.com/TryUniCAD/Kit/pull/248) and the separate original-reader campaign independent. Leave the 60 reserved saves closed.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/pull/999) at `24fcdf78d6e0eceda1b2fb07832e87b285072153`. Use only the two disclosed principal-plane revolutions with the shared layout tables. Publication stays with #244 and the reserved cases remain untouched.
+Require exact agreement between the destination stem and the authored revolution name before preparing either principal support.
+On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/commit/2d020e3763717b06faad845e370929551937fb26). Retain the two disclosed principal-plane preparations, including the authored self name and explicit three-coordinate placement. Earlier results apply only to their recorded revisions. Native acceptance remains open.
+On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/commit/b5e96b15d19943c5e1975730713bebcd61865a1f). Include the renamed preview suite. [Reviewer compatibility](https://github.com/TryUniCAD/Kit/actions/runs/53304718119/job/165078275844) exhausted the input budget at `e76ce1ce39376ec44a07b7e3002641d9325eef44`. Move the older tail of the task array into the existing supplemental input in the same order. Retain all fields, schedules, limits and checks.
+
 ### B08-PartEditGeometry
 
 Status is checking. [Task 365486653](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365486653) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

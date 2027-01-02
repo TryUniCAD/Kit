@@ -255,9 +255,20 @@
     1048,
     1049,
     1050,
-    1051
+    1051,
+    1052
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:revolve:boss-base-revolve",
+      "TaskId": "B08-SharedRevolve",
+      "Boundary": "Shared layout integration on the generated one-sided rectangular principal pair only. No native qualification.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B08-PartEditGeometry",

@@ -6344,7 +6344,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T14:48:12Z"
+      "updatedAt": "2027-01-02T14:51:21Z"
     },
     {
       "number": 988,
@@ -6506,13 +6506,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/999",
       "author": "fyoz",
       "headBranch": "codex/sw-part-edit-geometry-01a2d14d",
-      "headSha": "2d020e3763717b06faad845e370929551937fb26",
+      "headSha": "b5e96b15d19943c5e1975730713bebcd61865a1f",
       "baseBranch": "codex/sw-shell-solid-01a2d14d",
       "baseSha": "343af1dbde0e05649dc02552219cf6aad055e1b4",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T13:37:22Z"
+      "updatedAt": "2027-01-02T14:51:26Z"
     },
     {
       "number": 1000,
@@ -6578,7 +6578,7 @@
       "headBranch": "codex/sw-shared-revolve-01a2d14d",
       "headSha": "e76ce1ce39376ec44a07b7e3002641d9325eef44",
       "baseBranch": "codex/sw-part-edit-geometry-01a2d14d",
-      "baseSha": "2d020e3763717b06faad845e370929551937fb26",
+      "baseSha": "b5e96b15d19943c5e1975730713bebcd61865a1f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6610,7 +6610,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T14:48:13Z"
+      "updatedAt": "2027-01-02T14:51:43Z"
     },
     {
       "number": 1007,
@@ -7241,9 +7241,23 @@
       "isDraft": false,
       "observedOn": "2027-01-02",
       "updatedAt": "2027-01-02T14:50:26Z"
+    },
+    {
+      "number": 1052,
+      "title": "Feat - Count verified original gaps once across the queue",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1052",
+      "author": "Stephen316",
+      "headBranch": "codex/verified-gap-counts",
+      "headSha": "323f77751b113e56c2a3f46bce3a180e3973d73b",
+      "baseBranch": "codex/batch-part-evidence",
+      "baseSha": "4b7e7ce3b167d8b348eba782e8d305645e3e9f00",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T14:51:56Z"
     }
   ],
-  "ObservedAt": "2027-01-02T14:50:42Z",
+  "ObservedAt": "2027-01-02T14:52:25Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -7258,7 +7272,7 @@
     995, 996, 997, 998, 999, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011,
     1013, 1014, 1015, 1016, 1017, 1018, 1024, 1026, 1027, 1028, 1029, 1031,
     1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1042, 1043, 1044, 1045,
-    1046, 1047, 1048, 1049, 1050, 1051
+    1046, 1047, 1048, 1049, 1050, 1051, 1052
   ],
   "CurrentMainRevision": "2dd1414c95f3163cf5445a444d19f39d27adfb9d",
   "IntegrationBase": "2dd1414c95f3163cf5445a444d19f39d27adfb9d",
