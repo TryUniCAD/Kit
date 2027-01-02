@@ -22,6 +22,7 @@ from convert.Commands.Qualified.Capsules.CapInput import (
     KCapPoints,
     KCapUnits,
 )
+from convert.Commands.Qualified.Capsules.NativeCapInput import CheckCapScale
 from convert.Commands.Qualified.ProjectPartJson import PartProjection
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
@@ -40,8 +41,9 @@ def CapProjection(Document: CadDocument) -> CadDocument:
     Locator, Epoch = BossIdentity(Archive)
     Units = CapLengthUnit(ReadNativeLink(Archive, 0))
     Plain = ReadCapInput(Document, PureWindowsPath(Locator).stem)
-    Editable = PartProjection(Document, Plain, Locator, Epoch)
     (Profile,) = Document.sketches
+    CheckCapScale(Plain, Profile.attributes[KCapPoints])
+    Editable = PartProjection(Document, Plain, Locator, Epoch)
     (Driver,) = Document.parameters
     Metadata = FreezeMapping(
         {

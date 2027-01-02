@@ -152,6 +152,7 @@ Change D1 in millimetres, verify the regenerated original and the edited design,
 Use only the [generated capsules](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedCapsuleSolids.md). No exclusive CAD resource requested. Original save semantics, reserved inputs, driving sketch constraints and native qualification remain separate.
 Construct the preview boundary from the verified six metre pairs. Keep the validation in the native coordinate scale and exercise exact undo in both read and compression modes.
 On 2027-01-02, integrate [#1014](https://github.com/TryUniCAD/Kit/pull/1014) at `0c15e79083fcd3ccb8ac6e920eb38ccf1d8bef25`. Use the verified points in metres to derive the public boundary once. Keep the four joins and two centres unchanged for a depth change and its reversal.
+On 2027-01-02, integrate [#1014](https://github.com/TryUniCAD/Kit/commit/73cbaeae2cfb34a7c821c31f977618d34fa89431). Verify displayed joins against the six native pairs and check tangency in metres, including a translated straight length of 2⁻²⁵ m and undo with each encoder and read mode. Keep the depth floor and both regeneration comparisons. Prior exports do not cover the new precision boundary. Native acceptance remains open.
 
 ### B08-CapsuleRead
 
@@ -162,6 +163,7 @@ Use the [shared capsule rules](../Changes/Solidworks/Construction/SharedCapsuleB
 Use the same arc reconstruction as preparation and verify design-only reads against the complete archive. Exercise three short translated centre lines in both read modes.
 On 2027-01-02, integrate [#1013](https://github.com/TryUniCAD/Kit/pull/1013) at `8cbfb3a02b5bec868832ffbd24bd2421e055ab0a`. Verify the common point reconstruction in both strict projections, including short translated centres. Do not treat a surplus partition as evidence for a design-only projection.
 On 2027-01-02, integrate [#1013](https://github.com/TryUniCAD/Kit/pull/1013) at `4e3e1c1a5d45c6e51203b8cabe0f5e5de07e5075`. Retain the complete stream checks, shared arc reconstruction and corrected integration identifiers.
+On 2027-01-02, integrate [#1013](https://github.com/TryUniCAD/Kit/commit/6593e1dac06c1d6eda1b9ed79603f8d9d9a7fd44). Retain the typed support on generated mixed profiles without changing the saved curve fallback. Require strict design proof with either raw flag when BREP is disabled. Prior Windows results remain revision specific. Native acceptance remains open.
 
 ### B08-CapsuleBoss
 
@@ -172,6 +174,7 @@ Use only the [disclosed capsule rules](https://github.com/TryUniCAD/Kit/blob/2a5
 Reconstruct the two arc intervals from the six stored points before emission. Choose direction from the longer span so a short translated centre line can retain its original tangent joins.
 On 2027-01-02, integrate [#1011](https://github.com/TryUniCAD/Kit/pull/1011) at `c57ac7575b54cf69e3a02791805df9997da8c67e`. Check the authored and reconstructed tangent intervals in metres on the integrated part path. Keep the two arcs and four joins independently addressable.
 On 2027-01-02, integrate [#1011](https://github.com/TryUniCAD/Kit/pull/1011) at `e2e63c83d3da071f6dcbf1e6a6f8fcc58bbc853c`. Use the revised shared integration case names without changing the reconstructed profile or geometry.
+On 2027-01-02, integrate [#1011](https://github.com/TryUniCAD/Kit/commit/53027b43b0567f74d7403657c1fa9b5e030bdad3). Retain the joined axis and cut evidence and the four shared joins of a mixed capsule. Prior Windows observations are specific to their recorded revision. Native acceptance remains open.
 
 ### B08-OffsetPreview
 
@@ -181,6 +184,8 @@ Change the plane distance, circle radius, extrusion depth or side, verify the ba
 Use the generated candidates from [#1009](https://github.com/TryUniCAD/Kit/pull/1009). No exclusive CAD resource requested. Original-save semantics, reserved requests and native qualification remain separate.
 On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `ba4dc4bbb9de9fa4aedd13d8fcf5aa6343a1b72e`. Verify the original offset archive before editing depth, radius or distance. Keep the unrounded millimetre candidate for exact regeneration.
 On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `25d6614d04ca2c101fa04141f583cc6963d7f739`. Carry the corrected integration case names through the preview path. Keep the unrounded dimension and distinct owner checks.
+On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/commit/8ac39fddb517ea3bef20c29d050133ee024cc7fd). Preserve both signs and the exact native lengths across edits under the revised reader options. Prior Windows results are specific to their recorded revision. Native acceptance remains open.
+On 2027-01-02, integrate [#1010](https://github.com/TryUniCAD/Kit/commit/7e7acf2cb3dc7135f1fec51c30a90c665020d14a). Retain the complete stream damage coverage for design-only reads. Earlier archive and edit observations remain revision specific. Native acceptance remains open.
 
 ### B08-OffsetSolids
 
@@ -191,6 +196,7 @@ Use the disclosed designs from [#121](https://github.com/TryUniCAD/Kit/pull/121)
 On 2027-01-02, integrate [#1009](https://github.com/TryUniCAD/Kit/pull/1009) at `616a57c584c151fa30b9352c5de3f0f921658db4`. Check the plane owner and driver independently, then rebuild the signed support and solid geometry. The Windows comparison covers generated archives only.
 Check the exact unrounded display during length recovery. Require distinct feature names and a complete set of generated streams during offset readback, including design-only reads.
 On 2027-01-02, integrate [#1009](https://github.com/TryUniCAD/Kit/pull/1009) at `1407b06ac028f06900e270b2c3c7a5b62e6a0197`. Reject a substituted cache name and duplicate sketch and boss labels in strict designs. Exercise the exact round trip of a small radial dimension in both encoders.
+On 2027-01-02, integrate [#1009](https://github.com/TryUniCAD/Kit/commit/72a5c38f4a41c070de17f1f26c4e4c076960e77a). Reuse the identical unrounded millimetre search from #993 and keep strict design verification when a raw extraction request accompanies disabled BREP. The prior 18 Windows digests remain specific to their recorded revision. Native acceptance remains open.
 
 ### B08-SharedOffset
 
@@ -200,6 +206,8 @@ Build the linked plane, dimension, profile and forward boss from authored input 
 Use the disclosed source rules and designs from [#121](https://github.com/TryUniCAD/Kit/pull/121) at `2a5df64b86454ac01518b71bb97e57ca0205ef96`. Keep both reserved requests closed. No CAD host reserved. Original-save capture and qualification remain with CadCampaign20261204. This change only prepares independent generated inputs.
 On 2027-01-02, integrate [#1007](https://github.com/TryUniCAD/Kit/pull/1007) at `bcd1275bac7c73d58072320dc8e17bcb2769188d`. Keep the plane sign and support ownership distinct from boss direction. The newly generated offset archive hashes have no matching native measurements.
 On 2027-01-02, integrate [#1007](https://github.com/TryUniCAD/Kit/pull/1007) at `41386b686a4812319a79f3b12956225920b15cea`. Keep the signed translation and original parent plane independent of the exact destination and body checks on the shared part path.
+On 2027-01-02, integrate [#1007](https://github.com/TryUniCAD/Kit/commit/b34183ef7b2c77efce757fe4a177e6c7580f0136). Keep the plane reference, explicit display placement and offset driver paired on the updated principal revolution stack. Retain the prior Windows evidence at the recorded revision. Native acceptance remains open.
+On 2027-01-02, integrate [#1007](https://github.com/TryUniCAD/Kit/commit/421c7b8e5dc48217591de0d4cabf611d6538c049). Use the corrected part option handling without changing offset preparation or the authored radial placements. Earlier Windows exports remain revision specific. Native acceptance remains open.
 
 ### B08-RevolvePreview
 
@@ -209,6 +217,8 @@ Rebuild the two disclosed principal revolutions after a driving angle edit from 
 Use the two disclosed historical edits from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Do not open the 60 reserved saves. No CAD host reserved. Leave publication, the independent original-reader campaign and the thin and alternate end modes separate.
 On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `0002597bd2845a07cd54065aeff09cdba387e275`. Authenticate the original directed axis and projection before each angular edit. Preserve the two disclosed revolution cases and the existing publication boundary.
 On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `0469c363b7b8b5a1067f1210614a1e8fd24b9da4`. Authenticate the full generated design before an angle edit, including the directed axis and every stream name.
+On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/commit/bd0e3f3204502caf778c86ec1e556d5ddd235492). Keep the angle preview on the revised design-only reader with the signed datum and exact ordered stream checks. Earlier results apply only to their recorded revisions. Native acceptance remains open.
+On 2027-01-02, integrate [#1006](https://github.com/TryUniCAD/Kit/commit/fa632deca3699ed81e0cd8869b524acdf895b46e). Retain the corrected part option handling and both signed directions of the angle preview. The earlier Windows exports remain revision specific. Native acceptance remains open.
 
 ### B08-RevolveSolids
 
@@ -220,6 +230,8 @@ On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at 
 Verify stamped revolution designs even when an extra cache name is present. The strict read checks now exercise both the biography and the ghost partition in both modes.
 On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `21be22fc050acaeb002cdd6f1ab25d6444d66961`. Keep the case-sensitive destination guard and require complete ownership in design-only reads, including archives with a surplus partition name.
 On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `d64eb9469a58db71da4f9191cfb75db8310c08d9`. Retain the destination check with its revised integration case rationale and the design-only guard against extra streams.
+On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/commit/e76ce1ce39376ec44a07b7e3002641d9325eef44). Retain the joined stock reader and shared part validation alongside principal revolution dispatch. Physical payloads retain precedence. Earlier results apply only to their recorded revisions. Native acceptance remains open.
+On 2027-01-02, integrate [#1004](https://github.com/TryUniCAD/Kit/commit/c7278144bb58f2e2dffa3eeb7d7d878b86285030). Normalize the raw BREP option before reading a design that excludes BREP. Strict reads must still prove the Right or Top support and reject changes to the archive. Keep the two earlier Windows observations bound to their recorded revisions. Native acceptance remains open.
 
 ### B08-SharedRevolve
 
@@ -230,6 +242,8 @@ Use only disclosed construction, requests and receipts from [#244](https://githu
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/pull/999) at `24fcdf78d6e0eceda1b2fb07832e87b285072153`. Use only the two disclosed principal-plane revolutions with the shared layout tables. Publication stays with #244 and the reserved cases remain untouched.
 Require exact agreement between the destination stem and the authored revolution name before preparing either principal support.
+On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/commit/2d020e3763717b06faad845e370929551937fb26). Retain the two disclosed principal-plane preparations, including the authored self name and explicit three-coordinate placement. Earlier results apply only to their recorded revisions. Native acceptance remains open.
+On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/commit/b5e96b15d19943c5e1975730713bebcd61865a1f). Include the renamed preview suite. [Reviewer compatibility](https://github.com/TryUniCAD/Kit/actions/runs/53304718119/job/165078275844) exhausted the input budget at `e76ce1ce39376ec44a07b7e3002641d9325eef44`. Move the older tail of the task array into the existing supplemental input in the same order. Retain all fields, schedules, limits and checks.
 
 ### B08-PartEditGeometry
 
@@ -239,6 +253,8 @@ Validate the original projection and return only rebuilt geometry and body summa
 Return geometry and body summaries from typed plans after source regeneration. No native resource, new writer or measurement claim.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#998](https://github.com/TryUniCAD/Kit/pull/998) at `90deade9151bbd3912dab766817c749f248718ab`. Preview and publication share the verified source projection. Only publication regenerates the canonical edited archive and requires a matching measurement.
+On 2027-01-02, integrate [#998](https://github.com/TryUniCAD/Kit/commit/343af1dbde0e05649dc02552219cf6aad055e1b4). Preserve the editable source projection and the exact geometry comparison across the shell and two-stock reads. Windows preview observations remain limited to their recorded revision. Native acceptance remains open.
+[Collection at 2d020e37](https://github.com/TryUniCAD/Kit/actions/runs/53304549987/job/165077756616) found two modules named `ProfileTests.py`. Use `PreviewProfileTests.py` for the SOLIDWORKS preview cases. Both suites retain their original cases and assertions.
 
 ### B08-GeneratedShellSolid
 
@@ -248,6 +264,7 @@ Compare every generated stream. Keep the two driving dimensions, selected end ca
 Reuse the single opening rim from [#262](https://github.com/TryUniCAD/Kit/pull/262) with the shared constructor from [#975](https://github.com/TryUniCAD/Kit/pull/975). Keep the original cancelled delivery, source controls, separate [#252](https://github.com/TryUniCAD/Kit/pull/252) writer, [#255](https://github.com/TryUniCAD/Kit/pull/255) saved reader and [#257](https://github.com/TryUniCAD/Kit/pull/257) rollback independent.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#997](https://github.com/TryUniCAD/Kit/pull/997) at `c47a08cbd4bed01c2f5f6a7c0745d95c70e0a4b6`. Derive eleven faces only after every generated stream matches. The reversed-stock refusal remains in place and all ten native shell observations remain pending.
+On 2027-01-02, integrate [#997](https://github.com/TryUniCAD/Kit/commit/c8ca56515f4b60f329c3c69d2fb97da2a67d9fd0). Preserve the open shell read boundary and the revised two-stock comparison. The Windows SDK observations remain limited to the recorded revision. Native acceptance remains open.
 
 ### B08-PrismSurface
 
@@ -257,6 +274,7 @@ Carry the analytic area and check the volume and extents against the closed plan
 Keep the active partition authoritative. Compare the eight original and edited generated straight-sided files and keep [#989](https://github.com/TryUniCAD/Kit/pull/989) compression options. Saved prism and native lifecycle work stay separate.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#996](https://github.com/TryUniCAD/Kit/pull/996) at `7d5feba9443cbf782e25a0af55d25b9567f779a0`. Carry the generated prism area through both the strict solid and the design body. Preserve the existing saved-part and reversed-profile limits.
+On 2027-01-02, integrate [#996](https://github.com/TryUniCAD/Kit/commit/0faeaafec457e98c0bd79f5d868d125d6fc85861). Keep the original prism measures linked to the active geometry and preserve the updated two-stock archive comparison. Earlier Windows measurements remain bound to their original revision.
 
 ### B08-GeneratedCutSolids
 
@@ -266,6 +284,7 @@ Match every ordered stream from the shared constructor. Keep the two body identi
 Integrate geometric construction from [#249](https://github.com/TryUniCAD/Kit/pull/249) with [#975](https://github.com/TryUniCAD/Kit/pull/975) and [#976](https://github.com/TryUniCAD/Kit/pull/976). The original writer and [#476](https://github.com/TryUniCAD/Kit/pull/476) and [#477](https://github.com/TryUniCAD/Kit/pull/477) control campaign remain separate.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#995](https://github.com/TryUniCAD/Kit/pull/995) at `22e358de0d3e4b3c29b05e178105743d0d22ab68`. A circular through cut still selects only the first of two stocks. The strict reader requires all streams before it derives the two solids.
+On 2027-01-02, integrate [#995](https://github.com/TryUniCAD/Kit/commit/49215b49b5606844dadec1b3eadeb0edc97c572d). Keep the original three-operation limit and full stream comparison for the selected stock. Retain the corrected sweep archive comparison from #995. Existing measurement scope only.
 
 ### B08-GeneratedSweepSolid
 
@@ -275,6 +294,8 @@ Require exact shared regeneration including ghost wire ownership, strict SDK geo
 Integrate geometric construction from [#238](https://github.com/TryUniCAD/Kit/pull/238) with [#975](https://github.com/TryUniCAD/Kit/pull/975) and [#976](https://github.com/TryUniCAD/Kit/pull/976). The original writer and [#245](https://github.com/TryUniCAD/Kit/pull/245) saved-file work remain separate.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#994](https://github.com/TryUniCAD/Kit/pull/994) at `ed288491c6e10a2db7c66b1a9b7a63db076441e3`. Keep the shared path and section references aligned with the sweep ghost records. The unmeasured sweep inputs remain pending.
+On 2027-01-02, integrate [#994](https://github.com/TryUniCAD/Kit/commit/1a589661be498eeb7aa2a4fd55354a9f92e3e004). Retain the same encoder across the complete stream set, including both nested sweep records. Preserve joined stock dispatch, the exact coordinate search and the existing archive restore checks. No change to measured inputs or native scope.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/fee4727aae92318550612e5331fc490ed3817cd6) after the [archive note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53303210605/job/165073499530). The product and integration source are unchanged.
 
 ### B08-GeneratedBlockSolids
 
@@ -284,6 +305,9 @@ Match every generated stream and derive the correct solid, measures and body own
 Integrate geometric construction from [#240](https://github.com/TryUniCAD/Kit/pull/240) with the shared archive reader on [#811](https://github.com/TryUniCAD/Kit/pull/811), [#975](https://github.com/TryUniCAD/Kit/pull/975) and [#976](https://github.com/TryUniCAD/Kit/pull/976). Keep [#258](https://github.com/TryUniCAD/Kit/pull/258) independent. Their writer and saved-file scopes remain separate.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#993](https://github.com/TryUniCAD/Kit/pull/993) at `3487c4bc5b5e96cb4e581247c4b200a58467b4a5`. Use the conic proof and the current encoder choices for generated sized and single-edge chamfered blocks. The body counts still require the stock and cut evidence.
+On 2027-01-02, integrate [#993](https://github.com/TryUniCAD/Kit/commit/78b92369df45b95e78b077f86cbfafb2e1ad7f4f). Keep joined stock and exact coordinate recovery alongside the generated block reader. The original measured blocks and their guards are unchanged. Earlier Windows results remain bound to the measured revision.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/2fd26c2760a3c6de150e1771d5186e61fe2a98b5) after the [chamfer note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53302296880/job/165070636147). The product and integration source are unchanged.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/160a73e00d7e89f7488d7dda6993e3d313eab097) after the [archive note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53303210605/job/165073499530). The product and integration source are unchanged.
 
 ### B08-GeneratedConicSolids
 
@@ -293,6 +317,8 @@ Require default strict SDK reads with exact topology, bounds, volume and centroi
 Integrate geometric construction from [#237](https://github.com/TryUniCAD/Kit/pull/237) and [#239](https://github.com/TryUniCAD/Kit/pull/239) with the shared archive reader on [#811](https://github.com/TryUniCAD/Kit/pull/811), [#975](https://github.com/TryUniCAD/Kit/pull/975) and [#976](https://github.com/TryUniCAD/Kit/pull/976). Their writer and saved-file scopes remain separate.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#992](https://github.com/TryUniCAD/Kit/pull/992) at `de36003740a6640021fc2f0f56b11d85156df4ce`. Match the measured encoder even on hosts with a different default. The strict geometry scope remains the generated circle and full ellipse.
+On 2027-01-02, integrate [#992](https://github.com/TryUniCAD/Kit/commit/c18fb3824d4783ac7e3f9766402da0a83f702e52). Retain the joined stock route and common source validation. Include the unrounded millimetre quotient in the exact search for a binary centre. Retain the five original circle and three ellipse cases and add one offset circle. Earlier Windows results remain bound to their original revision.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/b2d2ce8c42ce40d555c1f8993cf6f34f0f87ff50) after the [chamfer note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53302296880/job/165070636147). The product and integration source are unchanged.
 
 ### B08-ConicProfileEdit
 
@@ -302,6 +328,8 @@ Change the centre and driving convention of a circle or the centre, radii and or
 This SDK child uses [#987](https://github.com/TryUniCAD/Kit/pull/987) and [#988](https://github.com/TryUniCAD/Kit/pull/988). The [circle](../../re/solidworks/records/CircleBossWriter2026.md) and [ellipse](../../re/solidworks/records/EllipseBossWriter2026.md) constructors in #811 and #975 and the CLI on #976 remain separate.
 Existing measured Front Plane profiles only. No native session reserved. B-rep work and new catalogue qualification stay open.
 On 2027-01-02, integrate [#991](https://github.com/TryUniCAD/Kit/pull/991) at `83f9bc565b32f6fbd7687672aebf36dd8eee9481`. The original conic profile and chamfer face markers still require independent source regeneration. Earlier evidence remains specific to the four files.
+On 2027-01-02, integrate [#991](https://github.com/TryUniCAD/Kit/commit/7257f5f43ec74fc5af72624524a153fd1811e224). Keep the measured directions of both ellipses across the revised SDK transport and encoder startup checks. The four measured outputs and the profile edits are unchanged. Earlier Windows results remain bound to their original revision.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/2e9fcb96ec7d16ed6158865a5dcae833446ed14f) after the [chamfer note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53302296880/job/165070636147). The product and integration source are unchanged.
 
 ### B08-ChamferDistanceEdit
 
@@ -312,6 +340,7 @@ Restore both disclosed chamfer projections from a change of distance mode and in
 This SDK child uses [#987](https://github.com/TryUniCAD/Kit/pull/987) and [#988](https://github.com/TryUniCAD/Kit/pull/988). The writer on [#975](https://github.com/TryUniCAD/Kit/pull/975), CLI on [#976](https://github.com/TryUniCAD/Kit/pull/976) and the original [#240](https://github.com/TryUniCAD/Kit/pull/240) stay separate.
 No native session or new catalogue qualification is claimed.
 On 2027-01-02, integrate [#990](https://github.com/TryUniCAD/Kit/pull/990) at `2a5ac67eba8db5434785539d7133e4c3edf3401a`. Keep the source driver set and incident-face selection independent of the canonical size comparison. Prior measurements cover only the two disclosed profiles.
+On 2027-01-02, integrate [#990](https://github.com/TryUniCAD/Kit/commit/4c4027ab3d06619bc03207a00e22e067d90f5a52). Retain the original chamfer distance pair and explicit face swaps after the SDK transport and encoder startup repairs. The chamfer implementation and integration cases are unchanged. Earlier Windows observations remain bound to their original revision.
 
 ### B08-DepthEquationEdit
 
@@ -321,6 +350,15 @@ The [existing measured pair](../../re/solidworks/records/SizedRectangleWriter202
 Link and release depth in editable Kit JSON while preserving original provenance. Verify both measured target hashes, source regeneration, changed drivers and rejection cases in shared integration, CI and review.
 Offline SDK change only. No native session requested. No new writer, native or catalogue qualification.
 On 2027-01-02, integrate [#989](https://github.com/TryUniCAD/Kit/pull/989) at `949f67dacf5882f826283a9cc321dd2ad3378ff9`. Preserve both compressor selections during canonical regeneration. The measured transitions remain the same two specific files.
+On 2027-01-02, integrate [#989](https://github.com/TryUniCAD/Kit/commit/52461d10a8e9e94ff28e179d9fd9463d87097224). Retain the existing two measured targets across the new SDK transport checks and encoder startup changes. The equation code and integration cases are unchanged. Earlier Windows results apply to their original revision. No new SOLIDWORKS session.
+
+### B08-ConfigGrammar
+
+Status is cancelled. [Task 366048725](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366048725) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-config-grammar-01a2d14d`. No separate delivery. The 2027-01-02 task depended on [#982](https://github.com/TryUniCAD/Kit/pull/982) at `e237ad73f452c20a951e46400826ba796c4fb4e2`.
+Original exit was to make the registered configuration grammar available before guarded part operations. Keep fresh layout tables and existing file, donor, model and measurement guards. Exercise the public strict reader with an in-memory part and no new file access in the shared queue. Verify the #976 writer path separately on its integrated candidate. No archive layout change, publishing expansion or catalogue credit.
+The [#976 candidate](https://github.com/TryUniCAD/Kit/actions/runs/53276848251/job/164990629714) on `3127f5f7cf8ae0c2e586717fa64e33aae02de2dc` opened the configuration grammar under the publication guard. Keep Stephen316’s readback and #121’s grammar research independent. No native resource, reserved information or layout discovery.
+[Stephen316’s correction](https://github.com/TryUniCAD/Kit/commit/6e1d2b00a2e4c1eb9721cd77fc10e0715fa78d13) superseded the task before implementation. The [import under guard](https://github.com/TryUniCAD/Kit/actions/runs/53278355591/job/164995112324) on `7cbf6c619321098a7dc159245fb63159b7c3d6d4` also needed a file read. [Stephen316’s follow-up](https://github.com/TryUniCAD/Kit/commit/2443bbfc6663011e1189a97af7c9b3acc103e0bd) caches the immutable bytes on first use. Both the [compatibility shard](https://github.com/TryUniCAD/Kit/actions/runs/53282353735/job/165007784746) and [publication cases](https://github.com/TryUniCAD/Kit/actions/runs/53282353813) passed on `f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4`. That leaves first use from JSON alone separate. No qualification is claimed here.
 
 ### B08-GeneratedPartSdk
 
@@ -333,6 +371,104 @@ Following [the API boundary failure on #979](https://github.com/TryUniCAD/Kit/ac
 Require exact JSON field identity before returning a measured projection and empty seekable destinations for measured streams. Expose coherent driving-size edits, require canonical JSON and an exact measured file for each publication. Measured file and typed SDK round trips, coherent dimension edits and rejection coverage with integration, CI and review evidence.
 No exclusive CAD resource requested. Candidate integration and native acceptance remain outstanding.
 On 2027-01-02, integrate [#985](https://github.com/TryUniCAD/Kit/pull/985) at `274dad29f9782e924442c0ebd55a40b03f90ff93`. The integrated writer is #976 at `4bb792280cd6473fb119f0064cd9c0549d6658d4`. Retain the previous SDK evidence at its tested revisions. No new SOLIDWORKS runs.
+On 2027-01-02, integrate [#985](https://github.com/TryUniCAD/Kit/pull/985) at `784fb2bd5879fa924bd30f44928893c7374e7342`. The [#976 conversion prerequisite](https://github.com/TryUniCAD/Kit/actions/runs/53282353813) landed at `f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4`. Import the writer selection and projections with the API. Keep registry access inside publication so the CLI can import first. Previous evidence stays bound to its revisions. No new SOLIDWORKS session or family qualification.
+Integration after [#985](https://github.com/TryUniCAD/Kit/commit/0e34081d5f5e977aa080b070a18d3f786db9dcdd) and [#1040](https://github.com/TryUniCAD/Kit/pull/1040) preserves the guarded JSON restore and dispatch boundaries. No new SOLIDWORKS session or family qualification.
+
+Candidate `a29ed1623b136691c6d7afab410cbd09189faf6f` at head `f126fcf8baefbbce2b13ebb4dcf4bcda06501f2d` failed [six measured SDK comparisons](https://github.com/TryUniCAD/Kit/actions/runs/53293401174/job/165043203697). The driver now compares matching input forms and checks that only the source path differs across forms. Queue acceptance remains open.
+
+On 2027-01-02, integrate [#768](https://github.com/TryUniCAD/Kit/commit/b225efcc85427da087190ee8b5b7805795489cb6) after the [SDK queue timeout](../Changes/Commands/Parts/SolidworksGeneratedPartSdk.md#second-queue-attempt). Candidate `50d62ffa6e6c0bb4e284bb9a4afa24d289a48702` passed the 13 selected cases on Linux and in file compatibility. The board script scan was cancelled after the queue timeout. A fresh candidate remains necessary.
+
+### B08-ColdProcess
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1040#pullrequestreview-6589673877) covered excerpts at `4b4aab7db494da144b90e785bed194b1e7fa0d47`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53289357947) passed at `53e56b29b792cbc13767d85360277bfab7985af1`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/53e56b29b792cbc13767d85360277bfab7985af1) is `53e56b29b792cbc13767d85360277bfab7985af1`.
+[Integration reports](../Changes/Solidworks/Construction/MeasuredJsonProcess.md#accepted-offline-delivery) record the exact limits. Windows SDK bea4aae43f2110a209d260394c40212a46bb223f reproduced both measured Skew and Step files from editable JSON on two Python runtimes. The queue passed 15 selected Linux cases, eight Windows cases and 15 compatibility cases. Each route included the four fresh process checks. No new SOLIDWORKS session or catalogue acceptance.
+
+[Task 366100703](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366100703) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-cold-process-01a2d14d`. [PR #1040](https://github.com/TryUniCAD/Kit/pull/1040) opened at `5f456b609af1763542504fb92f85a4fc3a7dd860` ([delivery 366108793](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366108793)). Work on 2027-01-02 depends on [#976](https://github.com/TryUniCAD/Kit/pull/976) at `f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4` and [#982](https://github.com/TryUniCAD/Kit/pull/982) at `e237ad73f452c20a951e46400826ba796c4fb4e2`.
+Use the public writer and adapter in a new interpreter for each measured Skew and Step document with only JSON and measurements as input. Require identical measured bytes, one target creation, unaltered refusal sinks and zero runtime reads inside the existing audit. Keep configuration tables fresh. Preserve the same package grammar, neutral geometry and receipt gates. No new family, donor data, native session or catalogue qualification.
+The [#976 limitation](../Gotchas/Conversion/Solidworks/ColdPublicationLayout.md) is specific to the first read in a fresh interpreter. Keep B08-ConfigGrammar cancelled. Reuse the registered shape of the [configuration grammar](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/src/convert/adapters/solidworks/Config/RootRules.py) without taking over #121, its generation research or its native claims. No native resource.
+[Windows exports](../Changes/Solidworks/Construction/MeasuredJsonProcess.md#evidence) · Windows SDK bea4aae43f2110a209d260394c40212a46bb223f exported editable Skew and Step documents with Python 3.13.0 and 3.14.6. A second interpreter for each runtime reconstructed the native files from JSON and matching measurements. All four SHA-256 digests matched their original files and published receipts. The JSON carried no binary fields. The SDK reported no drops. No new SOLIDWORKS session, independent holdout or native qualification. The guarded subprocess cases await the shared queue.
+
+### B08-JoinedAxisRead
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1030#pullrequestreview-6589087655) covered excerpts at `8007aa21327957b213632849cb7976bd65182476`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53274144641) passed at `1677557428696a4228b22fe91c8dba2a2febe67f`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/1677557428696a4228b22fe91c8dba2a2febe67f) is `1677557428696a4228b22fe91c8dba2a2febe67f`.
+[Integration reports](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md#accepted-offline-delivery) record the exact limits. Both direct support references and finite endpoints on generated joined stock. All 32 Windows reads kept the raised boss as the body owner. Fourteen targeted Linux cases passed after moving the helper inside the intended test calls on 8007aa213279. No new SOLIDWORKS session, publication or catalogue qualification.
+
+[Task 365902905](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365902905) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-axis-read-01a2d14d`. [PR #1030](https://github.com/TryUniCAD/Kit/pull/1030) opened at `17c88cb95a83843a452c3026fc37c4e0d7180ba3` ([delivery 365935092](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365935092)). Work on 2027-01-02 depends on [#1025](https://github.com/TryUniCAD/Kit/pull/1025) at `d1692dda634ee387e57a7f433e9608aeeab5c8e4` and [#1022](https://github.com/TryUniCAD/Kit/pull/1022) at `d7d3f71578fedc37d98a369164351d5e92186667` for development and both acceptances for integration.
+Recover both principal selections by native identity, the finite endpoints and dependent history without changing the solid owner. Reproduce the ordered streams for the exact generated graph before exposing editable data. Check full, design and inconsistent inputs through the shared suite. Exclude patterns, saved sources, publication and native acceptance.
+Keep [the disclosed support measurements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternFiniteHinge2026.md) separate from the #243 pattern, #802 saved reader and CadCampaign20261204. No new capture, reserved data or native resource.
+
+[Axis readback](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md#evidence) records both projections. Windows SDK 7b99aaeb5b82c65f2f5897211e5a213321f90f86 recovered the two direct plane selections, axis and both metre depths through 32 JSON exports from 16 generated part archives at 3e3b67478207ffbbd5b283fc3da87de161d519ce. The endpoints matched the source vectors, the raised boss remained the body owner and calculated volumes and areas agreed exactly on Python 3.13.0 and 3.14.6. Shared candidate results are recorded above. No new SOLIDWORKS session, publication or native qualification.
+
+Integration uses #1025 at eeebe3f0ce07711a380f7929b378cf5c59a3f406 after #1022 landed on main at 8003be1ec9f402eeefdad8566120e729de18196b.
+
+### B08-JoinedEdits
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1023#pullrequestreview-6588913905) covered excerpts at `7ab509c0e4f231b490aabf6611ef822abbf34b0b`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53268946099) passed at `b915be6391cdb79542501131fd113bdfd0a12bd4`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/b915be6391cdb79542501131fd113bdfd0a12bd4) is `b915be6391cdb79542501131fd113bdfd0a12bd4`.
+[Integration reports](../Changes/Commands/Parts/SolidworksJoinedEdits.md#accepted-offline-delivery) record the exact limits. Both driver depths and rectangular profiles on a generated joined plate and boss. 128 Windows edits restored their original design, with matching full and design-only previews. All nine targeted Linux edit cases and the API import boundary passed. No saved-source, native session, publication or catalogue qualification.
+
+[Task 365854126](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365854126) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-edits-01a2d14d`. [PR #1023](https://github.com/TryUniCAD/Kit/pull/1023) opened at `ec1a12bd062855f66cab908dc83f1df22b06d9a5` ([delivery 365859063](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365859063)). Work on 2027-01-02 builds on [#1022](https://github.com/TryUniCAD/Kit/pull/1022) at `169df651442ba0bd754dd3abdd1f65eba9646310`.
+Edit the two rectangular sketch bounds in millimetres and both blind depths by independent driver identity. Validate the complete original on full and design-only inputs. Authenticate the editable JSON by regenerating the original without archive bytes. Preview the resulting solid and require exact restoration. Require refusal cases and shared queue checks. Exclude general booleans, patterns, saved sources, publication and native acceptance.
+Use the [generated join reader](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md) and its disclosed designs. No reserved data or native resource. The campaign, original source selection and measured publication remain separate.
+[Joined depth, placement and preview](../Changes/Commands/Parts/SolidworksJoinedEdits.md) · Windows SDK 649a1492c076dbab93c42c04623611bf6b388530 used both reads of 16 archives from bde48c7a8f0501ecd9c9f4311a27bcea38e83aa1. All 128 depth, profile and combined edits restored their exact baseline JSON after reloading. All 64 full and design-only pairs produced identical edited and preview hashes. Maximum absolute differences below 2.33e-10 mm³, 1.46e-11 mm² and 1.14e-13 mm per centroid coordinate. Shared candidate results are recorded above. No new SOLIDWORKS session, public file writing or native qualification.
+
+### B08-JoinedAxis
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1025#pullrequestreview-6588536479) covered excerpts at `eeebe3f0ce07711a380f7929b378cf5c59a3f406`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53264442783) passed at `3b7a7dba5c5bc7eb4837e00fad5440e662ae55a5`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/3b7a7dba5c5bc7eb4837e00fad5440e662ae55a5) is `3b7a7dba5c5bc7eb4837e00fad5440e662ae55a5`.
+[Integration reports](../Changes/Solidworks/Construction/JoinedIntersectionAxis.md#accepted-offline-delivery) record the exact limits. Finite Top and Right intersection axis on two joined rectangular bosses. Twelve endpoint comparisons agreed exactly on the two Windows encoders. Six targeted Linux axis cases passed. CheckSupplement also passed on this candidate following an intermittent failure on 85009ec8416d. No saved-source, pattern, native session, publication or catalogue qualification.
+
+[Task 365872467](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365872467) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-axis-01a2d14d`. [PR #1025](https://github.com/TryUniCAD/Kit/pull/1025) opened at `72363303d4e64f617f4f1d1ff69b47e74e0a5766` ([delivery 365878465](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365878465)). Work on 2027-01-02 depends on [#1021](https://github.com/TryUniCAD/Kit/pull/1021) at `5596076595f2a692d552f9ed1a64d371c1e415b5` for development and its acceptance for integration.
+Generate an ordered Top and Right intersection axis on origin-based Front stock with an interior raised boss. Check derived finite endpoints and typed principal references against the disclosed independent observations. Serialize and re-read the generated graph with the shared layout path, with deterministic comparisons and integration coverage. Exclude patterns, angled planes, vendor saves, public writing and native qualification.
+Use the [disclosed support measurements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternFiniteHinge2026.md) and [existing constructor evidence](https://github.com/TryUniCAD/Kit/blob/4ae882fc962da90e62f6aae29736a4ee5a2aa00e/src/convert/adapters/solidworks/Archive/Construction/Datums/MakeHingeMut.py). Preserve the distinct #243 pattern, #802 saved reader and CadCampaign20261204 owners. No campaign, reserved data or native resource.
+[Axis evidence](../Changes/Solidworks/Construction/JoinedIntersectionAxis.md#evidence) records the generated graph. Windows SDK 3e3b67478207ffbbd5b283fc3da87de161d519ce generated and decoded 16 candidates for four designs on Python 3.13.0 and 3.14.6 with metre and millimetre drivers. All 12 comparisons against the three disclosed finite endpoint pairs agreed exactly. Both headers record both bosses followed by the axis. Ten logical streams agree across runtimes and each same-runtime unit pair has identical physical bytes. Shared candidate results are recorded above. No new SOLIDWORKS session, public file writing, vendor save or native qualification.
+
+### B08-JoinedSolids
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1022#pullrequestreview-6588321255) covered excerpts at `7302324d1508d55de2d42e137b1e4c6cdea53d6f`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53255324328) passed at `8003be1ec9f402eeefdad8566120e729de18196b`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/8003be1ec9f402eeefdad8566120e729de18196b) is `8003be1ec9f402eeefdad8566120e729de18196b`.
+[Integration reports](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md#accepted-offline-delivery) record the exact limits. Seven joined SDK cases and the isolated wheel import check passed across eight Linux shards. All eight native file compatibility shards passed. The candidate repaired both the partial read failures on c184902494cb84802e8fef4bbe92486937693d2c and eager writer import on 44e4807739d405319e14242a54f47a03b378b606. No new SOLIDWORKS session, publication or catalogue qualification.
+
+[Task 365837093](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365837093) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-solids-01a2d14d`. [PR #1022](https://github.com/TryUniCAD/Kit/pull/1022) opened at `423251e726ec036071935ae80ea56d93c7ebcdb4` ([delivery 365842845](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365842845)). Work on 2027-01-02 builds on [#1021](https://github.com/TryUniCAD/Kit/pull/1021) at `a1877e25846d4c72d8883e3483f055f10e5bf849`.
+Recover both rectangle loops and absolute depths with an explicit join and the sole surviving body. Verify the entire regenerated archive stream sequence before admitting the generated interpretation. Build the planar ledge, joined BREP and measures in the full read. Require strict refusals and shared candidate checks. Exclude general booleans, vendor saves, publication and native acceptance.
+Use the [joined boss preparation rules](../Changes/Solidworks/Construction/StandaloneJoinedBoss.md) and their disclosed designs. No reserved data or native resource. The campaign, original source selection and measured publication remain separate.
+[Joined geometry and readback](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md) · Windows SDK bde48c7a8f0501ecd9c9f4311a27bcea38e83aa1 recovered two independent metre depths and both constrained rectangles through 32 JSON exports from 16 archives by 64fc911338b1dd0e623a5a709b1aa135b27bcfe8. Both Python runtimes returned one 11-face solid per full read. Maximum absolute differences against the inputs were 5.83e-11 mm³ or less in volume, zero in area and 2.85e-14 mm or less per centroid coordinate. Shared candidate results are recorded above. No new SOLIDWORKS session, pattern or native qualification.
+
+### B08-JoinedBoss
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1021#pullrequestreview-6587924085) covered excerpts at `5596076595f2a692d552f9ed1a64d371c1e415b5`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53247067179) passed at `3c05335716e0b3706b49766f27e41eea138ee299`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/3c05335716e0b3706b49766f27e41eea138ee299) is `3c05335716e0b3706b49766f27e41eea138ee299`.
+[Integration reports](../Changes/Solidworks/Construction/StandaloneJoinedBoss.md#accepted-offline-delivery) record the exact limits. All 21 joined-boss Linux cases passed on the accepted candidate. The first candidate 94168bbdb27b5efbe9385632e83b4e8cfe2ebb96 exceeded the 300 s Windows CheckNestedLink limit at https://github.com/TryUniCAD/Kit/actions/runs/53246003790/job/164892129847. The same check passed unchanged in 211.75 s on the fresh candidate at https://github.com/TryUniCAD/Kit/actions/runs/53247067045/job/164895548275. No new SOLIDWORKS session, public file writing or catalogue qualification.
+
+[Task 365823654](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365823654) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-boss-01a2d14d`. [PR #1021](https://github.com/TryUniCAD/Kit/pull/1021) opened at `278e3a4cb0d424652c86847648795b06cf7f2241` ([delivery 365835122](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365835122)). Work on 2027-01-02 builds on [#975](https://github.com/TryUniCAD/Kit/pull/975) at `49091ef8a1a7747d4ad4fc2b1665fab5ddb2d890`.
+Generate an internal SOLIDWORKS part candidate with two independent forward blind depths from one Front plane. The second rectangle stays strictly inside the first footprint and extends above it. Keep the actual consumed stock reference and result atom, independent dimensions, translated bounds and creation history. Require before and after comparisons for the disclosed standalone stock cases, refusal coverage and shared queue acceptance. Exclude patterns, saved body imports, publication and native qualification.
+Use the [raised stock ownership](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternRaisedSeed2026.md) and [translated placements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternPlacedStock2026.md). Keep #243 pattern work and A12d measurements independent. No reserved data or native resource.
+[Preparation and limits](../Changes/Solidworks/Construction/StandaloneJoinedBoss.md) · Windows SDK 64fc911338b1dd0e623a5a709b1aa135b27bcfe8 generated and reread 16 archives for four joined pairs and four taller designs on Python 3.13.0 and 3.14.6. Identical decoded streams across runtimes. Both translated controls reproduce all five historical graph streams using their original metre-valued drivers. Both physical header owners, 21 roots, retired plate and active result retained. Tightening the consumed atom flag and class kept all 16 archive hashes from 97b1182c092b539db7bb8520293fc876d3fde050. Shared candidate results are recorded above. No new SOLIDWORKS session, public writing or native qualification.
+
+### B08-DrawingReferences
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1019#pullrequestreview-6587628888) covered excerpts at `b070a1ea0f7afe663622d3099388f3617ad52d6b`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53238341191) passed at `35161155c67c413517117b371234fea93d06a098`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/35161155c67c413517117b371234fea93d06a098) is `35161155c67c413517117b371234fea93d06a098`.
+[Integration reports](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md#accepted-offline-delivery) record the exact limits. Matched saved external part paths across 12 drawings and 21 views. Three external sheet format references. All 79 drawing cases passed on the Linux candidate, including two synthetic same-name parts in different folders. No drawing conversion or new native acceptance.
+
+[Task 365805162](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365805162) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-drawing-references-01a2d14d`. [PR #1019](https://github.com/TryUniCAD/Kit/pull/1019) opened at `97da98d3604702b4301938a40f011d9e75bef095` ([delivery 365812613](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365812613)). Work on 2027-01-02 builds on [#1002](https://github.com/TryUniCAD/Kit/pull/1002) at `68403906c4520947528b998bd7c09afed7898d0c`.
+Compare the native drawing directory with sheet and view ownership, retain explicit external format references, and reject inconsistent links. Exercise multi-sheet and multi-view controls, including malformed inputs, with integration coverage and shared candidate execution. Do not follow saved paths or infer positions, view scales or native qualification.
+Use the [saved drawing inventory](../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md) with its disclosed controls and the existing header directory reader. Keep #121 single-sheet layout research and construction independent. No reserved data or native resource.
+
+[Offline inspection](../Changes/Solidworks/Inspection/Drawings/SolidworksDrawingReferences.md#evidence) at `5daa38dafef2db5975abb448950b6022fb716590` matched 21 views to the external directory across 12 drawings and retained three format paths. Shared candidate verification remains open.
+
+### B08-DrawingInspection
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1002#pullrequestreview-6586912608) covered excerpts at `017a8353c20347ca31ec1e077961a3cb54a46bc2`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53221750391) passed at `68403906c4520947528b998bd7c09afed7898d0c`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/68403906c4520947528b998bd7c09afed7898d0c) is `68403906c4520947528b998bd7c09afed7898d0c`.
+[Integration reports](../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md#accepted-offline-delivery) record the exact limits. Windows SDK b17f6dfe43ba21e216f5423a522f6a2e67f152a2 read all 12 original drawings with 14 sheets and 21 model references. All 64 selected Linux SDK cases passed across 46 shards, including view ownership, exact scale, configuration references and malformed archives. Saved metadata only. No drawing conversion, new native session or catalogue qualification.
+
+[Task 365514432](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365514432) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-drawing-inspection-01a2d14d`. [PR #1002](https://github.com/TryUniCAD/Kit/pull/1002) opened at `a1cc57d73a559b79c81d433c30846c20dd308180` ([delivery 365523331](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365523331)). [Saved drawing inspection](../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md#evidence) produced 12 inventories, 14 sheets and 21 saved model links at `896ba5fcb20861ef730ff071fe21376c81c2fc49`. The [configuration inventory](../../re/solidworks/SheetInventory/WindowsViewInventory.json) at `b17f6dfe43ba21e216f5423a522f6a2e67f152a2` adds all 21 selected configuration IDs and preserves each original field. Shared candidate results are recorded above. Work on 2027-01-01 starts from [main at a0d498d74144](https://github.com/TryUniCAD/Kit/commit/a0d498d74144f7be0dcb7dd6a00b7312aeedd184).
+Inspect positive drawing identity, sheet dimensions, scale and saved view references for the multi-sheet and multi-view controls. Require malformed input refusals, shared candidate execution, CI and review. No conversion or native acceptance.
+Use the [historical controls](https://github.com/TryUniCAD/Kit/tree/354e443f662586f8104da3589f4f95f2d28275e7/re/solidworks/examples/Drawings) from closed [#108](https://github.com/TryUniCAD/Kit/pull/108). Keep [#121](https://github.com/TryUniCAD/Kit/pull/121) independent. No conversion, layout synthesis or new binary inference.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 
 ### B08-AssemblyConfigLinks
 
@@ -354,15 +490,33 @@ acceptance remain separate.
 
 ### B08-PlanningInputs
 
-Status is checking. [Task 365623636](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365623636) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-planning-inputs-01a2d14d`. [PR #1012](https://github.com/TryUniCAD/Kit/pull/1012) opened at `68b6ae9082d7ae0e52dbec0a6a9b139a45935e2d` ([delivery 365628419](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365628419)). [Planning input evidence](../Changes/Planning/InterchangePlanningInputs.md#evidence) at `73b069d58828a4712283dacd2a089ac62748e7e2` retained 130 tasks, 124 links and all 5,463 board items. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) and [#1001](https://github.com/TryUniCAD/Kit/pull/1001).
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1012#pullrequestreview-6586715244) covered excerpts at `6040e354952ce9a1dab49401904e756537ce085d`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53218618147) passed at `169793e7594e2d59b48bb6d5d7cc880056945a28`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/169793e7594e2d59b48bb6d5d7cc880056945a28) is `169793e7594e2d59b48bb6d5d7cc880056945a28`.
+[Integration reports](../Changes/Planning/InterchangePlanningInputs.md#accepted-offline-delivery) record the exact limits. Planning inputs only. All 18 selected Linux cases passed, including duplicate detection, both review budgets and the previously timed-out coordination process. No new native session or catalogue qualification.
+
+[Task 365623636](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365623636) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-planning-inputs-01a2d14d`. [PR #1012](https://github.com/TryUniCAD/Kit/pull/1012) opened at `68b6ae9082d7ae0e52dbec0a6a9b139a45935e2d` ([delivery 365628419](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365628419)). [Planning input evidence](../Changes/Planning/InterchangePlanningInputs.md#evidence) at `73b069d58828a4712283dacd2a089ac62748e7e2` retained 130 tasks, 124 links and all 5,463 board items. Shared candidate results are recorded above. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) and [#1001](https://github.com/TryUniCAD/Kit/pull/1001).
 Split the ordered planning records into tracked inputs. Retain every task, link, schedule, status and evidence field, validate the combined graph, protect schedule exports and pass the existing reconstruction and queue checks.
 Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md) for all subsequent SOLIDWORKS work. No CAD resource requested or catalogue status changed.
 
+### B08-NestedMatePaths
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1020#pullrequestreview-6587753059) covered excerpts at `90703c5c7c63b8b1d17d7458676358215d81ff6e`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53242026412) passed at `c6437e861ebe025403701e71b44b9f97fbea4e76`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/c6437e861ebe025403701e71b44b9f97fbea4e76) is `c6437e861ebe025403701e71b44b9f97fbea4e76`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/NestedMatePaths.md#accepted-offline-delivery) record the exact limits. All six Linux mate source cases passed including the new nested alias and ambiguous path case. The wider assembly selection passed 22 calls with 15 skipped for absent external corpora (8 random, 6 conrod, 1 companion). First candidate fda213035074bbfa172f4cdd22f356b5b61262df failed CheckWinLogs on Windows. The same case passed in the fresh candidate in 7.78 s (https://github.com/TryUniCAD/Kit/actions/runs/53242026412/artifacts/18443570516). No native session or catalogue qualification.
+
+[Task 365813973](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365813973) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-nested-mate-paths-01a2d14d`. [PR #1020](https://github.com/TryUniCAD/Kit/pull/1020) opened at `8bb991e22204d61d52d8632422dd688668b91495` ([delivery 365820520](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365820520)). Work on 2027-01-02 builds on [#1001](https://github.com/TryUniCAD/Kit/pull/1001) at `34ee9fc80b237a0bf35d7e9902976deee84c1e30`.
+Keep an ambiguous nested mate occurrence from aborting a partial import after definition and item mapping. Preserve strict refusal, valid parent mates, groups and payloads, and identify the failed child. Exercise the SDK, deferred loading, JSON, shared CI and the queue. No new interpretation of unmatched labels, reference decoding or assembly writing.
+Use the [pinned nested assembly sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md) and the existing occurrence mapper. Keep #236, #242 and #261 independent. No new reserved data or native resource. The disclosed #1001 pair remains regression-only.
+
+[Path resolution](../Changes/Solidworks/Inspection/Assemblies/NestedMatePaths.md#evidence) at `0c2f73c68444db74387fb53709a351fc70498e97` is ready for shared verification of partial and strict imports. Assembly writing and native verification remain outside this child.
+
 ### B08-NestedMateSources
 
-Status is checking. [Task 365503282](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365503282) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-nested-mate-sources-01a2d14d`. [PR #1001](https://github.com/TryUniCAD/Kit/pull/1001) opened at `d2e1759549033b8127efa88ccad6177922532e1b` ([delivery 365508956](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365508956)). [Nested mate sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md#evidence) use linked revisions at `a28b4b8ad826b0c9ad6e462eff53fdad8d58d172`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) at `9a75bfbb398b4c5f584face2602143a03ea66e98`.
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1001#pullrequestreview-6586164219) covered excerpts at `9d8b2649004d81bbbbba4867dfc53bc66ebf7bb0`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53203040519) passed at `34ee9fc80b237a0bf35d7e9902976deee84c1e30`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/34ee9fc80b237a0bf35d7e9902976deee84c1e30) is `34ee9fc80b237a0bf35d7e9902976deee84c1e30`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md#accepted-offline-delivery) record the exact limits. Offline linked child revisions only. All five selected Linux cases passed, including one child read, linked mates and isolation of missing, truncated or configuration-mismatched children. No native session or catalogue qualification.
+
+[Task 365503282](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365503282) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-nested-mate-sources-01a2d14d`. [PR #1001](https://github.com/TryUniCAD/Kit/pull/1001) opened at `d2e1759549033b8127efa88ccad6177922532e1b` ([delivery 365508956](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365508956)). [Nested mate sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md#evidence) use linked revisions at `a28b4b8ad826b0c9ad6e462eff53fdad8d58d172`. Shared candidate results are recorded above. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) at `9a75bfbb398b4c5f584face2602143a03ea66e98`.
 Use the linked child bytes for mate extraction and isolate missing, unreadable or mismatched nested sources on partial SDK reads. Cover linked and deferred modes, JSON, review, CI and a shared candidate.
 Preserve deferred assembly reads. [#236](https://github.com/TryUniCAD/Kit/pull/236), [#242](https://github.com/TryUniCAD/Kit/pull/242), [#261](https://github.com/TryUniCAD/Kit/pull/261) and [#200](https://github.com/TryUniCAD/Kit/pull/200) retain their scopes. No switching, writing or new format inference.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.

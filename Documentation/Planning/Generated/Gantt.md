@@ -85,9 +85,6 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
-  B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
-  B10-MeasuredPartJson --> B10-GeneratedPartJson
-  A12d-SharedPartFeatures --> B10-GeneratedPartJson
   B08-CapsuleDepth["B08-CapsuleDepth: Edit and preview SOLIDWORKS capsule depth"]
   B08-CapsuleRead --> B08-CapsuleDepth
   B08-CapsuleRead["B08-CapsuleRead: Read generated SOLIDWORKS capsules as editable sketches and analytic solids"]
@@ -144,10 +141,34 @@ flowchart LR
   B08-GeneratedPartSdk --> A12-ClassicDeflate
   B08-GeneratedPartSdk["B08-GeneratedPartSdk: Convert and write generated SOLIDWORKS part families in the Python SDK"]
   B10-GeneratedPartJson --> B08-GeneratedPartSdk
+  B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
+  B10-MeasuredPartJson --> B10-GeneratedPartJson
+  A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-ColdProcess["B08-ColdProcess: Reconstruct measured SOLIDWORKS parts from JSON in a fresh guarded process"]
+  B08-MeasuredDocumentWrite --> B08-ColdProcess
+  B08-ConfigGrammar["B08-ConfigGrammar: Keep the SOLIDWORKS part layout grammar available during guarded readback"]
+  B08-MeasuredDocumentWrite --> B08-ConfigGrammar
   A12-PartObservationEvidence["A12-PartObservationEvidence: Preserve SOLIDWORKS part batch edit and reopen evidence"]
   A03 --> A12-PartObservationEvidence
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-JoinedAxisRead["B08-JoinedAxisRead: Recover the generated finite axis and its support planes on joined stock"]
+  B08-JoinedAxis --> B08-JoinedAxisRead
+  B08-JoinedSolids --> B08-JoinedAxisRead
+  B08-JoinedEdits["B08-JoinedEdits: Edit joined boss placement and independent depths with an analytic solid preview"]
+  B08-JoinedSolids --> B08-JoinedEdits
+  B08-JoinedAxis["B08-JoinedAxis: Prepare the finite Top and Right intersection axis on two joined rectangular bosses"]
+  B08-JoinedBoss --> B08-JoinedAxis
+  B08-JoinedSolids["B08-JoinedSolids: Read generated SOLIDWORKS joined bosses as editable designs and analytic solids"]
+  B08-JoinedBoss --> B08-JoinedSolids
+  B08-JoinedBoss["B08-JoinedBoss: Prepare standalone joined rectangular bosses from editable Front sketches"]
+  B08-NestedMatePaths["B08-NestedMatePaths: Isolate ambiguous SOLIDWORKS mate occurrence paths during nested imports"]
+  B08-NestedMateSources --> B08-NestedMatePaths
+  B08-DrawingReferences["B08-DrawingReferences: Inspect saved SOLIDWORKS drawing model links and sheet format references"]
+  B08-DrawingInspection --> B08-DrawingReferences
+  A12-PartWriterNative47["A12-PartWriterNative47: Native measurements for 47 SOLIDWORKS writer outputs"]
+  A03 --> A12-PartWriterNative47
+  B08-DrawingInspection["B08-DrawingInspection: Inspect saved SOLIDWORKS drawing sheets and view references"]
   A12c-SharedCircleWriter["A12c-SharedCircleWriter: Write a circle boss from the reader field definitions"]
   A12 --> A12c-SharedCircleWriter
   B10-FirstConversion["B10-FirstConversion: CLI conversion"]

@@ -2,12 +2,11 @@ from collections.abc import Mapping
 from dataclasses import replace as ReplaceValue
 from typing import cast as CastValue
 
-from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.ProjectCapsule import (
-    ProjectCapsule,
-)
 from convert.adapters.solidworks.Archive.Construction.Styles.ReadStyleNum import (
     ReadStyleNum,
 )
+from convert.Commands.Qualified.Capsules.CapInput import KCapPoints
+from convert.Commands.Qualified.Capsules.NativeCapInput import CheckCapScale
 from convert.Commands.Qualified.PartDesign import PartDesign
 from convert.Commands.Qualified.ProjectPartJson import KPartLocator
 from convert.Commands.Qualified.SetPartSizes import SizeFeature, SizeParameter
@@ -32,9 +31,10 @@ def SetCapDepth(Document: CadDocument, Changes: Mapping[str, float]) -> CadDocum
     Depth = ReadStyleNum(Updates[Driver.id], "Capsule depth")
     if Depth <= 0.0:
         raise ValueError("Capsule depth must be positive")
-    _ = ProjectCapsule(PartDesign(Document, Locator))
+    Points = Document.metadata.get(KCapPoints)
+    CheckCapScale(PartDesign(Document, Locator), Points)
     Changed = SizeParameter(Driver, {Driver.id: Depth})
     Feature = SizeFeature(Creator, {Driver.id: Driver}, {Driver.id: Changed})
     Edited = ReplaceValue(Document, parameters=(Changed,), feature_timeline=(Feature,))
-    _ = ProjectCapsule(PartDesign(Edited, Locator))
+    CheckCapScale(PartDesign(Edited, Locator), Points)
     return Edited
