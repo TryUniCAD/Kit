@@ -95,6 +95,8 @@ Native stream output also needs `values["final_destination"]`.
 
 [Straight slot documents](../../Changes/Solidworks/Inspection/Parts/Curves/StraightSlotDocuments.md) retain those dimensions and the length convention in Kit JSON. Import `SlotDocument`, `ReadSlotDesign` and `EditSlot` from `convert.api.SlotDocument`. The edit operation verifies the source graph and retains its full or design-only projection.
 
+Use [standalone slot sketches](../../Changes/Solidworks/Inspection/Parts/Curves/StandaloneSlotSketches.md) for start- or centre-anchored straight slots and centre-angle or three-point arcs. Import `SketchSlot`, `ReadSketchSlot` and `EditSketchSlot` from `convert.api.SketchSlot`. These Kit JSON documents retain the original controls, closed section and measures without a solid.
+
 For [generated capsule bosses](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedCapsuleSolids.md), `open_document` returns the ordered closed sketch, forward depth in millimetres and six-face solid. Set `include_brep=False` to omit the solid. Both read modes verify every logical stream. Arbitrary mixed profiles and public capsule writing remain outside this path.
 
 For [generated offset-plane bosses](../../Changes/Solidworks/Inspection/Parts/Curves/PrincipalOffsetSolids.md), use `open_document` to read the signed datum and its positive D1 distance, radius and extrusion depth. The default read derives the translated cylinder. Use `include_brep=False` for the same verified history without body geometry.

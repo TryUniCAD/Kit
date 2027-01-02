@@ -72,10 +72,10 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:partial-ellipse | Partial ellipse | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:parabola | Parabola | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:conic | Conic | Unmapped — check current claims |
-| SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:straight-slot | Straight slot | B08-SlotDocument, B08-StraightSlot |
-| SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:centerpoint-straight-slot | Centerpoint straight slot | Unmapped — check current claims |
-| SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:three-point-arc-slot | Three point arc slot | Unmapped — check current claims |
-| SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:centerpoint-arc-slot | Centerpoint arc slot | Unmapped — check current claims |
+| SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:straight-slot | Straight slot | B08-SlotSketch, B08-SlotDocument, B08-StraightSlot |
+| SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:centerpoint-straight-slot | Centerpoint straight slot | B08-SlotSketch |
+| SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:three-point-arc-slot | Three point arc slot | B08-SlotSketch |
+| SOLIDWORKS | Sketch slots / solid | sw:family:sketchslots:centerpoint-arc-slot | Centerpoint arc slot | B08-SlotSketch |
 | SOLIDWORKS | Sketch splines and curves / surface | sw:family:sketchsplines:spline | Spline | Unmapped — check current claims |
 | SOLIDWORKS | Sketch splines and curves / surface | sw:family:sketchsplines:style-spline | Style spline | Unmapped — check current claims |
 | SOLIDWORKS | Sketch splines and curves / surface | sw:family:sketchsplines:spline-on-surface | Spline on surface | Unmapped — check current claims |
