@@ -64,8 +64,8 @@ def export_requests(scope, profile, catalogue, store, output):
                         **(outcome or {})})
     value = {"schema": 1, "profile": settings, "pending": pending, "reservations": reservations,
              "catalogue": catalogue_binding}
-    record(output, value)
     record(scope / "Intakes" / digest(value) / "EvidenceRequests.json", value)
+    record(output, value)
     return {"manifest": str(output.resolve()), "sha256": digest(output.read_bytes()), "requests": len(pending)}
 
 
