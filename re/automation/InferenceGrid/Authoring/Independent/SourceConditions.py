@@ -56,10 +56,11 @@ def conditions(raw):
         # A rule may name either the typed class schema or the operation schema code; both belong to this record.
         schemas = {typed['schema'], codes.get(feature.object_id)} - {None}
         op = operations.get(feature.object_id)
-        scope = {name: getattr(op, name, None) for name in PREDICATES.values()}
+        scope = {name: getattr(op, name, None) for name in (*PREDICATES.values(), 'family_code', 'operation_code', 'schema_code')}
         scope['source_joins'] = joins
         records.append(dict(object_id=feature.object_id, native_class=typed['native_class'] or feature.class_name,
-                            schemas=sorted(schemas), operation_schema=codes.get(feature.object_id), scope=scope))
+                            schemas=sorted(schemas), operation_schema=codes.get(feature.object_id),
+                            reader_class=feature.class_name, scope=scope))
     return dict(container_version=archive.format_version, generation=ContainerMo(archive.streams), records=records)
 
 
@@ -90,7 +91,8 @@ def mismatch(rule_conditions, part, object_id=None):
     records = [r for r in part['records'] if object_id is None or r['object_id'] == object_id]
     if rule_conditions.get('restrictions') == TYPED:
         guards = operation_guards(rule_conditions)
-        records = [r for r in records if r['operation_schema'] == rule_conditions['schema']
+        records = [r for r in records if r['reader_class'] == rule_conditions['native_class']
+                   and r['operation_schema'] == rule_conditions['schema']
                    and all(type(r['scope'][k]) is type(v[0]) and r['scope'][k] == v[0] for k, v in guards.items())]
     if not any(matches(rule_conditions['native_class'], r['native_class']) and any(matches(rule_conditions['schema'], s) for s in r['schemas']) for r in records):
         return f"no record has class {rule_conditions['native_class']!r} with schema {rule_conditions['schema']!r}"

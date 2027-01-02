@@ -3256,3 +3256,14 @@ AUTO-04 (Codex, after #1049) adds
 [typed operation conditions](../../Changes/Research/Working/Offline/TypedReaderConditions.md).
 The exit requires an eligible rule and unchanged unrelated reads on replay.
 No held family is released.
+
+## Typed reader scope
+
+AUTO-4b follows #1050. [Final operation scope](../../Changes/Research/Working/Offline/TypedReaderScope.md)
+covers the paired end projections and code-specific replay. A validated
+missing rule and full registry replay are still required for publication.
+
+[PR #1070](https://github.com/TryUniCAD/Kit/pull/1070) restored the blind
+end mapping on two saves of one two-direction design. Two unrelated reads
+were unchanged and four unsupported conditions were refused in the
+standalone scenario. This verifies the compiler, with no new rule promoted.
