@@ -3,11 +3,15 @@ from dataclasses import replace as ReplaceValue
 from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdBoss import (
     ReadColdBoss,
 )
+from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdCircle import (
+    ReadColdCircle,
+)
 from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdSketch import (
     ReadColdSketch,
 )
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Records.RecordParameter import Parameter as ParameterRow
 from interchange.Records.RecordTopology import TopologyCounts
 
 
@@ -22,25 +26,23 @@ def ColdReadInput(Document: CadDocument, NameValue: str) -> CadDocument:
             len(RowsValue) != 1
             for RowsValue in (
                 Document.configurations,
-                Document.parameters,
                 Document.sketches,
                 Document.bodies,
             )
         )
     ):
         raise ValueError(
-            "SOLIDWORKS cold readback requires one ordinary body profile and D1"
+            "SOLIDWORKS cold readback requires one ordinary body and profile"
         )
-    Sketch, Driver, BodyValue, Config = (
+    Sketch, BodyValue, Config = (
         Document.sketches[0],
-        Document.parameters[0],
         Document.bodies[0],
         Document.configurations[0],
     )
     Owners = tuple(
         ItemValue
         for ItemValue in Document.feature_timeline
-        if ItemValue.id == Driver.owner_id
+        if ItemValue.id == BodyValue.final_feature_id
     )
     Planes = tuple(
         ItemValue
@@ -59,16 +61,30 @@ def ColdReadInput(Document: CadDocument, NameValue: str) -> CadDocument:
     )
     if len(SketchLinks) != 1 or Owner.input_feature_ids != SketchLinks:
         raise ValueError("SOLIDWORKS cold boss requires its owned sketch dependency")
-    Feature, Parameter = ReadColdBoss(Owner, Driver)
+    Drivers = tuple(
+        Parameter for Parameter in Document.parameters if Parameter.owner_id == Owner.id
+    )
+    Others = tuple(
+        Parameter for Parameter in Document.parameters if Parameter not in Drivers
+    )
+    if len(Drivers) != 1:
+        raise ValueError("SOLIDWORKS cold boss requires its exact typed D1")
+    Feature, Depth = ReadColdBoss(Owner, Drivers[0])
+    Parameters: tuple[ParameterRow, ...] = (Depth,)
+    if Others:
+        Profile, Radial = ReadColdCircle(Sketch, Others)
+        Parameters = (Depth, Radial)
+    else:
+        Profile = ReadColdSketch(Sketch)
     return ReplaceValue(
         Document,
         source=ReplaceValue(Document.source, attributes=FreezeMapping()),
         configurations=(ReplaceValue(Config, attributes=FreezeMapping()),),
-        parameters=(Parameter,),
+        parameters=Parameters,
         support_planes=(
             ReplaceValue(Planes[0], attributes=FreezeMapping(), provenance=None),
         ),
-        sketches=(ReadColdSketch(Sketch),),
+        sketches=(Profile,),
         selections=(),
         feature_timeline=(Feature,),
         bodies=(

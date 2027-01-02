@@ -48,13 +48,13 @@ def propose(finding, rule, originals, *, environment=None, model="gpt-6.2-sol", 
              "--disable", "hooks", "--disable", "view_image",
              "-c", "mcp_servers={}", "-c", "project_doc_max_bytes=0",
              "-c", "skills.include_instructions=false", "-c", "features.code_mode.enabled=false",
-             "-c", 'approval_policy="never"', "--model", model,
+             "-c", 'approval_policy="never"', "--enable", "fast_mode", "-c", 'service_tier="priority"', "--model", model,
              "-c", f'model_reasoning_effort="{effort}"', "--output-schema", str(schema_file),
              "--output-last-message", str(output), "-"]
         if dispatch_receipt is not None:
             from Investigator.Storage import record
             record(dispatch_receipt, {"command": command, "model": model, "effort": effort,
-                                      "service_tier": "default", "fast_mode": False})
+                                      "service_tier": "priority", "fast_mode": True})
         subprocess.run(
             command,
             input=prompt, encoding="utf-8", cwd=work, env=environment, timeout=300, check=True,

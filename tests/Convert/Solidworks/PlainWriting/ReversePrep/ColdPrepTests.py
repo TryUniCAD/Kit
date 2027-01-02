@@ -5,6 +5,9 @@ from pytest import mark as MarkTests
 
 from convert import open_document as OpenDocument
 from convert.adapters.base.WriteOptions import WriteOptions
+from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
+    PartCandidate,
+)
 from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNative
 from interchange.document.Models.DocumentModel import CadDocument
 from tests.Convert.Solidworks.PlainWriting.ReversePrep.PrepCase import PrepCase
@@ -33,5 +36,6 @@ def CheckColdPrep(CaseValue: PrepCase) -> None:
             }
         ),
     )
+    assert isinstance(Candidate, PartCandidate)
     assert Candidate.BytesValue == Source.read_bytes()
     assert Candidate.PlanValue.IsReversed is CaseValue.IsReversed

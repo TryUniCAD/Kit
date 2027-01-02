@@ -1,0 +1,3130 @@
+{
+  "revision": "649a1492c076dbab93c42c04623611bf6b388530",
+  "origin": "bde48c7a8f0501ecd9c9f4311a27bcea38e83aa1",
+  "runtime": "3.14.6",
+  "zlib": "1.3.1.zlib-ng",
+  "mode": "offline generated archives",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "D01X",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "0a303663f2e898980c6bb045300a0f4bf5d85f17800d953f4987a03140eeb604",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.9812499999999993
+      },
+      "bounds_mm": {},
+      "baseline": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "edited": "dc7fe83dedc518104793e992eab44c34ba148f0db2a0ecf857abe9cff4d76761",
+      "preview": "a64c792d6269ec5b5c3f62f819367e8c71e9982aa8b39ed5d216e023d1b66fa1",
+      "restored": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "area": 94848.8153,
+      "volume": 182007.38522362497,
+      "centroid": [
+        66.82963163111572,
+        31.06094966764313,
+        2.0041657320911352
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0039812499999999995,
+        0.01066
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "0a303663f2e898980c6bb045300a0f4bf5d85f17800d953f4987a03140eeb604",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 14.284999999999998
+      },
+      "bounds_mm": {},
+      "baseline": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "edited": "d0026f91ff0f253f203e91070e8cdea89e32ee7afe562fca5f5be76b23a53769",
+      "preview": "d7cb55213f30752783bb7ad846841c04bcdbb48df533ff0ea55e3c6de13f8432",
+      "restored": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "area": 96944.7772,
+      "volume": 291019.9736544999,
+      "centroid": [
+        66.82972697344823,
+        31.06846856124506,
+        3.198448911351744
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00637,
+        0.014284999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "0a303663f2e898980c6bb045300a0f4bf5d85f17800d953f4987a03140eeb604",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          -23.17,
+          -16.409999999999997,
+          66.82999999999998,
+          54.84
+        ]
+      },
+      "baseline": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "edited": "7c09f88e27b180d618860b5ccdd8708ef395f84d563b88ddbb389569d86fdfdd",
+      "preview": "4bcb4b4e6b7df599927447c57aa7ffe363e8c331f72e55ed41f52e8803a29cdf",
+      "restored": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "area": 98061.72499999999,
+      "volume": 317981.62499999994,
+      "centroid": [
+        62.93690358287212,
+        30.062655112146814,
+        3.646115642295368
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00637,
+        0.01066
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "0a303663f2e898980c6bb045300a0f4bf5d85f17800d953f4987a03140eeb604",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 14.659999999999998,
+        "sldprt:parameter:22:D1": 17.909999999999997
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          194.82999999999998,
+          -443.90999999999997,
+          459.83,
+          -250.91
+        ],
+        "sldprt:sketch:21": [
+          198.82999999999998,
+          -439.90999999999997,
+          443.83,
+          -255.91
+        ]
+      },
+      "baseline": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "edited": "099fc9ee14a3ec650e9ac2723fd867382d82c55b8802b99d772868e19d6fc312",
+      "preview": "ce84e9634604a0804a6c538933d1c3a314dd8d18ecd767566922709bd8ff8939",
+      "restored": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "area": 118507.05999999997,
+      "volume": 896295.6999999996,
+      "centroid": [
+        326.34922992601656,
+        -347.4917308394986,
+        8.793799335420218
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.01466,
+        0.017909999999999995
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "ceede988f9cd47963d3efcfbc50c0abd64883f7405a85e4029166a3eaa96ef87",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.9812499999999993
+      },
+      "bounds_mm": {},
+      "baseline": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "edited": "dc7fe83dedc518104793e992eab44c34ba148f0db2a0ecf857abe9cff4d76761",
+      "preview": "a64c792d6269ec5b5c3f62f819367e8c71e9982aa8b39ed5d216e023d1b66fa1",
+      "restored": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "area": 94848.8153,
+      "volume": 182007.38522362497,
+      "centroid": [
+        66.82963163111572,
+        31.06094966764313,
+        2.0041657320911352
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0039812499999999995,
+        0.01066
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "ceede988f9cd47963d3efcfbc50c0abd64883f7405a85e4029166a3eaa96ef87",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 14.284999999999998
+      },
+      "bounds_mm": {},
+      "baseline": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "edited": "d0026f91ff0f253f203e91070e8cdea89e32ee7afe562fca5f5be76b23a53769",
+      "preview": "d7cb55213f30752783bb7ad846841c04bcdbb48df533ff0ea55e3c6de13f8432",
+      "restored": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "area": 96944.7772,
+      "volume": 291019.9736544999,
+      "centroid": [
+        66.82972697344823,
+        31.06846856124506,
+        3.198448911351744
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00637,
+        0.014284999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "ceede988f9cd47963d3efcfbc50c0abd64883f7405a85e4029166a3eaa96ef87",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          -23.17,
+          -16.409999999999997,
+          66.82999999999998,
+          54.84
+        ]
+      },
+      "baseline": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "edited": "7c09f88e27b180d618860b5ccdd8708ef395f84d563b88ddbb389569d86fdfdd",
+      "preview": "4bcb4b4e6b7df599927447c57aa7ffe363e8c331f72e55ed41f52e8803a29cdf",
+      "restored": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "area": 98061.72499999999,
+      "volume": 317981.62499999994,
+      "centroid": [
+        62.93690358287212,
+        30.062655112146814,
+        3.646115642295368
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00637,
+        0.01066
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "ceede988f9cd47963d3efcfbc50c0abd64883f7405a85e4029166a3eaa96ef87",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 14.659999999999998,
+        "sldprt:parameter:22:D1": 17.909999999999997
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          194.82999999999998,
+          -443.90999999999997,
+          459.83,
+          -250.91
+        ],
+        "sldprt:sketch:21": [
+          198.82999999999998,
+          -439.90999999999997,
+          443.83,
+          -255.91
+        ]
+      },
+      "baseline": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "edited": "099fc9ee14a3ec650e9ac2723fd867382d82c55b8802b99d772868e19d6fc312",
+      "preview": "ce84e9634604a0804a6c538933d1c3a314dd8d18ecd767566922709bd8ff8939",
+      "restored": "aa47b16c82d8b06e51bcc66de9853fd65729d4a5aeca4a6174f4433a6f1d0f3a",
+      "area": 118507.05999999997,
+      "volume": 896295.6999999996,
+      "centroid": [
+        326.34922992601656,
+        -347.4917308394986,
+        8.793799335420218
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.01466,
+        0.017909999999999995
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "63fef361a5871b1c64fa82df3e1c8b22aa3f27d789ef24bed0d8d3888dc31460",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.9812499999999993
+      },
+      "bounds_mm": {},
+      "baseline": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "edited": "d2b8505f25097f71092e76bb3cdaf5677f6f6a25c9baaceb9d01844bde3cfb99",
+      "preview": "ff364092e2a65f41fec64aed6892d93b4a3c7f84181d2cf7825c15540e81e428",
+      "restored": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "area": 94954.0653,
+      "volume": 182223.73616112498,
+      "centroid": [
+        66.82945991260284,
+        31.04740759043816,
+        2.0162977750682134
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0039812499999999995,
+        0.013784999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "63fef361a5871b1c64fa82df3e1c8b22aa3f27d789ef24bed0d8d3888dc31460",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 17.409999999999997
+      },
+      "bounds_mm": {},
+      "baseline": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "edited": "f876fa087a6666dd37776bf3bab0874b2cb3750ee4a455bd461852b3b27d05a0",
+      "preview": "dbced05ec82397be0ca85f816b14b38d8c93c19ea065ad7eb6948215417d347c",
+      "restored": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "area": 97050.0272,
+      "volume": 291236.32459199993,
+      "centroid": [
+        66.82961946001758,
+        31.059989829662342,
+        3.207845521013496
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00637,
+        0.01741
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "63fef361a5871b1c64fa82df3e1c8b22aa3f27d789ef24bed0d8d3888dc31460",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          -23.17,
+          -16.409999999999997,
+          66.82999999999998,
+          54.84
+        ]
+      },
+      "baseline": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "edited": "6b1ded9bc92f07848cb5641d6176bceeb63e772f2ecb40ec6ea9d468bbb2bd6d",
+      "preview": "9ff923bcdd2f55c435e7599b2f9bad0362016588e4f8b53dbea8f9f752f88391",
+      "restored": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "area": 99069.53749999999,
+      "volume": 338020.68749999994,
+      "centroid": [
+        60.49994087455076,
+        29.419567730784234,
+        4.154554056047974
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00637,
+        0.013784999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "63fef361a5871b1c64fa82df3e1c8b22aa3f27d789ef24bed0d8d3888dc31460",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 17.784999999999997,
+        "sldprt:parameter:22:D1": 21.034999999999997
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          194.82999999999998,
+          -443.90999999999997,
+          459.83,
+          -250.91
+        ],
+        "sldprt:sketch:21": [
+          198.82999999999998,
+          -439.90999999999997,
+          443.83,
+          -255.91
+        ]
+      },
+      "baseline": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "edited": "e3394da8b23d8e65a713e36dde8aed037b140b0d8d0862f57d176b2f2efdb112",
+      "preview": "de54e6bb21ba1662feee016dc9468fd01fbb9afe7ae4ef1c5abb4628ed536f0c",
+      "restored": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "area": 121369.55999999997,
+      "volume": 1056123.8249999995,
+      "centroid": [
+        326.49765441779516,
+        -347.4793621318504,
+        10.351532443473186
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.017784999999999995,
+        0.021034999999999998
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "5ecfcd31a90b94ec87b6e53ace8754e4cd78f6b334bf9bee1632a360f90ff483",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 3.9812499999999993
+      },
+      "bounds_mm": {},
+      "baseline": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "edited": "d2b8505f25097f71092e76bb3cdaf5677f6f6a25c9baaceb9d01844bde3cfb99",
+      "preview": "ff364092e2a65f41fec64aed6892d93b4a3c7f84181d2cf7825c15540e81e428",
+      "restored": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "area": 94954.0653,
+      "volume": 182223.73616112498,
+      "centroid": [
+        66.82945991260284,
+        31.04740759043816,
+        2.0162977750682134
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0039812499999999995,
+        0.013784999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "5ecfcd31a90b94ec87b6e53ace8754e4cd78f6b334bf9bee1632a360f90ff483",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 17.409999999999997
+      },
+      "bounds_mm": {},
+      "baseline": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "edited": "f876fa087a6666dd37776bf3bab0874b2cb3750ee4a455bd461852b3b27d05a0",
+      "preview": "dbced05ec82397be0ca85f816b14b38d8c93c19ea065ad7eb6948215417d347c",
+      "restored": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "area": 97050.0272,
+      "volume": 291236.32459199993,
+      "centroid": [
+        66.82961946001758,
+        31.059989829662342,
+        3.207845521013496
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00637,
+        0.01741
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "5ecfcd31a90b94ec87b6e53ace8754e4cd78f6b334bf9bee1632a360f90ff483",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          -23.17,
+          -16.409999999999997,
+          66.82999999999998,
+          54.84
+        ]
+      },
+      "baseline": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "edited": "6b1ded9bc92f07848cb5641d6176bceeb63e772f2ecb40ec6ea9d468bbb2bd6d",
+      "preview": "9ff923bcdd2f55c435e7599b2f9bad0362016588e4f8b53dbea8f9f752f88391",
+      "restored": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "area": 99069.53749999999,
+      "volume": 338020.68749999994,
+      "centroid": [
+        60.49994087455076,
+        29.419567730784234,
+        4.154554056047974
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00637,
+        0.013784999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D01X",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "5ecfcd31a90b94ec87b6e53ace8754e4cd78f6b334bf9bee1632a360f90ff483",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 17.784999999999997,
+        "sldprt:parameter:22:D1": 21.034999999999997
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          194.82999999999998,
+          -443.90999999999997,
+          459.83,
+          -250.91
+        ],
+        "sldprt:sketch:21": [
+          198.82999999999998,
+          -439.90999999999997,
+          443.83,
+          -255.91
+        ]
+      },
+      "baseline": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "edited": "e3394da8b23d8e65a713e36dde8aed037b140b0d8d0862f57d176b2f2efdb112",
+      "preview": "de54e6bb21ba1662feee016dc9468fd01fbb9afe7ae4ef1c5abb4628ed536f0c",
+      "restored": "11c84db0334438c5ef68d7862ab7faa823788486de9458c8c2eb4b9512bb0611",
+      "area": 121369.55999999997,
+      "volume": 1056123.8249999995,
+      "centroid": [
+        326.49765441779516,
+        -347.4793621318504,
+        10.351532443473186
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.017784999999999995,
+        0.021034999999999998
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "4c4d452755916802a526532105c98512c8d3ad5e3d71fa99a5492a8047086e3c",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 2.58125
+      },
+      "bounds_mm": {},
+      "baseline": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "edited": "4e83c13ea26d186d3aa8fbf3564a15b98450873ca41945ca2ce7401fa0d02249",
+      "preview": "8a49413a990c90b0590517e3f4a82bd9ac5579b8cccc5a16a642b181088fc288",
+      "restored": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "area": 136409.23404999997,
+      "volume": 172949.80457637494,
+      "centroid": [
+        96.62802323318503,
+        61.70937314987508,
+        1.315082548907403
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0025812499999999998,
+        0.010839999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "4c4d452755916802a526532105c98512c8d3ad5e3d71fa99a5492a8047086e3c",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 14.464999999999998
+      },
+      "bounds_mm": {},
+      "baseline": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "edited": "71b2ad584580df734dcf15e09fe8d35add8263159ce75a2dc6a27656b747d01a",
+      "preview": "ced5f0c929cd472500a5dbe7d93cb44f040012d832823b1ba3d7567b06943230",
+      "restored": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "area": 138101.5722,
+      "volume": 276447.62959549995,
+      "centroid": [
+        96.6523339800461,
+        61.71168029510408,
+        2.0905508559063755
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00413,
+        0.014464999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "4c4d452755916802a526532105c98512c8d3ad5e3d71fa99a5492a8047086e3c",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          10.490000000000002,
+          -10.780000000000015,
+          96.74000000000001,
+          97.96999999999997
+        ]
+      },
+      "baseline": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "edited": "6b5930675d5e1136a68ae7b4e32449bbf54d82425308603f355b3df022754f54",
+      "preview": "7e992acad70e0ddc2d6f6c218216056fb0b20b2aac6cc4aa8fd3c92ac7f4c2e3",
+      "restored": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "area": 140312.09999999998,
+      "volume": 338408.7031249999,
+      "centroid": [
+        88.71955483354378,
+        58.349088263373446,
+        3.073018847587077
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00413,
+        0.010839999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "4c4d452755916802a526532105c98512c8d3ad5e3d71fa99a5492a8047086e3c",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 14.839999999999998,
+        "sldprt:parameter:22:D1": 18.089999999999996
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          219.74,
+          -663.2799999999999,
+          474.74,
+          -370.28
+        ],
+        "sldprt:sketch:21": [
+          223.74,
+          -659.2799999999999,
+          458.74,
+          -375.28
+        ]
+      },
+      "baseline": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "edited": "cbc62e98ce4b6a41f46b727d5271733700f1368aac39bf5013c078c5961caf22",
+      "preview": "c0bd05d5965a5e7dda7fb04b447f599f93d8d84498ce657fb0ea3a2c9feb7b04",
+      "restored": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "area": 169068.13999999993,
+      "volume": 1325675.5999999992,
+      "centroid": [
+        346.2582892405955,
+        -516.8618092299504,
+        8.899928969802264
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.014839999999999999,
+        0.018089999999999995
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "94a6556595eb8d904075bab14ee7e5a8c43c6302ac0de436b852052a0e9f33cb",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 2.58125
+      },
+      "bounds_mm": {},
+      "baseline": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "edited": "4e83c13ea26d186d3aa8fbf3564a15b98450873ca41945ca2ce7401fa0d02249",
+      "preview": "8a49413a990c90b0590517e3f4a82bd9ac5579b8cccc5a16a642b181088fc288",
+      "restored": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "area": 136409.23404999997,
+      "volume": 172949.80457637494,
+      "centroid": [
+        96.62802323318503,
+        61.70937314987508,
+        1.315082548907403
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0025812499999999998,
+        0.010839999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "94a6556595eb8d904075bab14ee7e5a8c43c6302ac0de436b852052a0e9f33cb",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 14.464999999999998
+      },
+      "bounds_mm": {},
+      "baseline": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "edited": "71b2ad584580df734dcf15e09fe8d35add8263159ce75a2dc6a27656b747d01a",
+      "preview": "ced5f0c929cd472500a5dbe7d93cb44f040012d832823b1ba3d7567b06943230",
+      "restored": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "area": 138101.5722,
+      "volume": 276447.62959549995,
+      "centroid": [
+        96.6523339800461,
+        61.71168029510408,
+        2.0905508559063755
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00413,
+        0.014464999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "94a6556595eb8d904075bab14ee7e5a8c43c6302ac0de436b852052a0e9f33cb",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          10.490000000000002,
+          -10.780000000000015,
+          96.74000000000001,
+          97.96999999999997
+        ]
+      },
+      "baseline": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "edited": "6b5930675d5e1136a68ae7b4e32449bbf54d82425308603f355b3df022754f54",
+      "preview": "7e992acad70e0ddc2d6f6c218216056fb0b20b2aac6cc4aa8fd3c92ac7f4c2e3",
+      "restored": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "area": 140312.09999999998,
+      "volume": 338408.7031249999,
+      "centroid": [
+        88.71955483354378,
+        58.349088263373446,
+        3.073018847587077
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00413,
+        0.010839999999999999
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "94a6556595eb8d904075bab14ee7e5a8c43c6302ac0de436b852052a0e9f33cb",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 14.839999999999998,
+        "sldprt:parameter:22:D1": 18.089999999999996
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          219.74,
+          -663.2799999999999,
+          474.74,
+          -370.28
+        ],
+        "sldprt:sketch:21": [
+          223.74,
+          -659.2799999999999,
+          458.74,
+          -375.28
+        ]
+      },
+      "baseline": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "edited": "cbc62e98ce4b6a41f46b727d5271733700f1368aac39bf5013c078c5961caf22",
+      "preview": "c0bd05d5965a5e7dda7fb04b447f599f93d8d84498ce657fb0ea3a2c9feb7b04",
+      "restored": "e6627a75fff1e844dd92661c90afae1b7afe8ad3a11777a98e652d89e02f1a2c",
+      "area": 169068.13999999993,
+      "volume": 1325675.5999999992,
+      "centroid": [
+        346.2582892405955,
+        -516.8618092299504,
+        8.899928969802264
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.014839999999999999,
+        0.018089999999999995
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "f7cf972e95899535b0609aaf835b7adc82b2ff02d34e64176eb82e4543020cb7",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 2.58125
+      },
+      "bounds_mm": {},
+      "baseline": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "edited": "12faa09884f0a858377c92dc126bb76db1e3c7ae5c761f68af6ea3828f1a3ca3",
+      "preview": "6187c38963163191b0648396eb078eb02df0804c73169bb15a1152054244139d",
+      "restored": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "area": 136532.10904999997,
+      "volume": 173245.10863887495,
+      "centroid": [
+        96.58591582147162,
+        61.70537706063127,
+        1.3339815495294982
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0025812499999999998,
+        0.013964999999999998
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "f7cf972e95899535b0609aaf835b7adc82b2ff02d34e64176eb82e4543020cb7",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 17.589999999999996
+      },
+      "bounds_mm": {},
+      "baseline": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "edited": "5871c4b21fce17960b882d9406447ceacb58f349902276f95e6398f3f57df805",
+      "preview": "04350323814dea5d4ed4300480f40e2e9a040a2ee70e176efb43357ff2b50b8e",
+      "restored": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "area": 138224.4472,
+      "volume": 276742.93365799997,
+      "centroid": [
+        96.62594818553787,
+        61.70917622312879,
+        2.1054225552365304
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00413,
+        0.017589999999999998
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "f7cf972e95899535b0609aaf835b7adc82b2ff02d34e64176eb82e4543020cb7",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          10.490000000000002,
+          -10.780000000000015,
+          96.74000000000001,
+          97.96999999999997
+        ]
+      },
+      "baseline": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "edited": "f62581926e248e4847e17735eadb50d08312752c8199531b0ef32c5717c59b0c",
+      "preview": "e5d81501a6dff79e408ba87b33a7d7cae0185dc6bcce59f194bb23e021759c20",
+      "restored": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "area": 141530.84999999998,
+      "volume": 367720.2265624999,
+      "centroid": [
+        85.92131881757763,
+        57.17301805376448,
+        3.816685596666997
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00413,
+        0.013964999999999998
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "f7cf972e95899535b0609aaf835b7adc82b2ff02d34e64176eb82e4543020cb7",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 17.964999999999996,
+        "sldprt:parameter:22:D1": 21.214999999999996
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          219.74,
+          -663.2799999999999,
+          474.74,
+          -370.28
+        ],
+        "sldprt:sketch:21": [
+          223.74,
+          -659.2799999999999,
+          458.74,
+          -375.28
+        ]
+      },
+      "baseline": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "edited": "65cf04bc6ce4fa41a129209d1a88c30c4b86d6bc3cf1ea165a8be57963b68d95",
+      "preview": "24bd432efc562b7e18dd06f40c28de51c26341a7bed9ed096a5dc14645c57e3e",
+      "restored": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "area": 172493.13999999993,
+      "volume": 1559159.9749999992,
+      "centroid": [
+        346.4053005330643,
+        -516.8495582889112,
+        10.458179099253428
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.017965,
+        0.021214999999999998
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "e82fc279588cbd058a1d3b787aee17831f55f513ec348c4359783f31dabbbe27",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 2.58125
+      },
+      "bounds_mm": {},
+      "baseline": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "edited": "12faa09884f0a858377c92dc126bb76db1e3c7ae5c761f68af6ea3828f1a3ca3",
+      "preview": "6187c38963163191b0648396eb078eb02df0804c73169bb15a1152054244139d",
+      "restored": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "area": 136532.10904999997,
+      "volume": 173245.10863887495,
+      "centroid": [
+        96.58591582147162,
+        61.70537706063127,
+        1.3339815495294982
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0025812499999999998,
+        0.013964999999999998
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "e82fc279588cbd058a1d3b787aee17831f55f513ec348c4359783f31dabbbe27",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 17.589999999999996
+      },
+      "bounds_mm": {},
+      "baseline": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "edited": "5871c4b21fce17960b882d9406447ceacb58f349902276f95e6398f3f57df805",
+      "preview": "04350323814dea5d4ed4300480f40e2e9a040a2ee70e176efb43357ff2b50b8e",
+      "restored": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "area": 138224.4472,
+      "volume": 276742.93365799997,
+      "centroid": [
+        96.62594818553787,
+        61.70917622312879,
+        2.1054225552365304
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00413,
+        0.017589999999999998
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "e82fc279588cbd058a1d3b787aee17831f55f513ec348c4359783f31dabbbe27",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          10.490000000000002,
+          -10.780000000000015,
+          96.74000000000001,
+          97.96999999999997
+        ]
+      },
+      "baseline": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "edited": "f62581926e248e4847e17735eadb50d08312752c8199531b0ef32c5717c59b0c",
+      "preview": "e5d81501a6dff79e408ba87b33a7d7cae0185dc6bcce59f194bb23e021759c20",
+      "restored": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "area": 141530.84999999998,
+      "volume": 367720.2265624999,
+      "centroid": [
+        85.92131881757763,
+        57.17301805376448,
+        3.816685596666997
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00413,
+        0.013964999999999998
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "D02Y",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "e82fc279588cbd058a1d3b787aee17831f55f513ec348c4359783f31dabbbe27",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 17.964999999999996,
+        "sldprt:parameter:22:D1": 21.214999999999996
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          219.74,
+          -663.2799999999999,
+          474.74,
+          -370.28
+        ],
+        "sldprt:sketch:21": [
+          223.74,
+          -659.2799999999999,
+          458.74,
+          -375.28
+        ]
+      },
+      "baseline": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "edited": "65cf04bc6ce4fa41a129209d1a88c30c4b86d6bc3cf1ea165a8be57963b68d95",
+      "preview": "24bd432efc562b7e18dd06f40c28de51c26341a7bed9ed096a5dc14645c57e3e",
+      "restored": "97b3178d01da66fdd1758c1808e07d3c88efb98ae486e480567cdd64c2289d27",
+      "area": 172493.13999999993,
+      "volume": 1559159.9749999992,
+      "centroid": [
+        346.4053005330643,
+        -516.8495582889112,
+        10.458179099253428
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.017965,
+        0.021214999999999998
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "c471fe9ab933f65e9f71727e8418946f0a119fbba4477e2797ad743c76573285",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 9.0625
+      },
+      "bounds_mm": {},
+      "baseline": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "edited": "7dc8c4e12e77c267ae0c2144b667a7ffa39fb35f2314de9d19b9021a2db29b8d",
+      "preview": "8503c33c92d4e1931f21e9325fcea89d998e6342881b2806afe67f5b0f32adc4",
+      "restored": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "area": 31203.84375,
+      "volume": 156503.359375,
+      "centroid": [
+        7.392691188737462,
+        8.223460408946892,
+        9.983003887321708
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0090625,
+        0.031875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "c471fe9ab933f65e9f71727e8418946f0a119fbba4477e2797ad743c76573285",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 35.5
+      },
+      "bounds_mm": {},
+      "baseline": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "edited": "d68f2c8fc5b97deb440fd626328e480ce29cdb37d3d5713ae2e240a02a853836",
+      "preview": "634d2c0a9beaec1954fea93300791ed013221d3e9e872823d28b8cbd0b8e07f5",
+      "restored": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "area": 33184.0,
+      "volume": 214030.75,
+      "centroid": [
+        11.43202130418176,
+        7.496660526583213,
+        11.337034514900314
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0145,
+        0.035500000000000004
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "c471fe9ab933f65e9f71727e8418946f0a119fbba4477e2797ad743c76573285",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          -26.5625,
+          -17.0,
+          19.75,
+          17.5
+        ]
+      },
+      "baseline": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "edited": "665decafe5f64c5270fd1b0e23291f57017d032654ebe373e6f6145326dec0fb",
+      "preview": "8e2dd8f91b1f206845749a127b51ebce896ba13bcdb84480c3e870e5cb474096",
+      "restored": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "area": 31781.734375,
+      "volume": 192510.44921875,
+      "centroid": [
+        16.410695244956774,
+        5.170806916426513,
+        9.548306916426514
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0145,
+        0.031875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "c471fe9ab933f65e9f71727e8418946f0a119fbba4477e2797ad743c76573285",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 35.875,
+        "sldprt:parameter:22:D1": 39.125
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          89.5,
+          -224.0,
+          238.0,
+          -129.0
+        ],
+        "sldprt:sketch:21": [
+          93.5,
+          -220.0,
+          222.0,
+          -134.0
+        ]
+      },
+      "baseline": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "edited": "29d2c011c22d5b9369f2b1892b77971a8ee1be58aa657b9d8414c1a04a19e77f",
+      "preview": "c584f53b27d52c9150372b2e3b898d3edbd6a4d3b8f8556b7b4656f9fb86bb37",
+      "restored": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "area": 47080.375,
+      "volume": 542022.3125,
+      "centroid": [
+        163.35242503854488,
+        -176.53313124678792,
+        19.233760030577617
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.035875000000000004,
+        0.039125
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "673bc40440befdcf396a548936555970a38237be59e0fba4b4a56b298d7cf9a4",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 9.0625
+      },
+      "bounds_mm": {},
+      "baseline": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "edited": "7dc8c4e12e77c267ae0c2144b667a7ffa39fb35f2314de9d19b9021a2db29b8d",
+      "preview": "8503c33c92d4e1931f21e9325fcea89d998e6342881b2806afe67f5b0f32adc4",
+      "restored": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "area": 31203.84375,
+      "volume": 156503.359375,
+      "centroid": [
+        7.392691188737462,
+        8.223460408946892,
+        9.983003887321708
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0090625,
+        0.031875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "673bc40440befdcf396a548936555970a38237be59e0fba4b4a56b298d7cf9a4",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 35.5
+      },
+      "bounds_mm": {},
+      "baseline": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "edited": "d68f2c8fc5b97deb440fd626328e480ce29cdb37d3d5713ae2e240a02a853836",
+      "preview": "634d2c0a9beaec1954fea93300791ed013221d3e9e872823d28b8cbd0b8e07f5",
+      "restored": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "area": 33184.0,
+      "volume": 214030.75,
+      "centroid": [
+        11.43202130418176,
+        7.496660526583213,
+        11.337034514900314
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0145,
+        0.035500000000000004
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "673bc40440befdcf396a548936555970a38237be59e0fba4b4a56b298d7cf9a4",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          -26.5625,
+          -17.0,
+          19.75,
+          17.5
+        ]
+      },
+      "baseline": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "edited": "665decafe5f64c5270fd1b0e23291f57017d032654ebe373e6f6145326dec0fb",
+      "preview": "8e2dd8f91b1f206845749a127b51ebce896ba13bcdb84480c3e870e5cb474096",
+      "restored": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "area": 31781.734375,
+      "volume": 192510.44921875,
+      "centroid": [
+        16.410695244956774,
+        5.170806916426513,
+        9.548306916426514
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0145,
+        0.031875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "673bc40440befdcf396a548936555970a38237be59e0fba4b4a56b298d7cf9a4",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 35.875,
+        "sldprt:parameter:22:D1": 39.125
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          89.5,
+          -224.0,
+          238.0,
+          -129.0
+        ],
+        "sldprt:sketch:21": [
+          93.5,
+          -220.0,
+          222.0,
+          -134.0
+        ]
+      },
+      "baseline": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "edited": "29d2c011c22d5b9369f2b1892b77971a8ee1be58aa657b9d8414c1a04a19e77f",
+      "preview": "c584f53b27d52c9150372b2e3b898d3edbd6a4d3b8f8556b7b4656f9fb86bb37",
+      "restored": "354cb95cb3e9d1e9a4080f39d1515a4f6669968a6af892b5098e0bfa310c9331",
+      "area": 47080.375,
+      "volume": 542022.3125,
+      "centroid": [
+        163.35242503854488,
+        -176.53313124678792,
+        19.233760030577617
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.035875000000000004,
+        0.039125
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "2dd6487f350e7343e460b5abe6a612ad15a78eb9cd64d7043c7c5b1188c96b2f",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 9.0625
+      },
+      "bounds_mm": {},
+      "baseline": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "edited": "b6839d7ce26a22f1c8cc2fe11a7f26d6a936ba8d23d7015f12c0fd8676090708",
+      "preview": "004a5659cf89fa4389793c5cb52b1c217420bc5ba4edb500a675b26c3a185804",
+      "restored": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "area": 31830.40625,
+      "volume": 163836.953125,
+      "centroid": [
+        6.328812813138825,
+        8.414884891753568,
+        11.03286317010576
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0090625,
+        0.035
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "2dd6487f350e7343e460b5abe6a612ad15a78eb9cd64d7043c7c5b1188c96b2f",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 38.625
+      },
+      "bounds_mm": {},
+      "baseline": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "edited": "52834b7ab04e5d7076470fe418affdd95fb354c664e9029ddad61b8468903020",
+      "preview": "01fe2cb700f259287c2b7c80b820c2feab867f9bb3a692c5f6e9f97e3e7a0391",
+      "restored": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "area": 33810.5625,
+      "volume": 221364.34375,
+      "centroid": [
+        10.51080068577553,
+        7.662416485604403,
+        12.189295135113081
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0145,
+        0.038625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "2dd6487f350e7343e460b5abe6a612ad15a78eb9cd64d7043c7c5b1188c96b2f",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          -26.5625,
+          -17.0,
+          19.75,
+          17.5
+        ]
+      },
+      "baseline": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "edited": "dc84877df33c27a8143cb3cd9b39945627ac74dfa8543e9c91ff6e92038e370f",
+      "preview": "bedc18a617ba58ed8b414e18ec086d6282a878783f3dd391ef307dde4537622f",
+      "restored": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "area": 32286.8125,
+      "volume": 197503.515625,
+      "centroid": [
+        15.909705056179776,
+        5.046404494382022,
+        10.152247191011236
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0145,
+        0.035
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "2dd6487f350e7343e460b5abe6a612ad15a78eb9cd64d7043c7c5b1188c96b2f",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 39.0,
+        "sldprt:parameter:22:D1": 42.25
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          89.5,
+          -224.0,
+          238.0,
+          -129.0
+        ],
+        "sldprt:sketch:21": [
+          93.5,
+          -220.0,
+          222.0,
+          -134.0
+        ]
+      },
+      "baseline": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "edited": "1e3dae88eff358c34ca7e1faabeab3db16398bf2b2e8c1b6fd96d002d7151b48",
+      "preview": "e1a31e3849fe9f4ddb2a75519086d99bdbc615d514388960af3be48d2d81a98c",
+      "restored": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "area": 48602.25,
+      "volume": 586108.25,
+      "centroid": [
+        163.3823298639799,
+        -176.53063917800168,
+        20.794505270570752
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.039,
+        0.04225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "028f7c989beff389bb9dd8e337dc583f6f64d1e233de1447c957f40efc8ede25",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 9.0625
+      },
+      "bounds_mm": {},
+      "baseline": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "edited": "b6839d7ce26a22f1c8cc2fe11a7f26d6a936ba8d23d7015f12c0fd8676090708",
+      "preview": "004a5659cf89fa4389793c5cb52b1c217420bc5ba4edb500a675b26c3a185804",
+      "restored": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "area": 31830.40625,
+      "volume": 163836.953125,
+      "centroid": [
+        6.328812813138825,
+        8.414884891753568,
+        11.03286317010576
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0090625,
+        0.035
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "028f7c989beff389bb9dd8e337dc583f6f64d1e233de1447c957f40efc8ede25",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 38.625
+      },
+      "bounds_mm": {},
+      "baseline": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "edited": "52834b7ab04e5d7076470fe418affdd95fb354c664e9029ddad61b8468903020",
+      "preview": "01fe2cb700f259287c2b7c80b820c2feab867f9bb3a692c5f6e9f97e3e7a0391",
+      "restored": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "area": 33810.5625,
+      "volume": 221364.34375,
+      "centroid": [
+        10.51080068577553,
+        7.662416485604403,
+        12.189295135113081
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0145,
+        0.038625
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "028f7c989beff389bb9dd8e337dc583f6f64d1e233de1447c957f40efc8ede25",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          -26.5625,
+          -17.0,
+          19.75,
+          17.5
+        ]
+      },
+      "baseline": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "edited": "dc84877df33c27a8143cb3cd9b39945627ac74dfa8543e9c91ff6e92038e370f",
+      "preview": "bedc18a617ba58ed8b414e18ec086d6282a878783f3dd391ef307dde4537622f",
+      "restored": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "area": 32286.8125,
+      "volume": 197503.515625,
+      "centroid": [
+        15.909705056179776,
+        5.046404494382022,
+        10.152247191011236
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.0145,
+        0.035
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "028f7c989beff389bb9dd8e337dc583f6f64d1e233de1447c957f40efc8ede25",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 39.0,
+        "sldprt:parameter:22:D1": 42.25
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          89.5,
+          -224.0,
+          238.0,
+          -129.0
+        ],
+        "sldprt:sketch:21": [
+          93.5,
+          -220.0,
+          222.0,
+          -134.0
+        ]
+      },
+      "baseline": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "edited": "1e3dae88eff358c34ca7e1faabeab3db16398bf2b2e8c1b6fd96d002d7151b48",
+      "preview": "e1a31e3849fe9f4ddb2a75519086d99bdbc615d514388960af3be48d2d81a98c",
+      "restored": "12cbd48148428af282ce7f56a8ab09ed4c9ee49dec3cfe612d7c339a538d90cb",
+      "area": 48602.25,
+      "volume": 586108.25,
+      "centroid": [
+        163.3823298639799,
+        -176.53063917800168,
+        20.794505270570752
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.039,
+        0.04225
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "7377ee9fc7cadbcb44e0bb5ca33041875226509524099f01d050e18938be05d9",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 0.78125
+      },
+      "bounds_mm": {},
+      "baseline": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "edited": "f810165df919ca1a59eb5348382015f3830ccba467c45b3abbd7e6ab89c23b68",
+      "preview": "913b28131d1c4822adf3de6e2d8d3e5a139d9f4460187e40a5445734464fe3c7",
+      "restored": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "area": 6392.8125,
+      "volume": 4942.6640625,
+      "centroid": [
+        37.36854689952439,
+        19.86854689952439,
+        0.8507108516646356
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00078125,
+        0.00175
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "7377ee9fc7cadbcb44e0bb5ca33041875226509524099f01d050e18938be05d9",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 5.375
+      },
+      "bounds_mm": {},
+      "baseline": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "edited": "d7f5062db888f9e7d1de72d062bc79f83195c0cb59618029104bd0822f45f748",
+      "preview": "0fc145a6709f2e7b59d2cb1f272f54bf9d8a25a4b1292ae445a6095befeefd91",
+      "restored": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "area": 7195.0,
+      "volume": 14816.34375,
+      "centroid": [
+        37.31327471985118,
+        19.81327471985118,
+        2.632296761599838
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00125,
+        0.0053750000000000004
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "7377ee9fc7cadbcb44e0bb5ca33041875226509524099f01d050e18938be05d9",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          9.375,
+          10.0,
+          37.5,
+          25.0
+        ]
+      },
+      "baseline": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "edited": "3b42cffee2c4cc52630dbea973c6b7abd60c0665d00e3ab8c286437aa9df1673",
+      "preview": "c011ccce6aa0af4b48347d085136208630f7a89518bf9da5f26622f69f7fde55",
+      "restored": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "area": 6330.625,
+      "volume": 3960.9375,
+      "centroid": [
+        36.75110946745562,
+        19.866863905325445,
+        0.6715976331360947
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00125,
+        0.00175
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Original",
+      "mode": "Design",
+      "source": "7377ee9fc7cadbcb44e0bb5ca33041875226509524099f01d050e18938be05d9",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 5.75,
+        "sldprt:parameter:22:D1": 9.0
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          83.0,
+          -80.0,
+          183.0,
+          -37.0
+        ],
+        "sldprt:sketch:21": [
+          87.0,
+          -76.0,
+          167.0,
+          -42.0
+        ]
+      },
+      "baseline": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "edited": "a5e24cffef4f5ac70bd834dc7871357937826231ed0539d2d1d5ff342b020483",
+      "preview": "de6269e9a2c0bb8b8194ee39a6770fc0165c0cae789a1415fd63a400c1f8a860",
+      "restored": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "area": 10985.5,
+      "volume": 33565.0,
+      "centroid": [
+        131.41978251154475,
+        -58.631684790704604,
+        4.060163116341427
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.009000000000000001
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "1a17904fe0604f2d86d138a3a0890dc16b1b4b717f3c02a052432ceb94035030",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 0.78125
+      },
+      "bounds_mm": {},
+      "baseline": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "edited": "f810165df919ca1a59eb5348382015f3830ccba467c45b3abbd7e6ab89c23b68",
+      "preview": "913b28131d1c4822adf3de6e2d8d3e5a139d9f4460187e40a5445734464fe3c7",
+      "restored": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "area": 6392.8125,
+      "volume": 4942.6640625,
+      "centroid": [
+        37.36854689952439,
+        19.86854689952439,
+        0.8507108516646356
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00078125,
+        0.00175
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "1a17904fe0604f2d86d138a3a0890dc16b1b4b717f3c02a052432ceb94035030",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 5.375
+      },
+      "bounds_mm": {},
+      "baseline": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "edited": "d7f5062db888f9e7d1de72d062bc79f83195c0cb59618029104bd0822f45f748",
+      "preview": "0fc145a6709f2e7b59d2cb1f272f54bf9d8a25a4b1292ae445a6095befeefd91",
+      "restored": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "area": 7195.0,
+      "volume": 14816.34375,
+      "centroid": [
+        37.31327471985118,
+        19.81327471985118,
+        2.632296761599838
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00125,
+        0.0053750000000000004
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "1a17904fe0604f2d86d138a3a0890dc16b1b4b717f3c02a052432ceb94035030",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          9.375,
+          10.0,
+          37.5,
+          25.0
+        ]
+      },
+      "baseline": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "edited": "3b42cffee2c4cc52630dbea973c6b7abd60c0665d00e3ab8c286437aa9df1673",
+      "preview": "c011ccce6aa0af4b48347d085136208630f7a89518bf9da5f26622f69f7fde55",
+      "restored": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "area": 6330.625,
+      "volume": 3960.9375,
+      "centroid": [
+        36.75110946745562,
+        19.866863905325445,
+        0.6715976331360947
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00125,
+        0.00175
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Original",
+      "mode": "Full",
+      "source": "1a17904fe0604f2d86d138a3a0890dc16b1b4b717f3c02a052432ceb94035030",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 5.75,
+        "sldprt:parameter:22:D1": 9.0
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          83.0,
+          -80.0,
+          183.0,
+          -37.0
+        ],
+        "sldprt:sketch:21": [
+          87.0,
+          -76.0,
+          167.0,
+          -42.0
+        ]
+      },
+      "baseline": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "edited": "a5e24cffef4f5ac70bd834dc7871357937826231ed0539d2d1d5ff342b020483",
+      "preview": "de6269e9a2c0bb8b8194ee39a6770fc0165c0cae789a1415fd63a400c1f8a860",
+      "restored": "5365a1f3fbb678a5880a7203656b098715524e0a83614db794ac9bd43f73ae32",
+      "area": 10985.5,
+      "volume": 33565.0,
+      "centroid": [
+        131.41978251154475,
+        -58.631684790704604,
+        4.060163116341427
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00575,
+        0.009000000000000001
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "055de5ac45cb80e9bf5ec08160d572da82c050cc9a14ccd2e77048b2a36c5cdd",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 0.78125
+      },
+      "bounds_mm": {},
+      "baseline": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "edited": "8b9f3b418319a0d442d4e106b29690bf3628043ba7bcfb1a54a1c16ad9d7401f",
+      "preview": "b48c0ab6b2fc021307351c28b06daee3f034b8e731e70770403f645ccf7d810b",
+      "restored": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "area": 7080.3125,
+      "volume": 13326.2578125,
+      "centroid": [
+        37.29396864507982,
+        19.793968645079822,
+        2.3994307104717483
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00078125,
+        0.004875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "055de5ac45cb80e9bf5ec08160d572da82c050cc9a14ccd2e77048b2a36c5cdd",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 8.5
+      },
+      "bounds_mm": {},
+      "baseline": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "edited": "5fccd7ff0943be982ba6897fdf82ae1e8f02f050c71dc66afed9e7521b14d812",
+      "preview": "32d6fa94543b756d29d74e88ff5c157f60ddfc92132f1b7cf8e65555020250c7",
+      "restored": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "area": 7882.5,
+      "volume": 23199.9375,
+      "centroid": [
+        37.290409591620666,
+        19.790409591620666,
+        4.18803694244866
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00125,
+        0.0085
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "055de5ac45cb80e9bf5ec08160d572da82c050cc9a14ccd2e77048b2a36c5cdd",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          9.375,
+          10.0,
+          37.5,
+          25.0
+        ]
+      },
+      "baseline": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "edited": "cbaa494f8f9f996570cde432a4480a9677de488ef4caadf67ce3613595478411",
+      "preview": "4b77aca932885f59e7fefec62dc7fb1ce35b7bec06d2aa6c623a31b74b6dd319",
+      "restored": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "area": 6600.15625,
+      "volume": 5279.296875,
+      "centroid": [
+        33.426401220865706,
+        19.275804661487236,
+        1.3310904550499445
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00125,
+        0.004875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Taller",
+      "mode": "Design",
+      "source": "055de5ac45cb80e9bf5ec08160d572da82c050cc9a14ccd2e77048b2a36c5cdd",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 8.875,
+        "sldprt:parameter:22:D1": 12.125
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          83.0,
+          -80.0,
+          183.0,
+          -37.0
+        ],
+        "sldprt:sketch:21": [
+          87.0,
+          -76.0,
+          167.0,
+          -42.0
+        ]
+      },
+      "baseline": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "edited": "21aebdc2adfceb883052012a73ed19b2a4f054b6f7e674ef793886f41657d60b",
+      "preview": "3f5a81d8d7112c8272cd0647b8f5b37757a68578f49050035c98dc68ba4e00cd",
+      "restored": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "area": 11879.25,
+      "volume": 47002.5,
+      "centroid": [
+        131.871549385671,
+        -58.594037551194084,
+        5.5777053082282855
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.008875000000000001,
+        0.012125
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "c26f165ec25eb9bcda35c1d00c3ced2ba5f20a4981ad85b47d693abc0935dfdb",
+      "label": "Plate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 0.78125
+      },
+      "bounds_mm": {},
+      "baseline": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "edited": "8b9f3b418319a0d442d4e106b29690bf3628043ba7bcfb1a54a1c16ad9d7401f",
+      "preview": "b48c0ab6b2fc021307351c28b06daee3f034b8e731e70770403f645ccf7d810b",
+      "restored": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "area": 7080.3125,
+      "volume": 13326.2578125,
+      "centroid": [
+        37.29396864507982,
+        19.793968645079822,
+        2.3994307104717483
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00078125,
+        0.004875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "c26f165ec25eb9bcda35c1d00c3ced2ba5f20a4981ad85b47d693abc0935dfdb",
+      "label": "Rise",
+      "depths_mm": {
+        "sldprt:parameter:22:D1": 8.5
+      },
+      "bounds_mm": {},
+      "baseline": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "edited": "5fccd7ff0943be982ba6897fdf82ae1e8f02f050c71dc66afed9e7521b14d812",
+      "preview": "32d6fa94543b756d29d74e88ff5c157f60ddfc92132f1b7cf8e65555020250c7",
+      "restored": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "area": 7882.5,
+      "volume": 23199.9375,
+      "centroid": [
+        37.290409591620666,
+        19.790409591620666,
+        4.18803694244866
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00125,
+        0.0085
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "c26f165ec25eb9bcda35c1d00c3ced2ba5f20a4981ad85b47d693abc0935dfdb",
+      "label": "Offset",
+      "depths_mm": {},
+      "bounds_mm": {
+        "sldprt:sketch:21": [
+          9.375,
+          10.0,
+          37.5,
+          25.0
+        ]
+      },
+      "baseline": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "edited": "cbaa494f8f9f996570cde432a4480a9677de488ef4caadf67ce3613595478411",
+      "preview": "4b77aca932885f59e7fefec62dc7fb1ce35b7bec06d2aa6c623a31b74b6dd319",
+      "restored": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "area": 6600.15625,
+      "volume": 5279.296875,
+      "centroid": [
+        33.426401220865706,
+        19.275804661487236,
+        1.3310904550499445
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.00125,
+        0.004875
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Taller",
+      "mode": "Full",
+      "source": "c26f165ec25eb9bcda35c1d00c3ced2ba5f20a4981ad85b47d693abc0935dfdb",
+      "label": "Relocate",
+      "depths_mm": {
+        "sldprt:parameter:19:D1": 8.875,
+        "sldprt:parameter:22:D1": 12.125
+      },
+      "bounds_mm": {
+        "sldprt:sketch:18": [
+          83.0,
+          -80.0,
+          183.0,
+          -37.0
+        ],
+        "sldprt:sketch:21": [
+          87.0,
+          -76.0,
+          167.0,
+          -42.0
+        ]
+      },
+      "baseline": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "edited": "21aebdc2adfceb883052012a73ed19b2a4f054b6f7e674ef793886f41657d60b",
+      "preview": "3f5a81d8d7112c8272cd0647b8f5b37757a68578f49050035c98dc68ba4e00cd",
+      "restored": "1b15a881525446ecb8e5ed5adb3450f8576357270a30b956046dcc6572206891",
+      "area": 11879.25,
+      "volume": 47002.5,
+      "centroid": [
+        131.871549385671,
+        -58.594037551194084,
+        5.5777053082282855
+      ],
+      "topology": [
+        1,
+        1,
+        11,
+        12,
+        24,
+        16,
+        48
+      ],
+      "depths_m": [
+        0.008875000000000001,
+        0.012125
+      ],
+      "parameters": [
+        "sldprt:parameter:19:D1",
+        "sldprt:parameter:22:D1"
+      ],
+      "profiles": [
+        "sldprt:sketch:18",
+        "sldprt:sketch:21"
+      ],
+      "diagnostics": []
+    }
+  ]
+}
