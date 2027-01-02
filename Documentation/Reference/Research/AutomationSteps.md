@@ -1173,6 +1173,7 @@ On 2027-01-02, integrate #988 at `687e2b9812659c4c170547ee05ff35cc3a9e11c0` and 
 The [Linux report](https://github.com/TryUniCAD/Kit/actions/runs/53166087987/artifacts/18412641318) records a held-out source refusal with zlib 1.3.2. The equivalent Windows edit produced the existing measured digests on [the previous candidate](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/artifacts/18411114190).
 Provide an explicit level-one zlib-ng encoder for the SDK and CLI. Match measured Skew, Step and both depth-edit pairs with explicit quick compression, preserve host defaults and receipt refusals. Verify in the shared candidate with CI and review.
 No exclusive CAD resource requested. No new receipt or feature acceptance.
+On 2027-01-02, integrate [#988](https://github.com/TryUniCAD/Kit/pull/988) at `01b83c232118e3b7ffd3e0ec713f9c5714f00755`. The split planning inputs replace the original oversized review fixture. Keep the unmeasured refusal and measured depth writes on the same stream.
 
 ### A12-ClassicDeflate
 
@@ -1185,6 +1186,7 @@ Keep host defaults and the complete native measurement requirement. Exact classi
 Windows SDK publication at `68b88329159550d83f6267e2475d5f4d813b8695` generated [13 exact archives](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md#windows-sdk-publication-on-2027-01-01), including the through-all cut and a sweep edit, using existing receipts only.
 After the adapter selection change the [Windows export](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md#qualified-sdk-publication) at `00821bc174b1009f2a318956dd53241210d44901` reproduced all 13 and six host-compressed archives including variants of two polygons. Original measurements only.
 No exclusive CAD resource requested. Candidate integration and native acceptance remain outstanding.
+On 2027-01-02, integrate [#987](https://github.com/TryUniCAD/Kit/pull/987) at `94ba05d4f4d391c44eae1f532ba8d5e9947e2de6`. The accepted planning split now accompanies the SDK integration. No earlier receipt is transferred to a different file.
 
 ### A12-PartObservationEvidence
 
@@ -1195,6 +1197,7 @@ Exit requires integration coverage of selection, input drift and session evidenc
 A03 and the P03 control remain required for desktop work. This task reserves no desktop.
 [Windows preparation](../../Changes/Research/Automation/SolidworksPartSessionEvidence.md#windows-preparation-on-2027-01-01) at `d4559065caba662ad41649429f85d03906f213bd` reproduced 19 stock zlib and 28 zlib-ng archives. Both packet manifests match the prior pins. [PR checks](https://github.com/TryUniCAD/Kit/actions/runs/53155844179) and [scoped review](https://github.com/TryUniCAD/Kit/pull/985#pullrequestreview-6584121474) passed at that revision. This stage did not run SOLIDWORKS.
 [PR #980](https://github.com/TryUniCAD/Kit/pull/980) records blocked startup separately. No SDK publication, new measurements or family qualification are inferred.
+On 2027-01-02, integrate #976 at `4bb792280cd6473fb119f0064cd9c0549d6658d4`. The [second Windows preparation](../../Changes/Research/Automation/SolidworksPartSessionEvidence.md#grouped-preparation-on-2027-01-02) at `3c8349c903987a9661df5bd717ccc87553ce9725` reproduced all 47 requested outputs and partitioned them into five independently controlled groups. No native session ran.
 
 ### Existing A12 evidence
 

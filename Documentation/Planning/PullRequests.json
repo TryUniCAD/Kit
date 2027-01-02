@@ -4290,7 +4290,7 @@
       "headBranch": "codex/research-stack-part-2",
       "headSha": "78979b886b45811cbc2b57cd5241cda95b49890b",
       "baseBranch": "codex/research-stack-part-1",
-      "baseSha": "792d8039741c032e0596e6f6b68a305d117833ea",
+      "baseSha": "2bee96b438c37368f9764676f80a0d960edef1b3",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -4302,13 +4302,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/766",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-1",
-      "headSha": "792d8039741c032e0596e6f6b68a305d117833ea",
+      "headSha": "2bee96b438c37368f9764676f80a0d960edef1b3",
       "baseBranch": "main",
       "baseSha": "169793e7594e2d59b48bb6d5d7cc880056945a28",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:02:13Z",
+      "updatedAt": "2027-01-02T00:22:56Z",
       "observedAt": "2026-12-30T19:53:09Z"
     },
     {
@@ -6188,7 +6188,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:10:11Z"
+      "updatedAt": "2027-01-02T00:12:45Z"
     },
     {
       "number": 976,
@@ -6196,13 +6196,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/976",
       "author": "Stephen316",
       "headBranch": "codex/prove-parametric-conversion",
-      "headSha": "4daec126f2075a298984303d91825d5f6d028b67",
+      "headSha": "4bb792280cd6473fb119f0064cd9c0549d6658d4",
       "baseBranch": "codex/solidworks-part-writer-2",
       "baseSha": "b62f3df8f1812ce3c3e4d50026324094b1bd0115",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-01T22:06:27Z"
+      "updatedAt": "2027-01-02T00:18:41Z"
     },
     {
       "number": 978,
@@ -6310,13 +6310,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/985",
       "author": "fyoz",
       "headBranch": "codex/sw-retain-measurements-01a2d14d",
-      "headSha": "3c8349c903987a9661df5bd717ccc87553ce9725",
+      "headSha": "274dad29f9782e924442c0ebd55a40b03f90ff93",
       "baseBranch": "codex/prove-parametric-conversion",
-      "baseSha": "4daec126f2075a298984303d91825d5f6d028b67",
+      "baseSha": "4bb792280cd6473fb119f0064cd9c0549d6658d4",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-01T23:55:05Z"
+      "updatedAt": "2027-01-02T00:24:26Z"
     },
     {
       "number": 986,
@@ -6338,13 +6338,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/987",
       "author": "fyoz",
       "headBranch": "codex/sw-generated-sdk-01a2d14d",
-      "headSha": "43de7a4828fd668789f7143a52a9ba0f9b1f0377",
+      "headSha": "94ba05d4f4d391c44eae1f532ba8d5e9947e2de6",
       "baseBranch": "codex/sw-retain-measurements-01a2d14d",
-      "baseSha": "3c8349c903987a9661df5bd717ccc87553ce9725",
+      "baseSha": "274dad29f9782e924442c0ebd55a40b03f90ff93",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:09:22Z"
+      "updatedAt": "2027-01-02T00:23:58Z"
     },
     {
       "number": 988,
@@ -6352,13 +6352,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/988",
       "author": "fyoz",
       "headBranch": "codex/sw-classic-deflate-01a2d14d",
-      "headSha": "687e2b9812659c4c170547ee05ff35cc3a9e11c0",
+      "headSha": "01b83c232118e3b7ffd3e0ec713f9c5714f00755",
       "baseBranch": "codex/sw-generated-sdk-01a2d14d",
-      "baseSha": "43de7a4828fd668789f7143a52a9ba0f9b1f0377",
+      "baseSha": "94ba05d4f4d391c44eae1f532ba8d5e9947e2de6",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:10:49Z"
+      "updatedAt": "2027-01-02T00:25:01Z"
     },
     {
       "number": 989,
@@ -6366,13 +6366,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/989",
       "author": "fyoz",
       "headBranch": "codex/sw-quick-deflate-01a2d14d",
-      "headSha": "2c0c2f49689e72f33b2f8fb947a290e37a013a92",
+      "headSha": "f495a73443a7cc232f51c8571d44927b2cb97444",
       "baseBranch": "codex/sw-classic-deflate-01a2d14d",
-      "baseSha": "687e2b9812659c4c170547ee05ff35cc3a9e11c0",
+      "baseSha": "01b83c232118e3b7ffd3e0ec713f9c5714f00755",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-01T16:53:08Z"
+      "updatedAt": "2027-01-02T00:16:02Z"
     },
     {
       "number": 990,
@@ -6382,7 +6382,7 @@
       "headBranch": "codex/sw-depth-equation-01a2d14d",
       "headSha": "5a58cd0fe3dd18024fe8d0eafc4531be29edbb0e",
       "baseBranch": "codex/sw-quick-deflate-01a2d14d",
-      "baseSha": "2c0c2f49689e72f33b2f8fb947a290e37a013a92",
+      "baseSha": "f495a73443a7cc232f51c8571d44927b2cb97444",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -6554,7 +6554,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T00:09:19Z"
+      "updatedAt": "2027-01-02T00:12:26Z"
     },
     {
       "number": 1003,
@@ -6739,7 +6739,7 @@
       "updatedAt": "2027-01-01T23:29:39Z"
     }
   ],
-  "ObservedAt": "2027-01-02T00:12:01Z",
+  "ObservedAt": "2027-01-02T00:25:31Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
