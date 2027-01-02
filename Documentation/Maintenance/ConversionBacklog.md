@@ -151,6 +151,8 @@ Branch `codex/sw-axis-edits-01a2d14d`. Delivery PR pending. Work on 2027-01-02 d
 Resize both sketches and independent blind depths in generated axis designs. Preserve ordered supports, identities, raised body and undo precision through JSON. Recompute the directed endpoints and the connected solid. Reject moved plate origins and stale endpoints or owners. Require shared checks. Exclude native or catalogue acceptance.
 Use the [generated finite axis](../Changes/Solidworks/Construction/JoinedIntersectionAxis.md) and its disclosed pairs. Preserve the separate plane query #1035, #243 pattern, #802 saved reader and CadCampaign20261204. No new capture, reserved asset or native resource.
 
+[Axis edit measurements](../Changes/Commands/Parts/SolidworksJoinedAxisEdits.md#evidence) cover both read modes. Windows SDK 1c5a485d5ceedb102da8658e34678311578aa3e4 edited 32 readbacks of 16 generated axis files from 7b99aaeb5b82c65f2f5897211e5a213321f90f86. All 128 edits restored their original JSON. The 64 edits changing raised depth moved both endpoints, while the other 64 retained them. Endpoint, area, volume and centroid differences were zero on both Python runtimes. Shared candidate execution is pending. No new SOLIDWORKS session, publication or native qualification.
+
 ### B08-JoinedAxisRead
 
 Status is checking. [Task 365902905](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365902905) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

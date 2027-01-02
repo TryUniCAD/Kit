@@ -65,6 +65,9 @@ use `ProjectJoined`, `EditJoinedPart`, `PreviewJoined` and `RestoreJoined` from
 `convert.api.EditJoinedPart`. Pass absolute depths by parameter ID and optional
 four-coordinate bounds by sketch ID, in millimetres. This edits the portable
 design and previews its solid. It does not publish an edited part.
+When the [finite intersection axis](../../Changes/Commands/Parts/SolidworksJoinedAxisEdits.md)
+is present, keep the plate at the origin. Both endpoints follow the absolute depth
+of the raised boss and the same two principal plane selections.
 
 For [measured SOLIDWORKS part interchange](../../Changes/Solidworks/Construction/MeasuredPartSdk.md), pass the exact envelope in `write_values["solidworks_native_measurement"]`.
 The SDK uses strict reads for this route. Specify `destination_format` for streams.
