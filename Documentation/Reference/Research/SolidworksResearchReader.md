@@ -195,3 +195,7 @@ For example, the archived 13.125 mm coordinate retains its exact value while its
 Ambiguous owners or scalars and unknown or inconsistent formatting remain unresolved.
 See [the bounded scalar-binding evidence](../../Changes/Research/Readers/Dimensions/MoveMetricScalarBinding.md).
 This mapping does not resolve other native records or establish complete portable semantics.
+
+The [Config-0 length parameter diagnostic](../../Changes/Research/Working/Rules/ConfigLengthDiagnostic.md)
+retains a separate trial map and its stop after the sheet-metal manager replay.
+It does not change ordinary class decisions or establish native acceptance.
