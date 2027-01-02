@@ -35,3 +35,7 @@ Both classic files matched the previously measured digests. Both quick files hav
 ## Round-trip guard
 
 Verify stamped revolution designs even when an extra cache name is present. The strict read checks now exercise both the biography and the ghost partition in both modes. [Details](../../../../../Gotchas/Conversion/Solidworks/Archive/Metadata/RevolveCacheName.md). Shared execution of the new cases is pending.
+
+## Design-only adapter reads
+
+When using `SldprtAdapter.read`, setting `include_brep=False` takes precedence over [a simultaneous raw extraction request](../../../../../Gotchas/Conversion/Solidworks/Archive/Metadata/DesignOnlyRawExtraction.md). The design must pass the same ordered stream and datum proof. This combination has [shared integration cases](../../../../../../tests/Convert/Solidworks/RevolveSolids/RevStreamTests.py) pending remote execution. The earlier Windows measurements do not cover the new option combination.

@@ -1,6 +1,9 @@
 from contextvars import ContextVar
 from zlib import compress as Compress, compressobj as MakeCompressor
 
+from convert.adapters.solidworks.Container.Classic.DeflateClassic import DeflateClassic
+from convert.adapters.solidworks.Container.Classic.DeflateQuick import DeflateQuick
+
 # this setting belongs to one generation call including all its nested geometry writers
 KClassicMode = ContextVar[bool]("solidworks_classic_deflate", default=False)
 
@@ -17,16 +20,8 @@ KQuickMode = ContextVar[bool](KQuickOption, default=False)
 # both the outer raw stream and the wrapped geometry must follow the same compression policy
 def PackStream(Payload: bytes, IsWrapped: bool) -> bytes:
     if KQuickMode.get():
-        from convert.adapters.solidworks.Container.Classic.DeflateQuick import (
-            DeflateQuick,
-        )
-
         return DeflateQuick(Payload, IsWrapped)
     if KClassicMode.get():
-        from convert.adapters.solidworks.Container.Classic.DeflateClassic import (
-            DeflateClassic,
-        )
-
         return DeflateClassic(Payload, IsWrapped)
     if IsWrapped:
         return Compress(Payload, level=1)
