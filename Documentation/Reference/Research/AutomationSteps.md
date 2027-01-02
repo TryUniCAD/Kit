@@ -3256,3 +3256,9 @@ AUTO-04 (Codex, after #1049) adds
 [typed operation conditions](../../Changes/Research/Working/Offline/TypedReaderConditions.md).
 The exit requires an eligible rule and unchanged unrelated reads on replay.
 No held family is released.
+
+### Final part set assessment
+
+AUTO-06 (Codex, after #1050) requires every original and body to pass the
+[part set assessment](../../Changes/Research/Working/Status/PartSetEvidence.md).
+Independent native evidence is pending.

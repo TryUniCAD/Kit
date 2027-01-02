@@ -46,8 +46,10 @@ def digest(value):
 
 
 def geometry_changed(before, after):
-    left, right = before['bodies'][0], after['bodies'][0]
-    return any(not SemanticEqual(left[key], right[key]) for key in ('geometry', 'volume_mm3', 'center_mm'))
+    left, right = before['bodies'], after['bodies']
+    return len(left) == len(right) and any(
+        not SemanticEqual(a[k], b[k]) for a, b in zip(left, right, strict=True)
+        for k in ('geometry', 'volume_mm3', 'center_mm'))
 
 
 def verify_semantics(state, fields):
@@ -73,7 +75,22 @@ def verify_semantics(state, fields):
         require(type(parameter['value']) in (int, float) and unit in ('m', 'rad')
                 and SameValues(fields['parameter:' + parameter['name']], parameter['value'] * (1000 if unit == 'm' else 1)),
                 'parameter value differs from measurement')
-    body, = state['bodies']
+    require(state['bodies'] and fields['body_count'] == len(state['bodies'])
+            and SameValues(fields['volume_mm3'], sum(body['volume_mm3'] for body in state['bodies'])),
+            'body count or total volume differs')
+    for index, body in enumerate(state['bodies']):
+        prefix = '' if len(state['bodies']) == 1 else f'body:{index}:'
+        try:
+            verify_body(body, {k[len(prefix):]: v for k, v in fields.items() if k.startswith(prefix)})
+        except (ValueError, KeyError) as error:
+            raise ValueError(f'body {index}: {error}') from error
+
+
+def verify_body(body, fields):
+    require(SameValues(fields['volume_mm3'], body['volume_mm3'])
+            and SameValues(fields['center_mm'], body['center_mm'])
+            and body['geometry'] and SemanticEqual(fields['body_geometry'], body['geometry']),
+            'volume, center or boundary differs')
     require(fields['body_topology'] == {key: body[key] for key in ('faces', 'edges', 'vertices')},
             'body topology differs from measurement')
     require(all(type(body[k]) is int and body[k] > 0 and body[k] == len(body['geometry'][field])
@@ -155,8 +172,8 @@ class Evidence:
             require(expected == [edit['parameter'] for edit in detail['edits']], 'incomplete driving edit roster')
             for record, state in zip([detail, *detail['edits']], [rebuilt, *(r['measured'] for r in observed['edits'])], strict=True):
                 checks = self.read(record['checks'], parent)
-                required = {'body_count', 'volume_mm3', 'feature_tree', 'parameter_names', 'body_geometry',
-                            'center_mm', 'semantic_features_inventory', 'semantic_sketches_inventory',
+                required = {'body_count', 'volume_mm3', 'feature_tree', 'parameter_names',
+                            'semantic_features_inventory', 'semantic_sketches_inventory',
                             'semantic_parameters_inventory'}
                 require(required <= {c['field'] for c in checks} and all(
                     c['status'] == 'passed' and c['expected'] is not None and SemanticEqual(c['expected'], c['actual'])
@@ -177,12 +194,7 @@ class Evidence:
                         and {p['name'] for p in state['parameters'] if p['driving']} == driving
                         and {p['name'] for p in state['semantics']['parameters'] if p['role'] == 'driving'} == driving,
                         'parameter measurements disagree')
-                bodies = state['bodies']
-                require(len(bodies) == 1 and by_field['body_count'] == len(bodies)
-                        and SameValues(by_field['volume_mm3'], bodies[0]['volume_mm3'])
-                        and SameValues(by_field['center_mm'], bodies[0]['center_mm'])
-                        and bodies[0]['geometry'] and SemanticEqual(by_field['body_geometry'], bodies[0]['geometry'])
-                        and by_field['parameter_names'] == sorted(p['name'] for p in state['parameters']),
+                require(by_field['parameter_names'] == sorted(p['name'] for p in state['parameters']),
                         'checks do not describe the measured part')
             edits = []
             for edit, raw in zip(detail['edits'], observed['edits'], strict=True):
@@ -202,6 +214,8 @@ class Evidence:
             results.append(dict(rebuilt=rebuilt, edits=edits))
         after = self.measure(report['controls']['after'], CONTROL, parent)
         require(HealthyControl(after) and SameValues(before['rebuilt'], after['rebuilt']), 'closing control changed')
+        for index, (left, right) in enumerate(zip(*(row['rebuilt']['bodies'] for row in results), strict=True)):
+            require(SameValues(left, right), f'body {index} differs between original and output')
         require(SameValues(*results), 'original and output differ in geometry, history, parameters or edits')
         return results
 
@@ -211,7 +225,7 @@ def passed(row):
             'native assessment incomplete')
 
 
-def audit(bundle, ref, key, identity):
+def audit(bundle, ref, key, identity, roster=None):
     receipt = bundle.read(ref)
     require(receipt['scope'] == identity and receipt['audit'] == AUDITS[key] and receipt['status'] == 'passed'
             and receipt['failures'] == [] and isinstance(receipt['owner'], str) and receipt['owner'].strip()
@@ -240,16 +254,16 @@ def audit(bundle, ref, key, identity):
     if key == 'regression':
         before, after = (bundle.read(receipt[k]) for k in ('before', 'after'))
         source = identity['source_sha256']
-        require(after['reader_revision'] == identity['revision'] and set(after['parts']) == {source}
+        require(after['reader_revision'] == identity['revision'] and set(after['parts']) == (roster or {source})
                 and not after['ranked'] and digest(after['rule_sha256'])
                 and after['parts'][source]['strict'] is True
                 and all(r['parts'][source]['roster'] and r['parts'][source]['coverage'] for r in (before, after))
-                and set(before['parts'][source]['gaps']) == {row['gap'] for row in before['ranked']}
+                and set().union(*(p['gaps'] for p in before['parts'].values())) == {row['gap'] for row in before['ranked']}
                 and all(r['parts'][source]['split'] not in ('holdout', 'quarantine') for r in (before, after)),
                 'original replay requires the same unrestricted source and a strict final read')
         comparison = Compare(before, after)
         row = comparison['parts'][source]
-        require(row['closed'] and not any(row[k] for k in ('remaining', 'added', 'moved', 'refused'))
+        require((row['closed'] or roster and not before['parts'][source]['gaps']) and not any(row[k] for k in ('remaining', 'added', 'moved', 'refused'))
                 and receipt['regressions'] == [], 'original gap or regression outstanding')
         return dict(receipt, comparison=comparison)
     return receipt
@@ -258,7 +272,7 @@ def audit(bundle, ref, key, identity):
 ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError, OverflowError)
 
 
-def assess(path, owner_pin, revision):
+def assess(path, owner_pin, revision, roster=None):
     checks = {key: 'unverified' for key in [*(f'C{i}' for i in range(1, 12)), 'regression']}
     failures, records = {}, {}
     result = dict(complete=False, owner_sha256=owner_pin, checks=checks, blockers=failures, audits=records,
@@ -267,6 +281,8 @@ def assess(path, owner_pin, revision):
         bundle = Evidence(path)
         result.update(files=bundle.files, sessions=bundle.sessions)
         manifest = bundle.read(dict(path=path.name, sha256=owner_pin))
+        if roster is None and manifest['schema'] == 'kit.part-set.v1':
+            return assess_set(bundle, manifest, owner_pin, revision)
         require(manifest['schema'] == 'kit.whole-part.v1' and re.fullmatch('[0-9a-f]{40}', revision)
                 and manifest['revision'] == revision, 'wrong schema or revision')
         require(isinstance(manifest['options'], dict) and isinstance(manifest['reviewer'], str)
@@ -282,7 +298,7 @@ def assess(path, owner_pin, revision):
         require(set(manifest['audits']) <= AUDITS.keys(), 'unknown audit')
         for key in AUDITS:
             try:
-                records[key] = audit(bundle, manifest['audits'][key], key, identity)
+                records[key] = audit(bundle, manifest['audits'][key], key, identity, roster)
                 checks[key] = 'passed'
             except ERRORS as error:
                 failures[key] = str(error)
@@ -296,4 +312,52 @@ def assess(path, owner_pin, revision):
         result.update(complete=not failures, vendor_loadable=True, application_usable=True)
     except ERRORS as error:
         failures['bundle'] = str(error)
+    return result
+
+
+def assess_set(bundle, manifest, pin, revision):
+    parts, blockers = {}, {}
+    result = dict(scope='SOLIDWORKS part set', owner_sha256=pin, parts=parts, blockers=blockers,
+                  complete=False, vendor_loadable=False, application_usable=False)
+    try:
+        roster = manifest['parts']
+        require(manifest['revision'] == revision and isinstance(roster, dict) and roster
+                and all(map(digest, roster)), 'invalid part set or revision')
+        before, after = (bundle.read(manifest[k]) for k in ('before', 'after'))
+        for source in set(before['parts']) | set(after['parts']) | set(roster):
+            absent = [name for name, entries in [('original', before['parts']), ('final', after['parts']), ('manifest', roster)]
+                      if source not in entries]
+            if absent:
+                blockers[source] = 'missing from ' + ', '.join(absent)
+        require(not blockers, 'part manifests differ from original or final ranking')
+        comparison = Compare(before, after)
+        result.update(comparison=comparison, ranking_sha256=manifest['after']['sha256'])
+        outputs, sessions = set(), set()
+        for source, ref in roster.items():
+            try:
+                bundle.read(ref)
+                path = (bundle.home / ref['path']).resolve(strict=True)
+                child = assess(path, ref['sha256'], revision, set(roster))
+                parts[source] = child
+                require(child['complete'], 'part evidence failed')
+                identity = child['identity']
+                output = identity['output_sha256']
+                require(identity['source_sha256'] == source and output not in roster and output not in outputs,
+                        'substituted source or reused output')
+                outputs.add(output)
+                nonces = {row['nonce'] for row in child['sessions']}
+                require(sessions.isdisjoint(nonces), 'native session reused by another part')
+                sessions.update(nonces)
+                audit_row = child['audits']['regression']
+                require(all(audit_row[k]['sha256'] == manifest[k]['sha256'] for k in ('before', 'after')),
+                        'part was assessed against different rankings')
+                for name, digest_value in child['files'].items():
+                    relative = (path.parent / name).relative_to(bundle.home).as_posix()
+                    bundle.read(dict(path=relative, sha256=digest_value), binary=True)
+            except ERRORS as error:
+                blockers[source] = str(error)
+        bundle.verify_files()
+        result.update(complete=not blockers, vendor_loadable=not blockers, application_usable=not blockers)
+    except ERRORS as error:
+        blockers['bundle'] = str(error)
     return result

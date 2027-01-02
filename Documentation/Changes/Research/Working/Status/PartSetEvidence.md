@@ -1,0 +1,21 @@
+# Assess an entire part set
+
+AUTO-06 belongs to Codex after #1050. Use the existing whole-part command
+with a separately trusted manifest pin. The kit.part-set.v1 manifest contains
+revision, before and after ranking references, and a parts object keyed by
+each original SHA-256. Values are path and sha256 references to
+[whole-part manifests](WholePartEvidence.md). Every child regression audit
+must reference the same two complete rankings. Keep supporting files inside
+each child directory. Unchanged control parts may start without gaps.
+
+The final ranking, manifests and current intake must agree exactly. Missing
+parts, reused outputs or native sessions, lost features, reduced coverage and
+body differences block the entire set. Inspect blockers by original hash,
+comparison.parts and each child's checks. The command accepts ordered,
+disjoint planar solids with linked design bodies and complete topology.
+Ambiguous links, unsupported geometry and reordered bodies can stay blocked.
+
+Source review traced each body from its regions through oriented shells
+and face uses to edges and vertices. Every original, output and driving edit
+requires body measurements. No multi-part native acceptance run or local
+tests were performed.
