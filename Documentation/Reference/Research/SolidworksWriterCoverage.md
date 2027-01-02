@@ -44,9 +44,9 @@ The field lists on those branches are separate from the reader lists. They were 
 | 10 | Offset plane | 1 | [yes][plane-layout] | [yes][offset-intent] | [yes][offset-ids] | [yes][offset-geometry], centred circular boss | [pending][offset-report] |
 | 11 | Ring boss from two circles with one centre | 2 | [yes][written] | [yes][annular-geometry] | [yes][annular-values] | [part][annular-display], some display points differ in the last bits | unresolved |
 | 12 | Simple sketch hole | 3 | [yes][holes] | [yes][holes] | unresolved | unresolved | unresolved |
-| 13 | Axis, coordinate system, point and three-point plane | 3 | [yes][datums] | [yes][datums] | unresolved | unresolved | unresolved |
+| 13 | Axis, coordinate system, point and three-point plane | 3 | [yes][datums] | [yes][datums] | [part][joined-axis], Top and Right | [part][joined-axis], finite axis on an origin plate | [pending][joined-axis], this axis only |
 | 14 | Closed loop of lines and arcs | 4 | [yes][written] | [part][capsule-doc], two lines and two semicircles | [part][capsule-doc], four shared joins and two centres | unresolved | unresolved |
-| 15 | Boss that joins or cuts an existing body, other end types | 4 | [yes][extrudes] | [part][extrudes], some values were not detected when changed | [part][cut-doc], one cut only | unresolved | unresolved |
+| 15 | Boss that joins or cuts an existing body, other end types | 4 | [yes][extrudes] | [part][extrudes], some values were not detected when changed | [part][cut-doc], one cut and an [offline rectangular join][joined-boss] | [part][joined-solid], generated rectangular pair | unresolved |
 | 16 | Angle and arc length sizes, symmetric relation | 4 | [yes][tools] | [part][angles], angles below 180 degrees | unresolved | unresolved | unresolved |
 | 17 | Slot | 4 | [yes][tools] | [part][tools], width only | unresolved | unresolved | unresolved |
 | 18 | Mirror body, split, and sweep twist | 4 | [yes][choices] | [part][choices], choices and twist only | unresolved | unresolved | unresolved |
@@ -136,6 +136,7 @@ The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) t
 [holes]: ../../Changes/Solidworks/Archive/Features/SavedHoleRecords.md
 [extrudes]: ../../Changes/Solidworks/Archive/Features/SavedExtrudeRecords.md
 [choices]: ../../Changes/Solidworks/Archive/Features/SavedFeatureChoices.md
+[joined-axis]: ../../Changes/Solidworks/Construction/JoinedIntersectionAxis.md
 [datums]: ../../Changes/Solidworks/Archive/Features/SavedReferenceGeometry.md
 [shapes]: ../../Changes/Solidworks/Archive/Features/SavedSketchShapes.md
 [learned]: ../../Changes/Solidworks/Archive/Features/SavedLearnedValues.md
@@ -153,3 +154,5 @@ The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) t
 [#254]: https://github.com/TryUniCAD/Kit/pull/254
 [#258]: https://github.com/TryUniCAD/Kit/pull/258
 [#259]: https://github.com/TryUniCAD/Kit/pull/259
+[joined-boss]: ../../Changes/Solidworks/Construction/StandaloneJoinedBoss.md
+[joined-solid]: ../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md

@@ -36,6 +36,8 @@ def ReadStockInput(
     DriverValue: Parameter,
     AxisValue: str,
     BodyId: str,
+    *,
+    AllowMetres: bool = False,
 ) -> ThroughStock:
     Definition = RequireExtrude(FeatureValue)
     if (
@@ -57,10 +59,13 @@ def ReadStockInput(
         or Definition.direction
         not in (None, SpaceVector(*PrincipalFrame(AxisValue).NormalValue))
         or DriverValue.value != Definition.length
-        or DriverValue.value.unit != "mm"
+        or (
+            DriverValue.value.unit != "mm"
+            and not (AllowMetres and DriverValue.value.unit == "m")
+        )
     ):
         raise ValueError(
-            "two-stock boss requires its actual forward blind millimetre D1"
+            "stock boss requires a supported forward blind D1 with matching units"
         )
     DepthValue = ReadLength(Definition.length)
     Vertices = ReadStockRect(SketchValue, 0.001)

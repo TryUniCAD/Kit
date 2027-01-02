@@ -389,3 +389,12 @@ def TestNoLocalBrep() -> None:
         include_tessellation=False,
     )
     assert Document.brep is None and not Document.brep_payloads
+
+
+# repeated public reads must preserve both fixed and variable face inventories across strict modes
+def TestReadRepeat() -> None:
+    for CaseName in ("RectangularBare", "ConcaveOwned"):
+        SourceBytes = (KLocalParts / f"{CaseName}.SLDPRT").read_bytes()
+        Baseline = ReadLocalProbe(SourceBytes, Strict=True)
+        for StrictMode in (True, False, True):
+            assert ReadLocalProbe(SourceBytes, Strict=StrictMode) == Baseline
