@@ -14,3 +14,4 @@ class SavedSheet:
     ScaleNumerator: float
     ScaleDenominator: float
     Views: tuple[SavedView, ...]
+    FormatPath: str | None = None

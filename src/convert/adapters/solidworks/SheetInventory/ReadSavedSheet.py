@@ -24,7 +24,8 @@ def ReadSavedSheet(
     if len(PaperSize) or len(Numerator) or len(Denominator) or not PaperCode.strip():
         raise ValueError("drawing sheet has incomplete paper or scale data")
     Scale = ReadPositive(Numerator.text or ""), ReadPositive(Denominator.text or "")
-    if Scale != Paper[2:]:
+    Width, Height, ScaleTop, ScaleBase, FormatPath = Paper
+    if Scale != (ScaleTop, ScaleBase):
         raise ValueError("drawing sheet scale disagrees with its paper row")
     InnerIds = Entry.findall("id")
     if InnerIds and (len(InnerIds) != 1 or InnerIds[0].text != str(SheetId)):
@@ -32,7 +33,14 @@ def ReadSavedSheet(
     Views = tuple(
         ReadSheetView(Child, SheetName, References) for Child in Entry.findall("View")
     )
-    Width, Height, ScaleTop, ScaleBase = map(float, Paper)
     return SavedSheet(
-        SheetId, SheetName, PaperCode, Width, Height, ScaleTop, ScaleBase, Views
+        SheetId,
+        SheetName,
+        PaperCode,
+        float(Width),
+        float(Height),
+        float(ScaleTop),
+        float(ScaleBase),
+        Views,
+        FormatPath,
     )

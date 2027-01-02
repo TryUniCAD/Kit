@@ -240,7 +240,6 @@
     1016,
     1017,
     1018,
-    1019,
     1020
   ],
   "ExplicitActiveScopeLinks": [
@@ -250,7 +249,43 @@
       "Boundary": "Internal joined pair from two independent rectangular Front sketches. Excludes pattern, measured qualification, public writing and other end types.",
       "Stages": {
         "write": {
-          "Status": "active"
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:drawing-document",
+      "TaskId": "B08-DrawingReferences",
+      "Boundary": "Verify saved model directory identity only.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53238341191",
+          "Revision": "35161155c67c413517117b371234fea93d06a098"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-format",
+      "TaskId": "B08-DrawingReferences",
+      "Boundary": "Identify explicit saved external format paths. No template resolution.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53238341191",
+          "Revision": "35161155c67c413517117b371234fea93d06a098"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:baseview:model-view",
+      "TaskId": "B08-DrawingReferences",
+      "Boundary": "Bind indexed model references to the saved directory, excluding geometry.",
+      "Stages": {
+        "semantics": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53238341191",
+          "Revision": "35161155c67c413517117b371234fea93d06a098"
         }
       }
     },
