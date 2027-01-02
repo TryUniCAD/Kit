@@ -6,6 +6,8 @@ system, starts no dispatcher and closes no gap.
 
 For a separate registry compiler, follow [the pinning procedure](PinnedGapCompiler.md).
 
+See [export staging](GapRepairExportLock.md) for the ledger lock scope and publication checks.
+
 See [reader stop evidence](ReaderStopTicketEvidence.md) for the observation and frozen source hashes passed to the repair agent.
 
 ## Behavior

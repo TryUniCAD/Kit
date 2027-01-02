@@ -13,4 +13,4 @@ The result's reason identified that source. Later sources were skipped.
 
 For historical results, use the named original as the scope of closure.
 For new results, inspect `OriginalReplays.json` and check for outstanding sources.
-See [rule replay coverage](../../../../Changes/Research/Working/RuleReplayOriginalCoverage.md).
+See [rule replay coverage](../../../../Changes/Research/Working/Rules/RuleReplayOriginalCoverage.md).

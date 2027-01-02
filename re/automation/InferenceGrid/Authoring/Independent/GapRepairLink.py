@@ -2,6 +2,8 @@
 """Link one gap to a recorded registry reader repair without running or closing it."""
 import argparse
 from argparse import Namespace
+from copy import deepcopy
+from functools import partial
 from hashlib import sha1, sha256
 import json
 import os
@@ -172,6 +174,9 @@ def reader_cause(ledger, row, item, ranked, reserved):
     reports = [e for e in result['evidence'] if Path(e['path']).name == 'ReaderStops.json']
     require(len(reports) == 1, 'finished report does not name a reader cause', Settled)
     report = read(reports[0]['path'])
+    require(report.get('reviewed_roster_sha256') == item['pins'].get('reviewed_roster_sha256'),
+            'investigation differs from the ranked rule roster')
+    require(report.get('probe_scope') != 'sdk_baseline_only', 'baseline probes cannot establish a reviewed reader cause', Settled)
     require(report.get('schema_version') == 1 and report.get('reader_revision') == item['pins']['reader_revision']
             and report.get('reader_edited') is False and report.get('capture_authorized') is False,
             'investigation report differs from the pinned offline reader')
@@ -316,7 +321,7 @@ def compile_cases(repo, configured, owner, tools, cases):
     return json.loads(run.stdout)
 
 
-def registry_recipe(output, item, hits, reserved, repo, configured, owner):
+def registry_recipe(output, item, hits, reserved, compiler):
     from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KChamferStudyPairs
 
     choices = []
@@ -354,9 +359,10 @@ def registry_recipe(output, item, hits, reserved, repo, configured, owner):
                 require(len(tools) == 1 and all(r.get('archives') and 'native_rejection' not in r for r in receipts.values()),
                         'recorded capture does not match the replay cases or tools')
                 tools = tools.pop()
-                compiled = compile_cases(repo, configured, owner, tools, cases)
-                require(all(r.get('case') == compiled[p.stem] for p, r in receipts.items()),
-                        'recorded capture does not match the replay cases or tools')
+                if compiler is not None:
+                    compiled = compiler(tools, cases)
+                    require(all(r.get('case') == compiled[p.stem] for p, r in receipts.items()),
+                            'recorded capture does not match the replay cases or tools')
                 choices.append((path.relative_to(output), raw, cases, primary, tools, receipts))
     if not choices and missing_tools:
         raise Settled('a matching registry recipe has a receipt without recorded capture tools')
@@ -388,6 +394,7 @@ def copy_evidence(source, stage, target, receipts, allowed, reserved):
             archive['path'] = str(target / relative)
         receipt.pop('repair_evidence', None)
         Publish(stage / path, receipt)
+    return copied
 
 
 DISPATCH_FILES = {'Accepted.json', 'Ready.json', 'DispatchState.json', 'Dispatch.log',
@@ -461,19 +468,22 @@ def registry_owner(args, output):
     return owner
 
 
-def ticket_evidence(args, output, ledger, row, item, ranked, reserved, configured):
-    """Choose everything a ticket takes from the registry and the investigation, in a form that a second reading can be compared with."""
-    owner = registry_owner(args, output)
+def ticket_basis(ledger, row, item, ranked, reserved):
     observation = None
     message, report, hits = ranked['reason'], None, set(ranked['usable_sources'])
     if item['decision'] == 'investigate_reader':
         message, report, hits, observation = reader_cause(ledger, row, item, ranked, reserved)
     elif row['state'] == 'completed':
         ledger_result(ledger, row, reserved)
-    chosen = registry_recipe(output, item, hits, reserved, args.repo, configured, owner)
+    return row['state'], row['result'], message, report, hits, observation
+
+
+def ticket_evidence(output, item, basis, reserved, compiler=None):
+    _, _, message, report, hits, observation = basis
+    chosen = registry_recipe(output, item, hits, reserved, compiler)
     released(output, chosen[0].stem)
     details = investigation(observation, chosen[-1]) if observation is not None else None
-    return owner, message, report, details, chosen
+    return message, report, details, chosen
 
 
 def released(output, recipe):
@@ -507,34 +517,37 @@ def verify_binding(args, output, binding):
     released(output, binding['recipe'])
 
 
-def export(args, output, target, folder, ledger, item, all_items, paths, pins, reserved):
+def export(args, output, target, folder, store, item, all_items, paths, pins, reserved):
     binding_path = folder / 'repair-ticket.json'
+    require(binding_path.resolve() == binding_path, 'redirected repair binding')
     previous = Read(binding_path)
     data = paths['ranking'].read_bytes()
     require(sha256(data).hexdigest() == item['pins']['ranking_sha256'], 'ranking changed after it was read')
     ranking = json.loads(data)
     ranked = ranking['ranked'][item['rank']]
     require(set(ranked['usable_sources']) == set(item['identity']['sources']), 'gap contains reserved or unusable sources', Settled)
-    if target.exists():
-        require(previous is not None, 'isolated repair output has no binding')
-        # Reservations come first, so no passing state of the store or the output can hide one.
-        originals(args, paths, ranking, item, reserved)
-        still_permitted(output, target, previous['recipe'], reserved)
-        current_gap(ledger, item, all_items, paths, reserved)
+    with Ledger(store) as ledger:
+        if target.exists():
+            require(previous is not None, 'isolated repair output has no binding')
+            # Reservations come first, so no passing state of the store or the output can hide one.
+            originals(args, paths, ranking, item, reserved)
+            still_permitted(output, target, previous['recipe'], reserved)
+            current_gap(ledger, item, all_items, paths, reserved)
+            reader, revision = current_pin(args, output, item)
+            bound_ticket(target, previous, item, reader, revision)
+            verify_binding(args, output, previous)
+            require(reserved_now(args.reserved) == reserved, 'reserved list changed before export')
+            return previous
+        row = current_gap(ledger, item, all_items, paths, reserved)
         reader, revision = current_pin(args, output, item)
-        bound_ticket(target, previous, item, reader, revision)
-        verify_binding(args, output, previous)
-        require(reserved_now(args.reserved) == reserved, 'reserved list changed before export')
-        return previous
-    row = current_gap(ledger, item, all_items, paths, reserved)
-    reader, revision = current_pin(args, output, item)
+        originals(args, paths, ranking, item, reserved)
+        basis = ticket_basis(ledger, row, item, ranked, reserved)
     job = item['id']
-    originals(args, paths, ranking, item, reserved)
     configured = owner_settings(args)
-    evidence = ticket_evidence(args, output, ledger, row, item, ranked, reserved, configured)
-    # Copying the captures rewrites their paths, so the comparison needs the text from before.
-    proven = repr(evidence)
-    owner, message, report, details, (plan, raw, cases, role, tools, receipts) = evidence
+    owner = registry_owner(args, output)
+    compiler = partial(compile_cases, args.repo, configured, owner)
+    evidence = ticket_evidence(output, item, basis, reserved, compiler)
+    message, report, details, (plan, raw, cases, role, tools, receipts) = evidence
     recipe = plan.stem
     receipt = Path('Captures') / recipe / (role + '.json')
     ticket = dict(recipe=recipe, case=receipts[receipt]['case'], cases=cases, stage='read', native_stage=None,
@@ -554,7 +567,7 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
         shutil.rmtree(stage)
     stage.mkdir()
     try:
-        copy_evidence(output, stage, target, receipts, set(ranked['usable_sources']), reserved)
+        archives = copy_evidence(output, stage, target, deepcopy(receipts), set(ranked['usable_sources']), reserved)
         (stage / 'Plans').mkdir()
         (stage / plan).write_bytes(raw)
         ticket['registry'] = dict(plan_sha256=sha256(raw).hexdigest(),
@@ -571,24 +584,38 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
             binding['compiler_pin'] = compiler_pin(configured)
         require(previous is None or previous == binding, 'gap already exported a different ticket')
         checkpoint(args.checkpoint_dir, 'ticket')
-        require(reported(args.config)[3] == pins and current_pin(args, output, item) == (reader, revision),
-                'gap snapshot changed before export')
-        row = current_gap(ledger, item, all_items, paths, reserved)
-        require(repr(ticket_evidence(args, output, ledger, row, item, ranked, reserved, configured)) == proven,
-                'registry evidence changed before export')
-        require(owner_settings(args) == configured, 'owner compiler settings changed before export')
-        originals(args, paths, ranking, item, reserved)
-        # Last, because every proof above used these reservations.
-        require(reserved_now(args.reserved) == reserved, 'reserved list changed before export')
-        Publish(binding_path, binding)
-        for attempt in range(20):
-            try:
-                os.replace(stage, target)
-                break
-            except PermissionError:
-                if attempt == 19:
-                    raise
-                time.sleep(.1)
+        with Ledger(store) as ledger:
+            _, current_paths, current_items, current_pins, _ = reported(args.config)
+            require(current_pins == pins and current_paths == paths and current_items == all_items
+                    and current_pin(args, output, item) == (reader, revision), 'gap snapshot changed before export')
+            row = current_gap(ledger, item, current_items, current_paths, reserved)
+            current_basis = ticket_basis(ledger, row, item, ranked, reserved)
+            require(repr(current_basis) == repr(basis), 'gap report changed before export')
+            require(owner_settings(args) == configured, 'owner compiler settings changed before export')
+            require(registry_owner(args, output) == owner, 'registry owner changed before export')
+            if configured:
+                clean_owner(*configured[:2])
+            # Match all compiler inputs and the receipts it validated without compiling again.
+            require(repr(ticket_evidence(output, item, current_basis, reserved)) == repr(evidence),
+                    'registry evidence changed before export')
+            for path, archive_pin in archives.items():
+                require(hash_file(registry_file(output, output / path)) == archive_pin,
+                        'recorded registry source hash changed before export')
+            originals(args, paths, ranking, item, reserved)
+            require(folder.resolve() == folder and binding_path.resolve() == binding_path
+                    and Read(binding_path) == previous and target.resolve() == target and not target.exists()
+                    and stage.resolve() == stage and stage.is_dir(), 'repair publication paths changed before export')
+            # Last, because every proof above used these reservations.
+            require(reserved_now(args.reserved) == reserved, 'reserved list changed before export')
+            Publish(binding_path, binding)
+            for attempt in range(20):
+                try:
+                    os.replace(stage, target)
+                    break
+                except PermissionError:
+                    if attempt == 19:
+                        raise
+                    time.sleep(.1)
         return binding
     finally:
         if stage.exists():
@@ -732,9 +759,11 @@ def main():
         require(folder.is_dir() and folder.resolve() == folder, 'missing or redirected gap attempt directory')
         fd = link_lock(folder / 'repair-link.lock')
         try:
-            with Ledger(store) as ledger:
-                action = export if args.command == 'export' else collect
-                result = action(args, output, target, folder, ledger, item, items, paths, pins, reserved)
+            if args.command == 'export':
+                result = export(args, output, target, folder, store, item, items, paths, pins, reserved)
+            else:
+                with Ledger(store) as ledger:
+                    result = collect(args, output, target, folder, ledger, item, items, paths, pins, reserved)
         finally:
             os.close(fd)
         print(json.dumps(result, sort_keys=True))

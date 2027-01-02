@@ -59,8 +59,8 @@ def Observe(raw, reopened):
 
 
 # accepted controller objects bind measurements and archives before validation
-def CaseEvidence(row):
-    return BindSamples(row,Retained(row, observer=Observe))
+def CaseEvidence(row, *, provenance=False):
+    return BindSamples(row, Retained(row, observer=Observe, provenance=provenance))
 
 
 def BindSamples(row,samples):
@@ -81,7 +81,7 @@ def BindSamples(row,samples):
 
 
 # comparisons use reopened semantic owners rather than authored parameter guesses
-def CompareNative(worker, fields, native):
+def CompareNative(worker, fields, native, *, observations=False):
     Require(isinstance(fields, dict) and fields, "empty learned projection")
     compared = {}
     for key, projected in fields.items():
@@ -116,5 +116,5 @@ def CompareNative(worker, fields, native):
                 dimension, = [d for d in feature["dimensions"] if d["name"] == parameter]
                 Require(math.isclose(value, dimension["system_value"], rel_tol=1e-11, abs_tol=1e-13),
                         "independent dimension mismatch")
-        compared[key] = value
+        compared[key] = expected if observations else value
     return compared
