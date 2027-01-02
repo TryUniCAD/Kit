@@ -195,6 +195,13 @@ Branch `codex/sw-planning-inputs-01a2d14d`. [PR #1012](https://github.com/TryUni
 Split the ordered planning records into tracked inputs. Retain every task, link, schedule, status and evidence field, validate the combined graph, protect schedule exports and pass the existing reconstruction and queue checks.
 Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md) for all subsequent SOLIDWORKS work. No CAD resource requested or catalogue status changed.
 
+### B08-AssemblyMeshOwners
+
+Status is active. [Task 365882500](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365882500) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-assembly-mesh-owners-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#404](https://github.com/TryUniCAD/Kit/pull/404) at `ab15b513e2ea1c7cf2a08913bdf53ed0a2daf075`, [#1000](https://github.com/TryUniCAD/Kit/pull/1000) at `9bf5c1dbb704f0d1277fe64cf373f8c86999154a` and [#1020](https://github.com/TryUniCAD/Kit/pull/1020) at `c6437e861ebe025403701e71b44b9f97fbea4e76`.
+Require one consistent component definition before binding cached tessellation to a SOLIDWORKS assembly. Preserve partial inspection, strict component resolution, deferred sources, opt-out and existing mate semantics. Cover distinct definitions with a shared display label, repeated links to one definition and the unchanged source through the SDK. No placement solving, mesh generation, file writing or native qualification.
+Preserve the [cache rules](../Gotchas/Conversion/Solidworks/Readers/AssemblyTessellationOptOut.md) and existing source diagnostics. Keep #236, #242, #261 and #1024 independent. No reserved data or native resource.
+
 ### B08-NestedMatePaths
 
 Status is checking. [Task 365813973](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365813973) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

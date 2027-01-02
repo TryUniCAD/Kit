@@ -240,9 +240,33 @@
     1016,
     1017,
     1018,
-    1020
+    1021,
+    1022,
+    1023,
+    1024,
+    1025
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:strictdata:display-tessellation",
+      "TaskId": "B08-AssemblyMeshOwners",
+      "Boundary": "Prevent ambiguous native cache ownership from satisfying strict resolution. No qualification of tessellation fidelity.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-AssemblyMeshOwners",
+      "Boundary": "Require a unique definition for cached display path ownership.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:assembly:subassembly",
       "TaskId": "B08-NestedMatePaths",

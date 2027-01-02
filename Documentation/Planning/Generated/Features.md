@@ -333,7 +333,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:scanto3d-surface-generation | ScanTo3D surface generation | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:featureworks-recognition | FeatureWorks recognition | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:recognition-diagnostics | Recognition diagnostics | Unmapped — check current claims |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-NestedMatePaths, B08-AssemblyOccurrencePaths, B08-NestedMateLinks, B08-AssemblyConfigLinks |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-AssemblyMeshOwners, B08-NestedMatePaths, B08-AssemblyOccurrencePaths, B08-NestedMateLinks, B08-AssemblyConfigLinks |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:subassembly | Subassembly | B08-NestedMatePaths, B08-NestedMateSources, B08-NestedMateLinks, PR236 |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:virtual-component | Virtual component | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:flexible-subassembly | Flexible subassembly | Unmapped — check current claims |
@@ -581,7 +581,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Custom and extensible features / strict | sw:family:custom:third-party-storage | Third party storage | Unmapped — check current claims |
 | SOLIDWORKS | Strict fidelity beyond editable alpha / strict | sw:family:strictdata:native-metadata | Native metadata | Unmapped — check current claims |
 | SOLIDWORKS | Strict fidelity beyond editable alpha / strict | sw:family:strictdata:alternate-configuration-cache | Alternate configuration cache | Unmapped — check current claims |
-| SOLIDWORKS | Strict fidelity beyond editable alpha / strict | sw:family:strictdata:display-tessellation | Display tessellation | Unmapped — check current claims |
+| SOLIDWORKS | Strict fidelity beyond editable alpha / strict | sw:family:strictdata:display-tessellation | Display tessellation | B08-AssemblyMeshOwners |
 | SOLIDWORKS | Strict fidelity beyond editable alpha / strict | sw:family:strictdata:thumbnail | Thumbnail | Unmapped — check current claims |
 | SOLIDWORKS | Strict fidelity beyond editable alpha / strict | sw:family:strictdata:annotation-layout | Annotation layout | Unmapped — check current claims |
 | SOLIDWORKS | Strict fidelity beyond editable alpha / strict | sw:family:strictdata:font-and-arrow-settings | Font and arrow settings | Unmapped — check current claims |
