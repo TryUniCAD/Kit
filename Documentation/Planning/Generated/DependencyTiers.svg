@@ -123,7 +123,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="1045.6" y="1241" width="54.2" height="22" rx="2" fill="#9b773f"><title>A12d-SharedPartFeatures: Measured parts are reproduced exactly, a new size reads back, and unsupported input is refused</title></rect>
 <text x="16" y="1288">B08-ViewOrientation · Inspect a single saved drawing view transform and pro…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="796.7" y="1277" width="54.2" height="22" rx="2" fill="#9b773f"><title>B08-ViewOrientation: Inspect the unique finite rotation, translation and direction for a single positioned model view. Reject ambiguous transforms, non-rotations and missing ownership. Project model points to the sheet using the saved scale. Compare disclosed front, top, right and isometric matrices on both Windows runtimes and require shared integration. No render, edits, drawing conversion or catalogue acceptance.</title></rect>
 <text x="16" y="1324">B08-ViewPlacements · Inspect saved position pairs and scales with single-vi…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>

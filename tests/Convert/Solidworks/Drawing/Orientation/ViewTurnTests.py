@@ -33,7 +33,7 @@ def TestIdentity(Explicit: bool) -> None:
     assert Actual.Offset == Offset
     assert Actual.Direction == SpaceVector(0, 0, 1)
     assert Actual.Explicit is Explicit
-    assert Actual.Matrix == ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+    assert Actual.Matrix == ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
     assert Actual.Translation == SpaceVector(-0.005, -0.015, 0.01)
     assert Actual.Factor == 1.0
     Point = Result.Project(SpaceVector(0.017, 0.018, -0.015))
@@ -50,7 +50,7 @@ def TestQuarterTurn() -> None:
     assert Actual.Offset == Offset + len(Unrelated)
     assert Actual.Direction == SpaceVector(0, -1, 0)
     assert Actual.Explicit is True
-    assert Actual.Matrix == ((1, 0, 0), (0, 0, -1), (0, 1, 0))
+    assert Actual.Matrix == ((1.0, 0.0, 0.0), (0.0, 0.0, -1.0), (0.0, 1.0, 0.0))
     assert Actual.Translation == SpaceVector(-0.005, 0.01, 0.015)
     Center = Result.Project(Result.Position.ModelCenter)
     assert (Center.x, Center.y) == (0.125, 0.0625)

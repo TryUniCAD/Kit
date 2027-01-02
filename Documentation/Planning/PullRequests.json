@@ -6196,13 +6196,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/976",
       "author": "Stephen316",
       "headBranch": "codex/prove-parametric-conversion",
-      "headSha": "6e1d2b00a2e4c1eb9721cd77fc10e0715fa78d13",
+      "headSha": "2443bbfc6663011e1189a97af7c9b3acc103e0bd",
       "baseBranch": "main",
       "baseSha": "1677557428696a4228b22fe91c8dba2a2febe67f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T09:24:19Z"
+      "updatedAt": "2027-01-02T09:35:22Z"
     },
     {
       "number": 978,
@@ -6312,7 +6312,7 @@
       "headBranch": "codex/sw-retain-measurements-01a2d14d",
       "headSha": "f66184a9c6e39a93d35a4e5362d89ddbf7d181f3",
       "baseBranch": "codex/prove-parametric-conversion",
-      "baseSha": "6e1d2b00a2e4c1eb9721cd77fc10e0715fa78d13",
+      "baseSha": "2443bbfc6663011e1189a97af7c9b3acc103e0bd",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7045,9 +7045,23 @@
       "isDraft": false,
       "observedOn": "2027-01-02",
       "updatedAt": "2027-01-02T09:25:33Z"
+    },
+    {
+      "number": 1038,
+      "title": "feat(solidworks): inspect a saved drawing rotation and project model points",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1038",
+      "author": "fyoz",
+      "headBranch": "codex/sw-single-view-orientation-01a2d14d",
+      "headSha": "93b32bf8c8885182f4d28526003e7b41ff9a997d",
+      "baseBranch": "codex/sw-view-placements-01a2d14d",
+      "baseSha": "51fd7bd96a13a0a3b413107069dd66461c0c6a89",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T09:36:56Z"
     }
   ],
-  "ObservedAt": "2027-01-02T09:30:04Z",
+  "ObservedAt": "2027-01-02T09:36:59Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -7061,7 +7075,7 @@
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 985,
     987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004, 1005,
     1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018,
-    1024, 1026, 1027, 1028, 1029, 1031, 1032, 1033, 1034, 1035, 1036, 1037
+    1024, 1026, 1027, 1028, 1029, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038
   ],
   "CurrentMainRevision": "1677557428696a4228b22fe91c8dba2a2febe67f",
   "IntegrationBase": "1677557428696a4228b22fe91c8dba2a2febe67f",

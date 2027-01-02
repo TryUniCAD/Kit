@@ -447,3 +447,4 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1035](https://github.com/TryUniCAD/Kit/pull/1035) | feat(solidworks): derive the angled display plane from a recovered finite axis | fyoz | codex/sw-hinge-plane-01a2d14d → main |
 | [#1036](https://github.com/TryUniCAD/Kit/pull/1036) | feat(solidworks): keep finite reference axes attached when resizing joined bosses | fyoz | codex/sw-axis-edits-01a2d14d → main |
 | [#1037](https://github.com/TryUniCAD/Kit/pull/1037) | feat(solidworks): read drawing view centres and independent saved scales | fyoz | codex/sw-view-placements-01a2d14d → main |
+| [#1038](https://github.com/TryUniCAD/Kit/pull/1038) | feat(solidworks): inspect a saved drawing rotation and project model points | fyoz | codex/sw-single-view-orientation-01a2d14d → codex/sw-view-placements-01a2d14d (stack parent #1037) |
