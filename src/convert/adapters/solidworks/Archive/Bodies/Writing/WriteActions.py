@@ -12,6 +12,9 @@ from convert.adapters.solidworks.Archive.Bodies.Writing.WriteBoundsMut import (
 from convert.adapters.solidworks.Archive.Bodies.Writing.WriteBranchMut import (
     WriteBranchMut,
 )
+from convert.adapters.solidworks.Archive.Bodies.Writing.WriteBlockMut import (
+    WriteBlockMut,
+)
 from convert.adapters.solidworks.Archive.Bodies.Writing.WriteBooleanMut import (
     WriteBooleanMut,
 )
@@ -62,6 +65,7 @@ from convert.adapters.solidworks.Archive.Bodies.Writing.WriteValueMut import (
 KWriteActions: MappingProxyType[str, Callable[[WriteFrame, NativeField], None]] = (
     MappingProxyType(
         {
+            "BodyBlock": WriteBlockMut,
             "Boolean": WriteBooleanMut,
             "Bytes": WriteBytesMut,
             "Context": WriteContextMut,

@@ -33,6 +33,11 @@ from convert.adapters.solidworks.Core.NativeOperand import (
     NativeOperand as NativeOperand,
 )
 from convert.adapters.solidworks.Core.Dimensions.BindCounts import BindCounts
+from convert.adapters.solidworks.Core.Dimensions.LinkThickness import (
+    KThicknessName,
+    LinkThickness,
+)
+from convert.adapters.solidworks.Core.Dimensions.TailLength import TailLength
 from convert.adapters.solidworks.Core.Dimensions.PatternPairs import PatternPairs
 from convert.adapters.solidworks.Core.Dimensions.ReadPairLength import ReadPairLength
 from convert.adapters.solidworks.Core.Dimensions.ReadSketchLen import ReadSketchLen
@@ -43,7 +48,10 @@ from convert.adapters.solidworks.Core.NativeDimension import (
 )
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as NativeMarker
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
+from convert.adapters.solidworks.Core.Records.SketchPattern import SketchPattern
 from convert.adapters.solidworks.Core.ConstructionLines import ReadGuideLines
+from convert.adapters.solidworks.Core.Records.CurvePoints import CurvePoints
+from convert.adapters.solidworks.Core.Records.FeatureSetting import FeatureSetting
 from convert.adapters.solidworks.Core.CountedPoints import (
     CountedPoints,
     SpatialPoints,
@@ -57,7 +65,10 @@ from convert.adapters.solidworks.Core.Dimensions.CircleDriver import (
     CircleDriver,
     CircleTable,
 )
-from convert.adapters.solidworks.Core.OriginPoints import KOriginHandle, OriginPoints
+from convert.adapters.solidworks.Core.OriginPoints import (
+    KOriginHandle,
+    OriginPoints,
+)
 from convert.adapters.solidworks.Core.PolylineTable import IsPolyline
 from convert.adapters.solidworks.Core.Dimensions.InlineAxis import InlineAxis
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
@@ -83,6 +94,9 @@ from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
     RefineFinish,
 )
 from convert.adapters.solidworks.Core.Dimensions.ChamferMode import ChamferMode
+from convert.adapters.solidworks.Core.TypedResolved.Curves.TypedArc import TypedArc
+from convert.adapters.solidworks.Core.TypedResolved.Curves.TypedCurve import TypedCurve
+from convert.adapters.solidworks.Core.TypedResolved.Sweeps.SweepLinks import SweepLinks
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineLoop import LineLoop
 from interchange.geometry.Models.Transform import Transform
 from convert.adapters.solidworks.Core.Dimensions.CountValue import CountValue
@@ -121,6 +135,11 @@ from convert.adapters.solidworks.Container.Format import (
     RESOLVED_FEATURES_STREAM as ResolvedFeaturesStream,
     SERIALIZED_STRING_MARKER as SerializedStringMarker,
     dimension_scalar_value_offset as DimensionScalarValue,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Chamfers.EdgePicks import EdgePicks
+from convert.adapters.solidworks.Core.TypedResolved.Shells.CapPick import CapPick
+from convert.adapters.solidworks.Core.TypedResolved.StockBodies.StockScope import (
+    StockScope,
 )
 from convert.adapters.solidworks.Core.ProfileHeader import ProfileHeader
 from convert.adapters.solidworks.Resolved.Core import (
@@ -1185,8 +1204,12 @@ class NativeSketch:
     rectangle: RectanglePart | None = None
     rectangle_geometry_stream: str | None = None
     TypedLines: LineLoop | None = None
+    TypedCurve: TypedCurve | None = None
+    TypedArc: TypedArc | None = None
     TypedFrame: Transform | None = None
     FaceOwner: int | None = None
+    Relations: tuple[tuple[int, tuple[int, ...]], ...] | None = None
+    CircularPatterns: tuple[SketchPattern, ...] = ()
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1259,6 +1282,8 @@ class NativeOperation(NativeOpFrame):
     creates_base_body: bool = False
     start_offset_mm: float | None = None
     second_termination_code: int | None = None
+    Picks: EdgePicks | None = None
+    Cap: CapPick | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1277,6 +1302,10 @@ class NativeFeature:
     native_stream: str = ResolvedFeaturesStream
     EmptySheetMetalMaster: bool = False
     Axes: tuple[AxisGeometry, ...] = ()
+    EnteredPoints: CurvePoints | None = None
+    Setting: FeatureSetting | None = None
+    ConceptParents: tuple[int, ...] = ()
+    Sweep: SweepLinks | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1320,6 +1349,8 @@ class NativeModel:
     linear_display: LinearDisplay | None = None
     cut_source: CutSource | None = None
     saved_blind_body: SavedBlindBody | None = None
+    Density: FeatureSetting | None = None
+    StockBodies: StockScope | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1733,6 +1764,17 @@ def BuildNativeList(
             )
         )
         NativeFeatures[-1] = BindFinish(NativeFeatures[-1], Owned, Display)
+        if Record is not None and not Dimensions:
+            NativeFeatures[-1] = Replace(
+                NativeFeatures[-1],
+                dimensions=TailLength(
+                    NativeFeatures[-1].class_name,
+                    NativeFeatures[-1].data,
+                    Record.offset,
+                    len(Resolved),
+                    ResolvedStream,
+                ),
+            )
     return (RecordById, ScalarOwner, NativeFeatures, InchByOwner)
 
 
@@ -2007,6 +2049,30 @@ def RebindDimsMut(
     return FeatureIndexes
 
 
+# only a document with one shown thickness can own the single linked configuration value
+def LinkThickMut(
+    Features: list[NativeFeature],
+    ConfigData: bytes,
+    ConfigStream: str,
+    Display: LinearDisplay,
+) -> None:
+    Owners = [
+        (Index, Position)
+        for Index, Feature in enumerate(Features)
+        for Position, Dimension in enumerate(Feature.dimensions)
+        if Dimension.name == KThicknessName
+    ]
+    if len(Owners) != 1:
+        return
+    ((Index, Position),) = Owners
+    Dimensions = list(Features[Index].dimensions)
+    if Dimensions[Position].native_offset is None:
+        Dimensions[Position] = LinkThickness(
+            Dimensions[Position], ConfigData, ConfigStream, Display
+        )
+        Features[Index] = Replace(Features[Index], dimensions=tuple(Dimensions))
+
+
 # feature ordering exists because author history follows resolved stream offsets
 def FeatureOffset(Feature: NativeFeature) -> int:
     return Feature.native_offset or 0
@@ -2177,6 +2243,8 @@ def DecodeNative(
     )
     BindAxesMut(NativeFeatures, Classes)
     FeatureIndexes = RebindDimsMut(NativeFeatures, ScalarOwner, InchByOwner, Display)
+    if ConfigStream and Display is not None:
+        LinkThickMut(NativeFeatures, ConfigData, ConfigStream, Display)
     StateData, Author, Planes, UnframedPlanes = CreateState(
         Resolved,
         ResolvedStream,
@@ -2774,7 +2842,12 @@ def Semantic(
     }.get(FeatureType)
     if Semantic is None or not Dimensions:
         return Dimensions
-    Selected = Primary(Dimensions)
+    Named = [
+        Index
+        for Index, Dimension in enumerate(Dimensions)
+        if FeatureType == "fillet" and Dimension.name.casefold() == "d1"
+    ]
+    Selected = Named[0] if len(Named) == 1 else Primary(Dimensions)
     return tuple(
         (
             (
