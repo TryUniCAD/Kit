@@ -79,7 +79,7 @@ def TestRefuseRev(Plane: str, Change: str) -> None:
     assert Target.getvalue() == b""
 
 
-# the keyword stream retains the authored spelling even on a case-insensitive filesystem
+# the keyword stream retains the authored spelling even when the filesystem ignores case
 @MarkTests.parametrize("Plane", ("Right", "Top"))
 def TestRevNameCase(Plane: str) -> None:
     Document, WrittenAt, Options = ReadRevCase(Plane)
