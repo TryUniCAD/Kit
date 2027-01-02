@@ -74,8 +74,8 @@ def OriginalPocket(Baseline: CadDocument, Locator: str, Epoch: int) -> CadDocume
     BaseValue = PlanValue.BossValue
     Recipe = MakePartRecipe(BaseValue, Epoch)
     Settings = ReplaceValue(Recipe, OutputValue=RequirePartPath(Locator, Epoch))
-    for Quick in (False, True):
-        Previous = KClassicMode.set(not Quick)
+    for Classic, Quick in ((True, False), (False, True), (False, False)):
+        Previous = KClassicMode.set(Classic)
         PriorQuick = KQuickMode.set(Quick)
         try:
             Candidate = MakeBlindByPlan(
