@@ -124,6 +124,9 @@ def main():
         receipt, row, measured, locator, epoch = case_input(slot)
         model = MakeEllipseDoc(slot)
         payload = generate(model, locator, epoch)
+        complete = open_document(payload, source_format=FORMAT, strict=True)
+        demand(complete.brep is not None and not complete.brep_payloads, f"{case[0]}: no derived ellipse body")
+        demand(generate(complete, locator, epoch) == payload, f"{case[0]}: default readback changed the archive")
         streams = SldprtArchive.from_bytes(payload).streams
         result = {"name": case[0], "destination": locator, "written_at": epoch, "bytes": len(payload),
                   "sha256": digest(payload), "streams": len(streams),
@@ -135,11 +138,12 @@ def main():
             demand(exact or "zlib-ng" in ZLIB_RUNTIME_VERSION, f"{case[0]}: archive differs from the measured part")
             result["native"] = "measured archive" if exact else "measured streams, unmeasured compression"
             if exact:
-                sink = BytesIO()
-                outcome = write_document(model, sink, destination_format=FORMAT, allow_carrier=False, values={
-                    "final_destination": locator, OPTION: {"written_at": epoch, "receipt": receipt}})
-                demand(sink.getvalue() == payload and outcome.vendor_loadable and outcome.application_usable,
-                       f"{case[0]}: receipt did not release the measured archive")
+                for source in (model, complete):
+                    sink = BytesIO()
+                    outcome = write_document(source, sink, destination_format=FORMAT, allow_carrier=False, values={
+                        "final_destination": locator, OPTION: {"written_at": epoch, "receipt": receipt}})
+                    demand(sink.getvalue() == payload and outcome.vendor_loadable and outcome.application_usable,
+                           f"{case[0]}: receipt did not release the measured archive")
         report["cases"].append(result)
     report["refusals"] = check_refusals()
     print(json.dumps(report, indent=2))

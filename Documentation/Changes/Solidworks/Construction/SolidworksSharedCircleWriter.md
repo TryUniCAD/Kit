@@ -49,5 +49,5 @@ See the [field record](../../../../re/solidworks/records/CircleBossWriter2026.md
 ## Limits
 
 - An offline readback is not native acceptance.
-- The default strict read of a generated circle fails, because Kit makes no analytic solid for it. Use `include_brep=False`. See [the gotcha](../../../Gotchas/Solidworks/Archive/GeneratedCirclesNeedDesignOnlyReads.md).
+- The [default strict read](../Inspection/Model/SolidworksGeneratedConicSolids.md) now constructs a cylinder only after matching every stream. Use `include_brep=False` for design-only reads.
 - A part that was read back can be written again. See [closed curve readback](../Inspection/Parts/Curves/SolidworksClosedCurveReadback.md).

@@ -19,7 +19,7 @@ The receipt rule does not change: only a measured file is published.
 ## Limits
 
 - These facts need a part with one sketch and one boss, and a typed graph that Kit can read to its end. Other parts are unchanged.
-- An ellipse part that was read back cannot be written again. The file stores three points. The neutral ellipse stores two radii and an axis, and the three points cannot be calculated back exactly from them.
+- [Generated full ellipses](../../Model/SolidworksGeneratedConicSolids.md) now support complete readback when the recovered radii and axis reproduce the exact stored stations and all streams.
 - A sized rectangle that was read back cannot be written again. The public sketch does not show the relation between the corner and the origin.
 
 See [the matching size gotcha](../../../../../Gotchas/Solidworks/Archive/Sketches/MatchingSizeLooksLikeCircle.md) and [the equation gotcha](../../../../../Gotchas/Solidworks/Archive/Sketches/EquationsMoveTheSketch.md).

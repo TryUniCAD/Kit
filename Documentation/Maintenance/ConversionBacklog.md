@@ -144,6 +144,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-GeneratedConicSolids
+
+Status is checking. [Task 365422811](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365422811) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-conic-solids-01a2d14d`. [PR #993](https://github.com/TryUniCAD/Kit/pull/993) opened at `f6faf1d98efa3178911cf8dd542d41d1466eb384` ([delivery 365430516](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365430516)). [Four strict readbacks](../Changes/Solidworks/Inspection/Model/SolidworksGeneratedConicSolids.md#evidence) reproduced the measured archives on Windows at `7ebf5db8c6b97e0fd4468d622a5a3a4e38e3917b`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#992](https://github.com/TryUniCAD/Kit/pull/992) at `c9f30b714835dace4cd4034d27c750c08c04f284`.
+Require default strict SDK reads with exact topology, bounds, volume and centroid for five circle and three ellipse cases. Verify refusal of changed streams, raw extraction and changed readbacks. Retain the existing measured write guard. Shared candidate, approval and CI required.
+Integrate geometric construction from [#237](https://github.com/TryUniCAD/Kit/pull/237) and [#239](https://github.com/TryUniCAD/Kit/pull/239) with the shared archive reader on [#811](https://github.com/TryUniCAD/Kit/pull/811), [#975](https://github.com/TryUniCAD/Kit/pull/975) and [#976](https://github.com/TryUniCAD/Kit/pull/976). Their writer and saved-file scopes remain separate.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+On 2027-01-02, integrate [#992](https://github.com/TryUniCAD/Kit/pull/992) at `de36003740a6640021fc2f0f56b11d85156df4ce`. Match the measured encoder even on hosts with a different default. The strict geometry scope remains the generated circle and full ellipse.
+On 2027-01-02, integrate [#992](https://github.com/TryUniCAD/Kit/commit/c18fb3824d4783ac7e3f9766402da0a83f702e52). Retain the joined stock route and common source validation. Include the unrounded millimetre quotient in the exact search for a binary centre. Retain the five original circle and three ellipse cases and add one offset circle. Earlier Windows results remain bound to their original revision.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/b2d2ce8c42ce40d555c1f8993cf6f34f0f87ff50) after the [chamfer note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53302296880/job/165070636147). The product and integration source are unchanged.
+
 ### B08-ConicProfileEdit
 
 Status is checking. [Task 365407796](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365407796) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

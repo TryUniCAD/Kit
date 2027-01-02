@@ -6408,13 +6408,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/992",
       "author": "fyoz",
       "headBranch": "codex/sw-conic-edits-01a2d14d",
-      "headSha": "c18fb3824d4783ac7e3f9766402da0a83f702e52",
+      "headSha": "b2d2ce8c42ce40d555c1f8993cf6f34f0f87ff50",
       "baseBranch": "codex/sw-chamfer-edit-01a2d14d",
       "baseSha": "2e9fcb96ec7d16ed6158865a5dcae833446ed14f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T13:18:01Z"
+      "updatedAt": "2027-01-02T13:21:28Z"
     },
     {
       "number": 993,
@@ -6424,11 +6424,11 @@
       "headBranch": "codex/sw-conic-solids-01a2d14d",
       "headSha": "78b92369df45b95e78b077f86cbfafb2e1ad7f4f",
       "baseBranch": "codex/sw-conic-edits-01a2d14d",
-      "baseSha": "c18fb3824d4783ac7e3f9766402da0a83f702e52",
+      "baseSha": "b2d2ce8c42ce40d555c1f8993cf6f34f0f87ff50",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T13:17:56Z"
+      "updatedAt": "2027-01-02T13:21:03Z"
     },
     {
       "number": 994,
@@ -7173,7 +7173,7 @@
       "updatedAt": "2027-01-02T12:30:57Z"
     }
   ],
-  "ObservedAt": "2027-01-02T13:20:38Z",
+  "ObservedAt": "2027-01-02T13:21:33Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

@@ -211,6 +211,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     ColdRectangle,
     KCacheStation,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.ConicSolid import (
+    ConicSolid,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Curves.ArcSketch import ArcSketch
 from convert.adapters.solidworks.Core.TypedResolved.Curves.CurveSketch import (
     CurveSketch,
@@ -450,14 +453,10 @@ def ReadNativePart(
     Joined = ReadJoinedPart(Archive, Model, OriginValue, ConfigValues, Settings)
     if Joined is not None:
         return FinishPartRead(Joined, Archive, Label, DataValue)
-    UnresolvedTargets: list[Mapping[str, object]] = []
-    ParamValues = (*Parameters(Model, UnresolvedTargets), *DensityParams(Model))
-    PlaneValues, SketchValues = PartSketchData(
-        Model, {Param.id for Param in ParamValues}
-    )
+    ParamValues, PlaneValues, SketchValues, UnresolvedTargets = PartSketchData(Model)
     SelectValues = Selections(Model)
     TimeValues = Timeline(Model, SelectValues)
-    Payloads, PayloadDiags, ColdBrep = PartBrepData(
+    Payloads, PayloadDiags, ColdBrep, NeedsConic = PartBrepData(
         Archive, Model, Settings, SketchValues
     )
     BrepValue, LocalOwner, LocalDiag, ActivePart = SelectPartBrep(
@@ -591,7 +590,7 @@ def ReadNativePart(
                 "native_scalar_count": len(Model.scalars),
                 "stream_names": tuple((Record.name for Record in Archive.records)),
                 **(
-                    {KUnresolvedEqTargets: tuple(UnresolvedTargets)}
+                    {KUnresolvedEqTargets: UnresolvedTargets}
                     if UnresolvedTargets
                     else {}
                 ),
@@ -601,6 +600,8 @@ def ReadNativePart(
         units=UnitSystem.MILLIMETER,
     )
     DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
+    if NeedsConic:
+        DocValue = ConicSolid(DocValue, Archive, Settings.strict)
     return FinishPartRead(DocValue, Archive, Label, DataValue)
 
 
@@ -665,8 +666,9 @@ def PartBrepData(
     Model: NativeModel,
     Settings: ReadOptions,
     SketchValues: tuple[SketchData, ...],
-) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None]:
+) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None, bool]:
     ColdBrep = None
+    MayDerive = False
     if (
         Settings.include_brep
         and not Settings.extract_raw_brep
@@ -675,17 +677,33 @@ def PartBrepData(
         ColdBrep = ColdPrism(Model, KPartBodyId)
         if ColdBrep is None:
             ColdBrep = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
+        MayDerive = (
+            ColdBrep is None
+            and len(Model.operations) == 1
+            and len(Model.sketches) == 1
+            and Model.sketches[0].TypedCurve is not None
+        )
     Payloads, Diagnostics = BrepPayloads(
-        Archive, Settings, AllowAbsent=ColdBrep is not None
+        Archive, Settings, AllowAbsent=ColdBrep is not None or MayDerive
     )
-    return Payloads, Diagnostics, ColdBrep if not Payloads and not Diagnostics else None
+    if Payloads or Diagnostics:
+        return Payloads, Diagnostics, None, False
+    return Payloads, Diagnostics, ColdBrep, MayDerive
 
 
 # planes and sketches must bind to the same native parameter identities
 def PartSketchData(
-    Model: NativeModel, ParamIds: set[str]
-) -> tuple[tuple[SupportPlane, ...], tuple[SketchData, ...]]:
-    return Planes(Model, ParamIds), Sketches(Model, ParamIds)
+    Model: NativeModel,
+) -> tuple[
+    tuple[Param, ...],
+    tuple[SupportPlane, ...],
+    tuple[SketchData, ...],
+    tuple[Mapping[str, object], ...],
+]:
+    Targets: list[Mapping[str, object]] = []
+    Values = (*Parameters(Model, Targets), *DensityParams(Model))
+    ParamIds = {Value.id for Value in Values}
+    return Values, Planes(Model, ParamIds), Sketches(Model, ParamIds), tuple(Targets)
 
 
 # an active partition receives the body identity only when native records prove solid ownership

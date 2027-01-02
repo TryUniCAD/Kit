@@ -43,4 +43,4 @@ See the [field record](../../../../re/solidworks/records/EllipseBossWriter2026.m
 ## Limits
 
 - An offline readback is not native acceptance.
-- Read a generated ellipse part with `include_brep=False`, as for [generated circles](../../../Gotchas/Solidworks/Archive/GeneratedCirclesNeedDesignOnlyReads.md).
+- The [default strict read](../Inspection/Model/SolidworksGeneratedConicSolids.md) now constructs a solid for a matching generated full ellipse. Use `include_brep=False` for design-only reads.

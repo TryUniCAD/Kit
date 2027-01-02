@@ -489,10 +489,13 @@ The same constructor writes one circle boss.
 The circle needs a fixed centre and one driving radius or diameter. The boss is blind: forward on the Front Plane, or reversed on the Top Plane.
 Reversed circle parts have no native measurement, so they are prepared and not published.
 Use the [circle receipt](../../../re/solidworks/measurements/2026/SdkCircleNative01.json) in the same option. It covers two exact parts.
-Read a generated circle part with `include_brep=False`.
+The default reader derives a cylindrical solid for a generated circle when every stream matches.
 [Circle writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedCircleWriter.md)
 
 It also writes one free ellipse boss on the Front Plane, forward and blind.
+The [strict conic reader](../../Changes/Solidworks/Inspection/Model/SolidworksGeneratedConicSolids.md)
+returns the two caps, swept wall, bounds, volume, area and centroid.
+Use `include_brep=False` when only the design is needed.
 Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json) in the same option. It covers two exact parts.
 [Ellipse writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedEllipseWriter.md)
 

@@ -25,19 +25,13 @@ from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNative
 from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNativeLink
 from tests.Convert.Solidworks.CircleWriting.MakeCircleDoc import MakeCircleDoc
+from tests.Convert.Solidworks.PartConversion.ConicSolids.MakeSolidInput import KCircleCases as CASES
 
 FORMAT = "solidworks.sldprt"
 OPTION = "solidworks_native_measurement"
 EPOCH = 1794974400
 RECEIPT = ROOT / "re/solidworks/measurements/2026/SdkCircleNative01.json"
 RECEIPT_SHA = "bc49ba2f4fd8215f2772c16dc7bdfc7c973f2dcacc4214b4890ef2bdb8ad6be0"
-CASES = (
-    ("SDK circle radius alpha", (-4.275, 6.825), 8.725, 12.475, False, False),
-    ("SDK circle diameter beta", (7.125, -5.675), 22.95, 17.825, True, False),
-    ("Kit circle offline gamma", (-31.4, 12.65), 14.3, 6.35, True, False),
-    ("Kit circle reversed delta", (18.35, -9.4), 6.15, 21.7, False, True),
-    ("Kit circle reversed epsilon", (-2.9, -13.75), 41.6, 4.45, True, True),
-)
 
 
 def demand(condition, message):
@@ -91,8 +85,10 @@ def check_model(payload, case):
            == [(circle.id, "center")], f"{name}: first body or centre relation changed")
     again = PrepareNative(model, BytesIO(), EPOCH, WriteOptions(values=options(name))).BytesValue
     demand(again == payload, f"{name}: the part that was read back is written differently")
-    default = refused(lambda: open_document(payload, source_format=FORMAT, strict=True))
-    return {"driver": radial.kind, "rewritten_after_read": True, "default_strict_read": default}
+    complete = open_document(payload, source_format=FORMAT, strict=True)
+    demand(complete.brep is not None and not complete.brep_payloads, f"{name}: no derived circle body")
+    demand(generate(complete, name) == payload, f"{name}: default readback changed the archive")
+    return {"driver": radial.kind, "rewritten_after_read": True, "default_strict_read": "solid"}
 
 
 def check_graph(payload, case):
@@ -200,6 +196,7 @@ def main():
                 check_publication(model, name, payload, receipt)
                 check_publication(open_document(payload, source_format=FORMAT, strict=True, include_brep=False),
                                   name, payload, receipt)
+                check_publication(open_document(payload, source_format=FORMAT, strict=True), name, payload, receipt)
         report["cases"].append(result)
     report["refusals"] = check_refusals(receipt)
     print(json.dumps(report, indent=2))
