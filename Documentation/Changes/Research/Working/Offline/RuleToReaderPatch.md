@@ -4,6 +4,8 @@ A proven rule used to stop at its evidence: a person had to write the reader
 change. `RuleToReader.py` now writes that change, checks it and leaves a patch
 for review. It never commits, pushes, merges or deploys, and it calls no model.
 
+See [typed midplane selectors](TypedMidplaneSelectors.md) for the scope recorded in each receipt.
+
 ## State of the rules
 
 There are eight committed rule records.
