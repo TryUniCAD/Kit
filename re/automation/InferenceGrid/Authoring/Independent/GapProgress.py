@@ -567,6 +567,8 @@ def status(store, items, workers, stop_marker, busy=None):
                 'snapshot': items[0]['pins'] if items else None,
                 'wait': wait, 'running': running, 'last_verified_progress': max(completed, key=lambda value: value[0])[1] if completed else None,
                 'counts_by_decision': dict(counts), 'counts_by_state': dict(states), 'blocked': blocked,
+                'experiment_reports': [entry for _, entry in completed
+                                       if entry['decision'] in ('missing_primitive', 'incomplete_controls')],
                 'next_action': next_item, 'discovery': {'verified_results': len(completed)},
                 'accepted_capabilities': 0, 'native_acceptance': 'not_established'}
 

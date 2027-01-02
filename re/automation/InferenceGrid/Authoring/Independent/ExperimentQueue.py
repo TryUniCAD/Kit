@@ -56,7 +56,7 @@ def settings(cfg):
     value = cfg.get('experiments')
     if value is None:
         return None
-    if (not isinstance(value, dict) or set(value) != {'enabled', 'queue', 'capture_budget', 'reserved', 'registry'}
+    if (not isinstance(value, dict) or set(value) - {'primitive_routes'} != {'enabled', 'queue', 'capture_budget', 'reserved', 'registry'}
             or type(value['enabled']) is not bool or type(value['capture_budget']) is not int or value['capture_budget'] < 1
             or not isinstance(value['registry'], dict) or set(value['registry']) != {'root', 'revision', 'output'}
             or any(not isinstance(p, str) or not Path(p).is_absolute()
@@ -64,7 +64,20 @@ def settings(cfg):
             or not isinstance(value['registry']['revision'], str) or len(value['registry']['revision']) != 40
             or set(value['registry']['revision']) - set('0123456789abcdef')):
         raise ValueError('invalid experiment queue settings')
+    routes = value.get('primitive_routes', {})
+    if not isinstance(routes, dict) or any(
+            not re.fullmatch('[a-f0-9]{64}', root) or not valid_recipe(recipe) for root, recipe in routes.items()):
+        raise ValueError('primitive_routes must map gap roots to reviewed recipe names')
     return value if value['enabled'] else None
+
+
+def valid_recipe(recipe):
+    return isinstance(recipe, str) and bool(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+-]{0,127}', recipe))
+
+
+def route(chosen, root):
+    return chosen.get('primitive_routes', {}).get(root)
+
 
 
 def records(folder):
@@ -103,6 +116,8 @@ def returned(cfg):
                     'experiment request changed')
             require(request['capture_tools'] == tools and path.name == request['root'][:24] + '.json',
                     'different tools or return location')
+            if 'primitive_route' in request and request['primitive_route'] != route(chosen, request['root']):
+                continue
             if any(row['recipe'] in excluded or NAMES.search(row['recipe']) for row in request['experiments']):
                 continue
             report = registry / 'Experiments' / source.name
@@ -246,7 +261,7 @@ def signal(cfg):
                     dependencies.append(TrainingStamps(registry, recipe, experiment['training'], Locations))
         except (ValueError, KeyError, TypeError, AttributeError):
             continue
-    return digest([rows, returns, sha256(Reservations).hexdigest(), dependencies])
+    return digest([rows, returns, sha256(Reservations).hexdigest(), dependencies, chosen.get("primitive_routes", {})])
 
 
 def root_of(identity):
@@ -254,6 +269,39 @@ def root_of(identity):
 
 
 # ---- explanations and design
+
+def targets(report, row, assigned):
+    require(report['gap'] == row['gap'] and report['decision'] == row['decision'],
+            'decision report belongs to another gap or worker')
+    kind, finding = report['decision'], report['finding']
+    if kind not in ('incomplete_controls', 'missing_primitive'):
+        return report, explanations(report)
+    require(report['capture_authorized'] is False, 'decision cannot authorize captures')
+    if kind == 'incomplete_controls':
+        require(finding['recipe'] == row['recipe'], 'control report belongs to another recipe')
+        controls = [finding]
+        questions = ['do the missing controls reproduce the target with only the intended change?']
+    else:
+        controls = finding.get('controls', [])
+        if not controls and report['status'] != 'resolved':
+            assigned = row['recipe'] or assigned
+            if not assigned:
+                row.update(state='needs_builder', reason=report['summary'], capture_authorized=False)
+                return None
+            controls = [dict(recipe=assigned, status='no_program')]
+        questions = ['does the target of the candidate recipe reproduce the missing record class?']
+    lacking = [c for c in controls if c['status'] != 'complete']
+    if not lacking:
+        row.update(state='no_capture', reason=report['summary'])
+        return None
+    names = [c['recipe'] for c in lacking]
+    require(all(map(valid_recipe, names)) and len(names) == len(set(names)), 'invalid or duplicate recipe')
+    for control in lacking:
+        require(control['status'] in ('request', 'held', 'no_program'), 'unknown control status')
+        missing = control.get('missing', CONTRASTS)
+        require(missing and set(missing) <= set(CONTRASTS), 'invalid missing controls')
+    return dict(report, finding=dict(controls=lacking, candidates=names)), questions
+
 
 def explanations(report):
     """List the fields that still explain the choice of recipe, or raise why no capture can tell them apart."""
@@ -324,6 +372,9 @@ def design(chosen, report, open_, basis):
                 leaves_open=[name + ': two recipes can contradict it but not prove it' for name in leads], accept=ACCEPT, falsify=FALSIFY,
                 custody='reserved cases were frozen here before any capture; their results are never opened by this queue and never enter a roster',
                 capture_authorized=False, native_acceptance='not_established')
+    if report['decision'] in ('incomplete_controls', 'missing_primitive'):
+        body['falsify'] = FALSIFY[:2] + ['the intended driving value does not follow the edit',
+                                        'the target record class is absent from the returned saves']
     return dict(body, id=digest(body))
 
 
@@ -452,7 +503,7 @@ def collect(cfg):
         if request['root'] in back and json.loads(pinned(*back[request['root']]))['request'] == name:
             outcomes[name] = 'returned', 'the verified training saves are part of the gap record'
             continue
-        if any(request[k] != v for k, v in pins.items()):
+        if ('primitive_route' in request and request['primitive_route'] != route(chosen, request['root'])) or any(request[k] != v for k, v in pins.items()):
             continue
         if not path.is_file():
             outcomes[name] = 'queued', 'the registry has not reported on this request'
@@ -493,25 +544,32 @@ def advance(config_path, report, outcomes, checkpoint=None):
         previous = {}
     pins = pins_of(chosen)
     requests, waiting = records(queue / 'Requests'), {row['id']: row for row in report['blocked'] if row['state'] == 'waiting_evidence'}
+    waiting.update({entry['id']: entry for entry in report.get('experiment_reports', [])})
     keep, rows, fresh = set(), [], []
     for item in items:
         root, entry = root_of(item['identity']), waiting.get(item['id'])
         own = [name for name, r in requests.items() if r['root'] == root]
         row = {'gap': item['gap'], 'root': root, 'decision': item['decision'], 'request': None}
+        if item['decision'] in ('missing_primitive', 'incomplete_controls'):
+            row['recipe'] = item['recipe']
         if item['identity'].get('returned'):
             keep.update(own)
-            rows.append(dict(row, state='returned', request=own[0] if own else None, reason='the gap was given its captures' if entry is None else
-                             'the returned captures did not settle the gap, and one gap state gets one experiment: ' + entry['reason'][:600]))
+            rows.append(dict(row, state='returned', request=own[0] if own else None, reason='the gap was given its captures' if entry is None or entry['state'] == 'completed' else
+                             'the returned captures did not settle the gap, and one gap state gets one experiment: ' + entry.get('reason', 'no evidence attached')[:600]))
             continue
         if entry is None:
             # The attempt has not finished, so nothing says that its evidence changed.
-            keep.update(name for name in own if all(requests[name][k] == v for k, v in pins.items()))
+            keep.update(name for name in own if ('primitive_route' not in requests[name] or requests[name]['primitive_route'] == route(chosen, root))
+                        and all(requests[name][k] == v for k, v in pins.items()))
             continue
         path = next((e for e in entry.get('evidence', ()) if Path(e['path']).name == 'Decision.json'), None)
         if path is None:
-            rows.append(dict(row, state='refused', reason='the gap has no decision report that names what to capture: ' + entry['reason'][:600]))
+            rows.append(dict(row, state='refused', reason='the gap has no decision report that names what to capture: ' + entry.get('reason', 'no evidence attached')[:600]))
             continue
         basis = dict(pins, root=root, report_sha256=path['sha256'], reader_revision=item['pins']['reader_revision'], rule_sha256=item['identity']['rule_sha256'])
+        if item['decision'] in ('missing_primitive', 'incomplete_controls'):
+            row['report'] = path
+            basis['primitive_route'] = route(chosen, root)
         row['basis'] = digest(basis)
         current = next((name for name in own if all(requests[name][k] == v for k, v in basis.items())), None)
         if current:
@@ -548,8 +606,11 @@ def advance(config_path, report, outcomes, checkpoint=None):
             continue
         try:
             decision = json.loads(pinned(evidence['path'], evidence['sha256']))
-            request = design(chosen, decision, explanations(decision), basis)
-        except (Refused, KeyError, TypeError) as error:
+            plan = targets(decision, row, basis.get('primitive_route'))
+            if plan is None:
+                continue
+            request = design(chosen, *plan, basis)
+        except (Refused, KeyError, TypeError, AttributeError, json.JSONDecodeError, FileNotFoundError) as error:
             row.update(state='refused', reason=str(error) if isinstance(error, Refused) else 'malformed decision report: ' + repr(error))
             continue
         if request['planned_captures'] > left:
