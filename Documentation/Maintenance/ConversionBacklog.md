@@ -153,6 +153,7 @@ Integrate geometric construction from [#237](https://github.com/TryUniCAD/Kit/pu
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#992](https://github.com/TryUniCAD/Kit/pull/992) at `de36003740a6640021fc2f0f56b11d85156df4ce`. Match the measured encoder even on hosts with a different default. The strict geometry scope remains the generated circle and full ellipse.
 On 2027-01-02, integrate [#992](https://github.com/TryUniCAD/Kit/commit/c18fb3824d4783ac7e3f9766402da0a83f702e52). Retain the joined stock route and common source validation. Include the unrounded millimetre quotient in the exact search for a binary centre. Retain the five original circle and three ellipse cases and add one offset circle. Earlier Windows results remain bound to their original revision.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/b2d2ce8c42ce40d555c1f8993cf6f34f0f87ff50) after the [chamfer note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53302296880/job/165070636147). The product and integration source are unchanged.
 
 ### B08-ConicProfileEdit
 
@@ -163,6 +164,7 @@ This SDK child uses [#987](https://github.com/TryUniCAD/Kit/pull/987) and [#988]
 Existing measured Front Plane profiles only. No native session reserved. B-rep work and new catalogue qualification stay open.
 On 2027-01-02, integrate [#991](https://github.com/TryUniCAD/Kit/pull/991) at `83f9bc565b32f6fbd7687672aebf36dd8eee9481`. The original conic profile and chamfer face markers still require independent source regeneration. Earlier evidence remains specific to the four files.
 On 2027-01-02, integrate [#991](https://github.com/TryUniCAD/Kit/commit/7257f5f43ec74fc5af72624524a153fd1811e224). Keep the measured directions of both ellipses across the revised SDK transport and encoder startup checks. The four measured outputs and the profile edits are unchanged. Earlier Windows results remain bound to their original revision.
+Integrate [the revised parent](https://github.com/TryUniCAD/Kit/commit/2e9fcb96ec7d16ed6158865a5dcae833446ed14f) after the [chamfer note directory limit](https://github.com/TryUniCAD/Kit/actions/runs/53302296880/job/165070636147). The product and integration source are unchanged.
 
 ### B08-ChamferDistanceEdit
 
