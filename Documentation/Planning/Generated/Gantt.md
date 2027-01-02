@@ -85,6 +85,15 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
+  B10-MeasuredPartJson --> B10-GeneratedPartJson
+  A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-ColdProcess["B08-ColdProcess: Reconstruct measured SOLIDWORKS parts from JSON in a fresh guarded process"]
+  B08-MeasuredDocumentWrite --> B08-ColdProcess
+  B08-ConfigGrammar["B08-ConfigGrammar: Keep the SOLIDWORKS part layout grammar available during guarded readback"]
+  B08-MeasuredDocumentWrite --> B08-ConfigGrammar
+  A12-PartObservationEvidence["A12-PartObservationEvidence: Preserve SOLIDWORKS part batch edit and reopen evidence"]
+  A03 --> A12-PartObservationEvidence
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
   B08-JoinedAxisRead["B08-JoinedAxisRead: Recover the generated finite axis and its support planes on joined stock"]
@@ -204,18 +213,9 @@ flowchart LR
   Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
   ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
   ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
-  ReaderWriterSwarmDelivery["ReaderWriterSwarmDelivery: Coordinate complete reader and writer implementation"]
-  SwarmSolidworksClosure["SwarmSolidworksClosure: Implement SOLIDWORKS reader and writer semantic closure"]
-  A04 --> SwarmSolidworksClosure
-  A12 --> SwarmSolidworksClosure
   SwarmFusionClosure["SwarmFusionClosure: Implement Fusion reader and writer semantic closure"]
   A05 --> SwarmFusionClosure
   A11 --> SwarmFusionClosure
-  SwarmSharedClosure["SwarmSharedClosure: Implement shared conversion and independent native verification"]
-  A03 --> SwarmSharedClosure
-  A06 --> SwarmSharedClosure
-  A08 --> SwarmSharedClosure
-  A13 --> SwarmSharedClosure
   A16-DecodedReadWrite20261127["A16-DecodedReadWrite20261127: Decoded SOLIDWORKS and Fusion SDK/CLI read write programme"]
   A04 --> A16-DecodedReadWrite20261127
   A05 --> A16-DecodedReadWrite20261127
@@ -244,6 +244,15 @@ flowchart LR
   PrQueueTimingProbe20261203["PrQueueTimingProbe20261203: Measure unchanged PR CI and merge-queue paths after native shard expansion"]
   NativeQueueFanout20261203["NativeQueueFanout20261203: Shorten native queue work through eight-way exact-once sharding"]
   ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
+  ReaderWriterSwarmDelivery["ReaderWriterSwarmDelivery: Coordinate complete reader and writer implementation"]
+  SwarmSolidworksClosure["SwarmSolidworksClosure: Implement SOLIDWORKS reader and writer semantic closure"]
+  A04 --> SwarmSolidworksClosure
+  A12 --> SwarmSolidworksClosure
+  SwarmSharedClosure["SwarmSharedClosure: Implement shared conversion and independent native verification"]
+  A03 --> SwarmSharedClosure
+  A06 --> SwarmSharedClosure
+  A08 --> SwarmSharedClosure
+  A13 --> SwarmSharedClosure
   A08b-DisjointValidation["A08b-DisjointValidation: Frozen exposure gate for independent registered decoder validation"]
   A08 --> A08b-DisjointValidation
   A08-NativePendingContention["A08-NativePendingContention: Retain pending native work during sqlite contention"]

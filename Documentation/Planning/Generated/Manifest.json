@@ -1,14 +1,14 @@
 {
-  "MainRevision": "b915be6391cdb79542501131fd113bdfd0a12bd4",
+  "MainRevision": "0e34081d5f5e977aa080b070a18d3f786db9dcdd",
   "ObservedOn": "2027-01-02",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "482d3f83d83c601c2725d4810002b962f6cf2f6659d74f3ae5948d895b6907bc",
+    "Documentation/Planning/Links.json": "6077aea7be69d0a1cbe0aecdc3e68663d7d3abfa5b3c47282168a7ceb02fbd1d",
     "Documentation/Planning/SupplementalLinks.json": "319cd40351ce49cd139fdc9a2dd179f545f45cc3191ac6629a003c0601369712",
-    "Documentation/Planning/PullRequests.json": "211a174c7bfffc572ee4bd54f1fa4762d5028fc68dd85131f9569b448e6f6151",
+    "Documentation/Planning/PullRequests.json": "8877341c0c2a2cf4c430a24ceb09a19f66b274784059a110dbf47af715affcc4",
     "Documentation/Planning/SdkScopes.json": "3881e7e691d50afa7529b4325982e28b8e04fe546457085dd69cf46234bcf555",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
-    "Documentation/Maintenance/ConversionBacklog.md": "cbc600c0fb4edbbc083489fe281588f302340ad2c5b1b5551c0ce19b990c727f",
-    "Documentation/Reference/Research/AutomationSteps.md": "bc9d2f0e4059c0dd992072c7c8e6b918bba5dfb43b22d2489a6d0735a5c39c05",
+    "Documentation/Maintenance/ConversionBacklog.md": "a99c701c486170dda72a87781662af3b001a803f6292f4424eb04d8604f941ce",
+    "Documentation/Reference/Research/AutomationSteps.md": "1156472d50bc5f0866a3c8d4a97feb4b30fcd1acdef365e0feea668414731e79",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
     "re/automation/Planning/Board/Board.jsx": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e",
@@ -21,10 +21,10 @@
     "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
     "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 204,
+  "ParentTasks": 208,
   "RegisterRows": 90,
   "Scopes": 4580,
-  "OpenPullRequests": 188,
-  "DeliveryRecords": 441,
-  "ProseClaims": 227
+  "OpenPullRequests": 190,
+  "DeliveryRecords": 446,
+  "ProseClaims": 231
 }
