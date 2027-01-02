@@ -52,12 +52,12 @@ def repair_tooling(root, source, digest, store, profile, state, native_base, sto
     try:
         if guard is not None:
             guard()
-        return repair_locked(root, source, digest, store, profile, state, native_base, stop)
+        return repair_locked(root, source, digest, store, profile, state, native_base, stop, guard=guard, waiting=waiting)
     finally:
         os.close(descriptor)
 
 
-def repair_locked(root, source, digest, store, profile, state, native_base, stop):
+def repair_locked(root, source, digest, store, profile, state, native_base, stop, *, guard, waiting):
     from EncoderRoundTrip.CatalogueProgramme import revision
 
     base = revision(root)
