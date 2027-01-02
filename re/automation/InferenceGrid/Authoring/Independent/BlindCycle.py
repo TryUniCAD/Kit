@@ -44,12 +44,17 @@ def WriteOnce(path, record):
                 "cycle artifact changed")
 
 
-def Projections(targets, models):
+def Projections(targets, models, control_tokens):
+    from convert.adapters.solidworks import SldprtArchive
     from convert import open_document
     result = {}
     for pin,path in sorted(targets.items()):
         raw = Path(path).read_bytes()
         Require(sha256(raw).hexdigest() == pin, "working source changed")
+        Require("archive:" + pin not in control_tokens, "working source overlaps controls")
+        resolved = SldprtArchive.from_bytes(raw).streams["Contents/Config-0-ResolvedFeatures"]
+        Require("resolved:" + sha256(resolved).hexdigest() not in control_tokens,
+                "working resolved features overlap controls")
         doc = open_document(raw, source_format="solidworks.sldprt", strict=True,
                             include_brep=False, include_tessellation=False)
         owners = []
@@ -140,5 +145,5 @@ def Cycle(profile, prepared, source_row, store_path, targets):
         m.get("status") == "qualified_candidate" and any(
             all(m[k] == prior[k] for k in ("shape","field","scalar_name","build"))
             for prior in frozen_model["model"]["models"]) for m in proof["models"]), "invalid qualification")
-    return dict(status="qualified_candidate", models=proof["models"], targets=Projections(targets,proof["models"]),
+    return dict(status="qualified_candidate", models=proof["models"], targets={},
                 publication=False, native_acceptance="not_established", capture_authorized=False)
