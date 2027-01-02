@@ -14,6 +14,7 @@ from tests.Convert.Solidworks.Drawing.Orientation.RotationInputs import (
     MakeIdentity,
     MakeTurn,
     OrientDrawing,
+    OverlapDrawing,
 )
 
 
@@ -139,3 +140,13 @@ def TestScaleBand(Scale: float, Effective: float) -> None:
     Projected = Result.Project(SpaceVector(0.505, 0.015, -0.01))
     assert Projected.x == 0.125 + 0.5 * Effective
     assert Projected.y == 0.0625
+
+
+# valid framing bytes can complete an otherwise truncated near-zero direction or near-unit factor
+@TestMark.parametrize("Explicit", (False, True))
+@TestMark.parametrize("AtStart", (False, True))
+def TestPoseBounds(Explicit: bool, AtStart: bool) -> None:
+    Payload = OverlapDrawing(Explicit, AtStart)
+    assert len(InspectViews(Payload).Positions) == 1
+    with RaisesError(ValueError):
+        _ = InspectRotation(Payload)
