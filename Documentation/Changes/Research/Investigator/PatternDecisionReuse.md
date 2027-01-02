@@ -11,4 +11,4 @@ failure grouping and native recipe inventory were reusable across the
 change. After the fix, both required revalidation and the unchanged
 revision still reused both. This checks decision history only.
 
-See [the dependency gap](../../../Gotchas/Research/Investigator/PatternPolicyReuse.md).
+See [the dependency gap](../../../Gotchas/Research/Investigator/Policies/PatternPolicyReuse.md).

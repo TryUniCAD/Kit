@@ -44,7 +44,8 @@ def CheckOverlap(
     OriginalReceipt = None
     if LegacyStart:
         Legacy = RunProcess(
-            [Entry for Entry in Command if Entry != "--capture-priority"] + StartArgs,
+            [Entry for Entry in Command if Entry != "--capture-priority"]
+            + ["--offline", "--catalogue", "fixture"],
             cwd=TmpPath,
             env=EnvValue,
             check=False,

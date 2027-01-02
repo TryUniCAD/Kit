@@ -1,0 +1,690 @@
+{
+  "revision": "4ad214c2075e91fea1498d2dde63824a95f99583",
+  "runtime": "3.13.0",
+  "corpus": "354e443f662586f8104da3589f4f95f2d28275e7",
+  "stage": "saved positions in stream order with single-view ownership",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "angled.SLDDRW",
+      "source": "6589374b33a1cd22adfa220868724e8129bc004ed7dc44a437924c54e200b278",
+      "display": "bee262b6ef5520b2e565f4f7fd4eb22fe702febfb84c2c62ac901a480b2369f3",
+      "view_json": "26e37f90eff6ec960c625042e524932c25323586de391ac8ebaecc8ca8985a5f",
+      "prior_fields": "9ad32326d1cf4456469d3c0663fdda7d745747b1db13810377ea942cbe7e9e12",
+      "sheets": 1,
+      "sole_owner": null,
+      "positions": [
+        {
+          "Offset": 3334,
+          "CenterX": 0.12,
+          "CenterY": 0.23,
+          "Scale": 1.0,
+          "LowerX": 0.089182,
+          "LowerY": 0.20218200000000006,
+          "UpperX": 0.15081799999999998,
+          "UpperY": 0.25781800000000005,
+          "ModelCenter": {
+            "x": 0.0185,
+            "y": 0.013499999999999998,
+            "z": 0.0065
+          },
+          "ModelMinimum": {
+            "x": -0.008,
+            "y": -0.010000000000000002,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.045,
+            "y": 0.037,
+            "z": 0.013
+          }
+        },
+        {
+          "Offset": 4035,
+          "CenterX": 0.24,
+          "CenterY": 0.23,
+          "Scale": 1.0,
+          "LowerX": 0.2291819999999999,
+          "LowerY": 0.20218200000000006,
+          "UpperX": 0.2508180000000001,
+          "UpperY": 0.25781800000000005,
+          "ModelCenter": {
+            "x": 0.0185,
+            "y": 0.013499999999999998,
+            "z": 0.0065
+          },
+          "ModelMinimum": {
+            "x": -0.008,
+            "y": -0.010000000000000002,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.045,
+            "y": 0.037,
+            "z": 0.013
+          }
+        },
+        {
+          "Offset": 5496,
+          "CenterX": 0.12,
+          "CenterY": 0.12,
+          "Scale": 1.0,
+          "LowerX": 0.09234747622084395,
+          "LowerY": 0.08302255707561017,
+          "UpperX": 0.14765252377915603,
+          "UpperY": 0.1569774429243898,
+          "ModelCenter": {
+            "x": 0.0185,
+            "y": 0.013499999999999998,
+            "z": 0.0065
+          },
+          "ModelMinimum": {
+            "x": -0.008,
+            "y": -0.010000000000000002,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.045,
+            "y": 0.037,
+            "z": 0.013
+          }
+        }
+      ]
+    },
+    {
+      "name": "coincident.SLDDRW",
+      "source": "4fec078b7a8a3a896f049f1e91d50e1419101c8990b4c64bf7fe0193821e948b",
+      "display": "d2bf7fd3fdf2003556ff6b70f2de8eb36ecc94a42adad843bdfe1a75f2c2ec13",
+      "view_json": "d451f5d621a5075d05f84021e03d93a0afeef63aea64a1d02658aa2f18043415",
+      "prior_fields": "745cc427fba4b728564490bc52d8a70a4d7c4ad7f88b3e4bcfe0e43c2879eb5d",
+      "sheets": 2,
+      "sole_owner": null,
+      "positions": [
+        {
+          "Offset": 45089,
+          "CenterX": 0.11,
+          "CenterY": 0.23,
+          "Scale": 2.0,
+          "LowerX": 0.058682,
+          "LowerY": 0.19368200000000002,
+          "UpperX": 0.161318,
+          "UpperY": 0.266318,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        },
+        {
+          "Offset": 45790,
+          "CenterX": 0.11,
+          "CenterY": 0.23,
+          "Scale": 2.0,
+          "LowerX": 0.058682,
+          "LowerY": 0.2166819999999999,
+          "UpperX": 0.161318,
+          "UpperY": 0.24331800000000012,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        }
+      ]
+    },
+    {
+      "name": "large.SLDDRW",
+      "source": "352b2fa5c195f42b7436195fc8566937de85353cfb7645de150bc28383d72f8a",
+      "display": "0a7a83bc211a175f134a5341a6c2337370feebe9e5d5891f0d3af33f6d825175",
+      "view_json": "eefb96904a616e9ac33df48d34210be6100fb7dda4c02e5451ae76640e10646b",
+      "prior_fields": "688b202b7cb6bfe81da2e17cc302b592f5732fc23023ea2cdf3dbc881a9d4e8d",
+      "sheets": 1,
+      "sole_owner": {
+        "sheet": "Sheet1",
+        "view": "Drawing View1",
+        "ratio": 2.0
+      },
+      "positions": [
+        {
+          "Offset": 44899,
+          "CenterX": 1.1,
+          "CenterY": 0.4,
+          "Scale": 2.0,
+          "LowerX": 1.0486820000000001,
+          "LowerY": 0.363682,
+          "UpperX": 1.151318,
+          "UpperY": 0.43631800000000004,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        }
+      ]
+    },
+    {
+      "name": "minimal.SLDDRW",
+      "source": "0ee3050574c37cea9e09fdf9ed5c9c463bd89608f325098ec1cb58d5bd8fcd91",
+      "display": "65d4db8b4e50ef290c94e8e0df593b05ccf518254764000d16eca2db128dbff9",
+      "view_json": "8f4158e9fa7df1570218608c268747bdf576a5372f6559c8d32111e48396e173",
+      "prior_fields": "e2de3e902bc183f0d54ca6300fb7ed55db5b59f7afc8e173d6d3e28d0229b3d1",
+      "sheets": 1,
+      "sole_owner": null,
+      "positions": [
+        {
+          "Offset": 3334,
+          "CenterX": 0.16,
+          "CenterY": 0.16,
+          "Scale": 2.0,
+          "LowerX": 0.108682,
+          "LowerY": 0.123682,
+          "UpperX": 0.211318,
+          "UpperY": 0.196318,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0085
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.017
+          }
+        },
+        {
+          "Offset": 4735,
+          "CenterX": 0.16,
+          "CenterY": 0.25,
+          "Scale": 2.0,
+          "LowerX": 0.108682,
+          "LowerY": 0.22868199999999989,
+          "UpperX": 0.211318,
+          "UpperY": 0.2713180000000001,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0085
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.017
+          }
+        }
+      ]
+    },
+    {
+      "name": "multisheet.SLDDRW",
+      "source": "75069d8d44d2ade72431dba0930d2bd8fbe7c657543221dd53c549570e00186f",
+      "display": "382b6bd5885d4fbf3454eeb281123ce4efa3be5b8fc97012e6e4c314755cd21e",
+      "view_json": "dad4e9c1233fde0d96f0f9f9f0121f86c38004aeebd9ddf00a7a0341586a85d8",
+      "prior_fields": "35ca63754461beda16ed85b3a89a9904a35b48968038729d794002e70a0eccf0",
+      "sheets": 2,
+      "sole_owner": null,
+      "positions": [
+        {
+          "Offset": 45089,
+          "CenterX": 0.11,
+          "CenterY": 0.23,
+          "Scale": 2.0,
+          "LowerX": 0.058682,
+          "LowerY": 0.19368200000000002,
+          "UpperX": 0.161318,
+          "UpperY": 0.266318,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        },
+        {
+          "Offset": 46436,
+          "CenterX": 0.16,
+          "CenterY": 0.16,
+          "Scale": 2.0,
+          "LowerX": 0.108682,
+          "LowerY": 0.1466819999999999,
+          "UpperX": 0.211318,
+          "UpperY": 0.1733180000000001,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        }
+      ]
+    },
+    {
+      "name": "orient-front.SLDDRW",
+      "source": "265d43ab8e9afcf2a9468f2ae7284ba77621b400498c634a2a5f0a5203395404",
+      "display": "f7619716b9f5f9f2505fdbd441f41de6a1ff8118b3a009f14823aeb4b36ef497",
+      "view_json": "6ce0be70dd626d66330baacff174895d49b9878c778efb467832de42969fbbab",
+      "prior_fields": "e6f78cf51d4c836ed47f5877b0f03f6a284455194641a56ac9338e8f068a3aa0",
+      "sheets": 1,
+      "sole_owner": {
+        "sheet": "Sheet1",
+        "view": "Drawing View1",
+        "ratio": 2.0
+      },
+      "positions": [
+        {
+          "Offset": 3334,
+          "CenterX": 0.11,
+          "CenterY": 0.23,
+          "Scale": 2.0,
+          "LowerX": 0.058682,
+          "LowerY": 0.19368200000000002,
+          "UpperX": 0.161318,
+          "UpperY": 0.266318,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        }
+      ]
+    },
+    {
+      "name": "orient-iso.SLDDRW",
+      "source": "6817e4c4add13e20b376f9a3a66d9ced6f38a596d5e083630e10a20d1991e29d",
+      "display": "79a9fe50e10efb6db6fc26b455238f8e47d0f32567ab41d9b44efd09ca8422c1",
+      "view_json": "1efadc113f3bb8b09521340ed4a4a5a912740ea1630feea5f96cacda49bf9247",
+      "prior_fields": "618e7356e69f56054514c2b2a36a4f8124014043e69188347dae767bda3fefa1",
+      "sheets": 1,
+      "sole_owner": {
+        "sheet": "Sheet1",
+        "view": "Drawing View1",
+        "ratio": 2.0
+      },
+      "positions": [
+        {
+          "Offset": 3406,
+          "CenterX": 0.11,
+          "CenterY": 0.23,
+          "Scale": 2.0,
+          "LowerX": 0.06608402025355338,
+          "LowerY": 0.17669326688862014,
+          "UpperX": 0.1539159797464466,
+          "UpperY": 0.2833067331113799,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        }
+      ]
+    },
+    {
+      "name": "orient-right.SLDDRW",
+      "source": "037c941d72e024dbd14db9b95c9524803f8699ed5978ba0fed1d9960af3aad81",
+      "display": "ddcbc319ad5a06b900d1367713d427fe9d08b4219b19b1984720b436ec33d313",
+      "view_json": "01a37f683762990df9b9abaa16e5654154dbbd577731724126a2b7a952b40742",
+      "prior_fields": "c191744f7c96da0e3a6477575f00e079e1a100bd827a2db54aed2a877169fa67",
+      "sheets": 1,
+      "sole_owner": {
+        "sheet": "Sheet1",
+        "view": "Drawing View1",
+        "ratio": 2.0
+      },
+      "positions": [
+        {
+          "Offset": 3406,
+          "CenterX": 0.11,
+          "CenterY": 0.23,
+          "Scale": 2.0,
+          "LowerX": 0.09668199999999984,
+          "LowerY": 0.19368200000000002,
+          "UpperX": 0.12331800000000016,
+          "UpperY": 0.266318,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        }
+      ]
+    },
+    {
+      "name": "orient-top.SLDDRW",
+      "source": "46f81a8a3dea768bbb589ffe79cabe77f15f37e618f05fc16a65f6d174a9a01a",
+      "display": "fe0cdcd56f2887911c70fb9d00bff1b92b6ddb453ebe9913beac7ddb1e858c07",
+      "view_json": "f7df847fb57556fc9cc29e8297973fadde32951ae9be002debdb3a6f36efec6d",
+      "prior_fields": "5e925bcb2264be4451c02e3a52e3a8b4bb994edbc8783a60b769bd43a7b0a38b",
+      "sheets": 1,
+      "sole_owner": {
+        "sheet": "Sheet1",
+        "view": "Drawing View1",
+        "ratio": 2.0
+      },
+      "positions": [
+        {
+          "Offset": 3406,
+          "CenterX": 0.11,
+          "CenterY": 0.23,
+          "Scale": 2.0,
+          "LowerX": 0.058682,
+          "LowerY": 0.2166819999999999,
+          "UpperX": 0.161318,
+          "UpperY": 0.24331800000000012,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        }
+      ]
+    },
+    {
+      "name": "projected.SLDDRW",
+      "source": "15dfd01ea6f1070db57e6cc570acd2ebfc73b62bfa1fe916b7469a9674da3bbd",
+      "display": "8f8b81ad8dc663aaf07c7a2c9f74af0c8f4ed9bd4d89f4699ab46a76c54a7e2f",
+      "view_json": "9a90e9ddee36c8bd4d3b73d4f22067dace9cfff8fc9b90ecbcbff6a2b446efec",
+      "prior_fields": "6dc108ffccc123171ace28e76016fa1cae488f366fce96944880cf68e84544d8",
+      "sheets": 1,
+      "sole_owner": null,
+      "positions": [
+        {
+          "Offset": 3334,
+          "CenterX": 0.1,
+          "CenterY": 0.15,
+          "Scale": 2.0,
+          "LowerX": 0.048682,
+          "LowerY": 0.11368199999999999,
+          "UpperX": 0.151318,
+          "UpperY": 0.18631799999999998,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        },
+        {
+          "Offset": 4035,
+          "CenterX": 0.2,
+          "CenterY": 0.15,
+          "Scale": 2.0,
+          "LowerX": 0.18668199999999985,
+          "LowerY": 0.11368199999999999,
+          "UpperX": 0.21331800000000017,
+          "UpperY": 0.18631799999999998,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        }
+      ]
+    },
+    {
+      "name": "scale3.SLDDRW",
+      "source": "cc74500c995489fb3979d28374778a3a5635032e7447dfa189adf9b697ce2432",
+      "display": "b55a8d8adb316f4f45d0b559fecf8a261c7051dac3c4754d221410515fd1a37a",
+      "view_json": "697aae3a9cde88a890588ad5c8a20ee8e7ed6dfb624d40b2015dd2a05819ae81",
+      "prior_fields": "d2f29745798dfa64eaf407592853e6420fb7ada8b604b64ed60745ee5ed1df4e",
+      "sheets": 1,
+      "sole_owner": {
+        "sheet": "Sheet1",
+        "view": "Drawing View1",
+        "ratio": 2.0
+      },
+      "positions": [
+        {
+          "Offset": 3334,
+          "CenterX": 0.11,
+          "CenterY": 0.23,
+          "Scale": 3.0,
+          "LowerX": 0.03518199999999999,
+          "LowerY": 0.177682,
+          "UpperX": 0.18481799999999998,
+          "UpperY": 0.28231799999999996,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        }
+      ]
+    },
+    {
+      "name": "standard.SLDDRW",
+      "source": "83f1d2ffa2b4cd3002fcf8072997b6ebfb2faaf8482338b8a462331d5e87e173",
+      "display": "4f851e8a40daccf833c2e5e9965685dbf4dfef32315ec2a487f4f78c587d099c",
+      "view_json": "3be608ea9d3f25e24bca8bcec21e49dcd667e0b68f297e85b026a80f756205a5",
+      "prior_fields": "7d5befc29dc365b0fffee24d47b24c29b6dda8a8b2d9f208e6e6eda35e151a45",
+      "sheets": 1,
+      "sole_owner": null,
+      "positions": [
+        {
+          "Offset": 3334,
+          "CenterX": 0.11,
+          "CenterY": 0.23,
+          "Scale": 2.0,
+          "LowerX": 0.058682,
+          "LowerY": 0.19368200000000002,
+          "UpperX": 0.161318,
+          "UpperY": 0.266318,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        },
+        {
+          "Offset": 4035,
+          "CenterX": 0.22,
+          "CenterY": 0.11,
+          "Scale": 2.0,
+          "LowerX": 0.168682,
+          "LowerY": 0.09668199999999988,
+          "UpperX": 0.271318,
+          "UpperY": 0.12331800000000012,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        },
+        {
+          "Offset": 4736,
+          "CenterX": 0.11,
+          "CenterY": 0.23,
+          "Scale": 2.0,
+          "LowerX": 0.09668199999999984,
+          "LowerY": 0.19368200000000002,
+          "UpperX": 0.12331800000000016,
+          "UpperY": 0.266318,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        },
+        {
+          "Offset": 6191,
+          "CenterX": 0.22,
+          "CenterY": 0.23,
+          "Scale": 2.0,
+          "LowerX": 0.1760840202535534,
+          "LowerY": 0.17669326688862014,
+          "UpperX": 0.2639159797464466,
+          "UpperY": 0.2833067331113799,
+          "ModelCenter": {
+            "x": 0.018500000000000003,
+            "y": 0.016,
+            "z": 0.0045
+          },
+          "ModelMinimum": {
+            "x": -0.005,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ModelMaximum": {
+            "x": 0.042,
+            "y": 0.032,
+            "z": 0.009
+          }
+        }
+      ]
+    }
+  ]
+}
