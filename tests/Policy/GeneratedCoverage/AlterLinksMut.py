@@ -17,7 +17,7 @@ def AlterLinksMut(TempPath: Path, CaseName: str) -> None:
         LinkData["ExtraTasks"][0]["Exit"] += "x" * 160001
     if CaseName == "budget":
         LinkData["ExtraTasks"][0]["Exit"] += " Coverage process budget boundary" + (
-            "&" * 20000
+            "&" * 15000 + "|" * 27000
         )
     if CaseName.startswith("view"):
         TaskData = LinkData["ExtraTasks"][0]
