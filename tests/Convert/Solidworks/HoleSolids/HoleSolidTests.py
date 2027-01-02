@@ -11,7 +11,7 @@ from tests.Convert.Solidworks.HoleSolids.CheckHoleShell import CheckHoleShell
 
 
 # the solved and design only projections must agree on every driving input after neutral serialization
-def CheckPreview(Sizes: SimpleHoleSpec) -> CadDocument:
+def AssertPreview(Sizes: SimpleHoleSpec) -> CadDocument:
     Design = PreviewHole(Sizes, IncludeBrep=False)
     Solved = PreviewHole(Sizes)
     assert Design.brep is None and Design.bodies[0].topology == TopologyCounts()
@@ -36,8 +36,8 @@ def CheckPreview(Sizes: SimpleHoleSpec) -> CadDocument:
 @MarkTests.parametrize("Depth", (5.0, None), ids=("blind", "through"))
 def TestHoleWitness(Diameter: float, Edited: float, Depth: float | None) -> None:
     Sizes = SimpleHoleSpec(40.0, 20.0, 10.0, 10.0, 10.0, Diameter, Depth)
-    Before = CheckPreview(Sizes)
-    After = CheckPreview(ReplaceValue(Sizes, Diameter=Edited))
+    Before = AssertPreview(Sizes)
+    After = AssertPreview(ReplaceValue(Sizes, Diameter=Edited))
     assert Before.source.sha256 != After.source.sha256
     assert Before.selections == After.selections
     assert Before.bodies[0].topology.volume != After.bodies[0].topology.volume
@@ -55,4 +55,4 @@ def TestHoleWitness(Diameter: float, Edited: float, Depth: float | None) -> None
     ),
 )
 def TestHoleOffset(Sizes: SimpleHoleSpec) -> None:
-    _ = CheckPreview(Sizes)
+    _ = AssertPreview(Sizes)
