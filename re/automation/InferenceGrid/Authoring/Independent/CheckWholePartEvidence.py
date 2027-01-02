@@ -12,6 +12,82 @@ from GapProgress import advance, GapIntake
 from WholePartEvidence import AUDITS, CONTROL
 
 
+def simulate(save, identity, original, output, before, after, *, offset=0, two_bodies=False, lose_body=False):
+    revision, source = identity['revision'], original['sha256']
+    audits = {}
+    extras = dict(C2=dict(clean_output_sha256=output['sha256']),
+                  C3=dict(dropped=[], missing=[], unresolved=[], capabilities=dict.fromkeys('features sketches parameters constraints planes origin bodies geometry'.split(), 'passed')),
+                  C10=dict(training=['f' * 64], blind=['d' * 64], unvalidated_rules=[]),
+                  C11=dict(unmapped_fields=[], findings=['re/Simulated.md']),
+                  regression=dict(before=before, after=after, regressions=[]))
+    for key, name in AUDITS.items():
+        audits[key] = save(key + '.json', dict(scope=identity, audit=name, status='passed', failures=[],
+                          owner='simulation', evidence=[save('re/Simulated.md' if key == 'C11' else key + '.log', name)], **extras.get(key, {})))
+
+    def state(depth):
+        result = dict(features=[dict(name='Boss', type='Boss', suppressed=False, health=0, message='')], sketches=[dict(name='Profile')], configuration='Default',
+                    bodies=[dict(geometry=dict(faces=[dict(kind='plane')], vertices_mm=[[0, 0, depth]], edges=[dict(length=depth)]), faces=1, edges=1, vertices=1, volume_mm3=800 * depth, center_mm=[20, 10, depth / 2])],
+                    parameters=[dict(name='Depth', unit='m', driving=True, value=depth / 1000)],
+                    semantics=dict(schema=1, gaps=[], sketches=[dict(name='Profile', entities=[dict(kind='circle')])], features=[dict(name='Boss')],
+                                   parameters=[dict(name='Depth', role='driving', expression=None)]))
+
+        if multiple:
+            result['bodies'].append(dict(result['bodies'][0], center_mm=[80, 10, depth / 2]))
+        return result
+
+    def measure(name, pin, depth, edits, pid):
+        return save(name + '.json', dict(application='solidworks', pid=pid + offset, nonce=str(offset) + name, build='simulation',
+                    status='measured', source_sha256=pin, load_errors=[], load_warnings=[], documents_after=0,
+                    opened=state(depth), rebuilt=state(depth), edits=edits))
+
+    ok = dict(status='passed', measurement_status='passed', full_semantics_verified=True)
+    def checks(depth):
+        actual = dict(body_count=1, volume_mm3=800 * depth, center_mm=[20, 10, depth / 2],
+                      body_geometry=dict(depth=depth), parameter_names=['Depth'], feature_tree=[['Boss', False]],
+                      feature_types=['Boss'], semantic_features_inventory=['Boss'], semantic_sketches_inventory=['Profile'],
+                      semantic_parameters_inventory=['Depth'])
+        measured = state(depth)
+        actual.update(active_configuration='Default', body_geometry=measured['bodies'][0]['geometry'],
+                      body_topology=dict(faces=1, edges=1, vertices=1))
+        actual['parameter:Depth'] = depth
+        for group in ('features', 'sketches', 'parameters'):
+            for row in measured['semantics'][group]:
+                actual[f"semantic_{group}:{row['name']}"] = row
+        for side in ('native', 'decoded'):
+            for label in ('sketch:Profile:entity_identity', 'brep:vertices_mm:identity', 'brep:edges:identity'):
+                actual[side + ':' + label] = True
+        if multiple:
+            bodies = measured['bodies']
+            actual.update(body_count=len(bodies), volume_mm3=sum(body['volume_mm3'] for body in bodies))
+            for key in ('body_geometry', 'center_mm', 'body_topology', *(k for k in actual if ':brep:' in k)):
+                value = actual.pop(key)
+                for index, body in enumerate(bodies):
+                    actual[f'body:{index}:{key}'] = body['center_mm'] if key == 'center_mm' else value
+            for index, body in enumerate(bodies):
+                actual[f'body:{index}:volume_mm3'] = body['volume_mm3']
+        return save(f'Checks{depth}{"Pair" if multiple else ""}.json', [dict(field=k, status='passed', expected=actual[k],
+                                                actual=actual[k]) for k in actual])
+    multiple = False
+    controls = dict(before=measure('First', CONTROL, 10, [], 10), after=measure('Last', CONTROL, 10, [], 15))
+    cases = []
+    for pin, name, pid in [(source, 'Original', 11), (output['sha256'], 'Generated', 13)]:
+        multiple = two_bodies and (name == 'Original' or not lose_body)
+        raw = dict(parameter='Depth', original_value=.012, edited_value=.013, unit='m', measured=state(13), restored=state(12))
+        saved = sha256((str(offset) + name).encode()).hexdigest()
+        edit = dict(ok, parameter='Depth', saved_sha256=saved, restored=True, geometry_changed=True, checks=checks(13),
+                    reopened=measure(name + 'Reopen', saved, 13, [], pid + 1))
+        row = dict(ok, semantic_gap_count=0, source_sha256=pin, semantic_gaps=save('Gaps.json', []))
+        detail = dict(row, measurement=measure(name, pin, 12, [raw], pid), checks=checks(12), edits=[edit])
+        cases.append(dict(row, evidence=save(name + 'Detail.json', detail)))
+    batch = dict(ok, schema=2, application='solidworks', scope='native_source_reader_verification',
+                 source_revision=revision, semantic_gaps=[], cases=cases, controls=controls, live_batch_verified=True,
+                 controls_healthy=True, sources_unchanged=True)
+    manifest = dict(schema='kit.whole-part.v1', revision=revision, original=original, output=output, audits=audits,
+                    options={}, reviewer='simulation', vendor_loadable=True, application_usable=True, native=save('Batch.json', batch))
+
+    return manifest, cases, batch, audits, controls, state
+
+
 def exercise(home):
     def save(name, value):
         raw = json.dumps(value, sort_keys=True).encode()
@@ -41,61 +117,7 @@ def exercise(home):
     save(folder + 'Selection.json', dict(schema_version=1, capture_authorized=False,
                                          ranking_sha256=after['sha256'], decisions=[]))
     advance(config)
-    audits = {}
-    extras = dict(C2=dict(clean_output_sha256=output['sha256']),
-                  C3=dict(dropped=[], missing=[], unresolved=[], capabilities=dict.fromkeys('features sketches parameters constraints planes origin bodies geometry'.split(), 'passed')),
-                  C10=dict(training=['f' * 64], blind=['d' * 64], unvalidated_rules=[]),
-                  C11=dict(unmapped_fields=[], findings=['re/Simulated.md']),
-                  regression=dict(before=before, after=after, regressions=[]))
-    for key, name in AUDITS.items():
-        audits[key] = save(key + '.json', dict(scope=identity, audit=name, status='passed', failures=[],
-                          owner='simulation', evidence=[save('re/Simulated.md' if key == 'C11' else key + '.log', name)], **extras.get(key, {})))
-
-    def state(depth):
-        return dict(features=[dict(name='Boss', type='Boss', suppressed=False, health=0, message='')], sketches=[dict(name='Profile')], configuration='Default',
-                    bodies=[dict(geometry=dict(faces=[dict(kind='plane')], vertices_mm=[[0, 0, depth]], edges=[dict(length=depth)]), faces=1, edges=1, vertices=1, volume_mm3=800 * depth, center_mm=[20, 10, depth / 2])],
-                    parameters=[dict(name='Depth', unit='m', driving=True, value=depth / 1000)],
-                    semantics=dict(schema=1, gaps=[], sketches=[dict(name='Profile', entities=[dict(kind='circle')])], features=[dict(name='Boss')],
-                                   parameters=[dict(name='Depth', role='driving', expression=None)]))
-
-    def measure(name, pin, depth, edits, pid):
-        return save(name + '.json', dict(application='solidworks', pid=pid, nonce=name, build='simulation',
-                    status='measured', source_sha256=pin, load_errors=[], load_warnings=[], documents_after=0,
-                    opened=state(depth), rebuilt=state(depth), edits=edits))
-
-    ok = dict(status='passed', measurement_status='passed', full_semantics_verified=True)
-    def checks(depth):
-        actual = dict(body_count=1, volume_mm3=800 * depth, center_mm=[20, 10, depth / 2],
-                      body_geometry=dict(depth=depth), parameter_names=['Depth'], feature_tree=[['Boss', False]],
-                      feature_types=['Boss'], semantic_features_inventory=['Boss'], semantic_sketches_inventory=['Profile'],
-                      semantic_parameters_inventory=['Depth'])
-        measured = state(depth)
-        actual.update(active_configuration='Default', body_geometry=measured['bodies'][0]['geometry'],
-                      body_topology=dict(faces=1, edges=1, vertices=1))
-        actual['parameter:Depth'] = depth
-        for group in ('features', 'sketches', 'parameters'):
-            for row in measured['semantics'][group]:
-                actual[f"semantic_{group}:{row['name']}"] = row
-        for side in ('native', 'decoded'):
-            for label in ('sketch:Profile:entity_identity', 'brep:vertices_mm:identity', 'brep:edges:identity'):
-                actual[side + ':' + label] = True
-        return save(f'Checks{depth}.json', [dict(field=k, status='passed', expected=actual[k],
-                                                actual=actual[k]) for k in actual])
-    controls = dict(before=measure('First', CONTROL, 10, [], 10), after=measure('Last', CONTROL, 10, [], 15))
-    cases = []
-    for pin, name, pid in [(source, 'Original', 11), (output['sha256'], 'Generated', 13)]:
-        raw = dict(parameter='Depth', original_value=.012, edited_value=.013, unit='m', measured=state(13), restored=state(12))
-        saved = sha256(name.encode()).hexdigest()
-        edit = dict(ok, parameter='Depth', saved_sha256=saved, restored=True, geometry_changed=True, checks=checks(13),
-                    reopened=measure(name + 'Reopen', saved, 13, [], pid + 1))
-        row = dict(ok, semantic_gap_count=0, source_sha256=pin, semantic_gaps=save('Gaps.json', []))
-        detail = dict(row, measurement=measure(name, pin, 12, [raw], pid), checks=checks(12), edits=[edit])
-        cases.append(dict(row, evidence=save(name + 'Detail.json', detail)))
-    batch = dict(ok, schema=2, application='solidworks', scope='native_source_reader_verification',
-                 source_revision=revision, semantic_gaps=[], cases=cases, controls=controls, live_batch_verified=True,
-                 controls_healthy=True, sources_unchanged=True)
-    manifest = dict(schema='kit.whole-part.v1', revision=revision, original=original, output=output, audits=audits,
-                    options={}, reviewer='simulation', vendor_loadable=True, application_usable=True, native=save('Batch.json', batch))
+    manifest, cases, batch, audits, controls, state = simulate(save, identity, original, output, before, after)
 
     def run(expected, data, *args):
         pin = save('Manifest.json', data)['sha256']

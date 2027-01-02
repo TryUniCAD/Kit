@@ -214,8 +214,12 @@ class Evidence:
             results.append(dict(rebuilt=rebuilt, edits=edits))
         after = self.measure(report['controls']['after'], CONTROL, parent)
         require(HealthyControl(after) and SameValues(before['rebuilt'], after['rebuilt']), 'closing control changed')
-        for index, (left, right) in enumerate(zip(*(row['rebuilt']['bodies'] for row in results), strict=True)):
-            require(SameValues(left, right), f'body {index} differs between original and output')
+        original_bodies, output_bodies = (row['rebuilt']['bodies'] for row in results)
+        differences = [i for i, (left, right) in enumerate(zip(original_bodies, output_bodies))
+                       if not SameValues(left, right)]
+        require(len(original_bodies) == len(output_bodies) and not differences,
+                f'body regression: original count {len(original_bodies)}, output count {len(output_bodies)}, '
+                f'changed paired indices {differences}')
         require(SameValues(*results), 'original and output differ in geometry, history, parameters or edits')
         return results
 
@@ -339,7 +343,7 @@ def assess_set(bundle, manifest, pin, revision):
                 path = (bundle.home / ref['path']).resolve(strict=True)
                 child = assess(path, ref['sha256'], revision, set(roster))
                 parts[source] = child
-                require(child['complete'], 'part evidence failed')
+                require(child['complete'], child['blockers'].get('bundle') or 'part evidence failed')
                 identity = child['identity']
                 output = identity['output_sha256']
                 require(identity['source_sha256'] == source and output not in roster and output not in outputs,

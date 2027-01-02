@@ -19,3 +19,10 @@ Source review traced each body from its regions through oriented shells
 and face uses to edges and vertices. Every original, output and driving edit
 requires body measurements. No multi-part native acceptance run or local
 tests were performed.
+
+Run CheckPartSet.py in re/automation/InferenceGrid/Authoring/Independent
+for the standalone simulated CLI scenario. It pairs a repaired part with a
+two-body control. The intact set must pass. Losing the second body must
+hold the set and report the original hash and both counts even when the
+first part still passes. The scenario uses disposable simulated observations,
+never an owner attestation. Execution is pending.
