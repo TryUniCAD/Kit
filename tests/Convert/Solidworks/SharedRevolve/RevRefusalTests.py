@@ -1,6 +1,7 @@
 from dataclasses import replace as Replace
 from io import BytesIO
 from math import tau as FullTurn
+from pathlib import PureWindowsPath
 
 from pytest import mark as MarkTests, raises as ExpectError
 
@@ -75,4 +76,20 @@ def TestRefuseRev(Plane: str, Change: str) -> None:
     Target = BytesIO()
     with ExpectError(ValueError):
         _ = PrepareRevolve(Candidate, Target, WrittenAt, Options)
+    assert Target.getvalue() == b""
+
+
+# the keyword stream retains the authored spelling even on a case-insensitive filesystem
+@MarkTests.parametrize("Plane", ("Right", "Top"))
+def TestRevNameCase(Plane: str) -> None:
+    Document, WrittenAt, Options = ReadRevCase(Plane)
+    Locator = Options.values["final_destination"]
+    assert isinstance(Locator, str)
+    PathValue = PureWindowsPath(Locator)
+    Changed = str(PathValue.with_stem(PathValue.stem.lower()))
+    assert Changed != Locator
+    Settings = Replace(Options, values={**Options.values, "final_destination": Changed})
+    Target = BytesIO()
+    with ExpectError(ValueError, match="exact part name"):
+        _ = PrepareRevolve(Document, Target, WrittenAt, Settings)
     assert Target.getvalue() == b""

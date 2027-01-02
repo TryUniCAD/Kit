@@ -152,6 +152,7 @@ Construct the two disclosed one-sided revolve designs from neutral inputs using 
 Use only disclosed construction, requests and receipts from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Keep its publication scope, [#247](https://github.com/TryUniCAD/Kit/pull/247), [#248](https://github.com/TryUniCAD/Kit/pull/248) and the separate original-reader campaign independent. Leave the 60 reserved saves closed.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
 On 2027-01-02, integrate [#999](https://github.com/TryUniCAD/Kit/pull/999) at `24fcdf78d6e0eceda1b2fb07832e87b285072153`. Use only the two disclosed principal-plane revolutions with the shared layout tables. Publication stays with #244 and the reserved cases remain untouched.
+Require exact agreement between the destination stem and the authored revolution name before preparing either principal support.
 
 ### B08-PartEditGeometry
 
