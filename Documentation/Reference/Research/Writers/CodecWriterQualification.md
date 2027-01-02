@@ -104,6 +104,12 @@ the request, record, and worker log. The record digest is null if no record was 
 The worker PID is separate from the SOLIDWORKS identity in `Record.json`. An empty worker
 log is valid. Direct `phase` invocations do not create this parent custody file.
 
+The owner comparison requires these four files beside each observation, including
+the optional final control. It verifies the recorded hashes, exact request, exit,
+and worker and native process chronology, then retains custody pins for review.
+See [worker custody verification](../../../Changes/Research/Writers/OwnerMeasurement/WriterWorkerCustodyVerification.md).
+The pins do not authenticate the observer or grant native acceptance.
+
 ## Prepare a fresh candidate reopen offline
 
 Use the phase preparation directory and its separately retained `PhaseInputs.json` SHA-256.
