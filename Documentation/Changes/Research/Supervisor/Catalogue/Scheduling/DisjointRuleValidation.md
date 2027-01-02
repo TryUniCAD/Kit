@@ -45,6 +45,12 @@ Keep [projection markers](Validation/InterruptedRuleProjections.md) with the sto
 An unfinished or unmarked comparison cannot count on retry. Supply fresh
 cases and keep all existing reservations.
 
+## Replay a qualified field
+
+Keep the [report and projection history](Validation/QualifiedProjectionHistory.md)
+together. The reader checks the completed report against the same exposure
+store before accepting a qualified field.
+
 ## Qualification boundary
 
 The gate tracks normalized cases, controller sources, native checkpoints,

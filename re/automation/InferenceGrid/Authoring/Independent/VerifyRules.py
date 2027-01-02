@@ -111,13 +111,40 @@ def ClaimProjection(store, baseline, worker, tokens, owner):
         raise
 
 
+# canonical JSON survives report indentation changes and can exceed the metadata size limit
+def ReportMarker(report):
+    raw = json.dumps(report, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return "@projection/report/" + sha256(raw).hexdigest()
+
+
+# check the exact report before following any of its evidence paths
+def CheckQualification(db, report, slot):
+    baseline = report["baseline"]
+    def state(key):
+        return db.execute("SELECT reason FROM refused WHERE baseline=? AND slot=?", (baseline, key)).fetchone()
+
+    Require(state(ReportMarker(report)) == ("complete",), "unsealed validation report")
+    Require(slot in report["qualified"] and slot not in report["held"] and state(slot) is None,
+            "validation slot is not qualified")
+    row = db.execute("SELECT payload FROM frozen WHERE identity=?", (baseline,)).fetchone()
+    Require(row is not None, "missing frozen baseline")
+    record = json.loads(row[0])
+    Require(digest(record) == baseline, "frozen baseline changed")
+    CheckTraining(db, record)
+    owners = {digest(dict(baseline=baseline, slot=slot, source=evidence["source"]))
+              for evidence in report["qualified"][slot]["evidence"]}
+    Require(len(owners) >= 2 and all(state("@projection/" + owner) == ("complete",) for owner in owners),
+            "incomplete projection history")
+
+
 # keep the write transaction short while sealing only successfully compared evidence
-def CompleteProjections(store, record, baseline, owners, markers, qualified):
+def CompleteProjections(store, record, baseline, owners, markers, report):
     db = store.db
+    seal = ReportMarker(report)
     db.execute("BEGIN IMMEDIATE")
     try:
         CheckTraining(db, record)
-        for slot in qualified:
+        for slot in report["qualified"]:
             Require(store.Refusal(baseline, slot) is None, "validation slot was refused during comparison")
         for worker, tokens, owner in owners:
             store.CheckOwner(worker, tokens, owner)
@@ -125,6 +152,8 @@ def CompleteProjections(store, record, baseline, owners, markers, qualified):
             changed = db.execute("UPDATE refused SET reason='complete' WHERE baseline=? AND slot=? AND reason='pending'",
                                  (baseline, marker)).rowcount
             Require(changed == 1, "projection claim changed")
+        db.execute("INSERT OR IGNORE INTO refused VALUES (?, ?, 'complete')", (baseline, seal))
+        Require(store.Refusal(baseline, seal) == "complete", "report completion conflict")
         db.execute("COMMIT")
     except BaseException:
         db.execute("ROLLBACK")
@@ -196,6 +225,6 @@ def VerifyRules(store, baseline, snapshot, workspace):
     Require(ReadBytes(snapshot) == raw, "validation snapshot changed")
     _, _, final_pins = Candidates(json.loads(raw), None)
     Require(source_pins == final_pins, "validation results changed")
-    CompleteProjections(store, record, baseline, owners, markers, report["qualified"])
     report["status"] = "held" if report["held"] else "qualified"
+    CompleteProjections(store, record, baseline, owners, markers, report)
     return report
