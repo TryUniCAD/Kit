@@ -77,7 +77,8 @@ def CheckProgramOps(CaseValue, Observed):
     Expected = {
         "reverse_direction": (CaseValue["options"]["direction"] == -1)
         != (FrameFlip and End["kind"] != "midplane"),
-        "merge": Operation["effect"] == "join",
+        "merge": Operation["effect"] == "join"
+        or (IsCut and Operation["kind"] == "revolve"),
         "thin": Operation["thin"] is not None,
     }
     Numbers = {}
@@ -115,7 +116,7 @@ def CheckProgramOps(CaseValue, Observed):
             Numbers["angle2_rad"] = radians(Operation["angle2_deg"])
     if Operation["thin"] is not None:
         Thin = Operation["thin"]
-        ThinType = int(Operation["kind"] == "extrude" and not FrameFlip)
+        ThinType = int(not FrameFlip)
         if Thin["side"] == "midplane":
             ThinType = 2
         Expected["thin_type"] = ThinType

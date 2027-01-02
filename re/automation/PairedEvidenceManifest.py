@@ -18,6 +18,7 @@ PUBLIC = {
     "P01": "re/automation/PrincipalReadbackEvidence.py",
     "P02": "re/automation/CircleReadbackEvidence.py",
     "P03": "re/automation/PrincipalReadbackEvidence.py",
+    "P04": "re/automation/P04FinalBodyEvidence.py",
 }
 FUSION_VERIFIERS = (
     "re/automation/CaptureTools/PairedCaptures/FusionRunEvidence.py",
@@ -211,13 +212,13 @@ def checked_entry(entry, recipes):
     )
     common = {"application", "recipe", "source_revision"}
     checksum(entry["source_revision"], 40)
-    fusion_replay = entry["application"] == "fusion" and "input_directory" in entry
-    if (entry["application"] == "fusion" and not fusion_replay) or (
-        entry["application"] == "solidworks" and entry["recipe"] == "P04"
+    if "input_directory" not in entry and (
+        entry["application"] == "fusion" or entry["recipe"] == "P04"
     ):
         exact(entry, common | {"handoff_revision"})
         checksum(entry["handoff_revision"], 40)
         return
+    fusion_replay = entry["application"] == "fusion"
     exact(
         entry,
         common | ({"handoff_revision"} if fusion_replay else set())
@@ -315,7 +316,59 @@ def checked_private(root, relative):
     return selected
 
 
-def replay(entry, selected):
+def replay_cut(entry, selected, revisions):
+    receipt = json.loads(
+        read_sealed(selected / "receipt.json", entry["input_sha256"], MAX_RECORD),
+        object_pairs_hook=unique,
+    )
+    for name in ("plan", "measurements"):
+        json.loads(
+            read_sealed(selected / f"{name}.json", receipt[f"{name}_sha256"], MAX_RECORD),
+            object_pairs_hook=unique,
+        )
+    require(
+        not git("status", "--porcelain", "--untracked-files=no", "--", "re/Fusion/Study"),
+        "tracked Fusion study dependencies differ from the target checkout",
+    )
+    from P04FinalBodyEvidence import REVISION, report
+    from PairedCaptureIntake import APPLICATIONS
+
+    value = report(selected, entry["input_sha256"])
+    require(
+        value["scope"] == "p04_historical_final_body_observations"
+        and value["capture_revision"] == REVISION
+        and value["solidworks_readback_revision"] == entry["source_revision"]
+        and value["solidworks_readback_receipt_sha256"] == entry["input_sha256"]
+        and value["solidworks_readback_measurements_sha256"]
+        == receipt["measurements_sha256"],
+        "cut source or receipt differs",
+    )
+    pairs = value["pairs"]
+    require(
+        len(pairs) == len({row["variant"] for row in pairs}) == 11,
+        "cut replay requires eleven distinct variants",
+    )
+    for revision in revisions:
+        require(
+            not git(
+                "diff", "--name-only", "--no-ext-diff", "--no-textconv",
+                REVISION, revision, "--", SPEC,
+                "re/automation/PairedCaptures/P04/solidworks-*",
+                "re/automation/PairedCaptures/P04/fusion-*",
+            ),
+            "cut specifications or historical paired captures changed",
+        )
+    return value, {
+        application: {
+            f"P04-{application}-{row['variant']}{extension}": row[f"{application}_sha256"]
+            for row in pairs
+        }
+        for application, (_, extension) in APPLICATIONS.items()
+    }
+
+
+def replay(entry, selected, revisions):
+    rosters = {}
     try:
         if entry["recipe"] == "P02":
             from CircleReadbackEvidence import verify
@@ -327,9 +380,11 @@ def replay(entry, selected):
                 value["source_revision"] == entry["source_revision"],
                 "circle source revision differs",
             )
-            observations = {
+            rosters["solidworks"] = {
                 row["file"]: row["source_sha256"] for row in value["observations"]
             }
+        elif entry["recipe"] == "P04":
+            value, rosters = replay_cut(entry, selected, revisions)
         else:
             from PrincipalReadbackEvidence import report
 
@@ -339,7 +394,7 @@ def replay(entry, selected):
                 and value["qualification"] is False,
                 "principal source or claim differs",
             )
-            observations = {
+            rosters["solidworks"] = {
                 row["file"]: row["native"]["sha256"]
                 for row in value["cases"]
                 if row["capture"] == entry["recipe"]
@@ -349,6 +404,7 @@ def replay(entry, selected):
     except (
         LookupError,
         ValueError,
+        OverflowError,
         TypeError,
         OSError,
         subprocess.SubprocessError,
@@ -363,7 +419,7 @@ def replay(entry, selected):
         hashlib.sha256(encoded).hexdigest() == entry["report_sha256"],
         "normalized replay digest changed",
     )
-    return observations
+    return rosters
 
 
 def bind_capture(revision, recipe, observations, application="solidworks"):
@@ -433,12 +489,10 @@ def handoff(entry):
 def preflight(manifest, root, expected):
     root = directory(root)
     values = []
+    revisions = dict.fromkeys((manifest["capture_revision"], manifest["target_revision"]))
     for entry in manifest["evidence"]:
         identity = {"application": entry["application"], "recipe": entry["recipe"]}
-        fusion_replay = entry["application"] == "fusion" and "input_directory" in entry
-        if (entry["application"] == "fusion" and not fusion_replay) or (
-            entry["application"] == "solidworks" and entry["recipe"] == "P04"
-        ):
+        if "input_directory" not in entry:
             values.append({**identity, **handoff(entry)})
             continue
         source = checked_source(entry)
@@ -449,7 +503,7 @@ def preflight(manifest, root, expected):
             )
             continue
         details = {}
-        if fusion_replay:
+        if entry["application"] == "fusion":
             import PairedCaptures
             verifier_path = str(ROOT / "re/automation/CaptureTools/PairedCaptures")
             if verifier_path not in PairedCaptures.__path__:
@@ -457,10 +511,12 @@ def preflight(manifest, root, expected):
             from PairedCaptures.FusionSupplement import ReplayFusion
 
             observations, details = ReplayFusion(ROOT, entry, selected)
+            rosters = {"fusion": observations}
         else:
-            observations = replay(entry, selected)
-        bind_capture(manifest["capture_revision"], entry["recipe"], observations, entry["application"])
-        bind_capture(manifest["target_revision"], entry["recipe"], observations, entry["application"])
+            rosters = replay(entry, selected, revisions)
+        for application, observations in rosters.items():
+            for revision in revisions:
+                bind_capture(revision, entry["recipe"], observations, application)
         values.append(
             {
                 **identity,
@@ -468,7 +524,7 @@ def preflight(manifest, root, expected):
                 "verifier": source,
                 "input_sha256": entry["input_sha256"],
                 "report_sha256": entry["report_sha256"],
-                **({"observations": details} if fusion_replay else {}),
+                **({"observations": details} if entry["application"] == "fusion" else {}),
             }
         )
     return {

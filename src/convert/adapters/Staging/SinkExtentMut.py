@@ -1,11 +1,11 @@
 from os import SEEK_END as KSeekEnd
 from os import SEEK_SET as KSeekSet
 
-from convert.adapters.Staging.SeekBinary import SeekBinary
+from convert.adapters.Staging.SeekSink import SeekSink
 
 
 # seek to end checks the true output extent while returning the caller to its original position
-def SinkExtentMut(TargetValue: SeekBinary) -> int:
+def SinkExtentMut(TargetValue: SeekSink) -> int:
     Position = TargetValue.tell()
     try:
         Extent = TargetValue.seek(0, KSeekEnd)
@@ -17,7 +17,5 @@ def SinkExtentMut(TargetValue: SeekBinary) -> int:
         or Restored != Position
         or TargetValue.tell() != Position
     ):
-        raise ValueError(
-            "binary stream did not report its extent or restore its cursor"
-        )
+        raise ValueError("stream did not report its extent or restore its cursor")
     return Extent
