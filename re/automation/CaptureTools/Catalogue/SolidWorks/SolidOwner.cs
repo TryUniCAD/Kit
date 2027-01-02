@@ -163,6 +163,13 @@ public static class SolidOwner
         RunInApartment(process,executable,repository,output,request,phase,false,requestPin,authorPin);
     }
 
+    public static void RunDirectionFixture(Process process, string executable, string repository,
+        string output, string request, string phase, string requestPin, string authorPin)
+    {
+        if(phase!="direction-author" && phase!="direction-reopen") throw new ArgumentException("Unknown direction phase");
+        RunInApartment(process,executable,repository,output,request,phase,false,requestPin,authorPin);
+    }
+
     public static void CheckReady(Process process, string executable)
     {
         ISldWorks application=null;
@@ -297,6 +304,8 @@ public static class SolidOwner
             application.Visible=false;
             if(phase=="tangent-author") SolidWorksCapture.AuthorTangentFilletFixture(application,repository,output,configuration,tangentRequestPin);
             else if(phase=="tangent-reopen") SolidWorksCapture.ReopenTangentFilletFixture(application,repository,output,configuration,tangentRequestPin,tangentAuthorPin);
+            else if(phase=="direction-author" || phase=="direction-reopen")
+                SolidWorksCapture.RunDirectionPhase(application,repository,output,configuration,tangentRequestPin,tangentAuthorPin,phase=="direction-reopen");
             else if(batch) SolidWorksCapture.RunBatch(application,repository,output,configuration,phase);
             else SolidWorksCapture.RunConfigured(application,repository,output,configuration,phase);
         } catch(Exception error) {

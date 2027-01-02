@@ -48,7 +48,7 @@ def RunSolidPhase(CasePath, OutputPath, HostConfig, PhaseName, IsBatch=False, *,
     ]
     if IsBatch:
         Command.append("-Batch")
-    if PhaseName in ("tangent-author", "tangent-reopen"):
+    if PhaseName in ("tangent-author", "tangent-reopen", "direction-author", "direction-reopen"):
         Command.extend(("-FixturePython", executable))
     Environment = NativeSolidEnv(HostConfig)
     with (

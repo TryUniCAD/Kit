@@ -2,10 +2,12 @@
 """Find where the pinned reader stops for one offline gap, without changing the reader or claiming a fix."""
 import argparse
 import ast
+from bisect import bisect_left
 import contextlib
 from hashlib import sha1
 import io
 import json
+from operator import itemgetter
 import os
 from pathlib import Path
 import re
@@ -37,6 +39,9 @@ LIMIT = ('This investigates where the pinned reader stops. It does not change th
          'and establishes no native acceptance.')
 BASELINE = 'sdk_baseline_only'
 CURSORS = ('Cursor', 'CursorValue', 'ReaderValue', 'FrameValue', 'Section')
+COPIED_REFERENCE_REVISION = '4e408c4ebe49f6057fd63ee7dd2276daee17b94b'
+REFERENCE_EVENTS = 64
+REFERENCE_VALUES = 16
 
 
 def require(condition, message):
@@ -274,7 +279,116 @@ def traced(classes, codes, reader, sites, diagnostics):
     return held
 
 
-def neutral(source, expected, reader, targets, streams):
+def copied_reference_row(frame, feature, result):
+    values = frame.f_locals
+    copied = values['Copied']
+    handles = values['Handles']
+    found = values['Found']
+    orders = values['Orders']
+    earlier = values['Earlier']
+    floor, order = values['Floor'], values['Order']
+    row = dict(function='BodyRefs', feature=feature.object_id, feature_class=feature.class_name,
+               line=frame.f_lineno, span_hash=TypedStops.digest(values['RawData']),
+               floor=floor, order=order, stamp_gap=values['StampGap'])
+    counts = {}
+    for key, items in (('handles', handles), ('copies', copied), ('stamps', values['StampAt']),
+                       ('singles', values['Single']), ('found', found), ('inputs', result)):
+        row[key] = items[:REFERENCE_VALUES]
+        counts[key] = len(items)
+    row['counts'] = counts
+    row['truncated'] = any(count > REFERENCE_VALUES for count in counts.values())
+    runs = []
+    collapsed = 0
+    handle_runs = values['HandleRuns']
+    for start, end in row['copies']:
+        first = bisect_left(handles, start, key=itemgetter(0))
+        run_index = bisect_left(handle_runs, start, key=lambda run: run[0][0])
+        run = handle_runs[run_index]
+        require(first >= collapsed and len(run) > 1 and run[0][0] == start,
+                'copied reference offsets do not align with the observed handles')
+        # Each preceding copied run contributed one entry to Found in place of its handles.
+        owner = found[first - collapsed]
+        require(owner in earlier and floor < orders.get(owner, -1) < order,
+                'copied reference owner is outside the earlier feature window')
+        raw = run[:REFERENCE_VALUES]
+        runs.append(dict(start=start, end=end, owner=owner, handle_count=len(run),
+                         raw_handles=raw, earlier_raw_owners=[
+                             handle for _, handle in raw
+                             if handle in earlier and floor < orders.get(handle, -1) < order
+                         ]))
+        collapsed += len(run) - 1
+    row['copied_runs'] = runs
+    return row
+
+
+def reference_trace(monitoring, tool, reader, face, copied):
+    core = reader / 'src/convert/adapters/solidworks/Core'
+    sites = {}
+    for module, name, filename in (
+        ('Records.ReadFaceOwner', 'ReadFaceOwner', 'Records/ReadFaceOwner.py'),
+        ('Records.DeleteFaceRefs', 'DeleteFaceRefs', 'Records/DeleteFaceRefs.py'),
+        ('Adapter', 'BodyRefs', 'Adapter.py'),
+    ):
+        loaded = sys.modules.get('convert.adapters.solidworks.Core.' + module)
+        code = getattr(getattr(loaded, name, None), '__code__', None)
+        if code is not None and Path(code.co_filename) == core / filename:
+            sites[code] = name
+    if copied is not None and 'BodyRefs' not in sites.values():
+        copied['incomplete'] = True
+
+    def returned(code, offset, result):
+        frame = sys._getframe(1)
+        name = sites[code]
+        try:
+            owner = frame.f_back
+            if name == 'ReadFaceOwner':
+                if owner.f_code.co_name != 'DeleteFaceRefs':
+                    return
+                owner = owner.f_back
+            if owner.f_code.co_name != 'TimelineInputs' or Path(owner.f_code.co_filename) != core / 'Adapter.py':
+                return
+            feature = owner.f_locals['Feature']
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            if name == 'BodyRefs' and copied is not None:
+                copied['incomplete'] = True
+            else:
+                face['incomplete'] = True
+            return
+        if name == 'BodyRefs' and copied is not None:
+            try:
+                if frame.f_locals['Copied']:
+                    if len(copied['events']) >= REFERENCE_EVENTS:
+                        copied['truncated'] = True
+                    else:
+                        copied['events'].append(copied_reference_row(frame, feature, result))
+            except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+                copied['incomplete'] = True
+        try:
+            if feature.class_name != 'moDelFace_c':
+                return
+            if len(face['events']) >= REFERENCE_EVENTS:
+                face['truncated'] = True
+                return
+            row = dict(function=name, feature=feature.object_id, line=frame.f_lineno)
+            if name == 'ReadFaceOwner':
+                row['body_offset'] = frame.f_locals['Offset']
+                row['accepted'] = result is not None
+                if result is not None:
+                    row['owner'], row['body_end'] = result
+            else:
+                row['owners'] = list(result[:REFERENCE_VALUES])
+                row['owner_count'] = len(result)
+            face['events'].append(row)
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            face['incomplete'] = True
+
+    monitoring.register_callback(tool, monitoring.events.PY_RETURN, returned)
+    for code in sites:
+        monitoring.set_local_events(tool, code, monitoring.events.PY_RETURN)
+    return sites
+
+
+def neutral(source, expected, reader, revision, targets, streams):
     import WorkingFiles
     reasons = set(targets['reasons'])
     stops, kept, sites, diagnostics, raised, checks = [], [], {}, [], {}, {}
@@ -298,7 +412,7 @@ def neutral(source, expected, reader, targets, streams):
     def started(code, offset):
         if (code.co_filename, code.co_qualname) not in watch:
             return monitoring.DISABLE
-        monitoring.set_local_events(tool, code, monitoring.events.LINE)
+        monitoring.set_local_events(tool, code, monitoring.events.LINE | monitoring.get_local_events(tool, code))
     def checked(code, line):
         for guard in watch[(code.co_filename, code.co_qualname)]:
             if line not in (guard['line'], guard['frame']['line']):
@@ -320,15 +434,22 @@ def neutral(source, expected, reader, targets, streams):
     monitoring.register_callback(tool, monitoring.events.PY_START, started)
     monitoring.register_callback(tool, monitoring.events.LINE, checked)
     events = (monitoring.events.RAISE | monitoring.events.EXCEPTION_HANDLED) if reasons else 0
-    monitoring.set_events(tool, events | (monitoring.events.PY_START if watch else 0))
+    face = {'events': []}
+    copied = {'events': []} if revision == COPIED_REFERENCE_REVISION else None
+    monitored = {}
     escaped = None
     try:
+        from convert.adapters.solidworks.Core import Adapter
+        monitored = reference_trace(monitoring, tool, reader, face, copied)
+        monitoring.set_events(tool, events | (monitoring.events.PY_START if watch else 0))
         with tempfile.TemporaryDirectory(prefix='rs-') as scratch, contextlib.redirect_stdout(io.StringIO()):
             WorkingFiles.ReadOne(source, source.parent, Path(scratch) / 'Document.json', True, expected, True)
     except Exception as error:
         escaped = describe(error, reader, 'escaped', raised)
     finally:
         monitoring.set_events(tool, 0)
+        for code in monitored:
+            monitoring.set_local_events(tool, code, 0)
         monitoring.free_tool_id(tool)
         for cls, original in held:
             cls.__init__ = original
@@ -340,8 +461,13 @@ def neutral(source, expected, reader, targets, streams):
         listed = sorted(({'builder': json.loads(k), 'built': n, 'field_unset': m} for k, (n, m) in value['sites'].items()),
                         key=lambda r: (-r['built'], json.dumps(r['builder'], sort_keys=True)))
         constructions[wire] = {'status': 'traced', 'field': value['field'], 'sites': listed}
-    return {'stops': stops, 'escaped': escaped, 'diagnostics': diagnostics, 'constructions': constructions,
-            'checks': checks}
+    result = {'stops': stops, 'escaped': escaped, 'diagnostics': diagnostics, 'constructions': constructions,
+              'checks': checks}
+    if face['events'] or face.get('incomplete'):
+        result['delete_face'] = face
+    if copied is not None and (copied['events'] or copied.get('incomplete')):
+        result['copied_references'] = copied
+    return result
 
 
 def probe(request):
@@ -362,7 +488,7 @@ def probe(request):
             streams = {name: archive.require(name) for name in sorted(archive.streams)}
         except Exception:
             streams = {}
-        result['neutral'] = neutral(source, expected, reader, request['targets'], streams)
+        result['neutral'] = neutral(source, expected, reader, request['revision'], request['targets'], streams)
     return result
 
 

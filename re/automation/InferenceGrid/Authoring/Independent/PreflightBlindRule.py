@@ -88,6 +88,12 @@ def preflight(args):
     rule = blind_record(args.record, args.record_sha256, directory)
     raw = pinned_bytes(args.report.resolve(strict=True), args.report_sha256, ROOT)
     report = load(raw)
+    if report.get('kind') == 'private-direction-attestation-v1':
+        try:
+            from DirectionPreflight import preflight as direction
+            return direction(args, rule, report)
+        except Exception:
+            raise ValueError('private direction evidence held') from None
     require(report.get("observation_version") == OBSERVATION_VERSION, "verifier report lacks row-level observation pins")
     require(report["native_acceptance"] == "not_established" and report["reader_revision"] == rule["reader_revision"],
             "verifier report names another reader or acceptance scope")

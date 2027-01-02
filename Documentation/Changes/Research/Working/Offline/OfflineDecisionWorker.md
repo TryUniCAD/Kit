@@ -6,6 +6,8 @@
 every gap open, authorizes no capture, claims no native acceptance and never calls
 a model.
 
+A fifth decision, `read_folder_record`, is described in [folder record outcome](FolderRecordOutcome.md).
+
 ## Behavior
 
 - `design_decision` compares the retained saves of every candidate recipe. It names
@@ -128,3 +130,6 @@ python -X utf8 -B re/automation/InferenceGrid/Authoring/Independent/CheckDecisio
   validation before a reader or writer rule may use it.
 - None of the 16 queued gaps needed a draft. Drafts were exercised only with an altered
   owner record.
+
+For folder record inspection, see the
+[offline folder body probe](FolderDiagnostics/FolderBodyStopDiagnostics.md).

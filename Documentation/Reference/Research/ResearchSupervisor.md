@@ -827,6 +827,8 @@ scratch directory for channel evidence. A failed comparison blocks the
 repair. A pass still requires the regular retained replay and native
 qualification. See [recovery evidence](../../Changes/Research/ProjectionRecovery/RecoveryEvidence.md).
 
+For a stopped installation, the [gap rollout preflight](Supervisor/GapRolloutPreflight.md) inspects deployment and rollback evidence without changing state.
+
 ## Report publication
 
 Choose an unused path in a private existing directory on a filesystem with hard-link support. The command probes link creation before opening the exposure store, then writes and flushes a private sibling before publishing it without replacing the destination. The probe does not reserve the destination or guarantee later publication. If a later write or link fails, preserve the store and inspect it before retrying: verification may already have consumed evidence. A crash can leave a temporary sibling. See [report publication](../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/IndependentRuleReportPublication.md) and the [failure gotcha](../../Gotchas/Research/RuleReports/IndependentRuleReportFailure.md).
