@@ -35,6 +35,12 @@ from convert.adapters.solidworks.Core.Preparation.Readback.ColdReadInput import 
     ColdReadInput,
 )
 from convert.adapters.solidworks.Core.Preparation.RequirePartPath import RequirePartPath
+from convert.adapters.solidworks.Core.Preparation.StockCut.MakeStockPart import (
+    MakeStockPart,
+)
+from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
+    TwoStockPlan,
+)
 from convert.adapters.solidworks.Core.Preparation.Sweeps.SweepIntent import SweepIntent
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
     ProveSweep,
@@ -42,7 +48,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
 from interchange.document.Models.DocumentModel import CadDocument
 
 # only profiles whose solid builders consume every geometric choice may leave regeneration
-KBossPlan: TypeAlias = CirclePlan | EllipsePlan | SizedPlan | ChmfPlan | SweepIntent
+KBossPlan: TypeAlias = (
+    CirclePlan | EllipsePlan | SizedPlan | ChmfPlan | SweepIntent | TwoStockPlan
+)
 
 
 # the typed self reference supplies both save time and name without resolving any external path
@@ -67,7 +75,8 @@ def ProveBoss(
     Design = ColdReadInput(Document, PureWindowsPath(Locator).stem)
     PlanValue = PlanNative(Design)
     if not isinstance(
-        PlanValue, (CirclePlan, EllipsePlan, SizedPlan, ChmfPlan, SweepIntent)
+        PlanValue,
+        (CirclePlan, EllipsePlan, SizedPlan, ChmfPlan, SweepIntent, TwoStockPlan),
     ):
         raise ValueError("Unsupported generated boss profile")
     Labels = ReadPartLabels(PlanValue)
@@ -76,13 +85,14 @@ def ProveBoss(
     if isinstance(PlanValue, SweepIntent):
         ProveSweep(Archive, Design, Settings, PlanValue)
         return Design, PlanValue
-    Generated = (
-        MakeChmfPart(Design, Settings, PlanValue)
-        if isinstance(PlanValue, ChmfPlan)
-        else MakePlannedPart(Design, Settings, PlanValue)
-    )
-    if tuple((Record.name, Record.data) for Record in Archive.records) != tuple(
-        Generated.StreamsValue.items()
-    ):
+    if isinstance(PlanValue, TwoStockPlan):
+        Ordered = tuple(MakeStockPart(Design, Settings, PlanValue).StreamsValue.items())
+    elif isinstance(PlanValue, ChmfPlan):
+        Ordered = tuple(MakeChmfPart(Design, Settings, PlanValue).StreamsValue.items())
+    else:
+        Ordered = tuple(
+            MakePlannedPart(Design, Settings, PlanValue).StreamsValue.items()
+        )
+    if tuple((Record.name, Record.data) for Record in Archive.records) != Ordered:
         raise ValueError("Generated boss streams disagree with the complete design")
     return Design, PlanValue

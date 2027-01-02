@@ -506,6 +506,7 @@ The [default reader](../../Changes/Solidworks/Inspection/Model/SolidworksGenerat
 
 It also writes two separate rectangle blocks and one through-all circular cut in the first block.
 Use the [cut receipt](../../../re/solidworks/measurements/2026/TwoStockColdNative01.json) in the same option. It covers one exact part.
+The [default reader](../../Changes/Solidworks/Inspection/Model/SolidworksGeneratedCutSolids.md) returns a separate shell, bounding box, volume, area and centroid for each block when all decoded streams match. Only the first block loses material.
 [Through-all cut scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedThroughCut.md)
 
 It also writes one rectangle block with a chamfer of one or two distances on one edge.

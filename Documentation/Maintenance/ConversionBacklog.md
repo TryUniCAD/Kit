@@ -144,6 +144,16 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-GeneratedCutSolids
+
+Status is checking. [Task 365454490](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365454490) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-stock-solids-01a2d14d`. [PR #996](https://github.com/TryUniCAD/Kit/pull/996) opened at `b462c2963709d55e63e2d8932b4df07fcef9db0b` ([delivery 365463288](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365463288)). [One strict readback](../Changes/Solidworks/Inspection/Model/SolidworksGeneratedCutSolids.md#evidence) reproduced the measured archive on Windows at `036f4ae2438e74bc21fd81e6826fe84d6bee2400`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#995](https://github.com/TryUniCAD/Kit/pull/995) at `c9c853d621c271e547a77e107974c59316eec548`.
+Match every ordered stream from the shared constructor. Keep the two body identities, selection and through-all termination. Check analytic geometry for an enclosed hole and one-side notches. Verify measured typed writes, refusals, CI, review and candidate execution.
+Integrate geometric construction from [#249](https://github.com/TryUniCAD/Kit/pull/249) with [#975](https://github.com/TryUniCAD/Kit/pull/975) and [#976](https://github.com/TryUniCAD/Kit/pull/976). The original writer and [#476](https://github.com/TryUniCAD/Kit/pull/476) and [#477](https://github.com/TryUniCAD/Kit/pull/477) control campaign remain separate.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+On 2027-01-02, integrate [#995](https://github.com/TryUniCAD/Kit/pull/995) at `22e358de0d3e4b3c29b05e178105743d0d22ab68`. A circular through cut still selects only the first of two stocks. The strict reader requires all streams before it derives the two solids.
+On 2027-01-02, integrate [#995](https://github.com/TryUniCAD/Kit/commit/49215b49b5606844dadec1b3eadeb0edc97c572d). Keep the original three-operation limit and full stream comparison for the selected stock. Retain the corrected sweep archive comparison from #995. Existing measurement scope only.
+
 ### B08-GeneratedSweepSolid
 
 Status is checking. [Task 365444672](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365444672) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

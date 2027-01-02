@@ -5,6 +5,7 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-GeneratedCutSolids :B08-GeneratedCutSolids, 2027-01-01, 2027-01-02
   B08-GeneratedSweepSolid :B08-GeneratedSweepSolid, 2027-01-01, 2027-01-02
   B08-GeneratedBlockSolids :B08-GeneratedBlockSolids, 2027-01-01, 2027-01-02
   B08-GeneratedConicSolids :B08-GeneratedConicSolids, 2027-01-01, 2027-01-02

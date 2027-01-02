@@ -23,7 +23,7 @@ The shared check that refuses an extrusion without a depth now lets the part wri
 ## Shared fields
 
 The writer uses the reader definitions for the cut `moICE_c` and the selected body `moCompSolidBody_c`. It has no second list.
-The constructors come from [PR #249](https://github.com/TryUniCAD/Kit/pull/249). Its separate field lists, its reader and its solid calculation were not used.
+The constructors come from [PR #249](https://github.com/TryUniCAD/Kit/pull/249). The writer uses the shared field lists. The strict reader adapts the pocket and notch geometry.
 
 ## Evidence
 
@@ -38,4 +38,4 @@ See the [field record](../../../../re/solidworks/records/ThroughCutWriter2026.md
 
 - An offline readback is not native acceptance.
 - A cut without a selected body, a cut from one block, and a blind cut are not supported. They have no exact measured part.
-- Read a generated part with `include_brep=False`. See [the gotcha](../../../Gotchas/Solidworks/Archive/GeneratedCirclesNeedDesignOnlyReads.md).
+- The [strict reader](../Inspection/Model/SolidworksGeneratedCutSolids.md) derives both solids for an exact match. Use `include_brep=False` for the design alone. No raw kernel payload is available.

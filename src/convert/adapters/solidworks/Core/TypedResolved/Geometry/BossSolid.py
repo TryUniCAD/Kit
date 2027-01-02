@@ -8,6 +8,9 @@ from convert.adapters.solidworks.Container.Container import (
     SldprtArchive,
     SldprtFormatError,
 )
+from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
+    TwoStockPlan,
+)
 from convert.adapters.solidworks.Core.Preparation.Sweeps.SweepIntent import SweepIntent
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.BuildBlock import (
     BuildBlock,
@@ -16,6 +19,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.BuildConic i
     BuildConic,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ProveBoss import ProveBoss
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Stocks.StockSolids import (
+    StockSolids,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
     SweepSolid,
 )
@@ -29,8 +35,10 @@ def BossSolid(
     Document: CadDocument, Archive: SldprtArchive, Strict: bool
 ) -> CadDocument:
     try:
-        (BodyValue,) = Document.bodies
         Design, PlanValue = ProveBoss(Document, Archive)
+        if isinstance(PlanValue, TwoStockPlan):
+            return StockSolids(Document, PlanValue)
+        (BodyValue,) = Document.bodies
         MassValue = None
         if isinstance(PlanValue, SweepIntent):
             Model, Summary, Centre, MassValue = SweepSolid(PlanValue, BodyValue.id)

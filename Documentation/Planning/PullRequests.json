@@ -6450,13 +6450,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/995",
       "author": "fyoz",
       "headBranch": "codex/sw-sweep-solid-01a2d14d",
-      "headSha": "acc81ef400cca778621f590095e5b38d6304bf17",
+      "headSha": "49215b49b5606844dadec1b3eadeb0edc97c572d",
       "baseBranch": "codex/sw-block-solids-01a2d14d",
       "baseSha": "fee4727aae92318550612e5331fc490ed3817cd6",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T08:45:36Z"
+      "updatedAt": "2027-01-02T13:27:25Z"
     },
     {
       "number": 996,
@@ -6466,7 +6466,7 @@
       "headBranch": "codex/sw-stock-solids-01a2d14d",
       "headSha": "23dc6431e92c42d7523efdab988e09b780f0eb05",
       "baseBranch": "codex/sw-sweep-solid-01a2d14d",
-      "baseSha": "acc81ef400cca778621f590095e5b38d6304bf17",
+      "baseSha": "49215b49b5606844dadec1b3eadeb0edc97c572d",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
@@ -7173,7 +7173,7 @@
       "updatedAt": "2027-01-02T12:30:57Z"
     }
   ],
-  "ObservedAt": "2027-01-02T13:26:42Z",
+  "ObservedAt": "2027-01-02T13:27:46Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

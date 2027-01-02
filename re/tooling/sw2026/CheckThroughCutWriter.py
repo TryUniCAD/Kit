@@ -48,6 +48,13 @@ def near(actual, expected):
 def check_model(payload, case):
     name = case.NameValue
     model = open_document(payload, source_format=FORMAT, strict=True, include_brep=False)
+    solid = open_document(payload, source_format=FORMAT)
+    demand(model.brep is None and solid.brep is not None and not solid.brep_payloads
+           and len(solid.brep.bodies) == len(solid.bodies) == 2 and model.feature_timeline == solid.feature_timeline
+           and model.parameters == solid.parameters and model.selections == solid.selections,
+           f"{name}: stock solids and design differ")
+    rebuilt = PrepareNative(solid, BytesIO(), case.WrittenAt, WriteOptions(values=options(name)))
+    demand(rebuilt.BytesValue == payload, f"{name}: strict readback changed the archive")
     steps = [row for row in model.feature_timeline if row.operation is not None]
     demand([(row.name, str(row.operation)) for row in steps] ==
            [(case.StocksValue[0].FeatureName, "create"), (case.StocksValue[1].FeatureName, "create"),

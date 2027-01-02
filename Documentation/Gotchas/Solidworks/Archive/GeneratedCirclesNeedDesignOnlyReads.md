@@ -4,4 +4,4 @@ You can expect a part that Kit generated to pass the default strict read. Earlie
 
 The [strict reader](../../../Changes/Solidworks/Inspection/Model/SolidworksGeneratedConicSolids.md) now derives a solid when the shared circle or full ellipse constructor reproduces every decoded stream. A raw extraction still needs an actual kernel payload.
 
-The same stream check now covers [sized rectangles and single-edge distance chamfers](../../../Changes/Solidworks/Inspection/Model/SolidworksGeneratedBlockSolids.md). Use `include_brep=False` for design-only inspection, including selected two-stock cuts.
+The same stream check now covers [sized rectangles and single-edge distance chamfers](../../../Changes/Solidworks/Inspection/Model/SolidworksGeneratedBlockSolids.md). It also covers [selected two-stock cuts](../../../Changes/Solidworks/Inspection/Model/SolidworksGeneratedCutSolids.md). Use `include_brep=False` for design-only inspection.

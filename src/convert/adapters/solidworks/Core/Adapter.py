@@ -679,6 +679,8 @@ def PartBrepData(
         ColdBrep = ColdPrism(Model, KPartBodyId)
         if ColdBrep is None:
             ColdBrep = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
+        if ColdBrep is None and Model.StockBodies is not None:
+            MayDerive = len(Model.sketches) == 3 and len(Model.operations) == 3
         if ColdBrep is None and len(Model.sketches) == 1:
             (Profile,) = Model.sketches
             MayDerive = (
