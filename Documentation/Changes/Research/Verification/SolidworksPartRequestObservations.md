@@ -42,11 +42,21 @@ receipt binds the compact bytes. No application lease remains held.
 
 ## Resume
 
-Follow [capture recovery](../../../Tasks/SolidWorksCaptureRecovery.md#application-startup)
-and the [pinned batch procedure](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/solidworks/records/PartWriterNativeBatch2026.md).
-Use a licensed idle desktop, a new controller job and a fresh output directory.
-Regenerate both packets and compare their hashes before using either.
-Keep the failed runs unchanged. Start with the same two files and require
-healthy controls. Retain all remaining cases, saved edit evidence and
-qualification gaps. Even a passing run would still require independent
-review and the exact publication evidence for each file.
+Keep the recorded worker and both failed controls as historical evidence.
+For the next licensed batch follow [capture recovery](../../../Tasks/SolidWorksCaptureRecovery.md#application-startup)
+and the [version 2 procedure](https://github.com/TryUniCAD/Kit/blob/3c8349c903987a9661df5bd717ccc87553ce9725/re/solidworks/records/PartWriterNativeBatch2026.md)
+from [PR #985](https://github.com/TryUniCAD/Kit/pull/985).
+This preparation uses worker SHA-256 `fd7b326e23e49915b16613f053b941802d8e88f5d9c2a8f680ec3bf3b1b44875`.
+The [grouped Windows preparation](https://github.com/TryUniCAD/Kit/blob/274dad29f9782e924442c0ebd55a40b03f90ff93/Documentation/Changes/Research/Automation/SolidworksPartSessionEvidence.md#grouped-preparation-on-2027-01-02)
+reproduced both packet digests at `3c8349c903987a9661df5bd717ccc87553ce9725`.
+
+Use a licensed idle desktop, a fresh job, the current worker and packet
+bindings, and an unused output directory. Verify the input list, sizes,
+hashes and session plan before starting the application. Start with
+`--only circle-gamma` and require both files and eight planned sessions.
+There are 151 sessions across five groups with healthy controls before
+and after each group. Preserve the complete private `NativeInputs` tree,
+including saved edits and failed observations. Verify process exit,
+measurements, restoration and the independent reopening of each saved
+edit. Review the exact evidence for each file before qualification.
+No session has run with this preparation.

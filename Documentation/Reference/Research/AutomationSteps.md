@@ -1112,6 +1112,13 @@ T3 Code Codex `/root` integrates accepted reader PR #396 at main `674af69c779e92
 
 ## A12 SOLIDWORKS writer research
 
+Codex owns `A12-StockPacking` on `codex/verify-stock-packing` for a separate PR.
+The exit requires one synthetic six-role packet to pass independent reconstruction
+and stock accounting for the same attempt. It depends on the private portable
+packer, stock accounting checker and owner dispatch revision `e69ab5ad7d`.
+The [synthetic process check](../../Changes/Research/Writers/StockPacking.md)
+matched six charges. No native host is reserved. A12 remains blocked.
+
 ### A12b: vendor-authored blind boss admission
 
 The Codex SOLIDWORKS encoder worker owns this active task on `codex/solidworks-vendor-boss-admission`.
@@ -1137,11 +1144,31 @@ Related deliveries preserve narrower boundaries. The [absolute depth units fix](
 
 Recent independent writer evidence remains separately owned. The [Fusion snapshot generator](https://github.com/TryUniCAD/Kit/pull/318) generates snapshot geometry and ownership links from a fixed-cuboid request. Full saved-source writing remains open. The [combined SOLIDWORKS native witness](https://github.com/TryUniCAD/Kit/pull/319) records twelve healthy lifetimes across geometry and supported presentation. The [document precision native witness](https://github.com/TryUniCAD/Kit/pull/320) records four fresh controlled lifetimes. The [resaved renderer diagnostic](https://github.com/TryUniCAD/Kit/pull/321) identifies the appearance-allocator disagreement and preserves the strict reader refusals. The [generated appearance witness](https://github.com/TryUniCAD/Kit/pull/323) binds two appearance scalars through fresh Definition generation and independent readback. The [empty cut-list property owner](https://github.com/TryUniCAD/Kit/pull/324) binds a Boolean intent to a fresh typed property substream, with exact standalone comparisons. The [Fusion saved parameter handoff](https://github.com/TryUniCAD/Kit/pull/326) retains named bindings and expressions from both observed allocation families through source-free generation. The [Fusion saved camera roles](https://github.com/TryUniCAD/Kit/pull/327) records exact source-free named camera generation and retained limits. Native application verification remains open. The [P03 keyword-order fix](https://github.com/TryUniCAD/Kit/pull/330) corrects the strict design projection while retaining the other 31 members. The [Fusion empty configuration envelope](https://github.com/TryUniCAD/Kit/pull/331) preserves both empty member orders and explicit absence. The [SOLIDWORKS empty-owner composition](https://github.com/TryUniCAD/Kit/pull/332) combines the typed empty property and appearance scopes in one generated part. Whole-source, native appearance and public conversion qualification remain open.
 
+### A12c-SharedCircleWriter
+
+Stephen316 owns this task on `codex/solidworks-part-writer`, targeting `main` through [PR #811](https://github.com/TryUniCAD/Kit/pull/811).
+Scope: one Front-plane circle boss that uses the reader field definitions, and the [writer coverage table](SolidworksWriterCoverage.md).
+Dependencies: the live reader, the constructors of [PR #239](https://github.com/TryUniCAD/Kit/pull/239) and the measured part writer contract.
+No native resource is claimed. All checks are offline.
+Exit: two measured parts are reproduced exactly, a new size reads back with every parameter, and unsupported input is refused.
+Open: native measurement of the new size, reserved tests, other planes and directions, and writing a part again after a read.
+The [request file](../../../re/solidworks/measurements/2026/PartWriterRequests.json) lists the measurements.
+
+### A12d-SharedPartFeatures
+
+Stephen316 owns this task on `codex/solidworks-part-writer-2`, stacked on `codex/solidworks-part-writer`.
+Scope: more measured features that use the reader field definitions, in the order of the [writer coverage table](SolidworksWriterCoverage.md).
+Dependencies: A12c-SharedCircleWriter and the constructors of the measured feature pull requests.
+No native resource is claimed. All checks are offline.
+Exit for each feature: the measured parts are reproduced exactly, a new size reads back with every parameter, and unsupported input is refused.
+Done: the [ellipse boss](../../../re/solidworks/records/EllipseBossWriter2026.md), the [sized rectangle and its depth equation](../../../re/solidworks/records/SizedRectangleWriter2026.md), and writing a circle part again after a read.
+The live project item is not updated. This record is the only claim.
+
 ### A12-PartWriterNative47
 
 [Task 365214042](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365214042) belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on `codex/sw-native47-01a2d14d`.
 Delivery is [PR #980](https://github.com/TryUniCAD/Kit/pull/980) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365229554)). This January 1 operator window covers only the [47 unmeasured files](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/solidworks/measurements/2026/PartWriterRequests.json) identified by [A12d](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/Documentation/Reference/Research/AutomationSteps.md#a12d-sharedpartfeatures).
-The [worker](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/tooling/sw2026/RunPartRequests.py) uses the pinned P03 control, exact compressor outputs and the 34.5.2.0604 installation on the primary Windows 11 desktop.
+The original [worker](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/tooling/sw2026/RunPartRequests.py) used the pinned P03 control, exact compressor outputs and the 34.5.2.0604 installation on the primary Windows 11 desktop.
 The A03 lease and an idle desktop are required. The baseline and writer both include the [merged capture runtime](https://github.com/TryUniCAD/Kit/commit/ba0c2ef00e59043f91a51171409c0e91ecf2f8cf).
 The [batch estimate](https://github.com/TryUniCAD/Kit/blob/a681d4a51f74c8e8803c706f35565389f0a25be6/re/solidworks/records/PartWriterNativeBatch2026.md) uses 143 serial sessions for one batch. Separate groups need additional controls.
 Exit requires revision-bound candidate hashes, healthy controls, fresh open, rebuild, measured dimensions and bodies, edit, restore and saved edit reopen observations for each file.
@@ -1149,6 +1176,7 @@ Retain failures and pending cases. No implementation ownership transfer, feature
 Group 01 on Oracle 2 did not start a control session because its license server was unavailable. A03 recorded `ed67775f3a5572481d3669cfae2a08442de5b6d1b6d756f6bd95d926b406dd87`. The primary desktop has the same executable digest. All 47 generated files match the requested hashes. Group 02 on the primary desktop returned a license error before opening P03. A03 recorded `fa5099e22fe29604f8b628c4d644ae1e3edc11b8e776dd592f5ba5d573497f3f`.
 Status is blocked pending a valid seat. Both control runs were invalid, all 47 native observations remain pending and neither installation is reserved.
 [Packet digests, controls and controller receipts](../../Changes/Research/Verification/SolidworksPartRequestObservations.md)
+On 2027-01-02, the [retained worker](https://github.com/TryUniCAD/Kit/blob/3c8349c903987a9661df5bd717ccc87553ce9725/re/solidworks/records/PartWriterNativeBatch2026.md) reproduced both packet digests. The five plans cover 151 sessions with ten controls. Follow the [recovery steps](../../Changes/Research/Verification/SolidworksPartRequestObservations.md#resume) for the next licensed run. No new SOLIDWORKS session ran.
 
 ### Existing A12 evidence
 

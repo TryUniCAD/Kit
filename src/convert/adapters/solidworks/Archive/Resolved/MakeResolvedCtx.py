@@ -18,6 +18,11 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayo
     KSavedSchemas,
     KSavedVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Written.WrittenLayouts import (
+    KWrittenLayouts,
+    KWrittenSchemas,
+    KWrittenVirtuals,
+)
 from convert.adapters.solidworks.Archive.Bodies.NewBodyUsage import NewBodyUsage
 from convert.adapters.solidworks.Archive.Maps.MapSnapshot import MapSnapshot
 from convert.adapters.solidworks.Archive.Resolved.FindModelRoot import FindModelRoot
@@ -31,6 +36,7 @@ def MakeResolvedCtx(
     UsageValue: BodyUsage | None,
     *,
     ReadSource: bool = False,
+    HasBodyMap: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
     if set(LinkContext) != {
@@ -51,18 +57,18 @@ def MakeResolvedCtx(
             "resolved context does not match the inherited ordinary model"
         )
     SuffixValue = LinkContext["cmgr_f658"]
-    if SuffixValue not in (0, 1) or (SuffixValue and not ReadSource):
+    if SuffixValue not in (0, 1) or (SuffixValue and not (ReadSource or HasBodyMap)):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )
     return BodyContext(
         VersionValue,
-        KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts,
-        KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals,
+        KResolvedLayouts | KSavedLayouts if ReadSource else KWrittenLayouts,
+        (KResolvedVirtuals | (KSavedVirtuals if ReadSource else KWrittenVirtuals)),
         (
             KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
             if ReadSource
-            else KResolvedSchemas
+            else KResolvedSchemas | KWrittenSchemas
         ),
         UsageValue,
         FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},

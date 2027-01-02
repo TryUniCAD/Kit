@@ -24,7 +24,7 @@ No replacement percentage is claimed without a complete acceptance matrix.
 
 | Family                  | Production position at this revision                                                                                                      | Remaining product requirement                                                                       |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| SOLIDWORKS              | Part and assembly reader. The bounded part writer supports a Front-plane line-loop blind boss with matching offline measurement evidence. | Broader generative writing, semantic reads and qualified editable routes.                           |
+| SOLIDWORKS              | Part and assembly reader. The bounded part writer supports a Front-plane line-loop or circle blind boss with matching offline measurement evidence. | Broader generative writing, semantic reads and qualified editable routes.                           |
 | Fusion                  | Public reader and writer for qualified parameter, circle, rectangle, cylinder, cuboid and frustum graphs.                                 | General portable feature graphs, broader schemas, configurations and qualified cross-format routes. |
 | FreeCAD                 | Archive reader and writer with geometry, feature and assembly paths.                                                                      | Per-version semantic coverage and measured acceptance for each claimed conversion direction.        |
 | CATIA V5                | Part/product adapter with bounded native interpretation and preservation paths.                                                           | Complete geometry, parametric history and independently measured native conversion.                 |
@@ -42,6 +42,7 @@ Registration, same-format reconstruction and retained native bytes do not establ
 See [format selection](Documentation/Tasks/SelectFormat.md) and the [Fusion public contract](Documentation/Changes/Fusion/Adapter/FusionPublicAdapter.md).
 The [measured SOLIDWORKS part requirements](Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md) define the writer's supported geometry and measurement gate.
 [Measured Kit JSON interchange](Documentation/Changes/Commands/Parts/SolidworksMeasuredJson.md) uses that gate for eligible Kit-generated sources and native destinations. Broader vendor-authored part and assembly interchange remains open.
+The [Python SDK route](Documentation/Changes/Solidworks/Construction/MeasuredPartSdk.md) uses the same exact measurements for the existing part profile.
 
 [PR #397](https://github.com/TryUniCAD/Kit/pull/397) adds bounded reversed cold-part reading and generative candidate preparation.
 Reversed native publication still requires independent application measurements.

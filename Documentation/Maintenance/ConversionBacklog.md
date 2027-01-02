@@ -144,6 +144,67 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-AssemblyConfigLinks
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/984#pullrequestreview-6585447241) covered excerpts at `00aca1178bfd4958afaccbf7b70f61da63590447`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53184935905) passed at `a0d498d74144f7be0dcb7dd6a00b7312aeedd184`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/a0d498d74144f7be0dcb7dd6a00b7312aeedd184) is `a0d498d74144f7be0dcb7dd6a00b7312aeedd184`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md#accepted-offline-delivery) record the exact limits. Offline assembly configuration selection only. All five selected Linux cases passed, including repeated paths, embedded views and isolated missing configurations. No new native session or catalogue qualification.
+
+[Task 365252763](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365252763)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-assembly-config-01a2d14d`. Delivery is [PR #984](https://github.com/TryUniCAD/Kit/pull/984) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365257928)).
+The January 1 window covers selecting each referenced part configuration
+when assembly definitions share a source. It depends on the SDK part
+configuration reader, [#404](https://github.com/TryUniCAD/Kit/pull/404)
+and [#943](https://github.com/TryUniCAD/Kit/pull/943). Exit requires SDK
+reads, selection failures isolated by configuration, neutral JSON replay,
+review, CI and merge-group evidence. No native session is reserved.
+Nested assembly switching, mates, writing, broader B07 semantics and native
+acceptance remain separate.
+[Assembly configuration links](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md)
+
+### B08-PlanningInputs
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1012#pullrequestreview-6586715244) covered excerpts at `6040e354952ce9a1dab49401904e756537ce085d`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53218618147) passed at `169793e7594e2d59b48bb6d5d7cc880056945a28`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/169793e7594e2d59b48bb6d5d7cc880056945a28) is `169793e7594e2d59b48bb6d5d7cc880056945a28`.
+[Integration reports](../Changes/Planning/InterchangePlanningInputs.md#accepted-offline-delivery) record the exact limits. Planning inputs only. All 18 selected Linux cases passed, including duplicate detection, both review budgets and the previously timed-out coordination process. No new native session or catalogue qualification.
+
+[Task 365623636](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365623636) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-planning-inputs-01a2d14d`. [PR #1012](https://github.com/TryUniCAD/Kit/pull/1012) opened at `68b6ae9082d7ae0e52dbec0a6a9b139a45935e2d` ([delivery 365628419](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365628419)). [Planning input evidence](../Changes/Planning/InterchangePlanningInputs.md#evidence) at `73b069d58828a4712283dacd2a089ac62748e7e2` retained 130 tasks, 124 links and all 5,463 board items. Shared candidate results are recorded above. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) and [#1001](https://github.com/TryUniCAD/Kit/pull/1001).
+Split the ordered planning records into tracked inputs. Retain every task, link, schedule, status and evidence field, validate the combined graph, protect schedule exports and pass the existing reconstruction and queue checks.
+Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md) for all subsequent SOLIDWORKS work. No CAD resource requested or catalogue status changed.
+
+### B08-NestedMateSources
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1001#pullrequestreview-6586164219) covered excerpts at `9d8b2649004d81bbbbba4867dfc53bc66ebf7bb0`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53203040519) passed at `34ee9fc80b237a0bf35d7e9902976deee84c1e30`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/34ee9fc80b237a0bf35d7e9902976deee84c1e30) is `34ee9fc80b237a0bf35d7e9902976deee84c1e30`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md#accepted-offline-delivery) record the exact limits. Offline linked child revisions only. All five selected Linux cases passed, including one child read, linked mates and isolation of missing, truncated or configuration-mismatched children. No native session or catalogue qualification.
+
+[Task 365503282](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365503282) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-nested-mate-sources-01a2d14d`. [PR #1001](https://github.com/TryUniCAD/Kit/pull/1001) opened at `d2e1759549033b8127efa88ccad6177922532e1b` ([delivery 365508956](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365508956)). [Nested mate sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md#evidence) use linked revisions at `a28b4b8ad826b0c9ad6e462eff53fdad8d58d172`. Shared candidate results are recorded above. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) at `9a75bfbb398b4c5f584face2602143a03ea66e98`.
+Use the linked child bytes for mate extraction and isolate missing, unreadable or mismatched nested sources on partial SDK reads. Cover linked and deferred modes, JSON, review, CI and a shared candidate.
+Preserve deferred assembly reads. [#236](https://github.com/TryUniCAD/Kit/pull/236), [#242](https://github.com/TryUniCAD/Kit/pull/242), [#261](https://github.com/TryUniCAD/Kit/pull/261) and [#200](https://github.com/TryUniCAD/Kit/pull/200) retain their scopes. No switching, writing or new format inference.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+
+### B08-AssemblyOccurrencePaths
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1000#pullrequestreview-6586034612) covered excerpts at `93a0696e43d050fcffe705fe5e4c168db8a16376`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53199706246) passed at `9bf5c1dbb704f0d1277fe64cf373f8c86999154a`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/9bf5c1dbb704f0d1277fe64cf373f8c86999154a) is `9bf5c1dbb704f0d1277fe64cf373f8c86999154a`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md#accepted-offline-delivery) record the exact limits. Offline expanded paths only. Both selected Linux cases passed, preserving native instance chains for overlapping labels and names containing separators. No new native session or catalogue qualification.
+
+[Task 365496770](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365496770) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-assembly-occurrence-paths-01a2d14d`. [PR #1000](https://github.com/TryUniCAD/Kit/pull/1000) opened at `e4cd536e1c5834c373ce53e828da369e2779ec0b` ([delivery 365502133](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365502133)). [Expanded paths](../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md#evidence) use native IDs at `d90faa882df972e92161698aa92dcc152c2ce8fa`. Shared candidate results are recorded above. Work on 2027-01-01 builds on [#986](https://github.com/TryUniCAD/Kit/pull/986) at `0d7e7520fd8395e7902cdadd890b08da3f19b47f`.
+Preserve exact occurrence IDs along each expanded branch and each mate owner path despite alias collisions. Require strict SDK and JSON evidence, review, CI and a shared candidate.
+Use generated component paths for display only. Do not change the mate string resolver or the separate work on [#236](https://github.com/TryUniCAD/Kit/pull/236), [#242](https://github.com/TryUniCAD/Kit/pull/242) and [#261](https://github.com/TryUniCAD/Kit/pull/261).
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+
+### B08-NestedMateLinks
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/986#pullrequestreview-6585610916) covered excerpts at `0d7e7520fd8395e7902cdadd890b08da3f19b47f`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53189194286) passed at `0af1d79bd79db82faa354ede96c50fd07f7c06c0`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/0af1d79bd79db82faa354ede96c50fd07f7c06c0) is `0af1d79bd79db82faa354ede96c50fd07f7c06c0`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md#accepted-offline-delivery) record the exact limits. Offline nested mate mapping only. Four selected Linux cases passed, preserving all 124 mates and 288 entities on the duplicate-name control and isolating conflicting, ambiguous and case-only child references. No new native session or catalogue qualification.
+
+[Task 365278993](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365278993) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-nested-mates-01a2d14d`.
+[PR #986](https://github.com/TryUniCAD/Kit/pull/986) opened at `c8fd52c1c07770e72ae86dea438d338f229604cb` ([delivery 365283417](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365283417)). Work on 2027-01-01 depends on [#404](https://github.com/TryUniCAD/Kit/pull/404) and the existing SDK assembly reader at `21dc9c50b83c8713c00c3e1d7131501294839edd`.
+Resolve duplicate [nested mate definition keys](../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md) only with unambiguous owner and occurrence evidence. Preserve errors and partial diagnostics for unresolved components. The integrated reader keeps part configuration names exact, including when part loading is deferred. A child-only case change must fail strict reading and omit unresolved mates in a partial read.
+Exit requires strict and partial SDK reads, JSON reconstruction, review, CI and candidate evidence.
+No native session is reserved. The writers in [#236](https://github.com/TryUniCAD/Kit/pull/236) and [#242](https://github.com/TryUniCAD/Kit/pull/242) and rotated mate decoding in [#261](https://github.com/TryUniCAD/Kit/pull/261) remain independent. This revision integrates the part configuration selection from [#984](https://github.com/TryUniCAD/Kit/pull/984). Native acceptance stays open.
+
 ### B08-SW-ASSEMBLY-TESSELLATION
 
 The reader verification swarm owns the SOLIDWORKS assembly inspection repair
@@ -372,6 +433,41 @@ same orientation and pan/zoom values on the pinned parts, guarded
 orthographic refusals, and current revision review and queue evidence.
 Session window selection and public presentation transfer have separate exits.
 [Change entry](../Changes/Solidworks/Inspection/Presentation/SolidworksSavedPartView.md)
+
+### B04-SW2026-SOURCE-DISPLAY
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/981#pullrequestreview-6585150966) covered excerpts at `fb658118a086ab555c4038ea94e75940175ce8c6`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53177863663) passed at `10c704f22cd769cdf5bc894b8c015c2c61d0ef27`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/10c704f22cd769cdf5bc894b8c015c2c61d0ef27) is `10c704f22cd769cdf5bc894b8c015c2c61d0ef27`.
+[Integration reports](../Changes/Solidworks/Inspection/Properties/SolidworksSourceDisplayPreferences.md#accepted-offline-delivery) record the exact limits. Offline display preferences only. All 53 selected Linux cases passed, covering display units and precision, circle reads, process conversion and refusal of conflicting precision. No new native or feature qualification.
+
+[Task 365224652](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365224652)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-display-units-01a2d14d`. Delivery is [PR #981](https://github.com/TryUniCAD/Kit/pull/981) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365231206)).
+The January 1 window covers source decimal precision and confirmed MMGS and IPS
+system metadata on native part reads. It uses the existing display reader and
+[paired evidence](../../re/solidworks/WriterResearch/ContentManager.md).
+Exit required revision-bound public SDK reads, JSON round trips, independent
+reopen codes and malformed property cases through the queue, plus review and CI.
+No native session is reserved. The configuration table reader, PR #121 custom
+units, output preference writing and document units family remain separate.
+[Source display preferences](../Changes/Solidworks/Inspection/Properties/SolidworksSourceDisplayPreferences.md)
+
+### B04-SW2026-SKETCH-ORIGIN
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/983#pullrequestreview-6585305124) covered excerpts at `db9c41d621e6fabb7cb79e0e378d6bf824d2ac46`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53181190650) passed at `a9d3e87b6c504fb1cee9b1967d1f78c5fef14843`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/a9d3e87b6c504fb1cee9b1967d1f78c5fef14843) is `a9d3e87b6c504fb1cee9b1967d1f78c5fef14843`.
+[Integration reports](../Changes/Solidworks/Inspection/Model/SolidworksStandaloneOriginHistory.md#accepted-offline-delivery) record the exact limits. Offline rectangle origin history only. All 26 selected Linux cases passed, covering six existing P01 captures and conflicting history references in both geometry modes. No fresh native acceptance or feature qualification.
+
+[Task 365240807](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365240807)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-sketch-origin-01a2d14d`. Delivery is [PR #983](https://github.com/TryUniCAD/Kit/pull/983) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365244155)).
+The January 1 SDK window builds on [PR #764](https://github.com/TryUniCAD/Kit/pull/764)
+and the [resolved Origin](../../re/solidworks/WriterResearch/ResolvedOrigin.md).
+Preserve the system datum and the authored sketch's Origin reference as
+separate timeline dependencies in qualified standalone rectangle histories.
+Exit requires revision-bound reads of six P01 saves in both geometry modes,
+JSON replay, contradictory inputs, review, CI and merge-group acceptance.
+The profile state remains unclassified. No geometry, writer, feature-family
+or native resource claim.
+[Standalone rectangle history](../Changes/Solidworks/Inspection/Model/SolidworksStandaloneOriginHistory.md)
 
 ### B04-SW2026-CONFIG-UNITS
 
@@ -1172,3 +1268,57 @@ At `3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1`, two [offline runs](../Changes/Fus
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363248333) tracks ten resolved record owners and five historical layouts.
 The strict gate remains unchanged. Native host timeouts prevent new checks of the four edited saves.
 The residual values and general migration rules remain open.
+
+## B08-MeasuredDocumentWrite
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/982#pullrequestreview-6585013009) covered excerpts at `0c8920213e4d6c11b366ca48c5170636bd7cbd4d`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53175037779) passed at `e237ad73f452c20a951e46400826ba796c4fb4e2`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/e237ad73f452c20a951e46400826ba796c4fb4e2) is `e237ad73f452c20a951e46400826ba796c4fb4e2`.
+[Integration reports](../Changes/Solidworks/Construction/MeasuredDocumentWrites.md#accepted-offline-delivery) record the exact limits. Offline typed document writing only. All 12 Windows SDK cases passed. Baseline and HeldOut document_restored and sdk_restored matched the edited and original digests. All 11 selected Linux cases passed, including both writer isolation checks. Linux refused the edit sources on its compressor. No new SOLIDWORKS session or family qualification.
+
+[Task 365233860](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365233860)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-document-write-01a2d14d`. Delivery is [PR #982](https://github.com/TryUniCAD/Kit/pull/982) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365238725)).
+The January 1 SDK window builds on [PR #979](https://github.com/TryUniCAD/Kit/pull/979)
+originally at `48aef04cf086f45051594d7092136eb94a90d110` and updated to `b5806aaab225ac8e9b554fc36834462cebb6abf4`.
+The integration now uses [the accepted main revision](https://github.com/TryUniCAD/Kit/commit/058a15ec8cf807b4b1f05c59644353968f112592).
+The [qualified adapter selection](../Gotchas/Conversion/Runtime/QualifiedSdkAdapterSelection.md) also applies to direct writes.
+Head `9e7f10de37b05d49c5d7cc9752e95ee0491c3b2d` failed the [writer audit](../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md) on candidate `a1b20930e345ef9fe91e47e12abd5744e0f8f742`. The first repair required fresh acceptance.
+The [next candidate](https://github.com/TryUniCAD/Kit/actions/runs/53173311755/job/164660691365) at `6a51ef81d72119a136e066021bdad2c9b26690e2` passed both ordinary paths at head `00822c29549d6b3e7d49a13fe010abe65639eaba`. Native readback still opened the selector. The new revision loads the complete route at SDK initialization.
+This child covers `write_document` with an existing
+typed measured part or a complete native read, using the same measurement
+and regeneration boundaries. Exit requires paired edit and restore digests,
+archive-free export and intact targets on refusal in the public SDK,
+revision-bound queue observations, review and CI. No native lease is requested.
+CLI verification, raw JSON admission and catalogue work remain separate.
+[Typed measured document writes](../Changes/Solidworks/Construction/MeasuredDocumentWrites.md)
+
+## B08-MeasuredPartSdk
+
+Status is complete for offline SDK file conversion only. [Scoped review](https://github.com/TryUniCAD/Kit/pull/979#pullrequestreview-6584674753) approved `2f75732dad4c85294ce0c832d3d782c502cede64`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53167758396) passed on `058a15ec8cf807b4b1f05c59644353968f112592`. The squash merge on main at [`058a15ec8cf807b4b1f05c59644353968f112592`](https://github.com/TryUniCAD/Kit/commit/058a15ec8cf807b4b1f05c59644353968f112592) has the same tree.
+The [accepted reports](../Changes/Solidworks/Construction/MeasuredPartSdk.md#accepted-sdk-file-conversion) confirm both Windows edit and restore pairs. Linux refused both source hashes. Native qualification remains open.
+
+The offline follow-up to [B10-MeasuredPartJson](#b10-measuredpartjson) concerns the public Python `convert` entry point.
+The delivery contact is `fyoz` with OpenAI Codex session `01a2d14d-3b53-71e1-959b-f62637d4a95d` on `codex/sw-interchange-01a2d14d`.
+[PR #979](https://github.com/TryUniCAD/Kit/pull/979) is assigned to `fyoz` and opened at [9c27269a80](https://github.com/TryUniCAD/Kit/commit/9c27269a80681ce073097d53b239735b7c865b0b) against [21dc9c50b8](https://github.com/TryUniCAD/Kit/tree/21dc9c50b83c8713c00c3e1d7131501294839edd).
+[Opening CI](https://github.com/TryUniCAD/Kit/pull/979/checks?sha=9c27269a80681ce073097d53b239735b7c865b0b) identified Python steering violations and an oversized planning input.
+At [db65e6f5ad](https://github.com/TryUniCAD/Kit/commit/db65e6f5ad0d4d1ae3507f0ad15725cff152da5a), [steering](https://github.com/TryUniCAD/Kit/actions/runs/53143171053/job/164565323078) and [review compatibility](https://github.com/TryUniCAD/Kit/actions/runs/53143171157/job/164565371318) passed.
+The [scoped approval](https://github.com/TryUniCAD/Kit/pull/979#pullrequestreview-6583514880) covers that revision only.
+The [Windows runtime observations](../Gotchas/Conversion/Solidworks/Archive/WindowsPythonCompressor.md) identify compressor variants. At this checkpoint candidate execution and native acceptance were still outstanding.
+The prerequisites are [#940](https://github.com/TryUniCAD/Kit/pull/940), the registered part writer and trusted measurements for each exact output.
+The exit requires archive-free export, reconstruction after source removal, exact measured output and refusal without destination changes through the public SDK.
+The CLI edit evidence in [#941](https://github.com/TryUniCAD/Kit/pull/941) and additional generated families in [#976](https://github.com/TryUniCAD/Kit/pull/976) remain separate.
+
+On 2027-01-01 the first project query returned `INSUFFICIENT_SCOPES`. After authorization GitHub confirmed write access.
+The [SDK task](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365210660) and [PR](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365210857) record the assignee, agent, runner and evidence.
+At [41293292b8](https://github.com/TryUniCAD/Kit/commit/41293292b8d54f0cc420df427e1f6755b7b1a4e3), [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/53144177208) passed and [scoped review](https://github.com/TryUniCAD/Kit/pull/979#pullrequestreview-6583556913) approved the assessed excerpts.
+Candidate `1c01cc9d9531b7ef14c40970a6a1c3305b9f27a0` for `48aef04cf086f45051594d7092136eb94a90d110`
+reported both `sdk_restored` results with exact edit and restore digests on Windows.
+The [verification record](../Changes/Solidworks/Construction/MeasuredPartSdk.md#scope-and-evidence) links both reports.
+[API structure](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/job/164629336150) failed on a direct adapter import.
+The qualified conversion layer now owns adapter selection. This repair required a fresh candidate.
+The [next candidate](https://github.com/TryUniCAD/Kit/actions/runs/53166087987) at `d4b9d668936316164f593589b5a006dbb9bcdb86`
+for `b5806aaab225ac8e9b554fc36834462cebb6abf4` passed [the API boundary](https://github.com/TryUniCAD/Kit/actions/runs/53166087987/artifacts/18412641318).
+It failed [planning source coverage](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md). The revision compacts planning records without changing their values. Queue verification followed on the next candidate.
+This independent integration uses existing measurements. It reserves no catalogue feature, schedule or native host.
+The January 1 live project read found 585 SOLIDWORKS scopes. None had explicit Complete or Verified status.
+The [scheduled tracker](https://github.com/TryUniCAD/Kit/actions/runs/53107804588) failed separately and still displays [December 28](https://github.com/TryUniCAD/Kit/blob/a9f7b9fb1968415ed1bb8872f735cc4a94c55079/Progress.json).
+Full capture, decode, semantics, writing and native acceptance remain open.

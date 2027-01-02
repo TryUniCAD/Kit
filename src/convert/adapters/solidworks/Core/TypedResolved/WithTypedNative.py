@@ -11,6 +11,9 @@ from convert.adapters.solidworks.Core.TypedResolved.BindExtrude import (
     BindDepth,
     BindExtrude,
 )
+from convert.adapters.solidworks.Core.TypedResolved.BindTypedShapes import (
+    BindTypedShapes,
+)
 from convert.adapters.solidworks.Core.TypedResolved.ExtrudeOwner import ExtrudeOwner
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckSavedPrism import (
     CheckSavedPrism,
@@ -56,9 +59,15 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
             Model.active_configuration_id,
             ReadSource=True if HasActive else None,
         )
-        Typed, Owner = BindPrismIntent(Model, LinkValue)
     except (KeyError, TypeError, ValueError):
         return Model
+    try:
+        Typed, Owner = BindPrismIntent(Model, LinkValue)
+    except (KeyError, TypeError, ValueError):
+        try:
+            return BindTypedShapes(Model, LinkValue)
+        except (KeyError, TypeError, ValueError):
+            return Model
     if not LinkValue.SavedSource:
         return Typed
     try:
