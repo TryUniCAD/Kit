@@ -87,6 +87,8 @@ flowchart LR
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-JoinedAxisRead["B08-JoinedAxisRead: Recover the generated finite axis and its support planes on joined stock"]
+  B08-JoinedAxis --> B08-JoinedAxisRead
   B08-JoinedAxis["B08-JoinedAxis: Prepare the finite Top and Right intersection axis on two joined rectangular bosses"]
   B08-JoinedBoss --> B08-JoinedAxis
   B08-JoinedBoss["B08-JoinedBoss: Prepare standalone joined rectangular bosses from editable Front sketches"]

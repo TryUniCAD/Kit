@@ -243,9 +243,20 @@
     1022,
     1023,
     1024,
-    1025
+    1025,
+    1026
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:reference:reference-axis",
+      "TaskId": "B08-JoinedAxisRead",
+      "Boundary": "Recover the generated finite intersection axis above two joined profiles on the Front plane. Keep saved data and all native campaigns separate. No publication or catalogue qualification.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:reference:reference-axis",
       "TaskId": "B08-JoinedAxis",

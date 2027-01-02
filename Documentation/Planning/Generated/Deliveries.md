@@ -435,3 +435,4 @@ Observed 2027-01-02; contacts are PR authors, not inferred owners. Refresh live 
 | [#1023](https://github.com/TryUniCAD/Kit/pull/1023) | feat(solidworks): move and resize joined bosses with exact undo | fyoz | codex/sw-joined-edits-01a2d14d → codex/sw-joined-solids-01a2d14d (stack parent #1022) |
 | [#1024](https://github.com/TryUniCAD/Kit/pull/1024) | feat(solidworks): resolve expanded assembly placements in root space | fyoz | codex/sw-assembly-placement-01a2d14d → main |
 | [#1025](https://github.com/TryUniCAD/Kit/pull/1025) | feat(solidworks): prepare a finite Top and Right intersection axis on joined stock | fyoz | codex/sw-joined-axis-01a2d14d → main |
+| [#1026](https://github.com/TryUniCAD/Kit/pull/1026) | fix(solidworks): require a unique component definition for cached meshes | fyoz | codex/sw-assembly-mesh-owners-01a2d14d → main |

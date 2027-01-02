@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-JoinedAxisRead
+
+Status is active. [Task 365902905](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365902905) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-joined-axis-read-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#1025](https://github.com/TryUniCAD/Kit/pull/1025) at `d1692dda634ee387e57a7f433e9608aeeab5c8e4` and [#1022](https://github.com/TryUniCAD/Kit/pull/1022) at `d7d3f71578fedc37d98a369164351d5e92186667` for development and both acceptances for integration.
+Recover both principal selections by native identity, the finite endpoints and dependent history without changing the solid owner. Reproduce the ordered streams for the exact generated graph before exposing editable data. Check full, design and inconsistent inputs through the shared suite. Exclude patterns, saved sources, publication and native acceptance.
+Keep [the disclosed support measurements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternFiniteHinge2026.md) separate from the #243 pattern, #802 saved reader and CadCampaign20261204. No new capture, reserved data or native resource.
+
 ### B08-JoinedAxis
 
 Status is checking. [Task 365872467](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365872467) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
