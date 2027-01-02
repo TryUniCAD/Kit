@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """One pass that sends the next eligible gap through the existing repair dispatcher, within a call budget."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -154,8 +155,10 @@ def spent(budget):
     return sum(row['reserved'] if row['calls'] is None else row['calls'] for row in budget)
 
 
-def calls(repairs, before, started):
-    records = [read(p) for p in (repairs / 'Usage').glob('*.json') if p.name not in before]
+def calls(repairs, before, started, charge):
+    data = [p.read_bytes() for p in sorted((repairs / 'Usage').glob('*.json')) if p.name not in before]
+    charge['usage_sha256'] = [hashlib.sha256(raw).hexdigest() for raw in data]
+    records = [json.loads(raw) for raw in data]
     if not records:
         # Without a record, an attempt log written since the start still shows that a model may have run.
         ran = any(p.stat().st_mtime >= started - 1 for p in (repairs / 'Attempts').glob('*/*.log'))
@@ -328,7 +331,7 @@ def step(cfg):
                     wait = str(error)
                     raise
                 finally:
-                    charge['calls'] = calls(target / 'Repairs', usage, charge['started'])
+                    charge['calls'] = calls(target / 'Repairs', usage, charge['started'], charge)
                     atomic(budget_path, budget)
                     # the dispatcher takes back a run that the provider refused or that never started
                     if own_runs(target, binding['recipe']) == own:

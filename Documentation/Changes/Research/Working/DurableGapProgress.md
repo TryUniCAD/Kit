@@ -72,6 +72,10 @@ private, trusted owner and retain them across wakes. Worker commands may have
 side effects: inspect a held attempt before changing inputs or starting a new
 identity. This adapter does not perform model calls or native captures.
 
+A wake also holds registered gap claims that were committed without a session.
+Use `gap-progress` as a worker name only for this adapter.
+See [gap claim recovery](Offline/GapClaimRecovery.md) for the recovery limits.
+
 ## Supervisor integration
 
 [The optional supervisor child](GapSupervisor.md) implements the hook below.

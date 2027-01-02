@@ -352,6 +352,28 @@ def Splits():
     return {a["sha256"]: a["split"] for a in manifest["assets"] if a["kind"] == "native"}
 
 
+def timeline_pin(document):
+    timeline = document["feature_timeline"]
+    if not is_tuple(timeline):
+        raise ValueError("reviewed replay requires a feature timeline")
+    return sha256(json.dumps(timeline, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
+def relationship_evidence(entry):
+    comparison = entry.get("relationships")
+    if not isinstance(comparison, dict) or comparison.get("status") != "research_candidates":
+        return False
+    replay = comparison.get("neutral_replay")
+    source, document = entry.get("sha256"), entry.get("document")
+    return (isinstance(source, str) and re.fullmatch(r"[0-9a-f]{64}", source) is not None
+            and isinstance(document, str) and re.fullmatch(r"[0-9a-f]{64}", document) is not None
+            and isinstance(replay, dict) and replay.get("status") == "validated_copy"
+            and replay.get("publication") is False and replay.get("strict_sha256") == entry.get("document")
+            and comparison.get("source_sha256") == entry.get("sha256")
+            and comparison.get("document_changed") is False
+            and comparison.get("native_acceptance") == "not_established")
+
+
 def ReadPart(path, entry, folder, revision, digest_file, identity_cache=None):
     if entry["revision"] != revision:
         raise ValueError("reader revision differs from the ranked run")
@@ -383,7 +405,9 @@ def ReadPart(path, entry, folder, revision, digest_file, identity_cache=None):
     for gap in gaps.values():
         gap["blocked"] = len(set().union(*(reach[f] for f in gap["features"]))) if gap["features"] else 0
         gap["features"] = sorted(gap["features"])
-    return dict(design=design(document, identities), strict=entry["strict"], gaps=gaps, coverage=coverage(document, representations),
+    return dict(timeline_after=timeline_pin(document) if entry.get("reviewed_read") else None,
+                design=design(document, identities), strict=entry["strict"], relationship_evidence=relationship_evidence(entry),
+                gaps=gaps, coverage=coverage(document, representations),
                 representations=representations, class_identities=identities,
                 roster=sorted([s["id"], (s.get("attributes") or {}).get("native_type")] for s in steps
                               if not housekeeping(signature(s))))
@@ -412,7 +436,17 @@ def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256
         paths.setdefault(pin, []).append(path)
         try:
             part = ReadPart(path, entry, output, revision, digest_file, identity_cache)
+            if reviewed_roster_sha256 is not None and entry['strict']:
+                receipt = entry['reviewed_read']
+                if not re.fullmatch('[a-f0-9]{64}', receipt['timeline_before']):
+                    raise ValueError('invalid original feature timeline pin')
+                fields = [dict(knowledge_sha256=app['rule']['knowledge_sha256'], owner=row['owner'],
+                               path=row['path'], state=row['state'], value_sha256=digest(row['value']))
+                          for app in receipt['applications'] for row in app['fields']]
+                part['reviewed_fields'] = dict(before=receipt['timeline_before'], after=part['timeline_after'], fields=fields)
             known = parts.setdefault(pin, part)
+            if known.get('reviewed_fields') != part.get('reviewed_fields'):
+                raise ValueError('identical sources produced different reviewed fields')
             if {k: v["occurrences"] for k, v in known["gaps"].items()} != {
                     k: v["occurrences"] for k, v in part["gaps"].items()}:
                 raise ValueError("identical sources produced different findings")
@@ -458,8 +492,10 @@ def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256
                 reader_revision=revision, rule_sha256=sha256(b"".join(Path(p).read_bytes() for p in (__file__, Path(__file__).with_name("ClassIdentity.py"), AUTOMATION / "ReaderEvidence.py"))).hexdigest(),
                 parts={pin: dict(paths=sorted(paths[pin]), design=p["design"], strict=p["strict"],
                                  split=splits.get(pin, "unregistered"), coverage=p["coverage"], roster=p["roster"],
+                                 relationship_evidence=p.get("relationship_evidence", False),
                                  representations=p.get("representations", {}), class_identities=p.get("class_identities", {}),
-                                 gaps=sorted(g[:16] for g in p["gaps"]))
+                                 gaps=sorted(g[:16] for g in p["gaps"]),
+                                 **({'reviewed_fields': p['reviewed_fields']} if 'reviewed_fields' in p else {}))
                        for pin, p in sorted(parts.items())},
                 designs=len({p["design"] for p in parts.values()}), unavailable=unavailable, ranked=ranked)
     if reviewed_roster_sha256 is not None:
@@ -490,7 +526,8 @@ def Compare(before, after):
         moved = {g for g in gone if digest([known[g]["stage"], known[g]["owner"], known[g].get("field")]) in stops}
         # A crash hides facts, so gaps that vanish beside a new fault are not repairs.
         masked = any(known[g]["category"] in ("tool_fault", "infrastructure") for g in added)
-        refused = ("features disappeared" if lost else "covered content decreased" if shrunk else "strict read regressed" if weaker else
+        missing_relationships = any(known[g]["stage"].startswith("relationship_") or known[g]["stage"] == "archive_generation" for g in gone) and new.get("relationship_evidence") is not True
+        refused = ("relationship evidence unavailable" if missing_relationships else "features disappeared" if lost else "covered content decreased" if shrunk else "strict read regressed" if weaker else
                    "a new fault can hide findings" if masked else None)
         result[pin] = dict(paths=old["paths"], closed=[] if refused else sorted(gone - moved), moved=sorted(moved),
                            added=sorted(added), remaining=len(new["gaps"]), refused=refused, lost_features=lost,
