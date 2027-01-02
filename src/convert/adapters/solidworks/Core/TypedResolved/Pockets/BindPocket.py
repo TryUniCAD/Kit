@@ -19,6 +19,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
 from convert.adapters.solidworks.Core.TypedResolved.Pockets.PocketOwner import (
     PocketOwner,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Pockets.ProvePocket import (
+    ProvePocket,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Pockets.ReadPocket import ReadPocket
 
 
@@ -40,6 +43,7 @@ def BindPocket(
         return Model, None
     try:
         Bound, Owner = ReadPocket(Model, Archive)
+        ProvePocket(Owner, Archive)
     except (IndexError, KeyError, ArithmeticError, TypeError, ValueError) as ErrorInfo:
         if Settings.strict:
             raise SldprtFormatError(

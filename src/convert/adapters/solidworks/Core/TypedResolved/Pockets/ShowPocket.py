@@ -1,15 +1,7 @@
 from dataclasses import replace as ReplaceValue
 
 from convert.adapters.base.ReadOptions import ReadOptions
-from convert.adapters.solidworks.Archive.Construction.Part.MakeBlindPart import (
-    MakeBlindByPlan,
-)
-from convert.adapters.solidworks.Container.Container import (
-    SldprtArchive,
-    SldprtFormatError,
-)
-from convert.adapters.solidworks.Core.Preparation.MakePartRecipe import MakePartRecipe
-from convert.adapters.solidworks.Core.Preparation.RequirePartPath import RequirePartPath
+from convert.adapters.solidworks.Container.Container import SldprtFormatError
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Pockets.PocketBody import (
     PocketBody,
 )
@@ -21,25 +13,6 @@ from convert.adapters.solidworks.Core.TypedResolved.Pockets.PocketOwner import (
 )
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
-
-
-# neither read mode can qualify an archive with a different end display parent stream or file epoch
-def ProvePocket(
-    Document: CadDocument, Owner: PocketOwner, Archive: SldprtArchive
-) -> None:
-    PlanValue = Owner.PlanValue
-    Recipe = MakePartRecipe(PlanValue.BossValue, Owner.Epoch)
-    Output = RequirePartPath(Owner.Locator, Owner.Epoch)
-    Settings = ReplaceValue(Recipe, OutputValue=Output)
-    Prepared = MakeBlindByPlan(
-        Document, Settings, PlanValue.BossValue, PocketValue=PlanValue
-    )
-    if tuple((Record.name, Record.data) for Record in Archive.records) != tuple(
-        Prepared.StreamsValue.items()
-    ):
-        raise ValueError(
-            "generated pocket disagrees with its complete stream order or contents"
-        )
 
 
 # only the removed material contributes a negative moment to the measured stock
@@ -76,11 +49,9 @@ def PocketSolid(Design: CadDocument, Owner: PocketOwner) -> CadDocument:
 def ShowPocket(
     Document: CadDocument,
     Owner: PocketOwner,
-    Archive: SldprtArchive,
     Settings: ReadOptions,
 ) -> CadDocument:
     try:
-        ProvePocket(Document, Owner, Archive)
         Design = PocketDesign(Document, Owner)
         Design.assert_valid()
         return PocketSolid(Design, Owner) if Settings.include_brep else Design

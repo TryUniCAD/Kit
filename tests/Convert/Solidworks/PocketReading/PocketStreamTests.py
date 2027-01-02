@@ -79,3 +79,16 @@ def TestPocketProof(Change: str, Quick: bool) -> None:
                 strict=True,
                 include_brep=Geometry,
             )
+
+        if Change == "order":
+            Partial = OpenDocument(
+                Changed,
+                source_format="solidworks.sldprt",
+                strict=False,
+                include_brep=Geometry,
+            )
+            assert Partial.brep is None
+            assert not any(
+                "typed_archive_owner" in Driver.attributes
+                for Driver in Partial.parameters
+            )

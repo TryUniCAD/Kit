@@ -673,7 +673,7 @@ def ApplyPartSolid(
     Pocket: PocketOwner | None,
 ) -> CadDoc:
     if NoPayload and Pocket is not None:
-        return ShowPocket(Document, Pocket, Archive, Settings)
+        return ShowPocket(Document, Pocket, Settings)
     if NoPayload and Capsule is not None:
         return ShowCapsule(Document, Capsule, Settings)
     if NoPayload and not Settings.extract_raw_brep and IsOffsetPart(Model, Archive):

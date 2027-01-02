@@ -11,6 +11,7 @@ from convert.adapters.solidworks.Archive.Construction.Styles.ReadStyleText impor
     ReadStyleText,
 )
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Enums.EnumUnits import UnitSystem
 
 
 # modeled presentation and provenance must agree with the supported neutral graph before construction can consume any persistent identity
@@ -22,12 +23,30 @@ def CheckPartInput(
     *,
     OriginAxis: str = "z",
 ) -> None:
+    CheckPartUnits(
+        DocumentValue.units,
+        InputValue,
+        PlanValue,
+        AdditionalNames,
+        OriginAxis=OriginAxis,
+    )
+
+
+# reconstruction from a typed graph has an explicit length system before a public document exists
+def CheckPartUnits(
+    Units: UnitSystem,
+    InputValue: PartBuildInput,
+    PlanValue: PartLabels,
+    AdditionalNames: tuple[str, ...] = (),
+    *,
+    OriginAxis: str = "z",
+) -> None:
     if type(InputValue) is not PartBuildInput:
         raise TypeError(
             "complete blind part requires typed explicit construction settings"
         )
     if (
-        InputValue.DocumentUnits.LengthUnit != DocumentValue.units
+        InputValue.DocumentUnits.LengthUnit != Units
         or InputValue.StyleValue.StandardValue != 1
         or InputValue.DefinitionValue.DraftingStandard != "moISO_c"
     ):
