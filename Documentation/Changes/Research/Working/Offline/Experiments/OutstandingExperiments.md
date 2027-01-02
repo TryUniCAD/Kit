@@ -14,7 +14,8 @@ both cases with a driving edit and an inch control. No draft grants permission
 to capture.
 
 Each recipe costs two cases. Only the training roster returns to its originating
-gap. Changing an assigned route invalidates that return. A completed worker can
+gap. Changing a fallback route invalidates a return only when the draft used it.
+Ranked recipes and worker-selected controls retain their original request. A completed worker can
 still have an open gap. A completed set of controls requires no new capture.
 
 Source review followed the decision report through request compilation, registry

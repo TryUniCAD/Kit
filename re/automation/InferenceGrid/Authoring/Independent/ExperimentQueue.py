@@ -569,9 +569,16 @@ def advance(config_path, report, outcomes, checkpoint=None):
         basis = dict(pins, root=root, report_sha256=path['sha256'], reader_revision=item['pins']['reader_revision'], rule_sha256=item['identity']['rule_sha256'])
         if item['decision'] in ('missing_primitive', 'incomplete_controls'):
             row['report'] = path
-            basis['primitive_route'] = route(chosen, root)
+            if item['decision'] == 'missing_primitive' and not item['recipe']:
+                try:
+                    decision = json.loads(pinned(path['path'], path['sha256']))
+                    if not decision['finding'].get('controls') and decision['status'] != 'resolved':
+                        basis['primitive_route'] = route(chosen, root)
+                except (KeyError, TypeError, AttributeError, ValueError, FileNotFoundError) as error:
+                    rows.append(dict(row, state='refused', reason='invalid primitive evidence: ' + str(error)[:600]))
+                    continue
         row['basis'] = digest(basis)
-        current = next((name for name in own if all(requests[name][k] == v for k, v in basis.items())), None)
+        current = next((name for name in own if all(k in requests[name] and requests[name][k] == v for k, v in basis.items())), None)
         if current:
             keep.add(current)
             state, reason = outcomes.get(current, ('queued', 'the registry has not reported on this request'))
