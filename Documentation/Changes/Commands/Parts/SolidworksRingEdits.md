@@ -36,3 +36,5 @@ Windows SDK 80ebdd660f4ee1f5090776b20078193c7476e2d8 used both reads of 16 gener
 
 [Python 3.13.0](../../../re/solidworks/measurements/2026/GeneratedRingEditsClassic01.json) and [Python 3.14.6](../../../re/solidworks/measurements/2026/GeneratedRingEditsModern01.json)
 record the driver IDs, original and revised hashes, counts and measurements. The [integration cases](../../../tests/Convert/Solidworks/RingEdits) cover reordered inputs, relocation, successive edits, corrupt references, changed bodies, missing owners and inverted walls.
+
+The [translated seam case](../../Gotchas/Conversion/Solidworks/Geometry/RingBoundsInMillimetres.md) changes two valid radii to distinct values whose endpoints coincide in millimetres. It requires the complete edit to fail while preserving the original editable history and its restoration. Shared queue execution remains pending.

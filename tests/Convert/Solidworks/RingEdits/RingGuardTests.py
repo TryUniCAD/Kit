@@ -1,7 +1,10 @@
 from dataclasses import replace as ReplaceValue
+from math import nextafter as NextFloat
 
 from pytest import raises as RaisesError
 
+from convert import open_document as OpenDocument
+from convert.adapters.solidworks.Container.Format import KPartFormatId
 from convert.api.EditRingPart import EditRingPart, PreviewRing, ProjectRing, RestoreRing
 from convert.Commands.Qualified.ProjectPartJson import KPartEpoch, KPartLocator
 from convert.Commands.Qualified.Ring.RingProjection import KRingLengths
@@ -121,3 +124,17 @@ def TestRingLimits() -> None:
         with RaisesError(ValueError):
             _ = EditRingPart(Baseline, Invalid)
         assert Baseline.to_json() == Original
+
+
+# a simultaneous edit cannot discard the bore wall when the translated seams round to the same point
+def TestRingWall() -> None:
+    Payload = RingBytes((2.0, -3.0), (4.0, 9.0, 8.0))
+    Source = OpenDocument(Payload, source_format=KPartFormatId, include_brep=False)
+    Baseline = ProjectRing(Source)
+    Original = Baseline.to_json()
+    Owners = {Driver.name: Driver.id for Driver in Baseline.parameters}
+    Values = {Owners["InnerRadius"]: 3.0, Owners["OuterRadius"]: NextFloat(3.0, 4.0)}
+    with RaisesError(ValueError, match="seams and bounds must remain distinct"):
+        _ = EditRingPart(Baseline, Values)
+    assert Baseline.to_json() == Original
+    assert RestoreRing(Baseline) == Baseline
