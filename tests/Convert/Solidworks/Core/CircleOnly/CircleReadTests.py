@@ -13,7 +13,11 @@ from convert.adapters.solidworks.Container.Format import KPartFormatId
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.serialization.JsonCodec import DumpJson, LoadJson
 from tests.Convert.Solidworks.Core.CircleOnly.AssertCircle import AssertCircle
-from tests.Convert.Solidworks.Core.CircleOnly.Samples import KCases, ReadCircleInput
+from tests.Convert.Solidworks.Core.CircleOnly.Samples import (
+    KCases,
+    ReadCircleInput,
+    ReadUnitSystem,
+)
 
 
 # both normal geometry modes must expose the same complete standalone editing semantics
@@ -38,6 +42,9 @@ def CheckCircleOnly(
     )
     AssertCircle(Document, Radius, PlaneId, DisplayUnit)
     AssertTimeline(Document)
+    assert Document.units == "mm"
+    assert Document.metadata["source_display_unit_system"] == ReadUnitSystem(CaseName)
+    assert Document.metadata["source_display_decimal_places"] == 2
     assert LoadJson(DumpJson(Document)) == Document
     assert ReadCircleInput(CaseName) == SourceBytes
 

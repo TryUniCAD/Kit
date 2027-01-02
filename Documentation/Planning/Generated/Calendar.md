@@ -5,15 +5,23 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
-  B08-GeneratedCutSolids :B08-GeneratedCutSolids, 2027-01-01, 2027-01-01
-  B08-GeneratedSweepSolid :B08-GeneratedSweepSolid, 2027-01-01, 2027-01-01
-  B08-GeneratedBlockSolids :B08-GeneratedBlockSolids, 2027-01-01, 2027-01-01
-  B08-GeneratedConicSolids :B08-GeneratedConicSolids, 2027-01-01, 2027-01-01
-  B08-ConicProfileEdit :B08-ConicProfileEdit, 2027-01-01, 2027-01-01
-  B08-ChamferDistanceEdit :B08-ChamferDistanceEdit, 2027-01-01, 2027-01-01
-  B08-DepthEquationEdit :B08-DepthEquationEdit, 2027-01-01, 2027-01-01
-  A12-QuickDeflate :A12-QuickDeflate, 2027-01-01, 2027-01-01
-  A12-ClassicDeflate :A12-ClassicDeflate, 2027-01-01, 2027-01-01
-  B08-GeneratedPartSdk :B08-GeneratedPartSdk, 2027-01-01, 2027-01-01
-  A12-PartObservationEvidence :A12-PartObservationEvidence, 2027-01-01, 2027-01-01
+  B08-GeneratedCutSolids :B08-GeneratedCutSolids, 2027-01-01, 2027-01-02
+  B08-GeneratedSweepSolid :B08-GeneratedSweepSolid, 2027-01-01, 2027-01-02
+  B08-GeneratedBlockSolids :B08-GeneratedBlockSolids, 2027-01-01, 2027-01-02
+  B08-GeneratedConicSolids :B08-GeneratedConicSolids, 2027-01-01, 2027-01-02
+  B08-ConicProfileEdit :B08-ConicProfileEdit, 2027-01-01, 2027-01-02
+  B08-ChamferDistanceEdit :B08-ChamferDistanceEdit, 2027-01-01, 2027-01-02
+  B08-DepthEquationEdit :B08-DepthEquationEdit, 2027-01-01, 2027-01-02
+  A12-QuickDeflate :A12-QuickDeflate, 2027-01-01, 2027-01-02
+  A12-ClassicDeflate :A12-ClassicDeflate, 2027-01-01, 2027-01-02
+  B08-GeneratedPartSdk :B08-GeneratedPartSdk, 2027-01-01, 2027-01-02
+  A12-PartObservationEvidence :A12-PartObservationEvidence, 2027-01-01, 2027-01-02
+  B08-PlanningInputs :B08-PlanningInputs, 2027-01-01, 2027-01-01
+  B08-NestedMateSources :B08-NestedMateSources, 2027-01-01, 2027-01-01
+  B08-AssemblyOccurrencePaths :B08-AssemblyOccurrencePaths, 2027-01-01, 2027-01-01
+  B08-NestedMateLinks :B08-NestedMateLinks, 2027-01-01, 2027-01-01
+  B08-AssemblyConfigLinks :B08-AssemblyConfigLinks, 2027-01-01, 2027-01-01
+  B04-SW2026-SKETCH-ORIGIN :B04-SW2026-SKETCH-ORIGIN, 2027-01-01, 2027-01-01
+  B04-SW2026-SOURCE-DISPLAY :B04-SW2026-SOURCE-DISPLAY, 2027-01-01, 2027-01-01
+  B08-MeasuredDocumentWrite :B08-MeasuredDocumentWrite, 2027-01-01, 2027-01-01
 ```

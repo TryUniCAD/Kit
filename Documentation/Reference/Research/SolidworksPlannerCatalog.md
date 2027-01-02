@@ -70,7 +70,7 @@ Rebuild into a fresh destination using saved source metadata:
 
 ```powershell
 uv run python re/solidworks/PlannerCatalog/BuildCatalog.py `
-  --api-snapshot re/solidworks/PlannerCatalog/Sources/ApiSnapshot.json `
+  --api-snapshot re/solidworks/PlannerCatalog/Sources/ApiSnapshot.json.gz `
   --feature-plan re/solidworks/PlannerCatalog/Sources/FeaturePlan.json `
   --output $env:TEMP/SolidworksPlannerCatalog
 ```
@@ -79,6 +79,12 @@ Existing destinations are refused. Keep the proprietary installation outside
 the repository. Use the collector's `--help` for fresh extraction arguments.
 A new snapshot is a separate version-bound observation and must not overwrite
 immutable campaign evidence.
+
+The saved API snapshot uses lossless gzip compression. The builder also accepts
+uncompressed collector JSON. Source fingerprints bind the decompressed bytes,
+and the catalogue retains its original logical source label. Compression does
+not change the recorded observation or its qualification status. Both stored
+and decompressed inputs retain the 128 MiB input limit.
 
 For a fresh metadata snapshot, choose an unused output file:
 
