@@ -6856,16 +6856,30 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1024",
       "author": "fyoz",
       "headBranch": "codex/sw-assembly-placement-01a2d14d",
-      "headSha": "2161b009e384281c5cb8b6ef3fb38171e8a37fc9",
+      "headSha": "add4026f28b4c82974a09d884d158f4960e56718",
       "baseBranch": "main",
       "baseSha": "c6437e861ebe025403701e71b44b9f97fbea4e76",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T04:20:50Z"
+      "updatedAt": "2027-01-02T04:27:20Z"
+    },
+    {
+      "number": 1025,
+      "title": "feat(solidworks): prepare a finite Top and Right intersection axis on joined stock",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1025",
+      "author": "fyoz",
+      "headBranch": "codex/sw-joined-axis-01a2d14d",
+      "headSha": "72363303d4e64f617f4f1d1ff69b47e74e0a5766",
+      "baseBranch": "codex/sw-joined-boss-01a2d14d",
+      "baseSha": "5596076595f2a692d552f9ed1a64d371c1e415b5",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T04:34:20Z"
     }
   ],
-  "ObservedAt": "2027-01-02T04:23:37Z",
+  "ObservedAt": "2027-01-02T04:34:31Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6879,7 +6893,7 @@
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 985,
     987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004, 1005,
     1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018,
-    1021, 1022, 1023, 1024
+    1021, 1022, 1023, 1024, 1025
   ],
   "CurrentMainRevision": "c6437e861ebe025403701e71b44b9f97fbea4e76",
   "IntegrationBase": "c6437e861ebe025403701e71b44b9f97fbea4e76",

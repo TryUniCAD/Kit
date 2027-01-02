@@ -6,13 +6,19 @@ from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumFeatures import FeatureKind
 from interchange.Features.FeaturePlaneAxis import PlaneAxis
 from interchange.Features.FeatureStep import FeatureStep
+from interchange.geometry.Models.Sketch import Sketch
+from interchange.geometry.Models.SupportPlane import SupportPlane
 from interchange.geometry.Models.VectorSpace import SpaceVector
 
 
 # local axes share native name and id namespaces with both producers and the implicit system features
 def CheckAxisIds(Document: CadDocument, AxisStep: FeatureStep) -> None:
     Defaults = DefaultPartTree("Front Plane", 0)
-    Owners = (*Document.support_planes, *Document.sketches, *Document.feature_timeline)
+    Owners: tuple[SupportPlane | Sketch | FeatureStep, ...] = (
+        *Document.support_planes,
+        *Document.sketches,
+        *Document.feature_timeline,
+    )
     Reserved = (
         *(Label for _, Label in Defaults.FolderValues),
         Defaults.CabinetName,
