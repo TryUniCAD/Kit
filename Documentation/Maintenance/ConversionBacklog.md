@@ -144,6 +144,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-ColdProcess
+
+Status is active. [Task 366100703](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366100703) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-cold-process-01a2d14d`. Delivery PR pending. Work on 2027-01-02 depends on [#976](https://github.com/TryUniCAD/Kit/pull/976) at `f1d6d4f1b193abcbd1dc61379656c096b5d2d2d4` and [#982](https://github.com/TryUniCAD/Kit/pull/982) at `e237ad73f452c20a951e46400826ba796c4fb4e2`.
+Use the public writer and adapter in a new interpreter for each measured Skew and Step document with only JSON and measurements as input. Require identical measured bytes, one target creation, unaltered refusal sinks and zero runtime reads inside the existing audit. Keep configuration tables fresh. Preserve the same package grammar, neutral geometry and receipt gates. No new family, donor data, native session or catalogue qualification.
+The [#976 limitation](../Gotchas/Conversion/Solidworks/ColdPublicationLayout.md) is specific to the first read in a fresh interpreter. Keep B08-ConfigGrammar cancelled. Reuse the registered shape of the [configuration grammar](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/src/convert/adapters/solidworks/Config/RootRules.py) without taking over #121, its generation research or its native claims. No native resource.
+
 ### B08-JoinedAxisRead
 
 Status is checking. [Task 365902905](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365902905) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

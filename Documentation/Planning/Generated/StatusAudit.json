@@ -211,7 +211,6 @@
     971,
     972,
     974,
-    976,
     985,
     987,
     988,
@@ -245,14 +244,27 @@
     1027,
     1028,
     1029,
-    1030,
     1031,
     1032,
     1033,
     1034,
-    1035
+    1035,
+    1036,
+    1037,
+    1038,
+    1039
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-ColdProcess",
+      "Boundary": "Start with a measured Kit JSON document in a clean process and require guarded reconstruction without reading the source or a layout resource. No native promotion.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B10-GeneratedPartJson",
