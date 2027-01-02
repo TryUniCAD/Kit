@@ -1,0 +1,414 @@
+{
+  "source_revision": "dd05a0e45310d101d2006996b65adeabfa5ea041",
+  "parent_516": "41417bb019dbfdaffeac957c3e140d7f678ea69e",
+  "trusted_generator_revision": "179d35c4111fa27165e63144b8d0612d97cccef6",
+  "generator_and_remaining_dependencies_unchanged": true,
+  "exact_outputs_before_and_after_each_base": 19,
+  "proofs": {
+    "179d35c4111fa27165e63144b8d0612d97cccef6": {
+      "generator_revision": "179d35c4111fa27165e63144b8d0612d97cccef6",
+      "reviewed_inputs": [
+        "Documentation/Planning/Links.json",
+        "Documentation/Planning/PullRequests.json"
+      ],
+      "files": {
+        "Documentation/Planning/Generated/Board.html": {
+          "before": {
+            "sha256": "7157ab63a60d9c5d66d56a1b1deb5f871cd3cafb6fbacbf417d1138e21e7aa54",
+            "bytes": 482
+          },
+          "after": {
+            "sha256": "7157ab63a60d9c5d66d56a1b1deb5f871cd3cafb6fbacbf417d1138e21e7aa54",
+            "bytes": 482
+          }
+        },
+        "Documentation/Planning/Generated/BoardData.json": {
+          "before": {
+            "sha256": "01f54d23f72021c8fe26b1596e25c7a3c547b162628a6dc94bf4d34c82405661",
+            "bytes": 8078601
+          },
+          "after": {
+            "sha256": "7528857c2b4978fdff814317393a65c8aab8cc5ace92207bd70d6bb571d2737b",
+            "bytes": 8098567
+          }
+        },
+        "Documentation/Planning/Generated/BoardData.js": {
+          "before": {
+            "sha256": "fe428586585e2a456c6553b3a62c7a0831d303b95040cd744249ca21006b1c94",
+            "bytes": 8078623
+          },
+          "after": {
+            "sha256": "bb618d2f95032e240b17ac044e6958a2fe444f87fc4cd13078a7c20c9283c56e",
+            "bytes": 8098589
+          }
+        },
+        "Documentation/Planning/Generated/DependencyTiers.svg": {
+          "before": {
+            "sha256": "34ab480fc96f9680217bf2d04fec57c38a9a2b09db9cb90ea30208ad4ddb48ca",
+            "bytes": 54414
+          },
+          "after": {
+            "sha256": "cd15ca41460f956f1762b2223f5d3e5fd594f86552f9d7282222986100e1ed56",
+            "bytes": 55699
+          }
+        },
+        "Documentation/Planning/Generated/Gantt.svg": {
+          "before": {
+            "sha256": "c5871883f9267732798f89a1d4ddcfe077dc09225694ef6b63226f9c869f860e",
+            "bytes": 19961
+          },
+          "after": {
+            "sha256": "b4e4928777a25815e4ea3cacdc644de2f34ff8c8496fe7dd20b145b5a3e58131",
+            "bytes": 20581
+          }
+        },
+        "Documentation/Planning/Generated/Gantt.html": {
+          "before": {
+            "sha256": "4fda0c22f7698f0aaa9933049b031c8a0ff6cfc15fb0ed1310841af52326f5cb",
+            "bytes": 20091
+          },
+          "after": {
+            "sha256": "7b54952a023ba647ec1636a0f6d3dca5cfb67a70acff3b1a6d1fac6b77faf70e",
+            "bytes": 20711
+          }
+        },
+        "Documentation/Planning/Generated/Manifest.json": {
+          "before": {
+            "sha256": "50ccab860e5208d3ae831966e3e66fa546c1f3d01c3ce9a0971266aebe613b22",
+            "bytes": 2270
+          },
+          "after": {
+            "sha256": "2a5843003fcb530fa32fd40367bd7395c0af608bb00203a77d5214ffda5caf90",
+            "bytes": 2270
+          }
+        },
+        "Documentation/Planning/Generated/Tasks.md": {
+          "before": {
+            "sha256": "ac0bf3d293c08c0209e9ad96f0adcd65e303c73c8e65024499c0a035ce5eb76c",
+            "bytes": 81001
+          },
+          "after": {
+            "sha256": "c2ef31d711dd15f0d52d9cb3ded044dbcc9ea74db553634cf1670419e8996d2c",
+            "bytes": 81847
+          }
+        },
+        "Documentation/Planning/Generated/Tasks.jsonl": {
+          "before": {
+            "sha256": "175fd02f2a19d457f2bf7cfe3e501ff17ddb13065f193f1e49ad8c6d935695ac",
+            "bytes": 50447
+          },
+          "after": {
+            "sha256": "175fd02f2a19d457f2bf7cfe3e501ff17ddb13065f193f1e49ad8c6d935695ac",
+            "bytes": 50447
+          }
+        },
+        "Documentation/Planning/Generated/Claims.jsonl": {
+          "before": {
+            "sha256": "18c90a920d1f6d09cf8472801277ecfcdd6121330c480cc5434a813233ffa1cd",
+            "bytes": 217368
+          },
+          "after": {
+            "sha256": "18c90a920d1f6d09cf8472801277ecfcdd6121330c480cc5434a813233ffa1cd",
+            "bytes": 217368
+          }
+        },
+        "Documentation/Planning/Generated/Scopes.jsonl": {
+          "before": {
+            "sha256": "8566cd2d9349721c9ba2ff1d072cf5f6463609d7849577ce65d4c146128e3182",
+            "bytes": 6304111
+          },
+          "after": {
+            "sha256": "d79de79f86d0b3fde32f9940c22c1599ea2eebdb239234ce230e6bf1f28a262a",
+            "bytes": 6302592
+          }
+        },
+        "Documentation/Planning/Generated/NativeInventory.jsonl": {
+          "before": {
+            "sha256": "307b7ec243d59c62809af290b340876a32e48ab4e29128268c37b675ae6af119",
+            "bytes": 6191468
+          },
+          "after": {
+            "sha256": "307b7ec243d59c62809af290b340876a32e48ab4e29128268c37b675ae6af119",
+            "bytes": 6191468
+          }
+        },
+        "Documentation/Planning/Generated/StatusAudit.json": {
+          "before": {
+            "sha256": "b45b7b209eb960ff50a27ec8e1c898d8c805909cbcc0eab9e760c1796122fa2c",
+            "bytes": 42084
+          },
+          "after": {
+            "sha256": "76579cc56461660e9a61fcefbc13716a4026d554787d0ae800711721de5c0034",
+            "bytes": 41795
+          }
+        },
+        "Documentation/Planning/Generated/Coverage.json": {
+          "before": {
+            "sha256": "a0ff0fb2877fb3d66e511e0a17e30b6fb3014834cefa3dd9cf4024174a51e771",
+            "bytes": 367
+          },
+          "after": {
+            "sha256": "a0ff0fb2877fb3d66e511e0a17e30b6fb3014834cefa3dd9cf4024174a51e771",
+            "bytes": 367
+          }
+        },
+        "Documentation/Planning/Generated/Features.md": {
+          "before": {
+            "sha256": "76b244482f7973d8534c25c395013d7fe50c9bd2f49504c709220ec4eff4c321",
+            "bytes": 710622
+          },
+          "after": {
+            "sha256": "7917d00cdd3ac3b351aa39cdf63c3b6902162eeca2198059db7dd7d31d49014c",
+            "bytes": 710904
+          }
+        },
+        "Documentation/Planning/Generated/Deliveries.md": {
+          "before": {
+            "sha256": "56dd23b9645020ac42a62597ed09bef08447f2e5bc32a6386d5da69660654aed",
+            "bytes": 28149
+          },
+          "after": {
+            "sha256": "2a840bbbf4e67813a2a894362296aa9a06ef1ae03b2aec21169ab857be68c2fb",
+            "bytes": 35361
+          }
+        },
+        "Documentation/Planning/Generated/Dependencies.mmd": {
+          "before": {
+            "sha256": "f43d94d7ff218b3ef8a9b1256322b396f1e7b4e83076c86991f5de1c7ac615cb",
+            "bytes": 13222
+          },
+          "after": {
+            "sha256": "9a36c24a24b7a6d14f95c9f095877a0e2c2212ee3b083976244e537454cd4542",
+            "bytes": 13749
+          }
+        },
+        "Documentation/Planning/Generated/Calendar.md": {
+          "before": {
+            "sha256": "edb926d608edc55ddf4ee8c435a607bdb9a836150acb78318c4ce3e12fbaeed6",
+            "bytes": 134
+          },
+          "after": {
+            "sha256": "edb926d608edc55ddf4ee8c435a607bdb9a836150acb78318c4ce3e12fbaeed6",
+            "bytes": 134
+          }
+        },
+        "Documentation/Planning/Generated/Gantt.md": {
+          "before": {
+            "sha256": "356bb7327c4b1c01301f148cbd84f696ee504ed62cc0a50d1c1cce43a3983337",
+            "bytes": 13580
+          },
+          "after": {
+            "sha256": "e52084683d9dfc62c5a38ee93317dfc38c342eb34f121ec652c2c08ed94cfaa8",
+            "bytes": 14107
+          }
+        }
+      },
+      "complete_changed_input_bytes": {
+        "Documentation/Planning/Links.json": 159981,
+        "Documentation/Planning/PullRequests.json": 151675
+      }
+    },
+    "41417bb019dbfdaffeac957c3e140d7f678ea69e": {
+      "generator_revision": "41417bb019dbfdaffeac957c3e140d7f678ea69e",
+      "reviewed_inputs": [
+        "Documentation/Planning/Links.json"
+      ],
+      "files": {
+        "Documentation/Planning/Generated/Board.html": {
+          "before": {
+            "sha256": "7157ab63a60d9c5d66d56a1b1deb5f871cd3cafb6fbacbf417d1138e21e7aa54",
+            "bytes": 482
+          },
+          "after": {
+            "sha256": "7157ab63a60d9c5d66d56a1b1deb5f871cd3cafb6fbacbf417d1138e21e7aa54",
+            "bytes": 482
+          }
+        },
+        "Documentation/Planning/Generated/BoardData.json": {
+          "before": {
+            "sha256": "d911514abcb0c2956e11f8c579dbe933138fb5b9a8593e5be1757c38e2f54633",
+            "bytes": 8097008
+          },
+          "after": {
+            "sha256": "7528857c2b4978fdff814317393a65c8aab8cc5ace92207bd70d6bb571d2737b",
+            "bytes": 8098567
+          }
+        },
+        "Documentation/Planning/Generated/BoardData.js": {
+          "before": {
+            "sha256": "97f05c861d3dcebb8be2d18793fa00ec71f6a41a7f260c11ffdec4b331ae0966",
+            "bytes": 8097030
+          },
+          "after": {
+            "sha256": "bb618d2f95032e240b17ac044e6958a2fe444f87fc4cd13078a7c20c9283c56e",
+            "bytes": 8098589
+          }
+        },
+        "Documentation/Planning/Generated/DependencyTiers.svg": {
+          "before": {
+            "sha256": "6f67b648fb9a77ff0dba387dc60bc1214f6faddc825b0a3d92d7aa9f6dd2f665",
+            "bytes": 54955
+          },
+          "after": {
+            "sha256": "cd15ca41460f956f1762b2223f5d3e5fd594f86552f9d7282222986100e1ed56",
+            "bytes": 55699
+          }
+        },
+        "Documentation/Planning/Generated/Gantt.svg": {
+          "before": {
+            "sha256": "94678b4067a535e139464d6cd8905cf43e00ac2044c707718ba755d018ad6f88",
+            "bytes": 20145
+          },
+          "after": {
+            "sha256": "b4e4928777a25815e4ea3cacdc644de2f34ff8c8496fe7dd20b145b5a3e58131",
+            "bytes": 20581
+          }
+        },
+        "Documentation/Planning/Generated/Gantt.html": {
+          "before": {
+            "sha256": "37de50855286b8610fe54e1b73d6da7ddb905333ba6a09a5e4e52a9fa2170ced",
+            "bytes": 20275
+          },
+          "after": {
+            "sha256": "7b54952a023ba647ec1636a0f6d3dca5cfb67a70acff3b1a6d1fac6b77faf70e",
+            "bytes": 20711
+          }
+        },
+        "Documentation/Planning/Generated/Manifest.json": {
+          "before": {
+            "sha256": "5ec3f12a687bcb65d52332a9653f9c8b120e8d66c2b86f3920c493691baa684e",
+            "bytes": 2270
+          },
+          "after": {
+            "sha256": "2a5843003fcb530fa32fd40367bd7395c0af608bb00203a77d5214ffda5caf90",
+            "bytes": 2270
+          }
+        },
+        "Documentation/Planning/Generated/Tasks.md": {
+          "before": {
+            "sha256": "1eeea320a734e60cae84852d169408c343d11e72b1e6b77c55a0db3ed6f5b371",
+            "bytes": 81443
+          },
+          "after": {
+            "sha256": "c2ef31d711dd15f0d52d9cb3ded044dbcc9ea74db553634cf1670419e8996d2c",
+            "bytes": 81847
+          }
+        },
+        "Documentation/Planning/Generated/Tasks.jsonl": {
+          "before": {
+            "sha256": "175fd02f2a19d457f2bf7cfe3e501ff17ddb13065f193f1e49ad8c6d935695ac",
+            "bytes": 50447
+          },
+          "after": {
+            "sha256": "175fd02f2a19d457f2bf7cfe3e501ff17ddb13065f193f1e49ad8c6d935695ac",
+            "bytes": 50447
+          }
+        },
+        "Documentation/Planning/Generated/Claims.jsonl": {
+          "before": {
+            "sha256": "18c90a920d1f6d09cf8472801277ecfcdd6121330c480cc5434a813233ffa1cd",
+            "bytes": 217368
+          },
+          "after": {
+            "sha256": "18c90a920d1f6d09cf8472801277ecfcdd6121330c480cc5434a813233ffa1cd",
+            "bytes": 217368
+          }
+        },
+        "Documentation/Planning/Generated/Scopes.jsonl": {
+          "before": {
+            "sha256": "8566cd2d9349721c9ba2ff1d072cf5f6463609d7849577ce65d4c146128e3182",
+            "bytes": 6304111
+          },
+          "after": {
+            "sha256": "d79de79f86d0b3fde32f9940c22c1599ea2eebdb239234ce230e6bf1f28a262a",
+            "bytes": 6302592
+          }
+        },
+        "Documentation/Planning/Generated/NativeInventory.jsonl": {
+          "before": {
+            "sha256": "307b7ec243d59c62809af290b340876a32e48ab4e29128268c37b675ae6af119",
+            "bytes": 6191468
+          },
+          "after": {
+            "sha256": "307b7ec243d59c62809af290b340876a32e48ab4e29128268c37b675ae6af119",
+            "bytes": 6191468
+          }
+        },
+        "Documentation/Planning/Generated/StatusAudit.json": {
+          "before": {
+            "sha256": "1cdc37566bf645a59865a00cb7b00676cd29e9dc0094fe8dec620d02a7b41f9e",
+            "bytes": 42390
+          },
+          "after": {
+            "sha256": "76579cc56461660e9a61fcefbc13716a4026d554787d0ae800711721de5c0034",
+            "bytes": 41795
+          }
+        },
+        "Documentation/Planning/Generated/Coverage.json": {
+          "before": {
+            "sha256": "a0ff0fb2877fb3d66e511e0a17e30b6fb3014834cefa3dd9cf4024174a51e771",
+            "bytes": 367
+          },
+          "after": {
+            "sha256": "a0ff0fb2877fb3d66e511e0a17e30b6fb3014834cefa3dd9cf4024174a51e771",
+            "bytes": 367
+          }
+        },
+        "Documentation/Planning/Generated/Features.md": {
+          "before": {
+            "sha256": "76b244482f7973d8534c25c395013d7fe50c9bd2f49504c709220ec4eff4c321",
+            "bytes": 710622
+          },
+          "after": {
+            "sha256": "7917d00cdd3ac3b351aa39cdf63c3b6902162eeca2198059db7dd7d31d49014c",
+            "bytes": 710904
+          }
+        },
+        "Documentation/Planning/Generated/Deliveries.md": {
+          "before": {
+            "sha256": "2a840bbbf4e67813a2a894362296aa9a06ef1ae03b2aec21169ab857be68c2fb",
+            "bytes": 35361
+          },
+          "after": {
+            "sha256": "2a840bbbf4e67813a2a894362296aa9a06ef1ae03b2aec21169ab857be68c2fb",
+            "bytes": 35361
+          }
+        },
+        "Documentation/Planning/Generated/Dependencies.mmd": {
+          "before": {
+            "sha256": "bd43984900bf6bb206a9f935110f7261415f9f749af0dab86f2bc937c67d9278",
+            "bytes": 13365
+          },
+          "after": {
+            "sha256": "9a36c24a24b7a6d14f95c9f095877a0e2c2212ee3b083976244e537454cd4542",
+            "bytes": 13749
+          }
+        },
+        "Documentation/Planning/Generated/Calendar.md": {
+          "before": {
+            "sha256": "edb926d608edc55ddf4ee8c435a607bdb9a836150acb78318c4ce3e12fbaeed6",
+            "bytes": 134
+          },
+          "after": {
+            "sha256": "edb926d608edc55ddf4ee8c435a607bdb9a836150acb78318c4ce3e12fbaeed6",
+            "bytes": 134
+          }
+        },
+        "Documentation/Planning/Generated/Gantt.md": {
+          "before": {
+            "sha256": "c55d24c4d8877bd89ce1aa8f950c06680cd7589767c2759ee22dcfac1eaeba02",
+            "bytes": 13723
+          },
+          "after": {
+            "sha256": "e52084683d9dfc62c5a38ee93317dfc38c342eb34f121ec652c2c08ed94cfaa8",
+            "bytes": 14107
+          }
+        }
+      },
+      "complete_changed_input_bytes": {
+        "Documentation/Planning/Links.json": 159981
+      }
+    }
+  },
+  "qualification": "Offline reconstruction proof; configured live reviewer and queue gates remain separate"
+}

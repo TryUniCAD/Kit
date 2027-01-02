@@ -10,7 +10,10 @@ def Run(configuration):
     pin = configuration['source_pin']
     if subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip() != pin:
         raise ValueError('canary source pin changed')
-    if subprocess.run(['git', '-C', str(root), 'diff', '--quiet', 'HEAD', '--', 're/automation']).returncode:
+    if subprocess.check_output([
+        'git', '-C', str(root), 'status', '--porcelain=v1', '--untracked-files=all',
+        '--', 're/automation', 'src',
+    ]):
         raise ValueError('canary source has uncommitted changes')
     host_path = pathlib.Path(configuration['host'])
     if hashlib.sha256(host_path.read_bytes()).hexdigest() != configuration['host_sha256']:

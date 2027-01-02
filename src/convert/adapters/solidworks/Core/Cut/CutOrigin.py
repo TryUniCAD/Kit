@@ -2,8 +2,8 @@ from dataclasses import dataclass as Dataclass, replace as Replace
 from math import dist as Distance
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
-from convert.adapters.solidworks.Core.RectBindings import KPointToleranceMm
-from convert.adapters.solidworks.Core.RectSource import RectSource
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import KPointToleranceMm
+from convert.adapters.solidworks.Core.Rectangle.RectSource import RectSource
 from convert.adapters.solidworks.Core.Cut.CutRuleSource import CutRuleSource
 from convert.adapters.solidworks.Sketch.GeometryTypes import KPointId, PointReference
 from convert.Geometry.Revolve.SweepVector import DotVector

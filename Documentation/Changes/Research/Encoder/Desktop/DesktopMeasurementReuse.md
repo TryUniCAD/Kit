@@ -36,3 +36,21 @@ The host recorded 495 commit-admission wait samples in the new run and 305
 in the earlier one. Summed editor process time fell from 493.97 to 407.17
 seconds. Summed reopen process time rose from 151.74 to 187.95 seconds.
 These process times overlap. The new run took longer overall.
+
+## Native phase disk reserve
+
+Set `KIT_DESKTOP_MIN_SYSTEM_FREE_BYTES` to explicitly require a system-drive reserve before every owned native application launch, including retries and standby admission. It is unset by default. Accepted values range from 512 MiB to 64 GiB. Guarded execution also requires resolved temporary storage on another drive and at least 4 GiB free there. Invalid configuration or an unmet reserve raises before the application starts; it does not weaken native acceptance or create a passed measurement.
+
+For the proposed bounded smoke, use child-only TEMP/TMP on D, a 640 MiB initial C floor, a 512 MiB per-phase floor, one batch, one worker, two depth trials and no standby. A monitor can request draining when the floor is crossed; active owned work is not forcibly killed. A duration limit requests draining rather than a hard process deadline.
+
+Verification is restricted to read-only disk/temporary-path admission checks. No native smoke, monitor or CAD process has been launched. The earlier automatic approval rejection remains in force until a fresh concrete guarded smoke receives approval. A short smoke does not authorize an overnight run or establish a historical disk peak.
+
+Six actual filesystem command checks passed without native execution: unset, valid private D temporary storage, malformed value, below-minimum value, unavailable reserve and same-drive temporary storage. The retained `DiskGuardProof.json` records actual results. The source hook is in the common native `try_launch`, covering native retries and standby as well as ordinary phases. No monitor or smoke process was started.
+
+## Owned native heap failure retry
+
+Reader-writer desktop sessions now defer an otherwise incomplete worker failure until owned-process exit is confirmed. The witnessed `<unknown>.Name` AttributeError is retryable only when the attached owned process exits unforced with Windows STATUS_HEAP_CORRUPTION (0xC0000374). The original failure and cleanup details remain in their session folder; the lifetime records the confirmed crash and bounded backoff.
+
+The existing attempt limit, fresh process ownership, source hashes and complete healthy-control native acceptance remain mandatory. A live or forcibly stopped process, unconfirmed exit, other error, or explicit load/save rejection cannot use this rule. Exhaustion remains a failed group. Capacity reports distinguish native heap failures from clean reopen failures.
+
+The actual blocked batch 5 evidence is retained under `re/automation/Acceptance/NativeHeapFailure20261207`. Its native process exited -1073740940 after the nonretryable worker AttributeError; termination AccessDenied was secondary. Four real owned-process protocol scenarios passed: fresh retry succeeds, retries exhaust, a live-server Name failure stays blocked, and an unrelated validation failure stays blocked despite a fatal application-peer exit. The peers were Python processes with genuine Windows ownership/exit records; no CAD process was launched. Fresh native acceptance remains pending. This repairs retry handling; it does not prove a vendor heap defect has disappeared or establish a codec rejection.

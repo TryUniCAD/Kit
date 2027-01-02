@@ -54,7 +54,16 @@ public static class SolidOwner
         }
     }
 
-    static void Verify(Process process, string expected, long created, int session)
+    internal static string ReadImage(Process process)
+    {
+        var image=new StringBuilder(32768);
+        int length=image.Capacity;
+        if(!QueryFullProcessImageNameW(process.SafeHandle,0,image,ref length))
+            throw new Win32Exception(Marshal.GetLastWin32Error(),"Could not read the held SOLIDWORKS process image");
+        return Path.GetFullPath(image.ToString());
+    }
+
+    internal static void Verify(Process process, string expected, long created, int session)
     {
         if(process.HasExited)
             throw new InvalidOperationException("The held SOLIDWORKS process exited during passive attachment pid="+process.Id+
@@ -67,14 +76,11 @@ public static class SolidOwner
         if(observedSession!=session)
             throw new InvalidOperationException("The held SOLIDWORKS process session changed during passive attachment pid="+process.Id+
                 " expected="+session+" observed="+observedSession);
-        var image=new StringBuilder(32768);
-        int length=image.Capacity;
-        if(!QueryFullProcessImageNameW(process.SafeHandle,0,image,ref length))
-            throw new Win32Exception(Marshal.GetLastWin32Error(),"Could not read the held SOLIDWORKS process image");
-        if(!String.Equals(Path.GetFullPath(image.ToString()),Path.GetFullPath(expected),
+        string image=ReadImage(process);
+        if(!String.Equals(image,Path.GetFullPath(expected),
             StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("The held SOLIDWORKS process image changed during passive attachment pid="+process.Id+
-                " expected="+Path.GetFullPath(expected)+" observed="+Path.GetFullPath(image.ToString()));
+                " expected="+Path.GetFullPath(expected)+" observed="+image);
     }
 
     public static ISldWorks AttachOwned(Process process, string executable, int timeoutSeconds)
@@ -156,6 +162,13 @@ public static class SolidOwner
         RunInApartment(process,executable,repository,output,configuration,phase,false);
     }
 
+    public static void RunTangentFixture(Process process, string executable, string repository,
+        string output, string request, string phase, string requestPin, string authorPin)
+    {
+        if(phase!="tangent-author" && phase!="tangent-reopen") throw new ArgumentException("Unknown tangent fixture phase");
+        RunInApartment(process,executable,repository,output,request,phase,false,requestPin,authorPin);
+    }
+
     public static void CheckReady(Process process, string executable)
     {
         ISldWorks application=null;
@@ -175,11 +188,11 @@ public static class SolidOwner
     }
 
     static void RunInApartment(Process process, string executable, string repository,
-        string output, string configuration, string phase, bool batch)
+        string output, string configuration, string phase, bool batch, string tangentRequestPin=null, string tangentAuthorPin=null)
     {
         ExceptionDispatchInfo failure=null;
         var thread=new Thread(() => {
-            try { RunOwnedCore(process,executable,repository,output,configuration,phase,batch); }
+            try { RunOwnedCore(process,executable,repository,output,configuration,phase,batch,tangentRequestPin,tangentAuthorPin); }
             catch(Exception error) { failure=ExceptionDispatchInfo.Capture(error); }
         });
         thread.SetApartmentState(ApartmentState.STA);
@@ -268,7 +281,7 @@ public static class SolidOwner
     }
 
     static void RunOwnedCore(Process process, string executable, string repository,
-        string output, string configuration, string phase, bool batch)
+        string output, string configuration, string phase, bool batch, string tangentRequestPin, string tangentAuthorPin)
     {
         ISldWorks application=null;
         Exception failure=null;
@@ -288,7 +301,9 @@ public static class SolidOwner
             if(!(bool)record["background_control"])
                 throw new InvalidOperationException("The owned application did not retain background lifetime control");
             application.Visible=false;
-            if(batch) SolidWorksCapture.RunBatch(application,repository,output,configuration,phase);
+            if(phase=="tangent-author") SolidWorksCapture.AuthorTangentFilletFixture(application,repository,output,configuration,tangentRequestPin);
+            else if(phase=="tangent-reopen") SolidWorksCapture.ReopenTangentFilletFixture(application,repository,output,configuration,tangentRequestPin,tangentAuthorPin);
+            else if(batch) SolidWorksCapture.RunBatch(application,repository,output,configuration,phase);
             else SolidWorksCapture.RunConfigured(application,repository,output,configuration,phase);
         } catch(Exception error) {
             failure=error;

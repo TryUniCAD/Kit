@@ -1,3 +1,5 @@
+from typing import cast
+
 from ObjectMap import ObjectMap
 from Publication.SafeText import SafeText
 
@@ -46,6 +48,12 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
         EvidenceRows.append(
             ("Selected files", f"{Scope['selected_files']} of {Scope['changed_files']}")
         )
+        if "files" in Scope:
+            Truncated = sum(
+                bool(ObjectMap(Entry)["truncated"])
+                for Entry in cast(list[object], Scope["files"])
+            )
+            EvidenceRows.append(("Truncated diffs", Truncated))
         EvidenceRows.append(("Outside scope files", Scope["outside_scope_files"]))
         EvidenceRows.append(("Complete planning inputs", Scope["planning_input_files"]))
         EvidenceRows.append(

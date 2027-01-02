@@ -715,7 +715,45 @@ def exercise(work):
                                 "cohort_holdouts_persisted": True})
 
 
+def run_guard_fixture(work, script):
+    work = work.resolve()
+    fixture = work.with_name(work.name + "-GuardSource")
+    revision = git(ROOT, "rev-parse", "HEAD")
+    git(ROOT, "clone", "--shared", "--no-checkout", str(ROOT), str(fixture))
+    git(fixture, "sparse-checkout", "set", "--no-cone", "/src/", "/re/automation/",
+        "/re/solidworks/CatalogueEvidence/", "/re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "/pyproject.toml", "/uv.lock")
+    git(fixture, "checkout", "--detach", revision)
+    manager = fixture / MODULE
+    source = manager.read_text(encoding="utf-8")
+    declaration = "def ReadPropManager(BufferValue: bytes, VersionValue: int) -> str:"
+    accepted = "        return CheckEmptyProps(RootValue, AllowNoCutList=VersionValue == 19000)"
+    if source.count(declaration) != 1 or source.count(accepted) != 1:
+        raise ValueError("property guard fixture no longer matches the current parser")
+    source = source.replace(declaration, "class EmptyPropOwner(ValueError):\n    pass\n\n\n" + declaration)
+    source = source.replace(accepted, """        StatusValue = CheckEmptyProps(RootValue, AllowNoCutList=VersionValue == 19000)
+        if VersionValue == 19000 and tuple(
+            RootValue.FieldsValue[NameValue] for NameValue in ("f0c", "f08", "n20", "f54")
+        ) != (-1, 0, 0, 0):
+            Message = "part properties require an empty compatible native manager"
+            raise EmptyPropOwner(Message)
+        return StatusValue
+    except EmptyPropOwner:
+        raise""")
+    manager.write_text(source, encoding="utf-8", newline="\n")
+    git(fixture, "add", "--", MODULE)
+    git(fixture, "-c", "user.name=Guard Fixture", "-c", "user.email=fixture@example.invalid",
+        "commit", "-m", "test fixture: reproduce the historical empty property guard")
+    fixture_env = {**os.environ, "PYTHONPATH": os.pathsep.join(
+        str(fixture / path) for path in ("src", "re/automation", "."))}
+    subprocess.run([sys.executable, "-B", str(fixture / "re/automation/Investigator" / script),
+                    str(work), "--guard-fixture"], cwd=fixture, env=fixture_env, check=True, timeout=540)
+
+
 if __name__ == "__main__":
     faulthandler.dump_traceback_later(60, repeat=True)
-    exercise(Path(sys.argv[1]))
+    if "--guard-fixture" in sys.argv[2:]:
+        exercise(Path(sys.argv[1]))
+    else:
+        run_guard_fixture(Path(sys.argv[1]), Path(__file__).name)
     faulthandler.cancel_dump_traceback_later()

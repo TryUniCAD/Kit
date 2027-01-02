@@ -56,6 +56,11 @@ def CompareReadback(document, observed, recipe):
             status = "passed" if match(decoded, native) else "failed"
         checks.append(dict(field=field, decoded=decoded, native=native, status=status))
 
+    def compare_profile(sketch, frame, native):
+        curves = DecodedCurves(sketch, frame) if frame else None
+        compare("world_curves_mm", curves, NativeCurves(native),
+                lambda left, right: bool(left) and UnorderedEqual(left, right, unique=True))
+
     features = NativeRows({"features": observed["feature_tree"]})
     compare("feature_tree", FeatureRows(document), [
         {key: item[key] for key in ("name", "type", "suppressed")} for item in features
@@ -64,7 +69,7 @@ def CompareReadback(document, observed, recipe):
             [observed["configuration"]])
     compare("body_count", len(document.bodies), observed["body_count"])
     if recipe in EXTRUSION_RECIPES:
-        CompareExtrusion(compare, document, observed, features, recipe)
+        CompareExtrusion(compare, document, observed, features, recipe, compare_profile)
         return checks
     names = ParameterNames(document, "solidworks")
     measured = {}
@@ -97,8 +102,7 @@ def CompareReadback(document, observed, recipe):
     frame = plane.transform if plane else None
     compare("origin_mm", Vector(frame.origin) if frame else None, [0, 0, 0])
     compare("axes", [Vector(a) for a in (frame.x_axis, frame.y_axis, frame.z_axis)] if frame else None, axes)
-    compare("world_curves_mm", DecodedCurves(sketch, frame) if frame else None, NativeCurves(native),
-            lambda left, right: UnorderedEqual(left, right, unique=True))
+    compare_profile(sketch, frame, native)
     if recipe == "P01":
         RectangleProof(compare, sketch, native, frame, names, measured)
     if recipe == "P02":

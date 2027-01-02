@@ -296,6 +296,7 @@ class Supervisor:
         self.locks = []
         self.counts = {"started": 0, "stale": 0, "orphans": 0, "finished": {}}
         self.stopping = False
+        self.admission_run_end = None
 
     def acquire(self):
         for directory in (self.state, self.sessions, self.claims):
@@ -1086,7 +1087,12 @@ class Supervisor:
         if self.windows_claims:
             self.adapter.warm_claims = True
         try:
-            return self.run_sessions(idle_seconds, max_seconds)
+            try:
+                return self.run_sessions(idle_seconds, max_seconds)
+            finally:
+                for session in self.running.values():
+                    if session.lease_guard is not None:
+                        session.lease_guard.abort()
         finally:
             watch = getattr(self, "lease_watch", None)
             if watch is not None:
