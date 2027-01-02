@@ -199,3 +199,7 @@ This mapping does not resolve other native records or establish complete portabl
 The [Config-0 length parameter diagnostic](../../Changes/Research/Working/Rules/ConfigLengthDiagnostic.md)
 retains a separate trial map and its stop after the sheet-metal manager replay.
 It does not change ordinary class decisions or establish native acceptance.
+
+When the manager trial reaches a schema-1 cut-list folder, inspect the
+[separate XML boundary trace](../../Changes/Research/Working/Rules/CutListXmlBoundary.md).
+Its offsets cannot supply a missing class or clear the ordinary stop.

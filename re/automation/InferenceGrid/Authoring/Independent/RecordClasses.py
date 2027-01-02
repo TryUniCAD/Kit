@@ -60,7 +60,7 @@ def read(raw):
     return part
 
 
-def _walk(raw, manager=None):
+def _walk(raw, manager=None, *, trial_body=None):
     archive = Identity.SldprtArchive.from_bytes(raw)
     data = archive.require(Identity.STREAM)
     part = SimpleNamespace(data=data, model=Identity.NativePartModel(archive, None), defined=definitions(data),
@@ -85,7 +85,7 @@ def _walk(raw, manager=None):
         part.stop = dict(reason='no typed walk: ' + str(error), root=None, offset=None)
         return part
     part.base = base
-    reader = Identity.GraphReader(cursor, Identity.ArchiveMaps(base, snapshot), partial(Identity.ReadBodyMut, context))
+    reader = Identity.GraphReader(cursor, Identity.ArchiveMaps(base, snapshot), partial(trial_body or Identity.ReadBodyMut, context))
     starts = {f.native_offset for f in part.model.features if f.native_stream == Identity.STREAM}
     for _ in range(Identity.NormalizeCount(count, '')):
         start = cursor.OffsetValue

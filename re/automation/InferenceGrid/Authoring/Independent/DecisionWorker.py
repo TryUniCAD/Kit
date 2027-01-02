@@ -832,7 +832,8 @@ def execute(args, job, index, selection_path, ranking_path):
     report = {'schema_version': 1, 'gap': gap['gap'], 'gap_status': 'set_aside' if status == 'unused' else 'open', 'decision': decision['decision'], 'stage': gap['stage'], 'owner': gap['owner'],
               'status': status, 'summary': summary, 'finding': finding, 'reader_revision': args.reader_revision,
               'sources': sorted({pin for pin, _, _, _ in records}), 'refused': finding.pop('refused', []),
-              'captures': sorted(gate.pins.values()), 'tools': {relative(p): Hash(p) for p in (Path(__file__), HERE / 'RecordClasses.py', HERE / 'ClassIdentity.py', HERE / 'FolderRecords.py', API)},
+              'captures': sorted(gate.pins.values()), 'tools': {relative(p): Hash(p) for p in (Path(__file__), HERE / 'RecordClasses.py',
+                  HERE / 'ManagerPairReplay.py', HERE / 'ConfigLengthReplay.py', HERE / 'CutListBoundary.py', HERE / 'ClassIdentity.py', HERE / 'FolderRecords.py', API)},
               'capture_authorized': False, 'native_acceptance': 'not_established', 'limits': SET_ASIDE if status == 'unused' else LIMIT}
     with staged(args.output, job) as (output, final):
         atomic(output / 'Decision.json', report)
