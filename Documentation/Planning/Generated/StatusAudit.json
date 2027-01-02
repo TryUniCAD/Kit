@@ -247,9 +247,23 @@
     1027,
     1028,
     1029,
-    1030
+    1030,
+    1031,
+    1032,
+    1033,
+    1034
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:planes:angled-plane",
+      "TaskId": "B08-HingePlane",
+      "Boundary": "Offline query only for the unreversed acute Right plane on a generated Top then Right finite axis. The catalogue capture and saved-source tasks remain separate.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:reference:reference-axis",
       "TaskId": "B08-JoinedAxisRead",

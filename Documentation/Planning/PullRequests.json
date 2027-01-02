@@ -6876,7 +6876,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T06:10:21Z"
+      "updatedAt": "2027-01-02T06:13:12Z"
     },
     {
       "number": 1026,
@@ -6940,16 +6940,72 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1030",
       "author": "fyoz",
       "headBranch": "codex/sw-joined-axis-read-01a2d14d",
-      "headSha": "17c88cb95a83843a452c3026fc37c4e0d7180ba3",
+      "headSha": "a7f95e469fdaebf4a5aec256b2966dc0f1b81b96",
       "baseBranch": "codex/sw-joined-axis-01a2d14d",
       "baseSha": "eeebe3f0ce07711a380f7929b378cf5c59a3f406",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-02",
-      "updatedAt": "2027-01-02T06:11:44Z"
+      "updatedAt": "2027-01-02T06:32:34Z"
+    },
+    {
+      "number": 1031,
+      "title": "feat(solidworks): prepare a fresh ring boss from two named radius drivers",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1031",
+      "author": "fyoz",
+      "headBranch": "codex/sw-ring-boss-01a2d14d",
+      "headSha": "79a39bd1c050cf70c551b7d94250110254ab21d0",
+      "baseBranch": "codex/sw-paired-radii-01a2d14d",
+      "baseSha": "5cf9ff0740c2f47fa57b26eb4e8d66c2d1f1d26e",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T06:39:39Z"
+    },
+    {
+      "number": 1032,
+      "title": "feat(solidworks): read generated two-loop rings and reconstruct their solids",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1032",
+      "author": "fyoz",
+      "headBranch": "codex/sw-ring-solids-01a2d14d",
+      "headSha": "8aeb098ce74153136af3115d7bc8213fc537226b",
+      "baseBranch": "codex/sw-ring-boss-01a2d14d",
+      "baseSha": "79a39bd1c050cf70c551b7d94250110254ab21d0",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T06:54:42Z"
+    },
+    {
+      "number": 1033,
+      "title": "feat(solidworks): edit verified ring radii and blind depth with reversible solid previews",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1033",
+      "author": "fyoz",
+      "headBranch": "codex/sw-ring-edits-01a2d14d",
+      "headSha": "22e73770633e3461f35359e01bd3c273eac57518",
+      "baseBranch": "codex/sw-ring-solids-01a2d14d",
+      "baseSha": "8aeb098ce74153136af3115d7bc8213fc537226b",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T07:06:15Z"
+    },
+    {
+      "number": 1034,
+      "title": "feat(solidworks): reconstruct blind and through simple holes on a selected upper face",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1034",
+      "author": "fyoz",
+      "headBranch": "codex/sw-hole-solids-01a2d14d",
+      "headSha": "6767ed8d48e67bd39a305338909f8a9c64517908",
+      "baseBranch": "codex/sw-pocket-solids-01a2d14d",
+      "baseSha": "75c08242753fa23778b82b1a56ee2128aa34e6f1",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-02",
+      "updatedAt": "2027-01-02T07:19:22Z"
     }
   ],
-  "ObservedAt": "2027-01-02T06:11:50Z",
+  "ObservedAt": "2027-01-02T07:20:06Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6963,7 +7019,7 @@
     952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972, 974, 976, 985,
     987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1004, 1005,
     1006, 1007, 1008, 1009, 1010, 1011, 1013, 1014, 1015, 1016, 1017, 1018,
-    1023, 1024, 1025, 1026, 1027, 1028, 1029, 1030
+    1023, 1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031, 1032, 1033, 1034
   ],
   "CurrentMainRevision": "8003be1ec9f402eeefdad8566120e729de18196b",
   "IntegrationBase": "8003be1ec9f402eeefdad8566120e729de18196b",

@@ -87,6 +87,8 @@ flowchart LR
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-HingePlane["B08-HingePlane: Derive the finite angled plane and its normal from a recovered joined-stock axis"]
+  B08-JoinedAxisRead --> B08-HingePlane
   B08-JoinedAxisRead["B08-JoinedAxisRead: Recover the generated finite axis and its support planes on joined stock"]
   B08-JoinedAxis --> B08-JoinedAxisRead
   B08-JoinedSolids --> B08-JoinedAxisRead

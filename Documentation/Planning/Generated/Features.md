@@ -38,7 +38,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Plane definitions / foundation | sw:family:planes:coincident-plane | Coincident plane | CadCampaign20261204 |
 | SOLIDWORKS | Plane definitions / foundation | sw:family:planes:offset-plane | Offset plane | CadCampaign20261204 |
 | SOLIDWORKS | Plane definitions / foundation | sw:family:planes:mid-plane | Mid plane | CadCampaign20261204 |
-| SOLIDWORKS | Plane definitions / foundation | sw:family:planes:angled-plane | Angled plane | CadCampaign20261204 |
+| SOLIDWORKS | Plane definitions / foundation | sw:family:planes:angled-plane | Angled plane | B08-HingePlane, CadCampaign20261204 |
 | SOLIDWORKS | Plane definitions / foundation | sw:family:planes:parallel-plane | Parallel plane | CadCampaign20261204 |
 | SOLIDWORKS | Plane definitions / foundation | sw:family:planes:perpendicular-plane | Perpendicular plane | CadCampaign20261204 |
 | SOLIDWORKS | Plane definitions / foundation | sw:family:planes:tangent-plane | Tangent plane | CadCampaign20261204 |
