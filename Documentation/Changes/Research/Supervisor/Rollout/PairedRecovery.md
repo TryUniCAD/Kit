@@ -34,3 +34,5 @@ The receipt attests to the offline pair and the copied bytes. Eligibility, fresh
 Run `python -IB CheckGapPairedRecovery.py --repo PATH` with a local repository containing the pinned inspector revision.
 
 The Windows Python 3.14 exercise passed 19 process cases, including a changed inspector dependency. Both components staged with matching bytes. An alternative configuration manifest and an unrelated exposure image each passed standalone checks with their own fingerprints and were rejected against the retained checkpoint. Negative cases also covered absent and incomplete inputs, duplicate checkpoint keys, checkpoint and inspector pin mismatches, wrong baseline and inventory bindings, overlap with the installation reference, and an occupied destination. Retained inputs were byte-identical after the run. The synthetic checkpoint and digest were generated together as fixtures, so this evidence covers checking the pairing, with independent custody outside the test.
+
+See [Rehearse a paired recovery cutover](RehearsePairedCutover.md).
