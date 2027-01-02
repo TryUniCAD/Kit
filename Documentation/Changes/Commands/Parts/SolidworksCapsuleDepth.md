@@ -22,7 +22,7 @@ print(preview.Bodies[0].topology.volume)
 undone = EditPartSizes(restored, {driver.id: float(driver.value.value)})
 ```
 
-Supply one finite positive length using the actual parameter ID. The [editor](../../../../src/convert/Commands/Qualified/Capsules/SetCapDepth.py) updates D1 and the extrusion definition together. Keep the editable JSON for further changes. The [preview](../../../../src/convert/Commands/Qualified/Capsules/CapPreview.py) returns a separate boundary model and bodies with topology, centroid, surface area, volume and bounds.
+Supply one finite length in millimetres that converts to [at least 10⁻¹⁴ metres](../../../../src/convert/adapters/solidworks/Archive/Construction/Part/Neutral/ReadLength.py) using the actual parameter ID. The [editor](../../../../src/convert/Commands/Qualified/Capsules/SetCapDepth.py) updates D1 and the extrusion definition together. Keep the editable JSON for further changes. The [preview](../../../../src/convert/Commands/Qualified/Capsules/CapPreview.py) returns a separate boundary model and bodies with topology, centroid, surface area, volume and bounds.
 
 ## Original and edited states
 
@@ -45,3 +45,5 @@ D1 is the only driving dimension in this profile. Radius, straight length and ta
 ## Round-trip guard
 
 Construct the preview boundary from the verified six metre pairs. Keep the validation in the native coordinate scale and exercise exact undo in both read and compression modes. [Details](../../../Gotchas/Conversion/Solidworks/Geometry/CapsulePreviewPointScale.md). Shared execution of the new cases is pending.
+
+The [short straight case](../../../Gotchas/Conversion/Solidworks/Geometry/CapsuleStraightLengthPrecision.md) covers a translated profile at the metre precision limit. Compare all six displayed points and both arcs to their native values before validating the sketch in metres. The new depth and undo cases await shared execution. The earlier Windows export does not cover this precision boundary.

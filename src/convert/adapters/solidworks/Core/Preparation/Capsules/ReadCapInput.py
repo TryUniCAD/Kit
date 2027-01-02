@@ -1,8 +1,5 @@
 from dataclasses import replace as ReplaceValue
 
-from convert.adapters.solidworks.Archive.Construction.Capsules.Neutral.ProjectCapsule import (
-    ProjectCapsule,
-)
 from convert.adapters.solidworks.Core.Preparation.Capsules.ReadCapStep import (
     ReadCapStep,
 )
@@ -61,5 +58,4 @@ def ReadCapInput(Document: CadDocument, NameValue: str) -> CadDocument:
         (Extrusion,),
         (ReplaceValue(BodyValue, name=Extrusion.name),),
     )
-    _ = ProjectCapsule(Design)
     return Design

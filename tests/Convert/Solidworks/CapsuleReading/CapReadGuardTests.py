@@ -8,8 +8,10 @@ from convert import (
     open_document as OpenDocument,
     write_document as WriteDocument,
 )
+from convert.adapters.base.ReadOptions import ReadOptions
 from convert.adapters.registry.RegistryErrors import NotFoundError
 from convert.adapters.solidworks.Container.Container import SldprtFormatError
+from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
 from tests.Convert.Solidworks.CapsuleReading.CapReadOptions import CapReadOptions
 from tests.Convert.Solidworks.CapsuleReading.DamageCapsule import DamageCapsule
 from tests.Convert.Solidworks.CapsuleWriting.CapsulePrepTests import PrepareProfile
@@ -23,6 +25,9 @@ from tests.Convert.Solidworks.CapsuleWriting.MakeCapsuleDoc import MakeCapsuleDo
 )
 def TestCapDamage(Change: str, Quick: bool) -> None:
     Changed = DamageCapsule(Change, Quick)
+    DesignOnly = ReadOptions(include_brep=False, extract_raw_brep=True)
+    with ExpectError(SldprtFormatError):
+        _ = SldprtAdapter().read(Changed, DesignOnly)
     for Geometry in (False, True):
         with ExpectError(SldprtFormatError):
             _ = OpenDocument(
@@ -46,6 +51,11 @@ def TestCapLimits(TmpPath: FilePath) -> None:
     Source = MakeCapsuleDoc("Front")
     Payload, _ = PrepareProfile(Source, False)
     Document = OpenDocument(Payload, source_format="solidworks.sldprt")
+    DesignOnly = ReadOptions(include_brep=False, extract_raw_brep=True)
+    Design = SldprtAdapter().read(Payload, DesignOnly)
+    assert Design.brep is None and not Design.brep_payloads
+    assert Design.sketches == Document.sketches
+    assert Design.feature_timeline == Document.feature_timeline
     assert Document.brep is not None
     with ExpectError(SldprtFormatError, match="no readable Parasolid payload"):
         _ = ExtractBrep(Payload, TmpPath, source_format="solidworks.sldprt")

@@ -1,0 +1,1314 @@
+{
+  "revision": "bde48c7a8f0501ecd9c9f4311a27bcea38e83aa1",
+  "origin": "64fc911338b1dd0e623a5a709b1aa135b27bcfe8",
+  "runtime": "3.14.6",
+  "zlib": "1.3.1.zlib-ng",
+  "mode": "offline generated archives",
+  "native_accepted": false,
+  "records": [
+    {
+      "name": "D01X",
+      "variant": "Original",
+      "sha256": "62218b3c410f008368c79cc31573663c09fd0a962a54cd9548a3f3c56ac78ab1",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "0a303663f2e898980c6bb045300a0f4bf5d85f17800d953f4987a03140eeb604",
+          "size": 35279,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00637,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.01066,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        },
+        {
+          "mode": "Full",
+          "sha256": "ceede988f9cd47963d3efcfbc50c0abd64883f7405a85e4029166a3eaa96ef87",
+          "size": 122740,
+          "area": 96822.6872,
+          "volume": 290769.00656699995,
+          "centroid": [
+            66.82985188946813,
+            31.078319697020866,
+            3.1904443388612846
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00637,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.01066,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        }
+      ]
+    },
+    {
+      "name": "D01X",
+      "variant": "Taller",
+      "sha256": "86c65490d29fe057a0a3ed4cae4e77a2f9e002ea885630989d3c587908fdbf47",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "63fef361a5871b1c64fa82df3e1c8b22aa3f27d789ef24bed0d8d3888dc31460",
+          "size": 35305,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00637,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.013784999999999999,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        },
+        {
+          "mode": "Full",
+          "sha256": "5ecfcd31a90b94ec87b6e53ace8754e4cd78f6b334bf9bee1632a360f90ff483",
+          "size": 122766,
+          "area": 96927.9372,
+          "volume": 290985.35750449996,
+          "centroid": [
+            66.82974419043353,
+            31.069826328326965,
+            3.1971597754268837
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00637,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.013784999999999999,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        }
+      ]
+    },
+    {
+      "name": "D02Y",
+      "variant": "Original",
+      "sha256": "f98185660337a69ad255257a21650099772d18e547a98882ea5e8045118a7e45",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "4c4d452755916802a526532105c98512c8d3ad5e3d71fa99a5492a8047086e3c",
+          "size": 35345,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00413,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.010839999999999999,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        },
+        {
+          "mode": "Full",
+          "sha256": "94a6556595eb8d904075bab14ee7e5a8c43c6302ac0de436b852052a0e9f33cb",
+          "size": 122671,
+          "area": 137959.0372,
+          "volume": 276105.0768829999,
+          "centroid": [
+            96.683012211042,
+            61.71459172907528,
+            2.0774470608967337
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00413,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.010839999999999999,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        }
+      ]
+    },
+    {
+      "name": "D02Y",
+      "variant": "Taller",
+      "sha256": "6cbbe13cab3b16d259f4bd9edb902e67dfe39a4d94191155a85fdc217743d373",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "f7cf972e95899535b0609aaf835b7adc82b2ff02d34e64176eb82e4543020cb7",
+          "size": 35345,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00413,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.013964999999999998,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        },
+        {
+          "mode": "Full",
+          "sha256": "e82fc279588cbd058a1d3b787aee17831f55f513ec348c4359783f31dabbbe27",
+          "size": 122673,
+          "area": 138081.9122,
+          "volume": 276400.3809454999,
+          "centroid": [
+            96.6565609393023,
+            61.712081443161644,
+            2.0884782688423043
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00413,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.013964999999999998,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        }
+      ]
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Original",
+      "sha256": "b31fb46634de64516bb779e9d39d5d37bf526ca391e5f6304dc2a89c39e54354",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "c471fe9ab933f65e9f71727e8418946f0a119fbba4477e2797ad743c76573285",
+          "size": 35083,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.0145,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.031875,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        },
+        {
+          "mode": "Full",
+          "sha256": "673bc40440befdcf396a548936555970a38237be59e0fba4b4a56b298d7cf9a4",
+          "size": 121071,
+          "area": 32457.1875,
+          "volume": 205523.78125,
+          "centroid": [
+            12.58299984217155,
+            7.289564042239029,
+            10.411911834336081
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.0145,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.031875,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        }
+      ]
+    },
+    {
+      "name": "JoinedIsland",
+      "variant": "Taller",
+      "sha256": "727c27e0f54b1dca28ebe5445e803cb0b0a82a275fbce8aefed05d0f5aebc599",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "2dd6487f350e7343e460b5abe6a612ad15a78eb9cd64d7043c7c5b1188c96b2f",
+          "size": 35069,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.0145,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.035,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        },
+        {
+          "mode": "Full",
+          "sha256": "028f7c989beff389bb9dd8e337dc583f6f64d1e233de1447c957f40efc8ede25",
+          "size": 121016,
+          "area": 33083.75,
+          "volume": 212857.375,
+          "centroid": [
+            11.58530734194669,
+            7.46907964781582,
+            11.205214436427209
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.0145,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.035,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        }
+      ]
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Original",
+      "sha256": "7014f4e25b024ab41e74e45f95fd7286021865192a591f6fc0dae500e72efef1",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "7377ee9fc7cadbcb44e0bb5ca33041875226509524099f01d050e18938be05d9",
+          "size": 35011,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00125,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.00175,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        },
+        {
+          "mode": "Full",
+          "sha256": "1a17904fe0604f2d86d138a3a0890dc16b1b4b717f3c02a052432ceb94035030",
+          "size": 120815,
+          "area": 6397.5,
+          "volume": 5091.375,
+          "centroid": [
+            37.434134934079694,
+            19.934134934079694,
+            0.8555277307210725
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00125,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.00175,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        }
+      ]
+    },
+    {
+      "name": "ThinRise",
+      "variant": "Taller",
+      "sha256": "01b1fee3f0c86ef90e8787e37f0c8265e001c1f70b7820be30d7f1e70a8f0fba",
+      "documents": [
+        {
+          "mode": "Design",
+          "sha256": "055de5ac45cb80e9bf5ec08160d572da82c050cc9a14ccd2e77048b2a36c5cdd",
+          "size": 35017,
+          "area": null,
+          "volume": null,
+          "centroid": null,
+          "topology": null,
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00125,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.004875,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        },
+        {
+          "mode": "Full",
+          "sha256": "c26f165ec25eb9bcda35c1d00c3ced2ba5f20a4981ad85b47d693abc0935dfdb",
+          "size": 120849,
+          "area": 7085.0,
+          "volume": 13474.96875,
+          "centroid": [
+            37.31957344520743,
+            19.819573445207432,
+            2.3841589092275264
+          ],
+          "topology": [
+            1,
+            1,
+            11,
+            12,
+            24,
+            16,
+            48
+          ],
+          "profiles": [
+            {
+              "id": "sldprt:sketch:18",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            },
+            {
+              "id": "sldprt:sketch:21",
+              "plane": "sldprt:plane:14",
+              "entities": 4,
+              "closed": 1,
+              "constraints": [
+                "horizontal",
+                "vertical",
+                "horizontal",
+                "vertical"
+              ]
+            }
+          ],
+          "features": [
+            {
+              "id": "sldprt:feature:19",
+              "name": "PlateBoss",
+              "profile": "sldprt:sketch:18",
+              "operation": "create",
+              "parents": []
+            },
+            {
+              "id": "sldprt:feature:22",
+              "name": "SeedBoss",
+              "profile": "sldprt:sketch:21",
+              "operation": "join",
+              "parents": [
+                "sldprt:feature:19"
+              ]
+            }
+          ],
+          "drivers": [
+            {
+              "id": "sldprt:parameter:19:D1",
+              "owner": "sldprt:feature:19",
+              "name": "D1",
+              "value": 0.00125,
+              "unit": "m"
+            },
+            {
+              "id": "sldprt:parameter:22:D1",
+              "owner": "sldprt:feature:22",
+              "name": "D1",
+              "value": 0.004875,
+              "unit": "m"
+            }
+          ],
+          "diagnostics": [],
+          "body": "SeedBoss",
+          "final": "sldprt:feature:22"
+        }
+      ]
+    }
+  ]
+}
