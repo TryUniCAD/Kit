@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-HingePlane["B08-HingePlane: Derive the finite angled plane and its normal from a recovered joined-stock axis"]
+  B08-JoinedAxisRead --> B08-HingePlane
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
   B10-MeasuredPartJson --> B10-GeneratedPartJson
   A12d-SharedPartFeatures --> B10-GeneratedPartJson

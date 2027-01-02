@@ -527,6 +527,9 @@ The internal [finite intersection axis](../../Changes/Solidworks/Construction/Jo
 can follow the origin-based joined pair. It retains Top and Right references and the clipped line.
 The [axis reader](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedAxisReadback.md)
 retains both ordered selections. The raised boss still owns the single solid.
+[Preview an angled plane](../../Changes/Solidworks/Inspection/Parts/Curves/FiniteHingePlane.md)
+on the recovered axis with an explicit positive acute angle from the Right Plane.
+The query returns the border coordinates, frame, corners, centre and forward direction.
 These candidates have no native publication evidence.
 
 Read these [generated joins](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedJoinedSolids.md)

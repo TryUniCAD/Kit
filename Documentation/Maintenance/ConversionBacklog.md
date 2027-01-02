@@ -144,6 +144,16 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-HingePlane
+
+Status is checking. [Task 365973383](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365973383) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-hinge-plane-01a2d14d`. [PR #1035](https://github.com/TryUniCAD/Kit/pull/1035) opened at `71169fea2dc6b94537f16303449dc28abbda9840` ([delivery 365979431](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365979431)). Work on 2027-01-02 depends on [#1030](https://github.com/TryUniCAD/Kit/pull/1030) at `a7f95e469fdaebf4a5aec256b2966dc0f1b81b96` for development and its acceptance for integration.
+Given a proven joined-stock SDK axis and an explicit acute angle, calculate the Right plane rotation, signed borders, corners, centre and forward direction. Retain the selected owner IDs. Compare the resulting frame with disclosed measurements and reject inconsistent reads. No saved-feature inference, pattern construction, generated native plane stream or native qualification.
+Use only the disclosed [finite hinge measurements](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternFiniteHinge2026.md) and [geometric rules](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/LocalLinearPatternPlaneDirectionRule2026.md) from #121. Keep #243 pattern writing, #802 saved sources and CadCampaign20261204 capture separate. No capture, reserved data or native resource.
+
+[Finite plane evidence](../Changes/Solidworks/Inspection/Parts/Curves/FiniteHingePlane.md#evidence) records both views. Windows SDK 0b1cb3806379fab3abb5d0da3b31bf857ade951d used both reads of 16 generated axis files from 7b99aaeb5b82c65f2f5897211e5a213321f90f86. All 80 full and design-only pairs produced identical plane JSON at five acute angles. At 45 degrees all 32 comparisons to four disclosed saves matched the signed borders and the forward line point exactly in millimetres. Additional sizes and angles have offline evidence only. Shared candidate execution is pending. No new SOLIDWORKS session, native plane insertion, publication or catalogue qualification.
+On 2027-01-02, integrate the [accepted axis reader](https://github.com/TryUniCAD/Kit/commit/1677557428696a4228b22fe91c8dba2a2febe67f) after the change of target to main prevented verification of the previous merge revision. Earlier measurements stay bound to the stated revisions. Queue acceptance and native qualification remain separate.
+
 ### B08-ConfigGrammar
 
 Status is cancelled. [Task 366048725](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=366048725) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

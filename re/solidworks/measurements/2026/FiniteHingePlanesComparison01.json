@@ -1,0 +1,308 @@
+{
+  "revision": "0b1cb3806379fab3abb5d0da3b31bf857ade951d",
+  "control_commit": "2a5df64b86454ac01518b71bb97e57ca0205ef96",
+  "control_path": "re/solidworks/measurements/2026/LocalLinearPatternFiniteHinge01.json",
+  "control_field": "disclosed_cases.*.typed_saves",
+  "angle_degrees": 45,
+  "stage": "Derived plane geometry only. No native session or newly saved output.",
+  "native_accepted": false,
+  "summary": {
+    "rows": 160,
+    "pairs": 80,
+    "witnesses": 32,
+    "exact": 32,
+    "borders": 0,
+    "centers": 0,
+    "normal": 1.1102230246251565e-16
+  },
+  "comparisons": [
+    {
+      "runtime": "3.13.0",
+      "design": "HingeEnvelope",
+      "projection": "Design",
+      "unit": "millimetres",
+      "witness": "DirectionEnvelope.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeEnvelope",
+      "projection": "Design",
+      "unit": "millimetres",
+      "witness": "DirectionEnvelopeSpacing.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeEnvelope",
+      "projection": "Full",
+      "unit": "millimetres",
+      "witness": "DirectionEnvelope.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeEnvelope",
+      "projection": "Full",
+      "unit": "millimetres",
+      "witness": "DirectionEnvelopeSpacing.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeEnvelope",
+      "projection": "Design",
+      "unit": "metres",
+      "witness": "DirectionEnvelope.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeEnvelope",
+      "projection": "Design",
+      "unit": "metres",
+      "witness": "DirectionEnvelopeSpacing.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeEnvelope",
+      "projection": "Full",
+      "unit": "metres",
+      "witness": "DirectionEnvelope.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeEnvelope",
+      "projection": "Full",
+      "unit": "metres",
+      "witness": "DirectionEnvelopeSpacing.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeShort",
+      "projection": "Design",
+      "unit": "millimetres",
+      "witness": "DatumHeightShort.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeShort",
+      "projection": "Full",
+      "unit": "millimetres",
+      "witness": "DatumHeightShort.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeShort",
+      "projection": "Design",
+      "unit": "metres",
+      "witness": "DatumHeightShort.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeShort",
+      "projection": "Full",
+      "unit": "metres",
+      "witness": "DatumHeightShort.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeTall",
+      "projection": "Design",
+      "unit": "millimetres",
+      "witness": "DatumHeightTall.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeTall",
+      "projection": "Full",
+      "unit": "millimetres",
+      "witness": "DatumHeightTall.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeTall",
+      "projection": "Design",
+      "unit": "metres",
+      "witness": "DatumHeightTall.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.13.0",
+      "design": "HingeTall",
+      "projection": "Full",
+      "unit": "metres",
+      "witness": "DatumHeightTall.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeEnvelope",
+      "projection": "Design",
+      "unit": "millimetres",
+      "witness": "DirectionEnvelope.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeEnvelope",
+      "projection": "Design",
+      "unit": "millimetres",
+      "witness": "DirectionEnvelopeSpacing.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeEnvelope",
+      "projection": "Full",
+      "unit": "millimetres",
+      "witness": "DirectionEnvelope.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeEnvelope",
+      "projection": "Full",
+      "unit": "millimetres",
+      "witness": "DirectionEnvelopeSpacing.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeEnvelope",
+      "projection": "Design",
+      "unit": "metres",
+      "witness": "DirectionEnvelope.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeEnvelope",
+      "projection": "Design",
+      "unit": "metres",
+      "witness": "DirectionEnvelopeSpacing.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeEnvelope",
+      "projection": "Full",
+      "unit": "metres",
+      "witness": "DirectionEnvelope.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeEnvelope",
+      "projection": "Full",
+      "unit": "metres",
+      "witness": "DirectionEnvelopeSpacing.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeShort",
+      "projection": "Design",
+      "unit": "millimetres",
+      "witness": "DatumHeightShort.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeShort",
+      "projection": "Full",
+      "unit": "millimetres",
+      "witness": "DatumHeightShort.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeShort",
+      "projection": "Design",
+      "unit": "metres",
+      "witness": "DatumHeightShort.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeShort",
+      "projection": "Full",
+      "unit": "metres",
+      "witness": "DatumHeightShort.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeTall",
+      "projection": "Design",
+      "unit": "millimetres",
+      "witness": "DatumHeightTall.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeTall",
+      "projection": "Full",
+      "unit": "millimetres",
+      "witness": "DatumHeightTall.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeTall",
+      "projection": "Design",
+      "unit": "metres",
+      "witness": "DatumHeightTall.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    },
+    {
+      "runtime": "3.14.6",
+      "design": "HingeTall",
+      "projection": "Full",
+      "unit": "metres",
+      "witness": "DatumHeightTall.SLDPRT",
+      "border_error_mm": 0,
+      "center_error_mm": 0
+    }
+  ]
+}
